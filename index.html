@@ -42,6 +42,41 @@ details.ph>summary{cursor:pointer;padding:11px 12px;list-style:none}details.ph>s
 .vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.vals label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted)}
 [hidden]{display:none!important}
 @media print{.tabs,button{display:none}}
+
+/* Visual dashboard v3 — presentation only; preserve all data and task IDs. */
+:root{--l:#0d9488;--r:#2563eb;--w:#c77718;--s:#8753d1;--review:#718096;--shadow:0 6px 22px #1327430b}
+@media(prefers-color-scheme:dark){:root{--l:#5eead4;--r:#93b4ff;--w:#f7bf69;--s:#c4a2ff;--review:#a3afbd;--shadow:none}}
+body{background:var(--bg);font-size:15px}main{max-width:1160px;padding:22px 18px 64px}
+.tabs{border-radius:14px;box-shadow:var(--shadow);padding:6px;gap:6px;top:8px}.tabs button{border-radius:10px;min-height:43px}
+section.card{border-radius:18px;padding:22px;box-shadow:var(--shadow);margin:16px 0}
+#v-today>section:first-child,#v-ielts>section:first-child,#v-canada>section:first-child{border-top:4px solid var(--accent)}
+h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.035em}h2{font-size:21px;letter-spacing:-.02em}h3{font-size:16px}
+.focus{font-size:14px;padding:14px 16px;border-radius:12px;border-left:4px solid var(--accent)}
+.dashboard{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;margin:16px 0}
+.ring-card,.next-card{background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:14px}
+.ring-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.ring{--pct:0%;width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--done) var(--pct),var(--line) 0);display:grid;place-items:center}
+.ring-inner{width:78px;height:78px;border-radius:50%;background:var(--sunk);display:grid;place-content:center;text-align:center;font-size:23px;font-weight:800;line-height:1.15}.ring-inner small{font-size:11px;font-weight:500}
+.kicker{font-size:11px;font-weight:750;letter-spacing:.07em;color:var(--muted);text-transform:uppercase}
+.next-card h3{font-size:19px;margin:6px 0}.next-card p{font-size:13px;margin:4px 0 10px;color:var(--muted)}
+.next-card .btn{background:var(--accent);color:#fff;border:0;font-weight:700}
+.allocation{border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin-top:12px;background:var(--card)}
+.stack{height:13px;display:flex;overflow:hidden;border-radius:8px;background:var(--line);margin:9px 0}
+.stack i{display:block;min-width:0;border-right:2px solid var(--card)}.stack i:last-child{border:0}
+.legend{display:flex;gap:6px 15px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.legend b{font-weight:650;color:var(--ink)}.legend i{width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:5px}
+.cols{gap:18px}.cols>div:empty{display:none}.ghead{font-size:13px;color:var(--ink);letter-spacing:0;padding:8px 2px;margin-top:6px}.ghead span:last-child{color:var(--muted)}
+.task{border-left:4px solid var(--taskcolor,var(--review));border-radius:12px;padding:13px 12px;min-height:62px;margin:7px 0;transition:background .12s,border-color .12s}.task:hover{background:var(--sunk)}.task.done{border-left-color:var(--done);background:var(--done-soft)}.task.skip{border-left-color:var(--review)}
+.task .t{font-size:15px}.task .d{line-height:1.5;margin-top:3px}.meta>span{font-weight:700;font-variant-numeric:tabular-nums;background:var(--sunk);border:1px solid var(--line);padding:3px 7px;border-radius:7px}
+.task.next-task{outline:2px solid var(--accent);outline-offset:2px}.task .box{width:25px;height:25px}
+.week7{gap:7px}.wd{padding:9px 3px;position:relative}.wd b{font-size:16px}.wd-meter{height:4px;display:block;background:var(--line);margin:5px 6px 0;border-radius:4px;overflow:hidden}.wd-meter i{display:block;height:100%;background:var(--done)}
+#v-ielts .grid{grid-template-columns:repeat(4,minmax(0,1fr))}.score{border-radius:14px;padding:14px;border-top:4px solid var(--subject,var(--accent))}.score input{display:block;font-size:24px;font-weight:750;width:100%;margin:7px 0 2px}.score .bar i{background:var(--subject,var(--accent))}
+#overall{font-size:17px;font-weight:700;margin:12px 0}
+.logic-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:14px 0}.logic-flow>div{border:1px solid var(--line);border-radius:12px;padding:12px;position:relative;background:var(--sunk);font-size:13px}.logic-flow>div:not(:last-child):after{content:'›';position:absolute;right:-13px;top:40%;font-weight:800;color:var(--accent);font-size:19px}.logic-flow b{display:block;color:var(--accent);font-size:13px;margin-bottom:5px}
+.timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.week-card{border:1px solid var(--line);border-left:4px solid var(--line);background:var(--sunk);border-radius:12px;padding:12px 14px}.week-card.active{border-color:var(--accent);background:var(--accent-soft)}.week-card b{display:block;margin:5px 0}.week-card p{font-size:13px;margin:3px 0;color:var(--muted)}.week-card .kicker{display:flex;justify-content:space-between;gap:5px}
+.method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.method-card{border:1px solid var(--line);border-top:4px solid var(--subject);border-radius:14px;padding:15px;min-width:0}.method-card h3{margin:0 0 7px!important;color:var(--subject)}.method-card p{font-size:14px}.method-card small{display:block;border-top:1px dashed var(--line);padding-top:8px}
+.dd{border-radius:12px;padding:12px}.dd b{font-size:25px;color:var(--accent)}details.ph{border-radius:14px;margin:10px 0}details.ph>summary{padding:14px 16px}.iq{border-radius:12px;padding:13px}
+@media(max-width:700px){main{padding:12px 10px 48px}.tabs{top:4px}.tabs button{font-size:12px;padding:9px 3px}.dashboard{grid-template-columns:108px minmax(0,1fr);gap:8px}.ring-card,.next-card{padding:10px}.ring{width:77px;height:77px}.ring-inner{width:63px;height:63px;font-size:20px}.next-card h3{font-size:15px}.next-card p{font-size:12px}.next-card .btn{font-size:12px}section.card{padding:15px;margin:12px 0}#v-ielts .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline,.method-grid{grid-template-columns:1fr}.logic-flow{grid-template-columns:1fr;gap:8px}.logic-flow>div:not(:last-child):after{content:'↓';top:auto;bottom:-13px;right:50%;font-size:15px}.task{padding:11px 9px;gap:8px}.meta{max-width:85px}.meta button{white-space:normal}.cols{gap:7px}.score input{font-size:20px}.wd b{font-size:12px}}
+@media print{.next-card .btn{display:none}}
 </style></head><body><main>
 <nav class="tabs" role="tablist"><button role="tab" data-tab="today" aria-selected="true">오늘 루틴</button><button role="tab" data-tab="ielts" aria-selected="false">IELTS 로드맵</button><button role="tab" data-tab="canada" aria-selected="false">캐나다 로드맵</button></nav>
 
@@ -51,10 +86,10 @@ details.ph>summary{cursor:pointer;padding:11px 12px;list-style:none}details.ph>s
     <div class="row"><button class="nav" id="prev" aria-label="이전 날">‹</button><div class="sp"><h1 id="dayTitle"></h1><small id="daySub"></small></div><button class="btn" id="goToday" hidden>오늘로</button><button class="nav" id="next" aria-label="다음 날">›</button></div>
     <p class="muted" id="goal"></p>
     <div class="focus" id="weekFocus"></div>
-    <div style="margin-top:12px" id="planBox"><small>평일(월~금) 총 공부량</small><div class="plans" id="plans"></div></div>
+    <div class="dashboard"><div class="ring-card"><div class="ring" id="dayRing"><div class="ring-inner"><span id="ringPct">0%</span><small>완료율</small></div></div><small id="ringCaption"></small></div><div class="next-card"><div class="kicker">지금 할 일 · 첫 미완료 항목</div><h3 id="nextTaskTitle"></h3><p id="nextTaskDesc"></p><button class="btn" id="jumpNext">해당 학습으로 이동 ↓</button></div></div><div style="margin-top:12px" id="planBox"><small>평일(월~금) 총 공부량</small><div class="plans" id="plans"></div></div>
     <div style="margin-top:12px"><div class="row"><b id="pCount"></b><span class="sp"></span><small id="pTime"></small></div><div class="bar" id="bar"><i id="barFill"></i></div></div>
   </section>
-  <div class="cols" id="list"></div>
+  <section class="allocation"><div class="row"><b>오늘 시간 배분</b><span class="sp"></span><small id="allocationTotal"></small></div><div class="stack" id="timeStack"></div><div class="legend" id="timeLegend"></div></section><div class="cols" id="list"></div>
   <section class="card"><h3>이번 주</h3><div class="week7" id="week7"></div></section>
   <section class="card"><h3>오늘의 오답·다음 행동</h3><textarea id="notes" placeholder="예: 단어 수 제한 위반 → 다음 시험에서 지시문 먼저 확인"></textarea><small>입력하면 바로 저장됩니다.</small></section>
 </div>
@@ -64,17 +99,18 @@ details.ph>summary{cursor:pointer;padding:11px 12px;list-style:none}details.ph>s
   <section class="card"><small>IELTS GENERAL TRAINING · STUDY ROADMAP</small><h1>IELTS GT · 목표 Band 6.0–6.5</h1><p>정확성 → 자동화 → 응용 → 실전</p><p class="muted">기존 Notion의 학습·복습 규칙은 변경하지 않습니다. 개인 성적과 기록은 공개 저장소에 저장하지 않습니다.</p></section>
   <section class="card"><h2>01 · 모의고사 진단</h2><div class="grid" id="scores"></div><p id="overall"></p><p class="muted">개인 점수는 직접 입력하세요. 이 브라우저에만 저장되며 공개 저장소에는 포함되지 않습니다. 발음 미평가 등 불완전한 모의 점수는 참고용입니다.</p><p>리딩·리스닝은 형식 적응으로 회수할 수 있는 실점을 먼저 줄입니다. 라이팅·스피킹은 매일 정확한 문장과 논리 연결을 연습합니다.</p></section>
   <section class="card"><h2>02 · 과목별 실제 공부 순서</h2>
-    <h3>Listening · 한 파트 10문제</h3><p>실전처럼 한 번 듣고 답합니다 → 오답 구간을 다시 듣습니다 → 스크립트로 소리·의미·철자 중 원인을 확인합니다 → 스크립트 없이 다시 듣습니다. Part 3에서는 별도 안내를 기다리지 않고 문제를 따라갑니다. P1 숫자·고유명사, P3 보기 연결·객관식, 영국식·호주식 억양을 훈련합니다.</p><small>완료 기준: 오답의 근거를 설명하고 같은 구간을 대본 없이 이해.</small>
-    <h3 style="margin-top:14px">Reading · 문제 유형부터</h3><p>지시문의 단어 수와 답 형식을 표시합니다 → 질문 키워드와 지문 근거를 연결합니다 → 지문에서 그대로 옮겨야 하는 유형인지 확인합니다 → 단위·문법·철자를 점검합니다. 첫 2주는 정확성 우선, 이후 15·20·25분을 초기 섹션별 시간 배분으로 시험합니다.</p><small>완료 기준: 형식 오류 0~1개, 오답마다 근거 문장 표시. 시간 배분은 실제 기록에 맞게 조절.</small>
-    <h3 style="margin-top:14px">Writing · 문제 이해 → 문장 → 문단</h3>
+    <div class="method-grid"><article class="method-card" style="--subject:var(--l)"><h3>Listening · 한 파트 10문제</h3><p>실전처럼 한 번 듣고 답합니다 → 오답 구간을 다시 듣습니다 → 스크립트로 소리·의미·철자 중 원인을 확인합니다 → 스크립트 없이 다시 듣습니다. Part 3에서는 별도 안내를 기다리지 않고 문제를 따라갑니다. P1 숫자·고유명사, P3 보기 연결·객관식, 영국식·호주식 억양을 훈련합니다.</p><small>완료 기준: 오답의 근거를 설명하고 같은 구간을 대본 없이 이해.</small>
+    </article><article class="method-card" style="--subject:var(--r)"><h3>Reading · 문제 유형부터</h3><p>지시문의 단어 수와 답 형식을 표시합니다 → 질문 키워드와 지문 근거를 연결합니다 → 지문에서 그대로 옮겨야 하는 유형인지 확인합니다 → 단위·문법·철자를 점검합니다. 첫 2주는 정확성 우선, 이후 15·20·25분을 초기 섹션별 시간 배분으로 시험합니다.</p><small>완료 기준: 형식 오류 0~1개, 오답마다 근거 문장 표시. 시간 배분은 실제 기록에 맞게 조절.</small>
+    </article><article class="method-card" style="--subject:var(--w)"><h3>Writing · 문제 이해 → 문장 → 문단</h3>
     <div class="step"><b>1. 문제 해석</b> 누가 / 무엇을 / 어떤 목적으로 / 무엇을 묻는지. 문제 속 예시 단어로 범위를 정합니다. (예: 공유 도구 = 가족 단체 채팅이나 캘린더)</div>
     <div class="step"><b>2. 논리 확장</b> 공유 캘린더에 학교 일정을 입력 → 두 부모가 확인 → 중요한 행사를 놓치지 않음.</div>
     <div class="step"><b>3. 영어로 쓰기</b> Parents can use a shared calendar to keep track of their children's school activities. This helps them avoid forgetting important events.</div>
     <div class="step"><b>4. 검사·재작성</b> 주어·동사, 시제, 관사, 단복수, 철자를 확인. 피드백을 본 뒤 원문을 가리고 다시 작성.</div>
     <p>Task 1: 요구 bullet을 모두 체크, 편지 목적·영향·요청/제안·맺음말(Yours faithfully + 이름). Task 2: 모든 질문에 직접 답하고, 본문 하나에 중심 주장 하나. 사례와 결과는 필요할 때만 연결합니다. 고정 문장 순서는 필수가 아닙니다.</p><small>완료 기준: 첫 2주 정확한 문장 5개와 문단 1개, 이후 T1 150단어 이상/20분, T2 250단어 이상/40분 (실전에선 260단어 이상 권장).</small>
-    <h3 style="margin-top:14px">Speaking · 정확성 → 자동화 → 부분 변형 → 실전</h3><p>Notion의 도래 복습을 먼저 확인합니다. 이야기 은행 6~8개와 기존 핵심 문장을 사용하고, 익숙한 문장을 일부러 피하지 않습니다. 핵심 문장을 안정적으로 말한 뒤 주어·장소·상황 등을 하나씩 변형합니다. Part 1은 답+이유 또는 예시, Part 2는 실제 경험과 영향, Part 3는 의견을 구체적인 이유·사례·효과로 확장합니다.</p><small>완료 기준: 문장을 보지 않고 연속 3회 정확히 말하기, 다른 질문에 같은 청크 적용. Noah 채점은 발음 증거가 없으면 판정 불가.</small>
+    </article><article class="method-card" style="--subject:var(--s)"><h3>Speaking · 정확성 → 자동화 → 부분 변형 → 실전</h3><p>Notion의 도래 복습을 먼저 확인합니다. 이야기 은행 6~8개와 기존 핵심 문장을 사용하고, 익숙한 문장을 일부러 피하지 않습니다. 핵심 문장을 안정적으로 말한 뒤 주어·장소·상황 등을 하나씩 변형합니다. Part 1은 답+이유 또는 예시, Part 2는 실제 경험과 영향, Part 3는 의견을 구체적인 이유·사례·효과로 확장합니다.</p><small>완료 기준: 문장을 보지 않고 연속 3회 정확히 말하기, 다른 질문에 같은 청크 적용. Noah 채점은 발음 증거가 없으면 판정 불가.</small></article></div>
   </section>
-  <section class="card"><h2>03 · 주차별 로드맵</h2><div class="scroll"><table><thead><tr><th>기간</th><th>핵심 목표</th><th>평가 기준</th></tr></thead><tbody id="weekRows"></tbody></table></div><p class="muted">첫 시험 1월 말, 후속 시험 2월 중순을 임시 계획 기준으로 사용합니다. 실제 시험일에 맞춰 조정하세요. (캐나다 로드맵의 IELTS 일정과 함께 확인)</p></section>
+  <section class="card"><h2>공통 논리 확장 · Writing / Speaking</h2><p class="muted">고정 순서는 아닙니다. 주장 뒤에 필요한 설명을 붙이는 연습입니다.</p><div class="logic-flow"><div><b>01 주장</b>디지털 도구는 가족생활을 편리하게 합니다.</div><div><b>02 이유</b>가족 구성원마다 일정이 다릅니다.</div><div><b>03 사례</b>공유 캘린더에 학교 일정을 기록합니다.</div><div><b>04 효과</b>중요한 행사를 놓칠 가능성이 줄어듭니다.</div></div><p><b>This helps them avoid forgetting important events.</b></p></section>
+  <section class="card"><h2>03 · 주차별 로드맵</h2><div class="timeline" id="weekRows"></div><p class="muted">첫 시험 1월 말, 후속 시험 2월 중순을 임시 계획 기준으로 사용합니다. 실제 시험일에 맞춰 조정하세요. (캐나다 로드맵의 IELTS 일정과 함께 확인)</p></section>
   <section class="card"><h2>04 · Writing + Speaking 공용 주제 은행</h2><p>주제마다 한국어로 개념 이해 → 원인/장점/단점/해결 중 필요한 것 2개 → 구체적 사례와 효과 → 핵심 청크 2개. 전체 에세이나 답변은 외우지 않습니다.</p><div class="scroll"><table><thead><tr><th>주제</th><th>알아둘 소재</th><th>연습할 논리 연결</th></tr></thead><tbody id="bankRows"></tbody></table></div><p><b>청크:</b> This helps people + 동사원형 / This allows people to + 동사원형 / As a result, ... / This can lead to ...</p></section>
   <section class="card"><h2>05 · 기록 및 학습 도구</h2><p><a href="https://ieltslab.app/">IELTSLab</a> · <a href="https://lexoric.com/">Lexoric</a> · <a href="https://ielts.org/">IELTS 공식 홈페이지</a> · <a href="https://zekke47-lab.github.io/pronunciation-recorder/">발음 녹음기</a></p><p>개인 진단 결과와 실제 복습 일정은 본인의 Notion에서 확인합니다. 기존 시트·Notion 도래 복습을 유지하고, 기록 저장 및 복습 단계 변경은 기존 승인 절차를 따릅니다.</p><p><a href="https://github.com/zekke47-lab/ielts-roadmap">공용 원본 저장소</a></p></section>
 </div>
@@ -261,6 +297,8 @@ function sum(k){const list=tasksFor(k),r=dayRec(k);let h=0,doneMin=0,plan=0;cons
  for(const g in gs){plan+=GROUP_MIN[g];const it=list.filter(t=>t.g===g&&!r.skip[t.id]);if(it.length&&it.every(t=>r.done[t.id]))doneMin+=GROUP_MIN[g]}
  return{list,h,total:list.length,ratio:list.length?h/list.length:0,plan,doneMin}}
 function weekIdx(k){return Math.max(0,Math.min(WEEKS.length-1,Math.floor((parse(k)-parse(START))/864e5/7)))}
+const VIS_COLORS={review:'var(--review)',l:'var(--l)',r:'var(--r)',w:'var(--w)',s:'var(--s)',other:'var(--accent)'};
+function visCat(t){if(t.g in GROUP_MIN)return'review';const m=t.id.match(/^i[678]-(l|r|w[12]|s|v)$/);return m?m[1][0]==='v'?'other':m[1][0]:t.id==='wk-ms'?'s':'other'}
 function renderToday(){
  const d=parse(cur),diff=Math.round((parse(today)-d)/864e5);
  $('dayTitle').textContent=(d.getMonth()+1)+'월 '+d.getDate()+'일 '+WD[d.getDay()]+'요일';
@@ -278,7 +316,11 @@ function renderToday(){
    return '<div class="task'+(dn?' done':'')+(sk?' skip':'')+'" role="button" tabindex="0" data-id="'+t.id+'" aria-pressed="'+dn+'"><span class="box">'+CHECK+'</span><span class="tb"><span class="t">'+esc(t.t)+'</span>'+(t.d?'<span class="d">'+esc(t.d)+'</span>':'')+'</span><span class="meta">'+(t.min?'<span>'+(sk?'—':fmtMin(t.min))+'</span>':'')+(t.cond?'<button class="na" data-na="'+t.id+'">'+(sk?'해당 없음 취소':'오늘 해당 없음')+'</button>':'')+'</span></div>'}).join('')+'</div>'};
  const L=groups.filter(g=>g.n in GROUP_MIN),R=groups.filter(g=>!(g.n in GROUP_MIN));
  $('list').innerHTML='<div>'+L.map(gHTML).join('')+'</div><div>'+R.map(gHTML).join('')+'</div>';
- const mon=addDays(cur,-((wd+6)%7));let wh='';for(let i=0;i<7;i++){const k=addDays(mon,i),x=sum(k),has=!!S.days[k],pc=Math.round(x.ratio*100);wh+='<button class="wd'+(k===cur?' sel':'')+(pc>=100?' full':'')+'" data-day="'+k+'">'+WD[parse(k).getDay()]+'<b>'+(has||k<=today?pc+'%':'·')+'</b></button>'}
+ const pct=Math.round(s.ratio*100),next=s.list.find(t=>!r.done[t.id]&&!r.skip[t.id]);$('dayRing').style.setProperty('--pct',pct+'%');$('ringPct').textContent=pct+'%';$('ringCaption').textContent=s.h+' / '+s.total+' 항목';$('nextTaskTitle').textContent=next?next.t:'오늘 계획 완료';$('nextTaskDesc').textContent=next?(next.d||'학습 후 완료 표시'):'오답 메모를 정리하고 다음 학습을 준비하세요.';$('jumpNext').hidden=!next;
+ const bins={review:0,l:0,r:0,w:0,s:0,other:0};const counted=new Set();s.list.forEach(t=>{if(r.skip[t.id])return;if(t.g in GROUP_MIN){if(!counted.has(t.g)){bins.review+=GROUP_MIN[t.g];counted.add(t.g)}}else bins[visCat(t)]+=t.min||0});
+ const labels={review:'복습',l:'Listening',r:'Reading',w:'Writing',s:'Speaking',other:'기타/모의'};const total=Object.values(bins).reduce((a,b)=>a+b,0);$('allocationTotal').textContent=fmtMin(total);$('timeStack').innerHTML=Object.entries(bins).filter(([k,v])=>v>0).map(([k,v])=>'<i title="'+labels[k]+' '+fmtMin(v)+'" style="width:'+(v/total*100)+'%;background:'+VIS_COLORS[k]+'"></i>').join('');$('timeLegend').innerHTML=Object.entries(bins).filter(([k,v])=>v>0).map(([k,v])=>'<span><i style="background:'+VIS_COLORS[k]+'"></i>'+labels[k]+' <b>'+fmtMin(v)+'</b></span>').join('');
+ $('list').querySelectorAll('.task').forEach(el=>{const t=s.list.find(x=>x.id===el.dataset.id);if(t)el.style.setProperty('--taskcolor',VIS_COLORS[visCat(t)]);el.classList.toggle('next-task',!!next&&el.dataset.id===next.id)});$('jumpNext').onclick=()=>{const el=$('list').querySelector('.next-task');if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.focus({preventScroll:true})}};
+ const mon=addDays(cur,-((wd+6)%7));let wh='';for(let i=0;i<7;i++){const k=addDays(mon,i),x=sum(k),has=!!S.days[k],pc=Math.round(x.ratio*100);wh+='<button class="wd'+(k===cur?' sel':'')+(pc>=100?' full':'')+'" data-day="'+k+'">'+WD[parse(k).getDay()]+'<b>'+(has||k<=today?pc+'%':'·')+'</b><span class="wd-meter"><i style="width:'+pc+'%"></i></span></button>'}
  $('week7').innerHTML=wh;
  if(document.activeElement!==$('notes'))$('notes').value=r.notes||'';
 }
@@ -293,10 +335,10 @@ $('notes').addEventListener('input',()=>{const v=$('notes').value;const r=S.days
 
 /* =================== IELTS 로드맵 =================== */
 function renderIelts(){
- const root=$('scores');root.innerHTML=SUBJ.map((s,i)=>'<div class="score"><label>'+s+' <input type="number" min="0" max="9" step="0.5" placeholder="점수" data-sub="'+s+'" value="'+(S.scores[s]??'')+'"></label><div class="bar" style="margin:6px 0"><i style="width:'+((S.scores[s]||0)/9*100)+'%"></i></div><small>'+HINT[i]+'</small></div>').join('');
+ const root=$('scores');root.innerHTML=SUBJ.map((s,i)=>'<div class="score" style="--subject:'+['var(--l)','var(--r)','var(--w)','var(--s)'][i]+'"><label>'+s+' <input type="number" min="0" max="9" step="0.5" placeholder="점수" data-sub="'+s+'" value="'+(S.scores[s]??'')+'"></label><div class="bar" style="margin:6px 0"><i style="width:'+((S.scores[s]||0)/9*100)+'%"></i></div><small>'+HINT[i]+'</small></div>').join('');
  const v=SUBJ.map(s=>S.scores[s]);$('overall').textContent=v.every(x=>typeof x==='number')?'종합 연습 추정 Band '+(Math.round(v.reduce((a,b)=>a+b,0)/2)/2).toFixed(1):'네 영역의 모의 점수를 모두 입력하면 종합 추정치가 표시됩니다.';
  const wi=weekIdx(today),inRange=today>=START;
- $('weekRows').innerHTML=WEEKS.map((w,i)=>'<tr'+(inRange&&i===wi?' class="now"':'')+'><td>'+(i+1)+'주 · '+esc(w[0])+'</td><td>'+esc(w[1])+'</td><td>'+esc(w[2])+'</td></tr>').join('');
+ $('weekRows').innerHTML=WEEKS.map((w,i)=>'<article class="week-card'+(inRange&&i===wi?' active':'')+'"><div class="kicker"><span>'+(i+1)+'주 · '+esc(w[0])+'</span><span>'+(inRange&&i===wi?'현재 주차':'')+'</span></div><b>'+esc(w[1])+'</b><p>'+esc(w[2])+'</p></article>').join('');
  $('bankRows').innerHTML=BANK.map(b=>'<tr>'+b.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('');
 }
 $('scores').addEventListener('change',e=>{const i=e.target;const s=i.dataset.sub;if(!s)return;const v=i.valueAsNumber;if(i.value===''||!Number.isFinite(v)||v<0||v>9||v*2%1!==0)delete S.scores[s];else S.scores[s]=v;save();renderIelts()});
