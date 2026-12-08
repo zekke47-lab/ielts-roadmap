@@ -20,6 +20,7 @@ ChatGPT와 Claude가 공동 관리하는 로드맵입니다. `main/index.html`�
 | 바꾸고 싶은 것 | 고칠 곳 |
 |---|---|
 | 오늘 루틴 항목 | `ROUTINE` (days: 0=일 … 6=토, plan: 평일 6/7/8시간 선택, cond: '오늘 해당 없음' 버튼) |
+| 주차별·요일별 실제 학습 내용 | `TRAINING`, `adaptiveTask` (기존 시간과 ID는 유지) |
 | 복습 묶음 시간 | `GROUP_MIN` |
 | 주차별 목표 | `WEEKS` (시작일 `START`) |
 | 주제 은행 | `BANK` |
@@ -32,3 +33,5 @@ ChatGPT와 Claude가 공동 관리하는 로드맵입니다. `main/index.html`�
 GitHub Settings → Pages → Deploy from a branch → main / (root) → Save. 주소: https://zekke47-lab.github.io/ielts-roadmap/
 
 개인 기록은 자동 동기화되지 않습니다. 다른 기기로 옮길 때는 JSON 내보내기/가져오기를 사용합니다. (이전 버전 `ielts-roadmap-v1` 기록은 처음 열 때 점수·메모가 자동으로 옮겨집니다.)
+
+2026-12-08: 시트 복습 항목과 45분은 그대로 유지. Notion 기존 45분에 R/L/W 도래 복습 항목 추가. 주차별 과제는 TRAINING/adaptiveTask로 자동 변경하며, 기존 기록 ID와 저장 키를 유지한다. Notion 복습 일정은 웹에서 자동 조회하지 않는다.
