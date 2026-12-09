@@ -77,6 +77,18 @@ h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.035em}h2{font-size:21px;lette
 .dd{border-radius:12px;padding:12px}.dd b{font-size:25px;color:var(--accent)}details.ph{border-radius:14px;margin:10px 0}details.ph>summary{padding:14px 16px}.iq{border-radius:12px;padding:13px}
 @media(max-width:700px){main{padding:12px 10px 48px}.tabs{top:4px}.tabs button{font-size:12px;padding:9px 3px}.dashboard{grid-template-columns:108px minmax(0,1fr);gap:8px}.ring-card,.next-card{padding:10px}.ring{width:77px;height:77px}.ring-inner{width:63px;height:63px;font-size:20px}.next-card h3{font-size:15px}.next-card p{font-size:12px}.next-card .btn{font-size:12px}section.card{padding:15px;margin:12px 0}#v-ielts .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline,.method-grid{grid-template-columns:1fr}.logic-flow{grid-template-columns:1fr;gap:8px}.logic-flow>div:not(:last-child):after{content:'↓';top:auto;bottom:-13px;right:50%;font-size:15px}.task{padding:11px 9px;gap:8px}.meta{max-width:85px}.meta button{white-space:normal}.cols{gap:7px}.score input{font-size:20px}.wd b{font-size:12px}}
 @media print{.next-card .btn{display:none}}
+.roadmap-select,.roadmap-date{display:grid;gap:4px;max-width:100%}
+.roadmap-select{margin:16px 0 10px;max-width:28rem}
+.roadmap-select select,.roadmap-date input{width:100%;min-width:0;min-height:44px}
+.roadmap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.roadmap-grid .dd b{font-size:18px;line-height:1.4;margin:3px 0}
+.roadmap-grid .dd span{display:block}
+.roadmap-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:12px 0}
+.roadmap-status{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--sunk)}
+.roadmap-status[data-conflict=true]{border-color:var(--late)}
+.roadmap-rules{margin:10px 0;padding-left:21px}.roadmap-rules li{margin:6px 0}
+#v-canada .meta{max-width:106px;text-align:right}
+@media(max-width:520px){.roadmap-grid{grid-template-columns:1fr}.roadmap-grid .dd{padding:9px 12px}}
 </style></head><body><main>
 <nav class="tabs" role="tablist"><button role="tab" data-tab="today" aria-selected="true">오늘 루틴</button><button role="tab" data-tab="ielts" aria-selected="false">IELTS 로드맵</button><button role="tab" data-tab="canada" aria-selected="false">캐나다 로드맵</button></nav>
 
@@ -117,13 +129,43 @@ h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.035em}h2{font-size:21px;lette
 
 <!-- ============ 캐나다 로드맵 ============ -->
 <div id="v-canada" hidden>
-  <section class="card"><h1>캐나다 방사선사 로드맵</h1><small>2028년 6월 워홀 입국 기준 · 항목을 누르면 완료 표시 · 연락처·번호 등 개인 정보는 노션에 보관</small>
+  <section class="card"><h1>캐나다 방사선사 로드맵</h1><small>BC 일반 방사선 · 항목을 누르면 완료 표시 · 연락처와 번호 등은 노션에 보관</small>
+    <label class="roadmap-select" for="scenario"><b>CAMRT 응시 시나리오</b>
+      <select id="scenario" aria-describedby="scenarioHelp"></select>
+    </label>
+    <div class="roadmap-grid" id="scenarioSummary" aria-live="polite"></div>
+    <p class="muted" id="scenarioHelp">결과 월은 CAMRT의 시험 기간 종료 후 20영업일 기준을 반영한 추정입니다. 입국·채용·IEC 준비 시기는 계획용입니다. <a href="https://camrt.ca/certification-4/graduates-of-canadian-accredited-programs/writing-the-certification-exam/exam-dates-and-fees/">CAMRT 시험 일정</a> · <a href="https://camrt.ca/certification-4/policies/">결과 발표 정책</a></p>
     <div style="margin-top:12px"><div class="row"><b id="rmCount"></b></div><div class="bar" id="rmBar"><i id="rmFill"></i></div></div>
     <div class="dds" id="dds" style="margin-top:12px"></div>
-    <label style="display:block;margin-top:10px;font-size:13px" class="muted">IELTS 1차 시험일 (예약 후 입력) <input type="date" id="examDate"></label>
+  </section>
+  <section class="card">
+    <h2>IEC 워킹홀리데이 입국 기한</h2>
+    <label class="roadmap-date" for="poeDate">POE 승인서에 적힌 실제 만료일 <input type="date" id="poeDate" aria-describedby="poeHelp"></label>
+    <p id="poeStatus" class="roadmap-status" aria-live="polite"></p>
+    <p class="muted" id="poeHelp">입국에는 승인서의 만료일이 우선합니다. IEC 승인서는 보통 12개월 유효하며 신체검사 만료일에 따라 더 짧을 수 있습니다. 만료일 연장은 불가합니다. <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec/after-apply-next-steps.html">IRCC 승인 후 안내</a> · <a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=846&amp;top=15">POE 유효기간</a> · <a href="https://www.ircc.canada.ca/english/work/iec/selections.asp?cat=wh&amp;country=kr">한국 워홀 초청 현황</a> · <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec/prepare-arrival.html">입국 준비 서류</a></p>
+  </section>
+  <section class="card">
+    <h2>IELTS 성적 유효기간</h2>
+    <div class="roadmap-fields">
+      <label class="roadmap-date" for="ieltsTaken">사용할 성적의 실제 시험일 <input type="date" id="ieltsTaken"></label>
+      <label class="roadmap-date" for="examDate">IELTS 1차 예약일 <input type="date" id="examDate"></label>
+    </div>
+    <p id="ieltsExpiry" class="roadmap-status" aria-live="polite"></p>
+    <p class="muted">IELTS는 시험일 기준 2년을 권고합니다. 성적표에 적힌 시험일을 입력하세요. <a href="https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail">IELTS 공식 유효기간 안내</a></p>
+    <ul class="roadmap-rules">
+      <li><b>CAMRT 응시 자격 서류심사</b> · IELTS GT 또는 Academic, Overall 6.0 및 Speaking 6.0 이상. 2년 기준으로 서류 제출 목표일과 비교합니다. 수리 여부와 재응시 때 성적 재제출이 필요한지는 CAMRT에 확인하세요. <a href="https://camrt.ca/certification-4/internationally-educated-medical-radiation-technologists-iemrts/assessment-process/">서류심사</a> · <a href="https://prod-web.camrt.ca/certification-4/internationally-educated-medical-radiation-technologists-iemrts/language-fluency-requirements/">언어 요건</a></li>
+      <li><b>영주권 Express Entry</b> · IELTS를 사용할 경우 General Training이 필요합니다. 프로필 작성일과 영주권 신청서 제출일 모두 시험일로부터 2년 미만이어야 합니다. 필요한 영역별 CLB는 프로그램에 따라 다릅니다. <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html">IRCC 언어 요건</a></li>
+    </ul>
+    <div class="roadmap-fields">
+      <label class="roadmap-date" for="eeProfileDate">Express Entry 프로필 예정일 <input type="date" id="eeProfileDate"></label>
+      <label class="roadmap-date" for="eeApplicationDate">영주권 신청서 제출 예정일 <input type="date" id="eeApplicationDate"></label>
+    </div>
+    <div id="ieltsChecks" class="muted" aria-live="polite"></div>
+    <small>입력 날짜와 시나리오는 이 브라우저에 저장되며 JSON 백업에 포함됩니다.</small>
   </section>
   <section class="card"><h3>다음 할 일</h3><div id="nextTodo"></div></section>
   <div id="phases"></div>
+  <p class="muted">영주권 단계에서는 신청 당시의 조건을 확인하세요. <a href="https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program/the-bc-provincial-nominee-program">BC PNP 자격</a> · <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/pr-work-permits/bridging.html">BOWP 자격</a></p>
   <section class="card"><h3>문의·회신 현황</h3><div class="inq" id="inq"></div></section>
   <section class="card"><h3>특이사항</h3><div class="inq ng" id="ng"></div></section>
   <section class="card"><h3>기록할 값 · 메모 <small>(이 브라우저에만 저장)</small></h3><div class="vals" id="vals"></div><textarea id="rmMemo" style="margin-top:10px" placeholder="예: 업체 견적, 담당자 회신 요약"></textarea></section>
@@ -209,8 +251,8 @@ const PHASES=[
  {id:'r20',t:'IELTS Ready 가입, 전체 모의고사 1회',d:'지금 점수 확인용',due:'2026-12-13'},
  {id:'r21',t:'IELTS 시험 예약',d:'1차 + 재응시 자리. 날짜는 위 입력칸에',due:'2026-12-13'},
  {id:'r22',t:'매일 공부 루틴 유지',d:"'오늘 루틴' 탭에서 체크",due:'2027-01-15'},
- {id:'r23',t:'IELTS 1차 응시',d:'결과 1~2일. 미달 영역에 따라 재응시·CELPIP 검토',due:'2027-01-15'},
- {id:'r24',t:'(미달 시) 2차 응시',d:'말하기만 부족하면 One Skill Retake (CAMRT 인정)',due:'2027-02-06'}]},
+ {id:'r23',t:'IELTS 1차 응시',d:'미달 영역에 따라 재응시·CELPIP 검토. 실제 응시 후 유효기간 계산에 시험일 입력',due:'2027-01-31',when:'2027년 1월 말 목표'},
+ {id:'r24',t:'(미달 시) 2차 응시',d:'말하기만 부족하면 One Skill Retake 검토 (CAMRT 문의 회신 참고)',due:'2027-02-15',when:'2027년 2월 중순 목표'}]},
 {n:'병원 서류·경력',c:'prep',p:'2026년 12월 ~ 2027년 2월',items:[
  {id:'r30',t:'원장님께 캐나다 준비 알리고 협조 부탁',d:'서명·직인 서류 2개, CAMRT가 확인 연락할 수 있음',due:'2026-12-18',pre:1},
  {id:'r31',t:'CT·투시·이동촬영·골밀도 기회 늘리기',d:'임상역량평가 빈 곳 줄이기',due:'2027-02-15'},
@@ -218,7 +260,7 @@ const PHASES=[
  {id:'r33',t:'영문 재직확인서 초안 준비',d:'노션 초안에 날짜·시간·업무 채우기',due:'2027-01-15'},
  {id:'r34',t:'임상역량평가(CCA) 작성·서명·직인',d:'원장님 서명 가능 (CAMRT 회신)',due:'2027-02-15'},
  {id:'r35',t:'영문 재직확인서 서명·직인',d:'발급일이 신청 직전이 되도록',due:'2027-02-15'}]},
-{n:'CAMRT 신청',c:'camrt',p:'마감 2027년 2월 28일',items:[
+{n:'CAMRT 신청',c:'camrt',p:'서류 제출 목표 2027년 2월 28일',items:[
  {id:'r40',t:'CAMRT 회신 받고 번역 방법 확정',d:'번역공증 필수',due:'2026-12-03',pre:1},
  {id:'r40c',t:'학과에 종이 원본 요청·연도 확인',d:'받은 PDF의 원본을 우편으로 받을 수 있는지, 교육과정표가 입학 연도 기준인지',due:'2026-12-11'},
  {id:'r40b',t:'번역공증 업체 견적 받고 맡기기',d:'현장실습 확인서·교육과정표·과목 소개. 과목명은 영문 성적증명서와 같게. 스캔본으로 되는지 먼저 문의',due:'2027-01-15'},
@@ -229,22 +271,44 @@ const PHASES=[
  {id:'r45',t:'자기평가 연습표 만들기',d:'역량마다 배운 과목·실무 짝짓기, 2점 이하 항목 찾기',due:'2027-01-31'},
  {id:'r46',t:'CAMRT 포털에서 자기평가도구 작성',d:'과목명은 성적증명서 그대로',due:'2027-02-20'},
  {id:'r47',t:'전체 서류 업로드 + 신청비 CAD 150',d:'WES 보고서는 CAMRT가 전자로 받음',due:'2027-02-28'}]},
-{n:'CAMRT 시험',c:'camrt',p:'2027년 3월 ~ 9월',items:[
+{n:'CAMRT 시험',c:'camrt',items:[
  {id:'r50',t:'서류 완결 확인 후 검토비 CAD 300',d:'심사 보통 2~3개월',due:'2027-04-30'},
- {id:'r51',t:'시험 공부',d:'CT·중재시술·골밀도·환자 관리 위주',due:'2027-09-01'},
- {id:'r52',t:'9월 시험 접수',d:'5월 31일 ~ 7월 9일',due:'2027-07-09'},
- {id:'r53',t:'CAMRT 시험 응시 (원격)',d:'불합격 시 2028년 1월 재응시',due:'2027-09-13'}]},
-{n:'취업·워홀',c:'ca',p:'2027년 10월 ~ 2028년 6월',items:[
- {id:'r60',t:'BC Health Careers 등록, 보건당국 공고 지원',d:'정규직과 임시직·호출 근무 모두, 입국 가능일 명시',due:'2027-10-31'},
- {id:'r61',t:'2028 워홀 프로필 제출 (본인·파트너)',d:'풀이 열리면 바로',due:'2027-12-31'},
- {id:'r62',t:'워홀 초청 → 신체검사·생체정보',d:'신체검사 안 하면 보건 분야 근무 불가',due:'2028-03-31'},
- {id:'r63',t:'전 직장 영문 경력증명서 받아 두기',d:'주당 시간·급여·업무 포함 (영주권용)',due:'2028-04-30'},
- {id:'r64',t:'캐나다 입국',d:'SIN·은행·의료보험, 방사선사 근무 시작',due:'2028-06-01'}]},
+ {id:'r51',t:'시험 공부',d:'CT·중재시술·골밀도·환자 관리 위주',perSitting:true},
+ {id:'r52',t:'선택 회차 시험 접수',perSitting:true},
+ {id:'r53',t:'CAMRT 시험 응시 (원격 계획)',perSitting:true}]},
+{n:'취업·워홀',c:'ca',items:[
+ {id:'r60',t:'BC Health Careers 등록, 보건당국 공고 지원',d:'합격 전 영문 이력서와 공고 탐색·채용팀 문의를 준비합니다. 합격 후 공고별 자격을 확인해 정규직·임시직·호출 근무에 지원하고 입국 가능 시기를 적습니다.'},
+ {id:'r61',t:'2028 워홀 프로필 제출 (본인·파트너)',d:'한국 워홀 풀이 열리면 각자 자격과 초청 현황을 확인합니다. 서류 준비는 CAMRT 결과를 기다리는 동안에도 가능합니다.'},
+ {id:'r62',t:'워홀 초청 → 신체검사·생체정보',d:'초청 및 IRCC 안내에 따라 신청·생체정보 제출을 진행합니다. 보건 분야 근무에 필요한 신체검사를 확인하고, 승인 후 POE 실제 만료일을 기록합니다.'},
+ {id:'r63',t:'전 직장 영문 경력증명서 받아 두기',d:'주당 시간·급여·업무 포함 (영주권용)'},
+ {id:'r64',t:'캐나다 입국',d:'POE 만료일을 기준으로 입국일을 확정합니다. 입국 후 SIN·은행·의료보험을 준비하고 취업이 확정되면 근무를 시작합니다.'}]},
 {n:'영주권',c:'ca',p:'2028년 이후',items:[
  {id:'r70',t:'정규직 잡오퍼 → BC 주정부 지명 신청',d:"보건당국 스트림 또는 'Care: Health'",due:''},
- {id:'r71',t:'익스프레스 엔트리 프로필 (CLB 7 이상)',d:'영어 성적 2년 유효 → 재응시',due:''},
- {id:'r72',t:'영주권 신청, 워홀 끝나기 전 BOWP',d:'파트너 관계 신고',due:''}]}];
-const DD=[['CAMRT 신청 마감','2027-02-28'],['CAMRT 시험','2027-09-13'],['캐나다 입국','2028-06-01']];
+ {id:'r71',t:'익스프레스 엔트리 프로필',d:'프로그램별 CLB 확인. IELTS GT 성적이 프로필 작성과 영주권 신청 시 각각 2년 미만인지 확인하고, 필요하면 재응시',due:''},
+ {id:'r72',t:'영주권 신청 및 BOWP 자격 확인',d:'파트너 관계 신고. 워홀 만료 전에 BOWP 신청 요건과 체류 자격 유지 방법 확인',due:''}]}];
+const ASSESSMENT_TARGET='2027-02-28';
+const DD=[['CAMRT 서류 제출 목표',ASSESSMENT_TARGET]];
+const DEFAULT_SCENARIO='2027-09';
+const SCENARIOS={
+ '2027-09':{
+  exam:'2027-09-13', registration:['2027-05-31','2027-07-09'], result:'2027-10', arrival:['2028-06','2028-06'],
+  hiring:['2027-10','2028-05'], iec:['2027-12','2028-05'], records:'2028-04'
+ },
+ '2028-01':{
+  result:'2028-02', arrival:['2028-06','2028-07'],
+  hiring:['2028-02','2028-06'], iec:['2027-12','2028-06'], records:'2028-05'
+ },
+ '2028-05':{
+  result:'2028-06', arrival:['2028-09','2028-10'],
+  hiring:['2028-06','2028-09'], iec:['2027-12','2028-09'], records:'2028-08'
+ }
+};
+const ROADMAP_DATES=['examDate','ieltsTaken','poeDate','eeProfileDate','eeApplicationDate'];
+function calendarDate(value){
+ if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value)||value.startsWith('0000'))return '';
+ const date=new Date(value+'T00:00:00Z');
+ return !Number.isNaN(date.getTime())&&date.toISOString().slice(0,10)===value?value:'';
+}
 const INQ=[
  {o:'CAMRT',s:'12/2 → 회신 12/3',st:'ok',l:['번역공증 필수 (본인 번역·학교 직인 불가)','임상실습: 있는 서류를 내면 심사','원장님 임상역량평가 서명 가능','IELTS 한 과목 재시험 인정, PTE Academic·Core 둘 다 가능']},
  {o:'BC Health Careers',s:'12/3 → 회신 12/4',st:'ok',l:['직무 상담은 Health Match BC에 등록해서','경력·임시직·정규직 여부는 각 보건당국 채용팀이 판단','지명 질문은 BC PNP Concierge로']},
@@ -269,14 +333,17 @@ const VALS=[['wes','WES 번호 (Reference Number)'],['wespay','WES 결제일'],[
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='ielts-roadmap-v2',OLD='ielts-roadmap-v1',SUBJ=['Listening','Reading','Writing','Speaking'],HINT=['진행 방식·억양·철자','문제 형식·근거·시간','문법·문제 이해·논리 확장','자동화·논리 확장'];
-function blank(){return {v:2,plan:'6',scores:{},days:{},rm:{done:{},vals:{},memo:'',examDate:''},tab:'today'}}
+function blank(){return {v:2,plan:'6',scores:{},days:{},rm:{done:{},vals:{},memo:'',scenario:DEFAULT_SCENARIO,...Object.fromEntries(ROADMAP_DATES.map(key=>[key,'']))},tab:'today'}}
 let S=blank();
 try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&typeof x==='object')S=normalize(x);else{const o=JSON.parse(localStorage.getItem(OLD)||'null');if(o&&typeof o==='object')S=fromV1(o)}}catch(e){}
 function fromV1(o){const n=blank();if(o.scores)for(const s of SUBJ)if(typeof o.scores[s]==='number')n.scores[s]=o.scores[s];for(const[k,r]of Object.entries(o))if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&r&&typeof r.notes==='string'&&r.notes)n.days[k]={done:{},skip:{},notes:r.notes};return n}
 function normalize(x){const n=blank();if(PLANS.includes(x.plan))n.plan=x.plan;if(['today','ielts','canada'].includes(x.tab))n.tab=x.tab;
  if(x.scores&&typeof x.scores==='object')for(const s of SUBJ){const v=x.scores[s];if(typeof v==='number'&&v>=0&&v<=9&&v*2%1===0)n.scores[s]=v}
  if(x.days&&typeof x.days==='object')for(const[k,r]of Object.entries(x.days)){if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!r||typeof r!=='object')continue;const d={done:{},skip:{},notes:typeof r.notes==='string'?r.notes:''};for(const f of['done','skip'])if(r[f]&&typeof r[f]==='object')for(const[id,v]of Object.entries(r[f]))if(v===true)d[f][id]=true;n.days[k]=d}
- const rm=x.rm;if(rm&&typeof rm==='object'){if(rm.done&&typeof rm.done==='object')for(const[id,v]of Object.entries(rm.done))if(typeof v==='boolean')n.rm.done[id]=v;if(rm.vals&&typeof rm.vals==='object')for(const[k]of VALS)if(typeof rm.vals[k]==='string')n.rm.vals[k]=rm.vals[k];if(typeof rm.memo==='string')n.rm.memo=rm.memo;if(typeof rm.examDate==='string'&&/^(\d{4}-\d{2}-\d{2})?$/.test(rm.examDate))n.rm.examDate=rm.examDate}
+ const rm=x.rm;if(rm&&typeof rm==='object'){if(rm.done&&typeof rm.done==='object')for(const[id,v]of Object.entries(rm.done))if(typeof v==='boolean')n.rm.done[id]=v;if(rm.vals&&typeof rm.vals==='object')for(const[k]of VALS)if(typeof rm.vals[k]==='string')n.rm.vals[k]=rm.vals[k];if(typeof rm.memo==='string')n.rm.memo=rm.memo;
+  if(Object.hasOwn(SCENARIOS,rm.scenario))n.rm.scenario=rm.scenario;
+  for(const key of ROADMAP_DATES)n.rm[key]=calendarDate(rm[key]);
+ }
  return n}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$('storageStatus').textContent='브라우저 저장이 제한되어 있습니다. 기록을 JSON으로 내보내세요.'}}
 
@@ -285,7 +352,7 @@ const WD=['일','월','화','수','목','금','토'],pad=n=>String(n).padStart(2
 const keyOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const addDays=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return keyOf(d)};
-const todayKey=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day};
+const todayKey=(timeZone='Asia/Seoul')=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day};
 const fmtMin=m=>{m=Math.round(m||0);const h=Math.floor(m/60),r=m%60;return h?h+'시간'+(r?' '+r+'분':''):r+'분'};
 const CHECK='<svg viewBox="0 0 16 16" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8.5 3.2 3L13 4.5"/></svg>';
 let today=todayKey(),cur=today;
@@ -412,23 +479,109 @@ function renderIelts(){
 $('scores').addEventListener('change',e=>{const i=e.target;const s=i.dataset.sub;if(!s)return;const v=i.valueAsNumber;if(i.value===''||!Number.isFinite(v)||v<0||v>9||v*2%1!==0)delete S.scores[s];else S.scores[s]=v;save();renderIelts()});
 
 /* =================== 캐나다 로드맵 =================== */
-const isD=it=>(it.id in S.rm.done)?!!S.rm.done[it.id]:!!it.pre;
-const fd=k=>{if(!k)return'시기 미정';const[y,m,d]=k.split('-').map(Number);return(y!==2026?String(y).slice(2)+'.':'')+m+'/'+d};
+const doneKey=it=>it.perSitting&&S.rm.scenario!==DEFAULT_SCENARIO?it.id+'@'+S.rm.scenario:it.id;
+const isD=it=>S.rm.done[doneKey(it)]??Boolean(it.pre);
+const monthLabel=k=>{const[y,m]=k.split('-').map(Number);return y+'년 '+m+'월'};
+const dateLabel=k=>monthLabel(k)+' '+Number(k.slice(8))+'일';
+const monthRange=([a,b])=>a===b?monthLabel(a):monthLabel(a)+'~'+(a.slice(0,4)===b.slice(0,4)?Number(b.slice(5))+'월':monthLabel(b));
+const fd=k=>k?dateLabel(k):'시기 미정';
 const dday=k=>Math.round((parse(k)-parse(today))/864e5);
 const openPh={};
+function monthBounds([start,end]){
+ const [year,month]=end.split('-').map(Number);
+ const lastDay=new Date(Date.UTC(year,month,0)).getUTCDate();
+ return [start+'-01',end+'-'+lastDay];
+}
+function arrivalWindow(scenario){
+ const [start,end]=monthBounds(scenario.arrival);
+ const expiry=S.rm.poeDate;
+ if(!expiry)return {start,end,label:monthRange(scenario.arrival)+' 계획',status:'POE 승인서 발급 후 실제 만료일을 입력하면 권장 입국 기간과 비교합니다.'};
+ const deadline=dateLabel(expiry);
+ if(expiry<todayKey('America/Vancouver'))return {start,conflict:true,label:'POE 만료',status:deadline+'에 POE가 만료되었습니다. 새 IEC 신청 가능 여부를 IRCC에서 확인하세요.'};
+ if(expiry<start)return {start,conflict:true,label:'POE 기한 내로 앞당기기',status:'POE 만료일 '+deadline+'이 권장 입국 기간보다 빠릅니다. 기존 POE를 사용하려면 만료일 이내로 입국을 앞당기세요.'};
+ if(expiry<end)return {start,end:expiry,conflict:true,label:dateLabel(start)+' ~ '+deadline,status:'POE 만료일이 권장 입국 기간 중간에 있습니다. 조정된 계획 기간은 '+dateLabel(start)+' ~ '+deadline+'입니다.'};
+ return {start,end,label:monthRange(scenario.arrival)+' 계획',status:'권장 입국 기간은 POE 기한 안입니다. 승인서상 만료일은 '+deadline+'입니다.'};
+}
+function canadaPhases(scenario,window){
+ const sitting=S.rm.scenario;
+ const registration=scenario.registration;
+ const tasks={
+  r23:S.rm.examDate?{due:S.rm.examDate,when:dateLabel(S.rm.examDate)+' 예약'}:{},
+  r51:{due:sitting+'-01',when:monthLabel(sitting)+' 응시 전'},
+  r52:registration?{due:registration[1],when:dateLabel(registration[1])+' 공지 마감',d:dateLabel(registration[0])+' ~ '+dateLabel(registration[1])+' · CAMRT 공지 접수 기간'}:
+   {when:'공식 접수 기간 미확인',d:monthLabel(sitting)+' 회차의 시험일과 접수 기간은 CAMRT 공지에서 확인하세요. 시험 월보다 접수가 먼저 마감될 수 있습니다.'},
+  r53:{due:scenario.exam||sitting+'-01',when:scenario.exam?dateLabel(scenario.exam)+' 공지':monthLabel(sitting)+' 추정',
+   d:'예상 결과 '+monthLabel(scenario.result)+' · 재응시가 필요하면 CAMRT에 접수 자격과 일정을 확인하세요.'},
+  r60:{due:scenario.hiring[0]+'-01',when:monthRange(scenario.hiring)+' 추정'},
+  r61:{due:scenario.iec[0]+'-01',when:'2028 시즌 풀 개설 후'},
+  r62:{due:scenario.iec[1]+'-01',when:monthRange(scenario.iec)+' 준비 추정'},
+  r63:{due:scenario.records+'-01',when:monthLabel(scenario.records)+' 준비 목표'},
+  r64:{due:window.end||S.rm.poeDate,when:window.label}
+ };
+ return PHASES.map(phase=>({...phase,
+  p:phase.n==='CAMRT 시험'?'선택 회차 '+monthLabel(sitting):
+   phase.n==='취업·워홀'?'권장 입국 '+window.label:phase.p,
+  items:phase.items.map(item=>({...item,...tasks[item.id],c:phase.c}))
+ }));
+}
+function renderIeltsValidity(scenario,window){
+ const {ieltsTaken,eeProfileDate,eeApplicationDate}=S.rm;
+ const expiryOutput=$('ieltsExpiry'), checks=$('ieltsChecks');
+ if(!ieltsTaken||ieltsTaken>today){
+  expiryOutput.textContent=ieltsTaken?'실제 시험일은 오늘 또는 그 이전이어야 합니다. 예정일은 IELTS 1차 예약일에 기록하세요.':'실제 시험일을 입력하면 2년 기준일과 시점별 비교가 표시됩니다.';
+  checks.replaceChildren();
+  return;
+ }
+ const year=Number(ieltsTaken.slice(0,4))+2;
+ // Use February 28 as the planning cutoff for a February 29 test.
+ const expiry=year+(ieltsTaken.endsWith('-02-29')?'-02-28':ieltsTaken.slice(4));
+ expiryOutput.textContent='2년 기준일 '+dateLabel(expiry)+' · '+(today<expiry?'현재 2년 미만':'현재 2년 이상')+'. Express Entry에는 기준일 전까지 사용할 수 있습니다.'+
+  (ieltsTaken.endsWith('-02-29')?' 2월 29일 응시는 안전한 계획을 위해 2월 28일을 기준으로 표시합니다.':'');
+ const check=([start,end])=>{
+  if(!start||!end)return '비교할 날짜 미정';
+  if(end<ieltsTaken)return '시험일 이전';
+  if(start>=expiry)return '2년 기준 경과';
+  if(start>=ieltsTaken&&end<expiry)return '2년 기준 이내';
+  return '기간 중 날짜에 따라 달라짐';
+ };
+ const eeCheck=date=>date?(date>=expiry?'2년 이상 · 새 유효 성적 필요':check([date,date])):'예정일을 입력하면 비교됩니다';
+ const rows=[
+  ['CAMRT 서류 제출 목표 ('+dateLabel(ASSESSMENT_TARGET)+')',check([ASSESSMENT_TARGET,ASSESSMENT_TARGET])],
+  ['선택한 CAMRT 응시 시기 참고',check(scenario.exam?[scenario.exam,scenario.exam]:monthBounds([S.rm.scenario,S.rm.scenario]))],
+  ['IEC 입국 시기 참고',check([window.start,window.end])],
+  ['Express Entry 프로필',eeCheck(eeProfileDate)],
+  ['영주권 신청서 제출',eeCheck(eeApplicationDate)]
+ ];
+ checks.innerHTML='<ul class="roadmap-rules">'+rows.map(([label,value])=>'<li><b>'+esc(label)+'</b> · '+esc(value)+'</li>').join('')+
+  '</ul><p>응시일·입국일과의 비교는 성적의 경과 기간을 보여줍니다. CAMRT 재제출 요건과 IEC 입국 서류는 각 기관 안내를 확인하세요.</p>';
+}
+function renderCanadaDates(scenario,window){
+ const cards=[
+  ['CAMRT 응시',scenario.exam?dateLabel(scenario.exam):monthLabel(S.rm.scenario),scenario.exam?'공식 공지 · 일반 방사선':'추정 · 공식 일정 미확인'],
+  ['예상 결과 발표',monthLabel(scenario.result),'추정'],
+  ['권장 입국',monthRange(scenario.arrival),'계획 · POE 실제 만료일 우선']
+ ];
+ $('scenarioSummary').innerHTML=cards.map(([label,value,note])=>'<div class="dd"><span>'+esc(label)+'</span><b>'+esc(value)+'</b><span>'+esc(note)+'</span></div>').join('');
+ $('poeStatus').textContent=window.status;
+ $('poeStatus').dataset.conflict=window.conflict||false;
+ renderIeltsValidity(scenario,window);
+}
 function renderCanada(){
- const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#v-canada')&&ae.matches('input,textarea'))return;
- const all=PHASES.flatMap(p=>p.items.map(i=>({...i,c:p.c}))),dn=all.filter(isD).length,pc=Math.round(dn/all.length*100);
+ const scenario=SCENARIOS[S.rm.scenario],window=arrivalWindow(scenario),phases=canadaPhases(scenario,window);
+ const all=phases.flatMap(p=>p.items),dn=all.filter(isD).length,pc=Math.round(dn/all.length*100);
  $('rmCount').textContent='전체 '+pc+'% · '+dn+' / '+all.length+' 항목';$('rmFill').style.width=pc+'%';$('rmBar').classList.toggle('full',pc>=100);
- const dd=(S.rm.examDate?[['IELTS 1차',S.rm.examDate]]:[]).concat(DD);
- $('dds').innerHTML=(S.rm.examDate?'':'<div class="dd"><b>예약 전</b><span>IELTS 1차</span></div>')+dd.map(([l,k])=>{const n=dday(k);return '<div class="dd"><b>'+(n>0?'D-'+n:n===0?'D-day':'지남')+'</b><span>'+esc(l)+' · '+fd(k)+'</span></div>'}).join('');
- $('examDate').value=S.rm.examDate||'';
+ const dd=[['IELTS 1차 예약',S.rm.examDate],...DD];
+ if(scenario.exam)dd.push(['CAMRT 공지 시험일',scenario.exam]);
+ $('dds').innerHTML=dd.map(([label,date])=>{const n=date?dday(date):null;return '<div class="dd"><b>'+(n===null?'예약 전':n>0?'D-'+n:n===0?'D-day':'지남')+'</b><span>'+esc(label)+(date?' · '+fd(date):'')+'</span></div>'}).join('');
+ $('scenario').value=S.rm.scenario;
+ for(const key of ROADMAP_DATES)if($(key).value!==S.rm[key])$(key).value=S.rm[key];
+ renderCanadaDates(scenario,window);
  const next=all.filter(i=>!isD(i)).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')).slice(0,5);
- $('nextTodo').innerHTML=next.map(i=>'<div class="row" style="border-top:1px solid var(--line);padding:6px 0"><small style="width:56px'+(i.due&&i.due<today?';color:var(--late);font-weight:700':'')+'">'+fd(i.due)+'</small><span class="dot" style="background:'+CATS[i.c][1]+'"></span><span class="sp">'+esc(i.t)+'</span></div>').join('')||'<small>남은 항목이 없습니다.</small>';
+ $('nextTodo').innerHTML=next.map(i=>'<div class="row" style="border-top:1px solid var(--line);padding:6px 0"><span class="dot" style="background:'+CATS[i.c][1]+'"></span><span class="sp">'+esc(i.t)+'</span><small>'+esc(i.when||fd(i.due))+'</small></div>').join('')||'<small>남은 항목이 없습니다.</small>';
  const soon=addDays(today,30);
- $('phases').innerHTML=PHASES.map(p=>{const d=p.items.filter(isD).length,r=Math.round(d/p.items.length*100),todo=p.items.filter(i=>!isD(i)),done=p.items.filter(isD);
+ $('phases').innerHTML=phases.map(p=>{const d=p.items.filter(isD).length,r=Math.round(d/p.items.length*100),todo=p.items.filter(i=>!isD(i)),done=p.items.filter(isD);
   const op=(p.n in openPh)?openPh[p.n]:todo.some(i=>i.due&&i.due<=soon);
-  const row=i=>{const ok=isD(i),late=!ok&&i.due&&i.due<today;return '<div class="task'+(ok?' done':'')+'" role="button" tabindex="0" data-rid="'+i.id+'" aria-pressed="'+ok+'"><span class="box">'+CHECK+'</span><span class="tb"><span class="t">'+esc(i.t)+'</span><span class="d">'+esc(i.d)+'</span></span><span class="meta"><span class="'+(late?'late':'')+'">'+fd(i.due)+(late?' 지남':'')+'</span></span></div>'};
+  const row=i=>{const ok=isD(i),late=!ok&&!i.when&&i.due&&i.due<today;return '<div class="task'+(ok?' done':'')+'" role="button" tabindex="0" data-rid="'+i.id+'" aria-pressed="'+ok+'"><span class="box">'+CHECK+'</span><span class="tb"><span class="t">'+esc(i.t)+'</span><span class="d">'+esc(i.d)+'</span></span><span class="meta"><span class="'+(late?'late':'')+'">'+esc(i.when||fd(i.due))+(late?' 지남':'')+'</span></span></div>'};
   return '<details class="ph" data-ph="'+esc(p.n)+'"'+(op?' open':'')+'><summary><div class="phh"><span><span class="dot" style="background:'+CATS[p.c][1]+'"></span>'+esc(p.n)+'</span><small>'+d+'/'+p.items.length+'</small></div><small>'+esc(CATS[p.c][0])+' · '+esc(p.p)+'</small><div class="bar" style="margin-top:6px"><i style="width:'+r+'%;background:'+CATS[p.c][1]+'"></i></div></summary><div class="phb">'+todo.map(row).join('')+(done.length?'<details><summary><small>완료 '+done.length+'개 보기</small></summary>'+done.map(row).join('')+'</details>':'')+'</div></details>'}).join('');
  $('inq').innerHTML=INQ.map(x=>'<div class="iq"><b>'+esc(x.o)+'</b><span class="st st-'+x.st+'">'+STL[x.st]+'</span><br><small>'+esc(x.s)+'</small><ul>'+x.l.map(z=>'<li>'+esc(z)+'</li>').join('')+'</ul></div>').join('');
  $('ng').innerHTML=NOTES.map(g=>'<div class="iq"><b>'+esc(g.k)+'</b><ul>'+g.l.map(z=>'<li>'+esc(z)+'</li>').join('')+'</ul></div>').join('');
@@ -436,11 +589,15 @@ function renderCanada(){
  $('rmMemo').value=S.rm.memo||'';
 }
 $('phases').addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.ph'))openPh[d.dataset.ph]=d.open},true);
-$('phases').addEventListener('click',e=>{const b=e.target.closest('[data-rid]');if(!b)return;const it=PHASES.flatMap(p=>p.items).find(i=>i.id===b.dataset.rid);S.rm.done[it.id]=!isD(it);save();renderCanada()});
+$('phases').addEventListener('click',e=>{const b=e.target.closest('[data-rid]');if(!b)return;const it=PHASES.flatMap(p=>p.items).find(i=>i.id===b.dataset.rid);S.rm.done[doneKey(it)]=!isD(it);save();renderCanada()});
 $('phases').addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target.dataset&&e.target.dataset.rid){e.preventDefault();e.target.click()}});
 $('vals').addEventListener('input',e=>{const k=e.target.dataset.v;if(k){S.rm.vals[k]=e.target.value;save()}});
 $('rmMemo').addEventListener('input',()=>{S.rm.memo=$('rmMemo').value;save()});
-$('examDate').addEventListener('change',()=>{S.rm.examDate=$('examDate').value;save();renderCanada()});
+$('scenario').innerHTML=Object.keys(SCENARIOS).map(key=>'<option value="'+key+'">'+monthLabel(key)+' 응시</option>').join('');
+$('scenario').addEventListener('change',()=>{S.rm.scenario=$('scenario').value;save();renderCanada()});
+for(const key of ROADMAP_DATES){
+ $(key).addEventListener('change',()=>{S.rm[key]=calendarDate($(key).value);save();renderCanada()});
+}
 
 /* =================== 탭·백업 =================== */
 function tab(t){S.tab=t;save();document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));['today','ielts','canada'].forEach(x=>$('v-'+x).hidden=x!==t);({today:renderToday,ielts:renderIelts,canada:renderCanada})[t]();window.scrollTo(0,0)}
