@@ -71,7 +71,8 @@ practice/
 - `type`: `gap`(빈칸, `maxWords`로 단어 수 제한 표시), `tfng`, `ynng`, `choice`(보기 A·B·C… 자동 부여, 문제마다 `options`를 따로 줄 수도 있음), `match`(드롭다운).
 - `answer`는 정답이 여러 형태면 배열로 모두 적는다 (예: `"3 shifts"`, `"three shifts"`). 대소문자·끝 마침표는 무시하고 채점한다.
 - 리스닝: 최상위에 `"audio": "audio/l-001.mp3"`, `"checkMin": 2`, `"transcript": "대본 HTML"`(제출 후에만 보임). 파트에는 `passage` 없이 `groups`만 둔다. 음원 안에 파트별 문제 읽을 시간을 넣는다.
-- 라이팅: 파트마다 `prompt`(문제 HTML)와 `minWords`. `groups` 없음.
+- 라이팅: 파트마다 `prompt`(문제 HTML)를 두고, 전체 시험에서는 `minWords`도 지정합니다. `groups`는 사용하지 않습니다.
+- 라이팅 복습: `review`에 `label`(복습 이름)과 선택 사항인 `next`(제출 후 안내)를 넣습니다. 각 파트의 `reviewChecks`는 문자열 배열이며, 제출 후 화면과 복사 기록에 표시합니다. 파트에 `planningLabel`을 지정하면 문제 해석 메모를 답안과 따로 입력하고 복사할 수 있습니다. 문제에는 응답 형식과 과제 요구를 쓰고, 답안 예시·풀이 순서·복습 기준은 처음 쓰는 동안 표시하지 않습니다.
 
 ## 단어장 형식 (`vocab.json`)
 

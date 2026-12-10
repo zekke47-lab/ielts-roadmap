@@ -1,0 +1,39 @@
+{
+  "id": "wr-002",
+  "skill": "writing",
+  "module": "GT",
+  "title": "라이팅 복습 — 독립 점검",
+  "source": "AI-made practice (ChatGPT, 2026-12-10), adapted from the Claude review workflow. Not official IELTS material.",
+  "timeLimitMin": 25,
+  "review": {
+    "label": "독립 점검",
+    "next": "피드백을 받고 교정문을 가려 다시 쓴 뒤, 필요한 항목은 목록의 ‘라이팅 복습 — 새 문제로 적용’에서 확인하세요."
+  },
+  "parts": [
+    {
+      "title": "복습 1 문장",
+      "prompt": "<h2>복습 1 — 문장 구조 5문장</h2><p>각 상황을 영어 한 문장으로 쓰고 번호를 붙여 주세요.</p><ol><li>이 지도는 방문객이 출구를 찾도록 도와준다.</li><li>버스를 오래 기다릴수록 우리는 더 초조해진다.</li><li>대기실에는 창문조차 없었다.</li><li>기차역 옆에 작은 카페가 하나 있다. 그 카페는 아침 일찍 문을 연다. (한 문장으로 쓰세요.)</li><li>밤에 화면을 보는 시간이 줄어들수록 잠들기가 더 쉬워진다.</li></ol>",
+      "reviewChecks": [
+        "새 문맥에서 5문장 중 4문장 이상이 의도한 뜻을 전달하고, 의미를 방해하는 오류가 없습니다.",
+        "두 비교급 문장의 주어·동사와 어순, 동사 뒤 형태, 강조·관사를 각각 점검합니다. 의미가 정확한 다른 표현도 인정하되 목표 구조를 쓰지 않았다면 그 구조는 확인하지 못한 것으로 남깁니다."
+      ]
+    },
+    {
+      "title": "복습 2 편지",
+      "prompt": "<h2>복습 2 — Task 1 불만 편지</h2><div style=\"border:1px solid currentColor;padding:10px 12px;margin:10px 0\" lang=\"en\"><p>You paid for a weekend course at a community centre. When you arrived, you found that the course had been moved online, but nobody had told you.</p><p>Write a letter to the course coordinator. In your letter</p><ul><li>explain which course you booked and how you found out about the change</li><li>describe how the change affected you</li><li>say what you would like the centre to do and suggest how it could prevent similar problems</li></ul></div><p>영어로 80~120단어 정도의 짧은 편지를 쓰세요.</p>",
+      "reviewChecks": [
+        "세 요구에 답했는지 편지의 문장을 하나씩 짚어 확인합니다.",
+        "구체적인 시정 조치와 실행 가능한 재발 방지 방안을 구분합니다. 수신자에 맞는 시작 인사와 맺음말, 의미 전달을 확인합니다."
+      ]
+    },
+    {
+      "title": "복습 3 문단",
+      "prompt": "<h2>복습 3 — Task 2 한 문단</h2><div style=\"border:1px solid currentColor;padding:10px 12px;margin:10px 0\" lang=\"en\"><p>Some apartment buildings now let residents borrow tools, such as drills and ladders, from a shared room instead of buying their own.</p><p>Why might residents choose to use this service? Do you think it benefits residents overall?</p></div><p>먼저 문제의 상황과 묻는 내용을 한국어 메모 칸에 두 줄 이내로 적으세요. 답안 칸에는 두 질문에 답하는 영어 문단을 3~5문장으로 쓰세요.</p>",
+      "reviewChecks": [
+        "한국어 메모에서 누가 무엇을 하는 상황인지와 두 질문의 요구를 잡았는지 확인합니다.",
+        "영어 3~5문장에서 두 질문에 직접 답하고, 구체적인 사례 또는 상황을 효과와 연결합니다. 의미를 방해하는 오류를 확인하되 문장의 고정 순서는 요구하지 않습니다."
+      ],
+      "planningLabel": "문제 해석 메모 (한국어)"
+    }
+  ]
+}

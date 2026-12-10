@@ -66,6 +66,7 @@
   .hl.noted { border-bottom:2px solid #1971c2; }
   .writing { height:100%; display:flex; flex-direction:column; }
   .writing textarea { width:100%; flex:1; min-height:300px; font:inherit; line-height:1.5; padding:10px; background:var(--bg); color:var(--fg); border:1px solid var(--line); resize:none; }
+  .writing .planning { flex:0 0 auto; min-height:0; margin:4px 0 10px; }
   .wc { font-size:14px; color:var(--muted); margin-top:6px; }
 
   .navbar { border-top:1px solid var(--line); background:var(--bar); padding:6px 10px; display:flex; align-items:center; gap:10px; overflow-x:auto; }
@@ -250,8 +251,15 @@
     const hl = store.get('hl:' + T.id, {});
     if (T.skill === 'writing') {
       $('left').innerHTML = `<div class="hlz">${P.prompt}</div>`;
-      $('right').innerHTML = `<div class="writing"><textarea id="wta" spellcheck="false" placeholder="여기에 답안을 쓰세요."></textarea><div class="wc" id="wc"></div></div>`;
+      const planning = P.planningLabel ? `<label for="wplan">${esc(P.planningLabel)}</label><textarea class="planning" id="wplan" rows="2" spellcheck="false"></textarea>` : '';
+      $('right').innerHTML = `<div class="writing">${planning}<textarea id="wta" spellcheck="false" placeholder="여기에 답안을 쓰세요."></textarea><div class="wc" id="wc"></div></div>`;
       const ta = $('wta'); const key = 'w' + pi; ta.value = answers[key] || '';
+      if (P.planningLabel) {
+        const plan = $('wplan');
+        const planKey = 'plan' + pi;
+        plan.value = answers[planKey] || '';
+        plan.oninput = () => { answers[planKey] = plan.value; save(); };
+      }
       const wc = () => { const n = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0; $('wc').textContent = `단어 수: ${n}` + (P.minWords ? ` (최소 ${P.minWords}단어)` : ''); };
       ta.oninput = () => { answers[key] = ta.value; wc(); save(); renderNav(); }; wc();
       $('divider').style.display = ''; $('left').style.display = '';
@@ -463,14 +471,44 @@
       rows.map(({ q, v, r, lim }) => `${q.n}. 내 답: ${v || '(빈칸)'}${lim} / 정답: ${[].concat(q.answer).join(' / ')} / 근거: ${q.evidence || '-'} / ${r ? '맞음' : '틀림'}${q.skill ? ' / 노리는 약점: ' + q.skill : ''}`).join('\n') +
       (notes.length ? `\n메모: ` + notes.map((n) => `"${n.quote}" → ${n.body}`).join(' / ') : '');
   }
+  function promptText(html) {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    doc.querySelectorAll('br').forEach((br) => br.replaceWith('\n'));
+    doc.querySelectorAll('ol, ul').forEach((list) => {
+      Array.from(list.children).forEach((li, i) => li.prepend(list.tagName === 'OL' ? `${i + 1}. ` : '- '));
+    });
+    doc.querySelectorAll('h2, h3, p, li').forEach((block) => block.append('\n'));
+    return doc.body.textContent.trim();
+  }
+
   function showWritingResult() {
-    const parts = T.parts.map((p, pi) => { const t = (answers['w' + pi] || '').trim(); return { p, t, n: t ? t.split(/\s+/).length : 0 }; });
+    const parts = T.parts.map((p, pi) => {
+      const t = (answers['w' + pi] || '').trim();
+      const plan = p.planningLabel ? (answers['plan' + pi] || '').trim() : null;
+      return { p, t, plan, n: t ? t.split(/\s+/).length : 0 };
+    });
+    const review = T.review;
+    const reviewRequest = review ? [
+      `[라이팅 ${review.label} · 피드백 요청]`,
+      '문항별 기준을 원답과 대조해 확인된 점과 가장 중요한 교정 한 가지를 한국어로 알려 주세요.',
+      '빈칸은 미실시입니다. 힌트·교정 참고 여부는 사용자가 함께 적은 내용으로 확인해 주세요.',
+      '교정문을 가리고 고쳐 쓰게 한 뒤 새 문맥에서 적용을 확인해 주세요. 교정 직후의 재작성은 독립 복습 판정과 구분해 주세요.',
+      '짧은 답안의 전체 밴드는 추정하지 마세요. 복습 판정은 기존 기준으로 제안하고, 노션 저장이나 단계 변경은 사용자 승인 후에만 진행해 주세요.',
+      ...T.parts.map((p) => `- ${p.title}: ${p.reviewChecks.join(' / ')}`)
+    ].join('\n') + '\n\n' : '';
     const copyText = `[IELTS 라이팅 답안 — AI가 만든 연습 문제, 공식 아님]\n시험: ${T.title} (${T.id})\n일시정지: ${pauseCount}회\n` +
-      parts.map(({ p, t, n }) => `\n### ${p.title} (${n}단어)\n[문제]\n${p.prompt.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}\n[내 답안]\n${t || '(빈칸)'}`).join('\n');
+      parts.map(({ p, t, n, plan }) => `\n### ${p.title} (${n}단어)\n[문제]\n${promptText(p.prompt)}${plan === null ? '' : `\n[문제 해석 메모]\n${plan || '(빈칸)'}`}\n[내 답안]\n${t || '(빈칸)'}`).join('\n');
+    const reviewDetails = review ? `<details><summary>복습 기준 확인</summary>${parts.map(({ p }) =>
+      `<h3>${esc(p.title)}</h3><ul>${p.reviewChecks.map((check) => `<li>${esc(check)}</li>`).join('')}</ul>`
+    ).join('')}</details>` : '';
+    const instruction = review
+      ? `'답안 복사'를 눌러 IELTS 프로젝트 대화에 붙여 넣고, 작성 중 참고한 힌트나 교정이 있었다면 함께 적어 주세요. ${esc(review.next || '')}`
+      : `'답안 복사'를 누른 뒤 IELTS 프로젝트 대화에 붙여 넣고 "라이팅 첨삭"이라고 하세요.`;
     $('result').innerHTML = `<h2>라이팅 제출 · ${esc(T.title)}</h2>${parts.map(({ p, n }) => `<p>${esc(p.title)}: ${n}단어${p.minWords && n < p.minWords ? ` <span class="ng">(최소 ${p.minWords}단어보다 적음)</span>` : ''}</p>`).join('')}
-      <p class="rnote">'답안 복사'를 누른 뒤 IELTS 프로젝트 대화에 붙여 넣고 "라이팅 첨삭"이라고 하세요.</p>
-      <button class="btn" id="copyRes">답안 복사</button> <button class="btn ghost" id="backHome">목록으로</button> <span class="rnote" id="copyState"></span>`;
-    $('copyRes').onclick = () => copy(copyText); $('backHome').onclick = goHome;
+      <p class="rnote">${instruction}</p>
+      <button class="btn" id="copyRes">답안 복사</button> <button class="btn ghost" id="backHome">목록으로</button> <span class="rnote" id="copyState"></span>${reviewDetails}`;
+    $('copyRes').onclick = () => copy(reviewRequest + copyText);
+    $('backHome').onclick = goHome;
   }
   async function copy(t) { try { await navigator.clipboard.writeText(t); $('copyState').textContent = '복사했습니다.'; } catch (e) { $('copyState').textContent = '복사하지 못했습니다. 다시 눌러 주세요.'; } }
   function goHome() { if (history.state && history.state.exam) history.back(); else leaveExam(); }
