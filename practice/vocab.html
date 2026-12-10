@@ -9,30 +9,35 @@
   body { margin:0; font-family: Arial, "Malgun Gothic", sans-serif; background:#1b1d24; color:#e8e8ea; display:flex; justify-content:center; padding:24px 14px; }
   .wrap { width:100%; max-width:560px; }
   h1 { font-size:20px; margin:0 0 4px; } .sub { color:#9a9ba3; font-size:13px; margin-bottom:14px; line-height:1.6; }
-  .bar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px; font-size:14px; }
+  .bar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; font-size:14px; }
   button { font:inherit; cursor:pointer; background:#34384a; color:#e8e8ea; border:0; border-radius:8px; padding:8px 12px; }
   button:hover { background:#454a60; } button.on { background:#3b4a7a; }
-  .card { background:#242733; border-radius:14px; min-height:230px; padding:24px 20px; cursor:pointer; display:flex; flex-direction:column; justify-content:center; text-align:center; user-select:none; }
-  .card .w { font-size:26px; font-weight:700; }
-  .card .ko { font-size:20px; margin-top:6px; }
-  .card .ex { font-size:15px; color:#cfd0d6; margin-top:14px; line-height:1.6; }
-  .card .pair { font-size:13px; color:#ffd27a; margin-top:10px; }
+  .card { background:#242733; border-radius:14px; min-height:260px; padding:24px 20px; cursor:pointer; display:flex; flex-direction:column; justify-content:center; text-align:center; user-select:none; }
+  .card .tag { font-size:12px; color:#8f93a3; margin-bottom:10px; }
+  .card .w { font-size:24px; font-weight:700; }
+  .card .ko { font-size:19px; margin-top:6px; line-height:1.5; }
+  .card .ex { font-size:15px; color:#cfd0d6; margin-top:14px; line-height:1.7; }
+  .card .ex b { color:#ffd27a; }
+  .card .blank { display:inline-block; min-width:70px; border-bottom:2px solid #ffd27a; color:transparent; }
+  .card .syn { font-size:13px; color:#9cc3ff; margin-top:10px; }
+  .card .pair { font-size:13px; color:#ffd27a; margin-top:8px; }
   .card .hint { font-size:12px; color:#6f7280; margin-top:16px; }
   .judge { display:flex; gap:10px; margin-top:12px; } .judge button { flex:1; padding:12px; }
   .judge .no { background:#7a3b3b; } .judge .yes { background:#2e6b45; }
-  .count { font-size:13px; color:#9a9ba3; margin-top:10px; text-align:center; }
+  .count { font-size:13px; color:#9a9ba3; margin-top:10px; text-align:center; line-height:1.6; }
   a { color:#9cc3ff; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>IELTS 단어장</h1>
-  <div class="sub">카드를 누르면 뜻과 예문이 나옵니다. 영어를 보고 뜻 떠올리기 / 뜻을 보고 영어 떠올리기를 바꿀 수 있습니다. '모르겠어요'를 누른 단어는 '모르는 단어만'에 모입니다. 기록은 이 브라우저에만 저장됩니다. <a href="./">← 시험 연습</a></div>
+  <div class="sub">예문을 먼저 보고 뜻(또는 빈칸의 영어)을 떠올린 뒤 카드를 눌러 확인합니다. '알아요'를 누르면 1·3·7·30·90일 뒤에 다시 나오고, '모르겠어요'를 누르면 오늘 한 번 더 보고 내일 다시 나옵니다. 복습 기록은 이 브라우저에만 저장됩니다(PC와 휴대폰은 따로). <a href="./">← 시험 연습</a></div>
   <div class="bar">
+    <button id="modeBtn">오늘 복습</button>
     <button id="dirBtn">영어 → 뜻</button>
-    <button id="onlyBtn">전체 단어</button>
     <button id="shufBtn">섞기</button>
   </div>
+  <div class="bar" id="groupBar"></div>
   <div class="card" id="card"></div>
   <div class="judge"><button class="no" id="noBtn">모르겠어요 (←)</button><button class="yes" id="yesBtn">알아요 (→)</button></div>
   <div class="count" id="count"></div>
@@ -43,29 +48,106 @@
   const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
   const load = (k, d) => { try { const v = localStorage.getItem('ieltsvocab:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const save = (k, v) => { try { localStorage.setItem('ieltsvocab:' + k, JSON.stringify(v)); } catch (e) {} };
-  let words = [];
-  try { words = (await (await fetch('vocab.json', { cache: 'no-store' })).json()).words; } catch (e) { $('card').textContent = '단어장을 불러오지 못했습니다.'; return; }
-  const state = load('state', {});   // id -> 'no' | 'yes'
-  let dir = load('dir', 'en'), only = false, deck = [], i = 0, open = false;
-  const build = () => { deck = words.filter((w) => !only || state[w.id] !== 'yes'); i = 0; open = false; show(); };
-  const show = () => {
-    $('dirBtn').textContent = dir === 'en' ? '영어 → 뜻' : '뜻 → 영어';
-    $('onlyBtn').textContent = only ? '모르는 단어만' : '전체 단어'; $('onlyBtn').classList.toggle('on', only);
-    if (!deck.length) { $('card').innerHTML = '<div class="ko">이 목록에 남은 단어가 없습니다.</div>'; $('count').textContent = ''; return; }
-    const w = deck[i];
-    const front = dir === 'en' ? `<div class="w">${esc(w.word)}</div>` : `<div class="ko">${esc(w.ko)}</div>`;
-    const back = dir === 'en' ? `<div class="ko">${esc(w.ko)}</div>` : `<div class="w">${esc(w.word)}</div>`;
-    $('card').innerHTML = front + (open ? back + `<div class="ex">${esc(w.example)}</div>` + (w.pair ? `<div class="pair">${esc(w.pair)}</div>` : '') : '<div class="hint">눌러서 확인</div>');
-    const unknown = words.filter((x) => state[x.id] === 'no').length;
-    $('count').textContent = `${i + 1} / ${deck.length} · 모르는 단어 ${unknown}개`;
+  const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
+  const today = ymd(new Date());
+  const GAPS = [1, 3, 7, 30, 90];   // 새 단계 1·2·3·4·5 → 다음 복습까지 일수
+
+  let data;
+  try { data = await (await fetch('vocab.json', { cache: 'no-store' })).json(); } catch (e) { $('card').textContent = '단어장을 불러오지 못했습니다.'; return; }
+  const words = data.words.map((w) => ({ ...w, group: w.group || '단어' }));
+  const groups = ['전체', ...(data.groups || [...new Set(words.map((w) => w.group))])];
+
+  // 복습 기록: id -> { step, due, last, failDay }
+  let srs = load('srs', null);
+  if (!srs) {   // 예전 '알아요/모르겠어요' 기록을 옮김 (둘 다 오늘부터 다시 확인)
+    srs = {}; const old = load('state', {});
+    Object.keys(old).forEach((id) => { srs[id] = { step: 0, due: today, last: '' }; });
+    save('srs', srs);
+  }
+  const rec = (id) => srs[id];
+  // 오늘 틀린 카드는 다음 복습일이 내일이어도, 오늘 다시 맞힐 때까지 오늘 묶음에 남김
+  const isDue = (w) => { const r = rec(w.id); return !r || r.due <= today || (r.failDay === today && r.cleared !== today); };
+
+  let mode = load('mode', 'today'), dir = load('dir', 'en'), group = load('group', '전체');
+  if (!groups.includes(group)) group = '전체';
+  let deck = [], i = 0, open = false, note = '';
+
+  const build = () => {
+    deck = words.filter((w) => (group === '전체' || w.group === group) && (mode === 'all' || isDue(w)));
+    i = 0; open = false; show();
   };
-  const judge = (v) => { if (!deck.length) return; state[deck[i].id] = v; save('state', state); open = false; i = (i + 1) % deck.length; show(); };
+
+  const findBlank = (w) => {
+    const target = (w.blank || w.word.split(' (')[0]).replace(/[,.]$/, '');
+    const at = w.example.toLowerCase().indexOf(target.toLowerCase());
+    return at < 0 ? null : [at, at + target.length];
+  };
+  const exampleHtml = (w, hide) => {
+    const r = findBlank(w);
+    if (!r) return hide ? '' : esc(w.example);
+    const [a, b] = r, mid = w.example.slice(a, b);
+    return esc(w.example.slice(0, a)) + (hide ? `<span class="blank">${esc(mid)}</span>` : `<b>${esc(mid)}</b>`) + esc(w.example.slice(b));
+  };
+
+  const show = () => {
+    $('modeBtn').textContent = mode === 'today' ? '오늘 복습' : '전체 보기';
+    $('modeBtn').classList.toggle('on', mode === 'today');
+    $('dirBtn').textContent = dir === 'en' ? '영어 → 뜻' : '뜻 → 영어';
+    $('groupBar').innerHTML = groups.map((g) => `<button data-g="${esc(g)}" class="${g === group ? 'on' : ''}">${esc(g)}</button>`).join('');
+    $('groupBar').querySelectorAll('button').forEach((b) => { b.onclick = () => { group = b.dataset.g; save('group', group); build(); }; });
+
+    const dueCount = words.filter((w) => (group === '전체' || w.group === group) && isDue(w)).length;
+    if (!deck.length) {
+      $('card').innerHTML = `<div class="ko">${mode === 'today' ? '오늘 복습할 카드를 모두 마쳤습니다.' : '이 목록에 카드가 없습니다.'}</div>`;
+      $('count').textContent = note; return;
+    }
+    const w = deck[i], r = rec(w.id);
+    let html = `<div class="tag">${esc(w.group)}${r ? ` · 단계 ${r.step}` : ' · 새 카드'}</div>`;
+    if (dir === 'en') {
+      html += `<div class="w">${esc(w.word)}</div><div class="ex">${exampleHtml(w, false)}</div>`;
+      if (open) html += `<div class="ko">${esc(w.ko)}</div>`;
+    } else {
+      const ex = exampleHtml(w, !open);
+      html += `<div class="ko">${esc(w.ko)}</div>` + (ex ? `<div class="ex">${ex}</div>` : '');
+      if (open) html += `<div class="w" style="margin-top:12px">${esc(w.word)}</div>`;
+    }
+    if (open) {
+      if (w.syn) html += `<div class="syn">같은 뜻(알아보기용): ${esc(w.syn)}</div>`;
+      if (w.pair) html += `<div class="pair">${esc(w.pair)}</div>`;
+    } else html += '<div class="hint">눌러서 확인 (스페이스)</div>';
+    $('card').innerHTML = html;
+    $('count').textContent = `${i + 1} / ${deck.length} · 오늘 복습 남은 카드 ${dueCount}개` + (note ? ` · ${note}` : '');
+  };
+
+  const judge = (ok) => {
+    if (!deck.length) return;
+    const w = deck[i], r = rec(w.id);
+    note = '';
+    if (!isDue(w)) {
+      note = '복습일 전이라 기록하지 않았습니다';
+      i = (i + 1) % deck.length;
+    } else if (!ok) {   // 단계 유지, 내일 다시. 오늘 이 묶음 끝에서 한 번 더 봄
+      srs[w.id] = { step: r ? r.step : 0, due: addDays(1), last: today, failDay: today };
+      deck.push(deck.splice(i, 1)[0]);
+      if (i >= deck.length) i = 0;
+    } else if (r && r.failDay === today) {   // 오늘 틀린 카드는 다시 맞혀도 단계를 올리지 않음
+      note = '오늘 틀린 카드라 단계는 그대로, 내일 다시 나옵니다';
+      srs[w.id] = { ...r, cleared: today };
+      deck.splice(i, 1); if (i >= deck.length) i = 0;
+    } else {
+      const step = Math.min((r ? r.step : 0) + 1, 5);
+      srs[w.id] = { step, due: addDays(GAPS[step - 1]), last: today };
+      deck.splice(i, 1); if (i >= deck.length) i = 0;
+    }
+    save('srs', srs); open = false; show();
+  };
   $('card').onclick = () => { open = !open; show(); };
-  $('noBtn').onclick = () => judge('no'); $('yesBtn').onclick = () => judge('yes');
+  $('noBtn').onclick = () => judge(false); $('yesBtn').onclick = () => judge(true);
+  $('modeBtn').onclick = () => { mode = mode === 'today' ? 'all' : 'today'; save('mode', mode); note = ''; build(); };
   $('dirBtn').onclick = () => { dir = dir === 'en' ? 'ko' : 'en'; save('dir', dir); open = false; show(); };
-  $('onlyBtn').onclick = () => { only = !only; build(); };
   $('shufBtn').onclick = () => { for (let k = deck.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [deck[k], deck[j]] = [deck[j], deck[k]]; } i = 0; open = false; show(); };
-  document.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); open = !open; show(); } if (e.key === 'ArrowLeft') judge('no'); if (e.key === 'ArrowRight') judge('yes'); });
+  document.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); open = !open; show(); } if (e.key === 'ArrowLeft') judge(false); if (e.key === 'ArrowRight') judge(true); });
   build();
 })();
 </script>
