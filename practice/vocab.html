@@ -6,41 +6,67 @@
 <title>IELTS 단어장</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin:0; font-family: Arial, "Malgun Gothic", sans-serif; background:#1b1d24; color:#e8e8ea; display:flex; justify-content:center; padding:24px 14px; }
-  .wrap { width:100%; max-width:560px; }
-  h1 { font-size:20px; margin:0 0 4px; } .sub { color:#9a9ba3; font-size:13px; margin-bottom:14px; line-height:1.6; }
-  .bar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; font-size:14px; }
-  button { font:inherit; cursor:pointer; background:#34384a; color:#e8e8ea; border:0; border-radius:8px; padding:8px 12px; }
+  body { margin:0; font-family: Arial, "Malgun Gothic", sans-serif; background:#1b1d24; color:#e8e8ea; display:flex; justify-content:center; padding:20px 12px 40px; }
+  .wrap { width:100%; max-width:580px; }
+  h1 { font-size:20px; margin:0 0 4px; } .sub { color:#9a9ba3; font-size:13px; margin-bottom:12px; line-height:1.6; }
+  .bar { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:8px; font-size:14px; }
+  button { font:inherit; cursor:pointer; background:#34384a; color:#e8e8ea; border:0; border-radius:8px; padding:7px 11px; }
   button:hover { background:#454a60; } button.on { background:#3b4a7a; }
-  .card { background:#242733; border-radius:14px; min-height:260px; padding:24px 20px; cursor:pointer; display:flex; flex-direction:column; justify-content:center; text-align:center; user-select:none; }
+  .stats { display:flex; gap:14px; justify-content:center; font-size:14px; margin:6px 0 10px; }
+  .stats .n { color:#7fb3ff; } .stats .r { color:#ff8c8c; } .stats .v { color:#7fd49a; }
+  .card { background:#242733; border-radius:14px; min-height:250px; padding:22px 18px; display:flex; flex-direction:column; justify-content:center; text-align:center; }
   .card .tag { font-size:12px; color:#8f93a3; margin-bottom:10px; }
-  .card .w { font-size:24px; font-weight:700; }
-  .card .ko { font-size:19px; margin-top:6px; line-height:1.5; }
+  .card .w { font-size:23px; font-weight:700; line-height:1.4; }
+  .card .ko { font-size:18px; margin-top:6px; line-height:1.5; }
   .card .ex { font-size:15px; color:#cfd0d6; margin-top:14px; line-height:1.7; }
   .card .ex b { color:#ffd27a; }
-  .card .blank { display:inline-block; min-width:70px; border-bottom:2px solid #ffd27a; color:transparent; }
+  .card .blank { display:inline-block; min-width:80px; border-bottom:2px solid #ffd27a; color:transparent; }
+  .card .wrong { font-size:17px; color:#ff9d9d; line-height:1.6; }
   .card .syn { font-size:13px; color:#9cc3ff; margin-top:10px; }
-  .card .pair { font-size:13px; color:#ffd27a; margin-top:8px; }
+  .card .pair { font-size:13px; color:#ffd27a; margin-top:8px; line-height:1.5; }
   .card .hint { font-size:12px; color:#6f7280; margin-top:16px; }
-  .judge { display:flex; gap:10px; margin-top:12px; } .judge button { flex:1; padding:12px; }
-  .judge .no { background:#7a3b3b; } .judge .yes { background:#2e6b45; }
-  .count { font-size:13px; color:#9a9ba3; margin-top:10px; text-align:center; line-height:1.6; }
+  .card hr { border:0; border-top:1px solid #3a3e4e; width:100%; margin:16px 0 8px; }
+  .typed { font-size:15px; margin-top:10px; line-height:1.7; }
+  .typed .bad { color:#ff8c8c; text-decoration:line-through; } .typed.ok { color:#7fd49a; }
+  input[type=text], textarea { width:100%; font:inherit; font-size:16px; background:#1b1d24; color:#e8e8ea; border:1px solid #454a60; border-radius:8px; padding:10px; margin-top:14px; }
+  .grade { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:12px; }
+  .grade button { padding:10px 4px; font-size:14px; line-height:1.3; } .grade small { display:block; font-size:11px; color:#c8c9d0; }
+  .grade .g1 { background:#7a3b3b; } .grade .g2 { background:#6b5a2e; } .grade .g3 { background:#2e6b45; } .grade .g4 { background:#2e526b; }
+  .show { width:100%; margin-top:12px; padding:12px; background:#3b4a7a; }
+  .foot { font-size:12px; color:#9a9ba3; margin-top:18px; line-height:1.7; }
+  .foot button { font-size:12px; padding:5px 9px; }
+  .form { background:#242733; border-radius:12px; padding:12px; margin-top:10px; display:none; }
+  .form label { font-size:13px; color:#9a9ba3; display:block; margin-top:8px; }
+  .form input, .form textarea { margin-top:4px; }
   a { color:#9cc3ff; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>IELTS 단어장</h1>
-  <div class="sub">예문을 먼저 보고 뜻(또는 빈칸의 영어)을 떠올린 뒤 카드를 눌러 확인합니다. '알아요'를 누르면 1·3·7·30·90일 뒤에 다시 나오고, '모르겠어요'를 누르면 오늘 한 번 더 보고 내일 다시 나옵니다. 복습 기록은 이 브라우저에만 저장됩니다(PC와 휴대폰은 따로). <a href="./">← 시험 연습</a></div>
-  <div class="bar">
-    <button id="modeBtn">오늘 복습</button>
-    <button id="dirBtn">영어 → 뜻</button>
-    <button id="shufBtn">섞기</button>
-  </div>
+  <div class="sub">예문을 보고 답을 떠올리거나 직접 써 본 뒤 '정답 보기'를 누르고, 얼마나 쉽게 떠올렸는지 네 버튼 중 하나를 고릅니다. 버튼 아래 글자가 다음에 다시 나오는 때입니다. <a href="./">← 시험 연습</a></div>
   <div class="bar" id="groupBar"></div>
+  <div class="bar">
+    <button id="dirBtn"></button>
+    <button id="typeBtn"></button>
+  </div>
+  <div class="stats"><span>새 카드 <b class="n" id="sNew">0</b></span><span>다시 볼 카드 <b class="r" id="sLearn">0</b></span><span>복습 <b class="v" id="sRev">0</b></span></div>
   <div class="card" id="card"></div>
-  <div class="judge"><button class="no" id="noBtn">모르겠어요 (←)</button><button class="yes" id="yesBtn">알아요 (→)</button></div>
-  <div class="count" id="count"></div>
+  <div id="actions"></div>
+  <div class="form" id="form">
+    <b>내 실수 카드 추가</b> <span style="font-size:12px;color:#9a9ba3">(이 브라우저에만 저장, 공개되지 않음)</span>
+    <label>내가 쓴 틀린 문장<textarea id="fWrong" rows="2"></textarea></label>
+    <label>고친 문장 (정답)<textarea id="fRight" rows="2"></textarea></label>
+    <label>힌트 (선택, 답을 다 알려 주지 않는 짧은 말)<input type="text" id="fHint"></label>
+    <div class="bar" style="margin-top:10px"><button id="fSave">추가</button><button id="fCancel">닫기</button></div>
+  </div>
+  <div class="foot">
+    하루 새 카드 <input type="number" id="newLimit" min="1" max="50" style="width:56px;font:inherit;background:#1b1d24;color:#e8e8ea;border:1px solid #454a60;border-radius:6px;padding:3px"> 개 ·
+    <button id="addBtn">내 실수 카드 추가</button>
+    <button id="expBtn">기록 내보내기</button>
+    <button id="impBtn">기록 가져오기</button>
+    <div id="footNote"></div>
+  </div>
 </div>
 <script>
 (async () => {
@@ -51,104 +77,180 @@
   const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
   const today = ymd(new Date());
-  const GAPS = [1, 3, 7, 30, 90];   // 새 단계 1·2·3·4·5 → 다음 복습까지 일수
+  const norm = (s) => String(s || '').toLowerCase().replace(/[‘’]/g, "'").replace(/[.,!?;:]+$/g, '').replace(/\s+/g, ' ').trim();
 
   let data;
   try { data = await (await fetch('vocab.json', { cache: 'no-store' })).json(); } catch (e) { $('card').textContent = '단어장을 불러오지 못했습니다.'; return; }
-  const words = data.words.map((w) => ({ ...w, group: w.group || '단어' }));
-  const groups = ['전체', ...(data.groups || [...new Set(words.map((w) => w.group))])];
 
-  // 복습 기록: id -> { step, due, last, failDay }
-  let srs = load('srs', null);
-  if (!srs) {   // 예전 '알아요/모르겠어요' 기록을 옮김 (둘 다 오늘부터 다시 확인)
-    srs = {}; const old = load('state', {});
-    Object.keys(old).forEach((id) => { srs[id] = { step: 0, due: today, last: '' }; });
-    save('srs', srs);
+  // ---- 저장된 상태 ----
+  let srs = load('srs2', null);           // id -> { reps, ivl, ease, lapses, due, last, failDay, cleared }
+  if (!srs) {                              // 이전 버전 기록은 '새 카드'로 다시 시작
+    srs = {}; save('srs2', srs);
   }
+  let mine = load('mine', []);             // 내 실수 카드 (브라우저에만)
+  let newDay = load('newDay', { date: today, ids: [] }); if (newDay.date !== today) newDay = { date: today, ids: [] };
+  let newLimit = load('newLimit', 10);
+  let dir = load('dir2', 'ko'), typing = load('typing', true), group = load('group', '전체');
+
+  const allCards = () => [
+    ...data.words.map((w) => ({ ...w, group: w.group || '단어', kind: 'word' })),
+    ...mine.map((m) => ({ ...m, group: '내 실수', kind: 'fix' })),
+  ];
+  const groups = () => ['전체', ...(data.groups || []), ...(mine.length ? ['내 실수'] : [])];
+  if (!groups().includes(group)) group = '전체';
+
+  // ---- 상태 판정 ----
   const rec = (id) => srs[id];
-  // 오늘 틀린 카드는 다음 복습일이 내일이어도, 오늘 다시 맞힐 때까지 오늘 묶음에 남김
-  const isDue = (w) => { const r = rec(w.id); return !r || r.due <= today || (r.failDay === today && r.cleared !== today); };
+  const isNew = (c) => !rec(c.id);
+  const inLearning = (c) => { const r = rec(c.id); return !!r && r.failDay === today && r.cleared !== today; };
+  const isReview = (c) => { const r = rec(c.id); return !!r && !inLearning(c) && r.due <= today; };
 
-  let mode = load('mode', 'today'), dir = load('dir', 'en'), group = load('group', '전체');
-  if (!groups.includes(group)) group = '전체';
-  let deck = [], i = 0, open = false, note = '';
-
-  const build = () => {
-    deck = words.filter((w) => (group === '전체' || w.group === group) && (mode === 'all' || isDue(w)));
-    i = 0; open = false; show();
+  // ---- 다음 간격 계산 (Anki의 SM-2 방식을 단순화) ----
+  const schedule = (c, g) => {   // g: 1 다시, 2 어려움, 3 알맞음, 4 쉬움
+    const r = rec(c.id) || { reps: 0, ivl: 0, ease: 2.5, lapses: 0 };
+    if (g === 1) return { ...r, ease: Math.max(1.3, r.ease - 0.2), ivl: 1, lapses: r.lapses + (r.reps ? 1 : 0), due: addDays(1), last: today, failDay: today, cleared: '' };
+    if (r.failDay === today) return { ...r, cleared: today, due: addDays(1), last: today };   // 오늘 틀린 카드: 맞혀도 내일 다시
+    let ivl, ease = r.ease;
+    if (r.reps === 0) ivl = g === 4 ? 4 : 1;
+    else if (r.reps === 1 && g !== 4) ivl = g === 2 ? 2 : 3;
+    else if (g === 2) { ivl = Math.max(r.ivl + 1, Math.round(r.ivl * 1.2)); ease -= 0.15; }
+    else if (g === 3) ivl = Math.max(r.ivl + 1, Math.round(r.ivl * r.ease));
+    else { ivl = Math.max(r.ivl + 2, Math.round(Math.max(r.ivl, 1) * r.ease * 1.3)); ease += 0.15; }
+    ivl = Math.min(ivl, 365);
+    return { ...r, reps: r.reps + 1, ivl, ease: Math.max(1.3, ease), due: addDays(ivl), last: today };
+  };
+  const label = (c, g) => {
+    if (g === 1) return '오늘 한 번 더';
+    const r = rec(c.id);
+    if (r && r.failDay === today) return '내일';
+    const n = schedule(c, g).ivl;
+    return n === 1 ? '내일' : n < 30 ? `${n}일 뒤` : n < 365 ? `${Math.round(n / 30)}달 뒤` : '1년 뒤';
   };
 
-  const findBlank = (w) => {
-    const target = (w.blank || w.word.split(' (')[0]).replace(/[,.]$/, '');
-    const at = w.example.toLowerCase().indexOf(target.toLowerCase());
+  // ---- 오늘 묶음: 복습 → 새 카드 → 오늘 틀린 카드 ----
+  let queue = [], cur = null, open = false, typed = '';
+  const inGroup = (c) => group === '전체' || c.group === group;
+  const build = () => {
+    const cards = allCards().filter(inGroup);
+    const learn = cards.filter(inLearning);
+    const rev = cards.filter(isReview);
+    const newLeft = Math.max(0, newLimit - newDay.ids.length);
+    // 내 실수 카드는 하루 새 카드 수에 넣지 않고 바로 나옴 (가장 먼저 고쳐야 할 것이므로)
+    const fresh = [...cards.filter((c) => isNew(c) && c.kind === 'fix'), ...cards.filter((c) => isNew(c) && c.kind !== 'fix').slice(0, newLeft)];
+    $('sNew').textContent = fresh.length; $('sLearn').textContent = learn.length; $('sRev').textContent = rev.length;
+    queue = [...rev, ...fresh, ...learn];
+  };
+  const next = () => { build(); cur = queue[0] || null; open = false; typed = ''; show(); };
+
+  // ---- 화면 ----
+  const findBlank = (c) => {
+    const target = (c.blank || c.word.split(' (')[0]).replace(/[,.]$/, '');
+    const at = c.example.toLowerCase().indexOf(target.toLowerCase());
     return at < 0 ? null : [at, at + target.length];
   };
-  const exampleHtml = (w, hide) => {
-    const r = findBlank(w);
-    if (!r) return hide ? '' : esc(w.example);
-    const [a, b] = r, mid = w.example.slice(a, b);
-    return esc(w.example.slice(0, a)) + (hide ? `<span class="blank">${esc(mid)}</span>` : `<b>${esc(mid)}</b>`) + esc(w.example.slice(b));
+  const answerOf = (c) => {
+    if (c.kind === 'fix') return c.right;
+    const r = findBlank(c); return r ? c.example.slice(r[0], r[1]) : c.word;
+  };
+  const exampleHtml = (c, hide) => {
+    const r = findBlank(c);
+    if (!r) return hide ? '' : esc(c.example);
+    const mid = c.example.slice(r[0], r[1]);
+    return esc(c.example.slice(0, r[0])) + (hide ? `<span class="blank">${esc(mid)}</span>` : `<b>${esc(mid)}</b>`) + esc(c.example.slice(r[1]));
+  };
+  const producing = (c) => c.kind === 'fix' || dir === 'ko';
+  const diffHtml = (mineTxt, right) => {
+    if (!mineTxt.trim()) return '<div class="typed">내 답: (비움)</div>';
+    if (norm(mineTxt) === norm(right)) return `<div class="typed ok">내 답: ${esc(mineTxt)} — 정확합니다</div>`;
+    const rightWords = norm(right).split(' ');
+    const words = mineTxt.trim().split(/\s+/).map((w) => rightWords.includes(norm(w)) ? esc(w) : `<span class="bad">${esc(w)}</span>`).join(' ');
+    return `<div class="typed">내 답: ${words}</div>`;
   };
 
   const show = () => {
-    $('modeBtn').textContent = mode === 'today' ? '오늘 복습' : '전체 보기';
-    $('modeBtn').classList.toggle('on', mode === 'today');
-    $('dirBtn').textContent = dir === 'en' ? '영어 → 뜻' : '뜻 → 영어';
-    $('groupBar').innerHTML = groups.map((g) => `<button data-g="${esc(g)}" class="${g === group ? 'on' : ''}">${esc(g)}</button>`).join('');
-    $('groupBar').querySelectorAll('button').forEach((b) => { b.onclick = () => { group = b.dataset.g; save('group', group); build(); }; });
+    $('groupBar').innerHTML = groups().map((g) => `<button data-g="${esc(g)}" class="${g === group ? 'on' : ''}">${esc(g)}</button>`).join('');
+    $('groupBar').querySelectorAll('button').forEach((b) => { b.onclick = () => { group = b.dataset.g; save('group', group); next(); }; });
+    $('dirBtn').textContent = dir === 'ko' ? '뜻 → 영어 (쓰기용)' : '영어 → 뜻 (읽기용)';
+    $('typeBtn').textContent = typing ? '직접 쓰기 켬' : '직접 쓰기 끔'; $('typeBtn').classList.toggle('on', typing);
 
-    const dueCount = words.filter((w) => (group === '전체' || w.group === group) && isDue(w)).length;
-    if (!deck.length) {
-      $('card').innerHTML = `<div class="ko">${mode === 'today' ? '오늘 복습할 카드를 모두 마쳤습니다.' : '이 목록에 카드가 없습니다.'}</div>`;
-      $('count').textContent = note; return;
+    if (!cur) {
+      const later = allCards().filter(inGroup).filter((c) => rec(c.id) && rec(c.id).due > today).map((c) => rec(c.id).due).sort()[0];
+      $('card').innerHTML = `<div class="ko">오늘 할 카드를 모두 마쳤습니다.</div>` + (later ? `<div class="hint">다음 복습: ${later}</div>` : '');
+      $('actions').innerHTML = ''; return;
     }
-    const w = deck[i], r = rec(w.id);
-    let html = `<div class="tag">${esc(w.group)}${r ? ` · 단계 ${r.step}` : ' · 새 카드'}</div>`;
-    if (dir === 'en') {
-      html += `<div class="w">${esc(w.word)}</div><div class="ex">${exampleHtml(w, false)}</div>`;
-      if (open) html += `<div class="ko">${esc(w.ko)}</div>`;
+    const c = cur, r = rec(c.id);
+    const state = isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
+    let h = `<div class="tag">${esc(c.group)} · ${state}</div>`;
+    if (c.kind === 'fix') {
+      h += `<div class="wrong">${esc(c.wrong)}</div><div class="hint" style="margin-top:8px">이 문장을 바르게 고쳐 쓰세요${c.hint ? ' · 힌트: ' + esc(c.hint) : ''}</div>`;
+      if (open) h += `<hr><div class="w" style="font-size:19px">${esc(c.right)}</div>` + (typing ? diffHtml(typed, c.right) : '');
+    } else if (!producing(c)) {
+      h += `<div class="w">${esc(c.word)}</div><div class="ex">${exampleHtml(c, false)}</div>`;
+      if (open) h += `<hr><div class="ko">${esc(c.ko)}</div>`;
     } else {
-      const ex = exampleHtml(w, !open);
-      html += `<div class="ko">${esc(w.ko)}</div>` + (ex ? `<div class="ex">${ex}</div>` : '');
-      if (open) html += `<div class="w" style="margin-top:12px">${esc(w.word)}</div>`;
+      const ex = exampleHtml(c, !open);
+      h += `<div class="ko">${esc(c.ko)}</div>` + (ex ? `<div class="ex">${ex}</div>` : '');
+      if (open) h += `<hr><div class="w">${esc(c.word)}</div>` + (typing ? diffHtml(typed, answerOf(c)) : '');
     }
     if (open) {
-      if (w.syn) html += `<div class="syn">같은 뜻(알아보기용): ${esc(w.syn)}</div>`;
-      if (w.pair) html += `<div class="pair">${esc(w.pair)}</div>`;
-    } else html += '<div class="hint">눌러서 확인 (스페이스)</div>';
-    $('card').innerHTML = html;
-    $('count').textContent = `${i + 1} / ${deck.length} · 오늘 복습 남은 카드 ${dueCount}개` + (note ? ` · ${note}` : '');
+      if (c.syn) h += `<div class="syn">같은 뜻(알아보기용): ${esc(c.syn)}</div>`;
+      if (c.pair) h += `<div class="pair">${esc(c.pair)}</div>`;
+    }
+    $('card').innerHTML = h;
+
+    if (!open) {
+      const box = typing && producing(c) ? `<input type="text" id="ans" placeholder="${c.kind === 'fix' ? '고친 문장을 쓰세요' : '빈칸에 들어갈 영어를 쓰세요'}" autocomplete="off" autocapitalize="off" spellcheck="false">` : '';
+      $('actions').innerHTML = box + `<button class="show" id="showBtn">정답 보기 (${box ? 'Enter' : '스페이스'})</button>`;
+      $('showBtn').onclick = reveal;
+      if (box) { const a = $('ans'); a.focus(); a.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); reveal(); } }; }
+    } else {
+      const names = ['다시', '어려움', '알맞음', '쉬움'];
+      $('actions').innerHTML = `<div class="grade">${names.map((n, k) => `<button class="g${k + 1}" data-g="${k + 1}">${n} (${k + 1})<small>${label(c, k + 1)}</small></button>`).join('')}</div>`
+        + (c.kind === 'fix' ? `<div style="text-align:right;margin-top:8px"><button id="delBtn" style="font-size:12px;padding:4px 8px">이 카드 삭제</button></div>` : '');
+      $('actions').querySelectorAll('.grade button').forEach((b) => { b.onclick = () => grade(+b.dataset.g); });
+      if ($('delBtn')) $('delBtn').onclick = () => { if (confirm('이 내 실수 카드를 지울까요? 되돌릴 수 없습니다.')) { mine = mine.filter((m) => m.id !== c.id); delete srs[c.id]; save('mine', mine); save('srs2', srs); next(); } };
+    }
+  };
+  const reveal = () => { if (!cur || open) return; typed = $('ans') ? $('ans').value : ''; open = true; show(); };
+  const grade = (g) => {
+    if (!cur || !open) return;
+    if (isNew(cur) && cur.kind !== 'fix') { newDay.ids.push(cur.id); save('newDay', newDay); }
+    srs[cur.id] = schedule(cur, g); save('srs2', srs); next();
   };
 
-  const judge = (ok) => {
-    if (!deck.length) return;
-    const w = deck[i], r = rec(w.id);
-    note = '';
-    if (!isDue(w)) {
-      note = '복습일 전이라 기록하지 않았습니다';
-      i = (i + 1) % deck.length;
-    } else if (!ok) {   // 단계 유지, 내일 다시. 오늘 이 묶음 끝에서 한 번 더 봄
-      srs[w.id] = { step: r ? r.step : 0, due: addDays(1), last: today, failDay: today };
-      deck.push(deck.splice(i, 1)[0]);
-      if (i >= deck.length) i = 0;
-    } else if (r && r.failDay === today) {   // 오늘 틀린 카드는 다시 맞혀도 단계를 올리지 않음
-      note = '오늘 틀린 카드라 단계는 그대로, 내일 다시 나옵니다';
-      srs[w.id] = { ...r, cleared: today };
-      deck.splice(i, 1); if (i >= deck.length) i = 0;
-    } else {
-      const step = Math.min((r ? r.step : 0) + 1, 5);
-      srs[w.id] = { step, due: addDays(GAPS[step - 1]), last: today };
-      deck.splice(i, 1); if (i >= deck.length) i = 0;
-    }
-    save('srs', srs); open = false; show();
+  // ---- 버튼·단축키 ----
+  $('dirBtn').onclick = () => { dir = dir === 'ko' ? 'en' : 'ko'; save('dir2', dir); open = false; show(); };
+  $('typeBtn').onclick = () => { typing = !typing; save('typing', typing); open = false; show(); };
+  $('newLimit').value = newLimit;
+  $('newLimit').onchange = () => { newLimit = Math.max(1, Math.min(50, +$('newLimit').value || 10)); save('newLimit', newLimit); next(); };
+  document.addEventListener('keydown', (e) => {
+    if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+    if (!open && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); reveal(); }
+    if (open && ['1', '2', '3', '4'].includes(e.key)) grade(+e.key);
+  });
+  $('addBtn').onclick = () => { $('form').style.display = 'block'; $('fWrong').focus(); };
+  $('fCancel').onclick = () => { $('form').style.display = 'none'; };
+  $('fSave').onclick = () => {
+    const wrong = $('fWrong').value.trim(), right = $('fRight').value.trim();
+    if (!wrong || !right) { alert('틀린 문장과 고친 문장을 모두 써 주세요.'); return; }
+    mine.push({ id: 'm' + Date.now(), wrong, right, hint: $('fHint').value.trim(), added: today });
+    save('mine', mine); $('fWrong').value = $('fRight').value = $('fHint').value = '';
+    $('form').style.display = 'none'; $('footNote').textContent = '내 실수 카드를 추가했습니다.'; next();
   };
-  $('card').onclick = () => { open = !open; show(); };
-  $('noBtn').onclick = () => judge(false); $('yesBtn').onclick = () => judge(true);
-  $('modeBtn').onclick = () => { mode = mode === 'today' ? 'all' : 'today'; save('mode', mode); note = ''; build(); };
-  $('dirBtn').onclick = () => { dir = dir === 'en' ? 'ko' : 'en'; save('dir', dir); open = false; show(); };
-  $('shufBtn').onclick = () => { for (let k = deck.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [deck[k], deck[j]] = [deck[j], deck[k]]; } i = 0; open = false; show(); };
-  document.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); open = !open; show(); } if (e.key === 'ArrowLeft') judge(false); if (e.key === 'ArrowRight') judge(true); });
-  build();
+  $('expBtn').onclick = async () => {
+    const text = JSON.stringify({ srs2: srs, mine, newDay, newLimit });
+    try { await navigator.clipboard.writeText(text); $('footNote').textContent = '기록을 복사했습니다. 다른 기기의 단어장에서 \'기록 가져오기\'에 붙여 넣으세요.'; }
+    catch (e) { prompt('아래 내용을 전부 복사하세요', text); }
+  };
+  $('impBtn').onclick = () => {
+    const text = prompt('다른 기기에서 내보낸 기록을 붙여 넣으세요. 지금 이 기기의 기록은 덮어씁니다.');
+    if (!text) return;
+    try { const o = JSON.parse(text); srs = o.srs2 || {}; mine = o.mine || []; newDay = o.newDay || newDay; newLimit = o.newLimit || newLimit;
+      save('srs2', srs); save('mine', mine); save('newDay', newDay); save('newLimit', newLimit); $('newLimit').value = newLimit;
+      $('footNote').textContent = '기록을 가져왔습니다.'; next();
+    } catch (e) { alert('기록 형식이 맞지 않습니다.'); }
+  };
+  next();
 })();
 </script>
 </body>
