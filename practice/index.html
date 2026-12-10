@@ -109,9 +109,11 @@
 <!-- 시험 화면 -->
 <div id="exam" class="hidden">
   <div class="top">
+    <button class="tb" id="backBtn" title="목록으로 나가기 (시간은 멈춥니다)">← 목록</button>
     <span class="who" id="exTitle"></span>
     <span id="audioWrap" class="audiobar hidden">🔊 <input type="range" id="vol" min="0" max="100" value="80"><span id="audioState"></span></span>
     <span class="timer" id="timer"></span>
+    <button class="tb" id="pauseBtn">일시정지</button>
     <button class="tb" id="hideTimer">시간 숨기기</button>
     <button class="tb" id="notesBtn">메모장</button>
     <button class="tb" id="setBtn">설정</button>
@@ -165,27 +167,56 @@
   }
 
   // ---------- 상태 ----------
-  let T = null, partIdx = 0, curQ = null, answers = {}, flags = {}, endAt = 0, tick = 0, finished = false, notes = [], audioPlayed = {};
+  let T = null, partIdx = 0, curQ = null, answers = {}, flags = {}, endAt = 0, tick = 0, finished = false, notes = [], audioPlayed = {}, pausedLeft = null, pauseCount = 0;
   const qList = () => T.parts.flatMap((p, pi) => (p.groups || []).flatMap((g) => g.items.map((it) => ({ ...it, pi, g }))));
 
   async function openTest(file) {
     T = await (await fetch('tests/' + file, { cache: 'no-store' })).json();
     const saved = store.get('run:' + T.id, null);
     if (saved && !saved.finished && confirm('풀던 기록이 있습니다. 이어서 풀까요?\n(취소를 누르면 처음부터 시작합니다)')) {
-      answers = saved.answers || {}; flags = saved.flags || {}; notes = saved.notes || []; endAt = saved.endAt; audioPlayed = saved.audioPlayed || {};
+      answers = saved.answers || {}; flags = saved.flags || {}; notes = saved.notes || []; audioPlayed = saved.audioPlayed || {}; pauseCount = saved.pauseCount || 0;
+      endAt = saved.pausedLeft != null ? Date.now() + saved.pausedLeft : saved.endAt;
     } else {
-      answers = {}; flags = {}; notes = []; audioPlayed = {};
+      answers = {}; flags = {}; notes = []; audioPlayed = {}; pauseCount = 0;
       endAt = Date.now() + T.timeLimitMin * 60 * 1000;
       store.del('hl:' + T.id);
     }
-    finished = false; partIdx = 0;
+    finished = false; partIdx = 0; pausedLeft = null; $('pauseBtn').textContent = '일시정지';
+    try { history.pushState({ exam: T.id }, ''); } catch (e) {}
     $('home').classList.add('hidden'); $('result').classList.add('hidden'); $('exam').classList.remove('hidden');
     $('exTitle').textContent = `${SKILL_KO[T.skill]} · ${T.title}`;
     $('audioWrap').classList.toggle('hidden', T.skill !== 'listening');
     renderNav(); showPart(0); renderNotes(); startTimer();
     if (T.skill === 'listening') listeningIntro();
   }
-  const save = () => { if (T) store.set('run:' + T.id, { answers, flags, notes, endAt, finished, audioPlayed }); };
+  const save = () => { if (T) store.set('run:' + T.id, { answers, flags, notes, endAt, finished, audioPlayed, pausedLeft, pauseCount }); };
+
+  // ---------- 일시정지·목록으로 (실제 시험에는 없는 연습용 기능) ----------
+  function pause(showCard) {
+    if (!T || finished || pausedLeft != null) return;
+    pausedLeft = Math.max(0, endAt - Date.now()); pauseCount++; clearInterval(tick); audio.pause(); save();
+    $('pauseBtn').textContent = '계속하기';
+    if (showCard) {
+      const m = document.createElement('div'); m.className = 'modal'; m.id = 'pauseCard';
+      m.innerHTML = `<div class="card"><h3>일시정지</h3><p>시간이 멈췄습니다. 실제 시험에는 없는 연습용 기능이라, 결과에 일시정지 횟수가 함께 기록됩니다.</p><button class="btn">계속하기</button></div>`;
+      m.querySelector('button').onclick = resume; document.body.appendChild(m);
+    }
+  }
+  function resume() {
+    if (pausedLeft == null) return;
+    endAt = Date.now() + pausedLeft; pausedLeft = null; save(); startTimer();
+    if (T.skill === 'listening' && audio.src && !audioPlayed.all && audio.currentTime > 0) audio.play().catch(() => {});
+    $('pauseBtn').textContent = '일시정지'; const c = $('pauseCard'); if (c) c.remove();
+  }
+  $('pauseBtn').onclick = () => pausedLeft == null ? pause(true) : resume();
+  function leaveExam() {
+    if (T && !finished) { pause(false); persistHl(); }
+    const c = $('pauseCard'); if (c) c.remove(); $('ctx').classList.add('hidden');
+    T = null; $('exam').classList.add('hidden'); $('result').classList.add('hidden'); $('home').classList.remove('hidden'); loadList();
+  }
+  $('backBtn').onclick = () => { if (history.state && history.state.exam) history.back(); else leaveExam(); };
+  window.addEventListener('popstate', () => { if (T || !$('result').classList.contains('hidden')) leaveExam(); });
+
 
   // ---------- 타이머 ----------
   let timerHidden = false;
@@ -427,13 +458,13 @@
   }
   function buildCopy(rows, ok, total, elapsed) {
     const flagged = Object.keys(flags).filter((k) => flags[k]).join(', ');
-    return `[IELTS 연습 기록 — AI가 만든 연습 문제, 공식 아님]\n시험: ${SKILL_KO[T.skill]} · ${T.title} (${T.id})\n점수: ${ok}/${total} · 걸린 시간 약 ${elapsed}분 / 제한 ${T.timeLimitMin}분\n다시 볼 문제로 표시: ${flagged || '없음'}\n` +
+    return `[IELTS 연습 기록 — AI가 만든 연습 문제, 공식 아님]\n시험: ${SKILL_KO[T.skill]} · ${T.title} (${T.id})\n점수: ${ok}/${total} · 걸린 시간 약 ${elapsed}분 / 제한 ${T.timeLimitMin}분\n다시 볼 문제로 표시: ${flagged || '없음'}\n일시정지: ${pauseCount}회${pauseCount ? ' (실제 시험보다 유리한 조건)' : ''}\n` +
       rows.map(({ q, v, r, lim }) => `${q.n}. 내 답: ${v || '(빈칸)'}${lim} / 정답: ${[].concat(q.answer).join(' / ')} / 근거: ${q.evidence || '-'} / ${r ? '맞음' : '틀림'}${q.skill ? ' / 노리는 약점: ' + q.skill : ''}`).join('\n') +
       (notes.length ? `\n메모: ` + notes.map((n) => `"${n.quote}" → ${n.body}`).join(' / ') : '');
   }
   function showWritingResult() {
     const parts = T.parts.map((p, pi) => { const t = (answers['w' + pi] || '').trim(); return { p, t, n: t ? t.split(/\s+/).length : 0 }; });
-    const copyText = `[IELTS 라이팅 답안 — AI가 만든 연습 문제, 공식 아님]\n시험: ${T.title} (${T.id})\n` +
+    const copyText = `[IELTS 라이팅 답안 — AI가 만든 연습 문제, 공식 아님]\n시험: ${T.title} (${T.id})\n일시정지: ${pauseCount}회\n` +
       parts.map(({ p, t, n }) => `\n### ${p.title} (${n}단어)\n[문제]\n${p.prompt.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}\n[내 답안]\n${t || '(빈칸)'}`).join('\n');
     $('result').innerHTML = `<h2>라이팅 제출 · ${esc(T.title)}</h2>${parts.map(({ p, n }) => `<p>${esc(p.title)}: ${n}단어${p.minWords && n < p.minWords ? ` <span class="ng">(최소 ${p.minWords}단어보다 적음)</span>` : ''}</p>`).join('')}
       <p class="rnote">'답안 복사'를 누른 뒤 IELTS 프로젝트 대화에 붙여 넣고 "라이팅 첨삭"이라고 하세요.</p>
@@ -441,7 +472,7 @@
     $('copyRes').onclick = () => copy(copyText); $('backHome').onclick = goHome;
   }
   async function copy(t) { try { await navigator.clipboard.writeText(t); $('copyState').textContent = '복사했습니다.'; } catch (e) { $('copyState').textContent = '복사하지 못했습니다. 다시 눌러 주세요.'; } }
-  function goHome() { T = null; $('result').classList.add('hidden'); $('home').classList.remove('hidden'); loadList(); }
+  function goHome() { if (history.state && history.state.exam) history.back(); else leaveExam(); }
 
   // 단축키: 시험 중 Ctrl+←/→ 로 이전·다음 문제
   document.addEventListener('keydown', (e) => { if (!T || finished) return; if (e.ctrlKey && e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.ctrlKey && e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });

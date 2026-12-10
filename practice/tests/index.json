@@ -1,6 +1,25 @@
 {
   "tests": [
-    { "id": "r-001", "skill": "reading", "file": "r-001.json", "title": "Reading Section 2 — Volunteering at Hillside City Library", "note": "14문제 · 20분 · TRUE/FALSE/NOT GIVEN, 바꿔 말하기, 답안 형식" },
-    { "id": "w-001", "skill": "writing", "file": "w-001.json", "title": "Writing 연습 1 — 파손된 책상 편지 / 집안일 분담", "note": "Task 1 + Task 2 · 60분" }
+    {
+      "id": "wr-001",
+      "skill": "writing",
+      "file": "wr-001.json",
+      "title": "라이팅 복습 1 — 문장 구조 · Task 1 요청 · Task 2 문단 (짧은 답)",
+      "note": "밀린 라이팅 복습 3개용 · 25분 · 전체 글을 다 쓰지 않음"
+    },
+    {
+      "id": "r-001",
+      "skill": "reading",
+      "file": "r-001.json",
+      "title": "Reading Section 2 — Volunteering at Hillside City Library",
+      "note": "14문제 · 20분 · TRUE/FALSE/NOT GIVEN, 바꿔 말하기, 답안 형식"
+    },
+    {
+      "id": "w-001",
+      "skill": "writing",
+      "file": "w-001.json",
+      "title": "Writing 연습 1 — 파손된 책상 편지 / 집안일 분담",
+      "note": "Task 1 + Task 2 · 60분"
+    }
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "id": "wr-001",
+  "skill": "writing",
+  "module": "GT",
+  "title": "라이팅 복습 1 — 문장 구조 · Task 1 요청 · Task 2 문단 (짧은 답)",
+  "source": "AI-made practice (Claude, 2026-12-10). Not official IELTS material.",
+  "timeLimitMin": 25,
+  "targets": ["help + 목적어 + 동사원형, the 비교급 ~ the 비교급, not even, 관사", "Task 1 요구 사항 3개·구체적 요청·재발 방지·시작/맺음말", "Task 2 한 문단: 주장 → 사례 → 결과"],
+  "parts": [
+    {
+      "title": "복습 1 문장",
+      "prompt": "<h2>복습 1 — 문장 구조 5문장</h2><p>아래 다섯 상황을 각각 영어 <b>한 문장</b>으로 쓰세요. 번호를 붙여 주세요. 힌트는 없습니다.</p><div style=\"border:1px solid currentColor;padding:10px 12px;margin:10px 0\"><ol><li>이 앱은 내가 단어를 더 빨리 외우도록 도와준다.</li><li>우리가 일찍 출발할수록 길이 덜 막힌다.</li><li>그 방에는 의자조차 없었다.</li><li>우리 동네에는 큰 공원이 하나 있는데, 그 공원은 주말에 아주 붐빈다.</li><li>물가가 오를수록 사람들은 돈을 덜 쓴다.</li></ol></div><p>판정 기준: 다섯 문장 중 네 문장 이상을 뜻이 흐려지는 오류 없이 쓰면 성공.</p>"
+    },
+    {
+      "title": "복습 2 편지",
+      "prompt": "<h2>복습 2 — Task 1 불만 편지 (짧게)</h2><div style=\"border:1px solid currentColor;padding:10px 12px;margin:10px 0\"><p>You joined a local gym last month. However, some of the equipment is often broken and several classes have been cancelled.</p><p>Write a letter to the gym manager. In your letter</p><ul><li>explain when you joined and what you paid for</li><li>describe the problems</li><li>say what you would like the gym to do</li></ul></div><p><b>복습용으로 짧게 쓰세요</b> (80~120단어 정도): 시작 인사 → 요구 사항마다 한두 문장 → 구체적인 요청 한 문장과 재발 방지 한 문장 → 맺음말.</p><p>판정 기준: 요구 사항 세 개를 모두 다룸, 무엇을 해 달라는지 구체적으로 요청, 재발 방지 문장, 공식 편지 시작·맺음말, 뜻이 흐려지는 큰 오류 없음.</p>"
+    },
+    {
+      "title": "복습 3 문단",
+      "prompt": "<h2>복습 3 — Task 2 한 문단 (3~5문장)</h2><div style=\"border:1px solid currentColor;padding:10px 12px;margin:10px 0\"><p>Some companies allow their employees to exercise during working hours.</p><p>What are the advantages of this?</p></div><p>장점 <b>하나</b>만 골라 3~5문장짜리 본론 문단 하나를 쓰세요. 누가 무엇을 하는지 → 구체적인 예 → 그래서 어떤 결과가 생기는지가 이어지게 쓰면 됩니다.</p><p>판정 기준: 질문(장점)에 바로 답함, 예와 결과의 인과관계가 분명함, 뜻이 흐려지는 큰 오류 없음.</p>"
+    }
+  ]
+}
