@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS 단어장</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Arial, "Malgun Gothic", sans-serif; background:#1b1d24; color:#e8e8ea; display:flex; justify-content:center; padding:24px 14px; }
+  .wrap { width:100%; max-width:560px; }
+  h1 { font-size:20px; margin:0 0 4px; } .sub { color:#9a9ba3; font-size:13px; margin-bottom:14px; line-height:1.6; }
+  .bar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px; font-size:14px; }
+  button { font:inherit; cursor:pointer; background:#34384a; color:#e8e8ea; border:0; border-radius:8px; padding:8px 12px; }
+  button:hover { background:#454a60; } button.on { background:#3b4a7a; }
+  .card { background:#242733; border-radius:14px; min-height:230px; padding:24px 20px; cursor:pointer; display:flex; flex-direction:column; justify-content:center; text-align:center; user-select:none; }
+  .card .w { font-size:26px; font-weight:700; }
+  .card .ko { font-size:20px; margin-top:6px; }
+  .card .ex { font-size:15px; color:#cfd0d6; margin-top:14px; line-height:1.6; }
+  .card .pair { font-size:13px; color:#ffd27a; margin-top:10px; }
+  .card .hint { font-size:12px; color:#6f7280; margin-top:16px; }
+  .judge { display:flex; gap:10px; margin-top:12px; } .judge button { flex:1; padding:12px; }
+  .judge .no { background:#7a3b3b; } .judge .yes { background:#2e6b45; }
+  .count { font-size:13px; color:#9a9ba3; margin-top:10px; text-align:center; }
+  a { color:#9cc3ff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>IELTS 단어장</h1>
+  <div class="sub">카드를 누르면 뜻과 예문이 나옵니다. 영어를 보고 뜻 떠올리기 / 뜻을 보고 영어 떠올리기를 바꿀 수 있습니다. '모르겠어요'를 누른 단어는 '모르는 단어만'에 모입니다. 기록은 이 브라우저에만 저장됩니다. <a href="./">← 시험 연습</a></div>
+  <div class="bar">
+    <button id="dirBtn">영어 → 뜻</button>
+    <button id="onlyBtn">전체 단어</button>
+    <button id="shufBtn">섞기</button>
+  </div>
+  <div class="card" id="card"></div>
+  <div class="judge"><button class="no" id="noBtn">모르겠어요 (←)</button><button class="yes" id="yesBtn">알아요 (→)</button></div>
+  <div class="count" id="count"></div>
+</div>
+<script>
+(async () => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+  const load = (k, d) => { try { const v = localStorage.getItem('ieltsvocab:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const save = (k, v) => { try { localStorage.setItem('ieltsvocab:' + k, JSON.stringify(v)); } catch (e) {} };
+  let words = [];
+  try { words = (await (await fetch('vocab.json', { cache: 'no-store' })).json()).words; } catch (e) { $('card').textContent = '단어장을 불러오지 못했습니다.'; return; }
+  const state = load('state', {});   // id -> 'no' | 'yes'
+  let dir = load('dir', 'en'), only = false, deck = [], i = 0, open = false;
+  const build = () => { deck = words.filter((w) => !only || state[w.id] !== 'yes'); i = 0; open = false; show(); };
+  const show = () => {
+    $('dirBtn').textContent = dir === 'en' ? '영어 → 뜻' : '뜻 → 영어';
+    $('onlyBtn').textContent = only ? '모르는 단어만' : '전체 단어'; $('onlyBtn').classList.toggle('on', only);
+    if (!deck.length) { $('card').innerHTML = '<div class="ko">이 목록에 남은 단어가 없습니다.</div>'; $('count').textContent = ''; return; }
+    const w = deck[i];
+    const front = dir === 'en' ? `<div class="w">${esc(w.word)}</div>` : `<div class="ko">${esc(w.ko)}</div>`;
+    const back = dir === 'en' ? `<div class="ko">${esc(w.ko)}</div>` : `<div class="w">${esc(w.word)}</div>`;
+    $('card').innerHTML = front + (open ? back + `<div class="ex">${esc(w.example)}</div>` + (w.pair ? `<div class="pair">${esc(w.pair)}</div>` : '') : '<div class="hint">눌러서 확인</div>');
+    const unknown = words.filter((x) => state[x.id] === 'no').length;
+    $('count').textContent = `${i + 1} / ${deck.length} · 모르는 단어 ${unknown}개`;
+  };
+  const judge = (v) => { if (!deck.length) return; state[deck[i].id] = v; save('state', state); open = false; i = (i + 1) % deck.length; show(); };
+  $('card').onclick = () => { open = !open; show(); };
+  $('noBtn').onclick = () => judge('no'); $('yesBtn').onclick = () => judge('yes');
+  $('dirBtn').onclick = () => { dir = dir === 'en' ? 'ko' : 'en'; save('dir', dir); open = false; show(); };
+  $('onlyBtn').onclick = () => { only = !only; build(); };
+  $('shufBtn').onclick = () => { for (let k = deck.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [deck[k], deck[j]] = [deck[j], deck[k]]; } i = 0; open = false; show(); };
+  document.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); open = !open; show(); } if (e.key === 'ArrowLeft') judge('no'); if (e.key === 'ArrowRight') judge('yes'); });
+  build();
+})();
+</script>
+</body>
+</html>

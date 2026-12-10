@@ -1,0 +1,12 @@
+{
+  "about": "IELTS 공용 단어장. Claude·ChatGPT가 함께 읽고 추가합니다. 개인 점수나 답안 원문은 넣지 않습니다.",
+  "words": [
+    { "id": "v001", "word": "reserved (for)", "ko": "(특정 사람·용도를 위해) 따로 잡아 둔, 예약된", "example": "Ten parking spaces are reserved for staff on early shifts.", "pair": "preserve와 헷갈림", "added": "2026-12-09" },
+    { "id": "v002", "word": "preserve", "ko": "보존하다, (좋은 상태를) 지키다", "example": "Volunteers are trained so that the collection is preserved for future generations.", "pair": "reserve와 헷갈림", "added": "2026-12-09" },
+    { "id": "v003", "word": "exclusively (to / for / through)", "ko": "오직 ~에게만, ~만을 통해서 (= only)", "example": "Access to the booking system is granted exclusively to volunteers who have completed both stages.", "pair": "문제에서는 only로 바꿔 나오는 경우가 많음", "added": "2026-12-09" },
+    { "id": "v004", "word": "conflict resolution", "ko": "갈등 해결, 분쟁 조정", "example": "All front-desk staff receive training in conflict resolution.", "pair": "resolution을 '해상도'로 오해했음", "added": "2026-12-09" },
+    { "id": "v005", "word": "provided that", "ko": "~라는 조건으로, ~라면 (= if, as long as)", "example": "Travel expenses can be claimed, provided that receipts are submitted within one month.", "pair": "", "added": "2026-12-09" },
+    { "id": "v006", "word": "under exceptional circumstances", "ko": "예외적인 상황에서는, 특별한 사정이 있을 때는", "example": "Under exceptional circumstances, such as sudden illness, a volunteer may phone the duty librarian.", "pair": "circumstances = 상황, 사정", "added": "2026-12-09" },
+    { "id": "v007", "word": "obtain (approval)", "ko": "(허가·승인을) 받다, 얻다", "example": "Staff must obtain approval from the Duty Manager before their shift begins.", "pair": "obtain = get (조금 격식 있는 말)", "added": "2026-12-09" }
+  ]
+}

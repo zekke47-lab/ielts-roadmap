@@ -1,0 +1,21 @@
+{
+  "id": "w-001",
+  "skill": "writing",
+  "module": "GT",
+  "title": "Writing 연습 1 — 파손된 책상 편지 / 집안일 분담",
+  "source": "AI-made practice (Claude, 2026-12-10). Not official IELTS material.",
+  "timeLimitMin": 60,
+  "targets": ["Task 1 요구 사항 3개 모두 쓰기", "구체적 조치 요청", "Task 2 양쪽 의견과 내 의견"],
+  "parts": [
+    {
+      "title": "Part 1",
+      "minWords": 150,
+      "prompt": "<h2>Writing Task 1</h2><p>You should spend about 20 minutes on this task.</p><div style=\"border:1px solid currentColor;padding:10px 12px;margin:10px 0\"><p>You recently bought a desk from an online shop. When it arrived, it was damaged.</p><p>Write a letter to the shop. In your letter</p><ul><li>give details of what you bought and when</li><li>describe the damage</li><li>explain what you would like the shop to do</li></ul></div><p>Write at least 150 words.</p><p>You do <b>NOT</b> need to write any addresses.</p><p>Begin your letter as follows:</p><p><i>Dear Sir or Madam,</i></p>"
+    },
+    {
+      "title": "Part 2",
+      "minWords": 250,
+      "prompt": "<h2>Writing Task 2</h2><p>You should spend about 40 minutes on this task.</p><p>Write about the following topic:</p><div style=\"border:1px solid currentColor;padding:10px 12px;margin:10px 0\"><p>Some people think that housework should be shared equally by all members of a family. Others believe that it is better for each person to do the tasks they are best at.</p><p>Discuss both these views and give your own opinion.</p></div><p>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p><p>Write at least 250 words.</p>"
+    }
+  ]
+}

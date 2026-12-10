@@ -1,0 +1,55 @@
+{
+  "id": "r-001",
+  "skill": "reading",
+  "module": "GT",
+  "title": "Reading Section 2 연습 — Volunteering at Hillside City Library",
+  "source": "AI-made practice (Claude, 2026-12-10). Not official IELTS material.",
+  "timeLimitMin": 20,
+  "targets": ["TRUE/FALSE/NOT GIVEN", "바꿔 말한 표현 연결", "답안 형식·단위", "문단 찾기"],
+  "parts": [
+    {
+      "title": "Section 2",
+      "partNote": "제한 20분 (실제 시험의 한 섹션 분량)",
+      "passage": "<h2>Volunteering at Hillside City Library</h2><h3>A</h3><p>Hillside City Library relies on around 120 volunteers, who help with activities ranging from children's reading clubs to the home delivery of books for elderly residents. Volunteers are not paid, but travel expenses of up to £8 per shift can be claimed, provided that receipts are submitted within one calendar month.</p><h3>B</h3><p>Before starting, every new volunteer attends a two-hour welcome session, usually held on the first Saturday of each month. This is followed by a period of shadowing, during which the new volunteer works alongside an experienced colleague for at least three shifts. Access to the online shift-booking system is granted exclusively to volunteers who have completed both stages.</p><h3>C</h3><p>Volunteers who work with children or visit residents at home must also pass a background check. The library pays the fee for this check, which normally takes between two and four weeks to process. Volunteers may not take part in these activities until the result has been received, even if they have finished their shadowing.</p><h3>D</h3><p>Shifts last either three or four hours. Volunteers are asked to commit to a minimum of two shifts per month for at least six months, as frequent changes of staff can be confusing for regular visitors. Those who are unable to attend a booked shift should cancel through the online system no later than 24 hours beforehand. Under exceptional circumstances, such as sudden illness, a volunteer may instead phone the duty librarian on the morning of the shift.</p><h3>E</h3><p>Occasionally, volunteers may face difficult situations, for example a visitor who becomes upset about a fine or about noise in the study area. All front-desk volunteers therefore receive training in conflict resolution during their first three months. This training does not aim to make volunteers responsible for enforcing library rules; serious incidents should always be passed on to a member of staff.</p><h3>F</h3><p>The library's local history room contains a collection of old maps and photographs, some more than 150 years old. Volunteers who help in this room are trained in how to handle fragile items so that the collection is preserved for future generations. Food and drinks are not permitted in this room at any time, and only pencils may be used for taking notes.</p><h3>G</h3><p>Each year, volunteers who have completed more than 100 hours of service are invited to an awards evening in December. In addition, any volunteer who has served for at least a year may obtain a reference letter from the volunteer coordinator, which many people find useful when applying for paid jobs.</p>",
+      "groups": [
+        {
+          "title": "Questions 1–6",
+          "instructions": "Do the following statements agree with the information given in the text?<br>Choose <b>TRUE</b> if the statement agrees with the information, <b>FALSE</b> if the statement contradicts the information, or <b>NOT GIVEN</b> if there is no information on this.",
+          "type": "tfng",
+          "items": [
+            { "n": 1, "text": "Volunteers can get money back for the cost of travelling to the library.", "answer": "TRUE", "evidence": "A", "skill": "바꿔 말하기: get money back = expenses can be claimed" },
+            { "n": 2, "text": "Volunteers must hand in their receipts within two weeks.", "answer": "FALSE", "evidence": "A", "skill": "숫자 비교: one calendar month" },
+            { "n": 3, "text": "New volunteers can book shifts online as soon as they have attended the welcome session.", "answer": "FALSE", "evidence": "B", "skill": "exclusively = 두 단계를 모두 마친 사람만" },
+            { "n": 4, "text": "The background check usually takes longer than the shadowing period.", "answer": "NOT GIVEN", "evidence": "B, C", "skill": "NOT GIVEN: 그림자 근무 기간은 주 단위로 나오지 않음" },
+            { "n": 5, "text": "Volunteers have to pay for their own background check.", "answer": "FALSE", "evidence": "C", "skill": "TRUE/FALSE 구별" },
+            { "n": 6, "text": "Most volunteers prefer four-hour shifts.", "answer": "NOT GIVEN", "evidence": "D", "skill": "NOT GIVEN: 선호는 언급 없음" }
+          ]
+        },
+        {
+          "title": "Questions 7–11",
+          "instructions": "Complete the sentences below.<br>Choose <b>NO MORE THAN TWO WORDS AND/OR A NUMBER</b> from the text for each answer.",
+          "type": "gap",
+          "maxWords": 2,
+          "items": [
+            { "n": 7, "text": "New volunteers must work with an experienced colleague for a minimum of ___.", "answer": ["three shifts", "3 shifts"], "evidence": "B", "skill": "단위까지 쓰기" },
+            { "n": 8, "text": "Volunteers are expected to work at least ___ every month.", "answer": ["two shifts", "2 shifts"], "evidence": "D", "skill": "비슷한 숫자 구별 (three or four hours / six months)" },
+            { "n": 9, "text": "A volunteer who cannot come to a shift should normally cancel it at least ___ in advance.", "answer": ["24 hours", "twenty-four hours"], "evidence": "D", "skill": "바꿔 말하기: no later than ~ beforehand" },
+            { "n": 10, "text": "If a volunteer suddenly becomes ill, they may contact the ___ by phone on the day.", "answer": ["duty librarian"], "evidence": "D", "skill": "바꿔 말하기: under exceptional circumstances" },
+            { "n": 11, "text": "In the local history room, notes may only be written with ___.", "answer": ["pencils", "pencil", "a pencil"], "evidence": "F", "skill": "원문 단어 그대로" }
+          ]
+        },
+        {
+          "title": "Questions 12–14",
+          "instructions": "The text has seven paragraphs, <b>A–G</b>.<br>Which paragraph contains the following information?<br>Choose the correct letter, <b>A–G</b>.",
+          "type": "match",
+          "options": [ { "key": "A" }, { "key": "B" }, { "key": "C" }, { "key": "D" }, { "key": "E" }, { "key": "F" }, { "key": "G" } ],
+          "items": [
+            { "n": 12, "text": "a description of training that helps protect old materials", "answer": "F", "evidence": "F", "skill": "바꿔 말하기: protect = preserve" },
+            { "n": 13, "text": "a warning that volunteers should not deal with serious problems on their own", "answer": "E", "evidence": "E", "skill": "바꿔 말하기: serious incidents passed on to staff" },
+            { "n": 14, "text": "a document that may help volunteers find paid work", "answer": "G", "evidence": "G", "skill": "바꿔 말하기: obtain a reference letter" }
+          ]
+        }
+      ]
+    }
+  ]
+}

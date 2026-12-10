@@ -35,3 +35,7 @@ GitHub Settings → Pages → Deploy from a branch → main / (root) → Save. �
 개인 기록은 자동 동기화되지 않습니다. 다른 기기로 옮길 때는 JSON 내보내기/가져오기를 사용합니다. (이전 버전 `ielts-roadmap-v1` 기록은 처음 열 때 점수·메모가 자동으로 옮겨집니다.)
 
 2026-12-08: 시트 복습 항목과 45분은 그대로 유지. Notion 기존 45분에 R/L/W 도래 복습 항목 추가. 주차별 과제는 TRAINING/adaptiveTask로 자동 변경하며, 기존 기록 ID와 저장 키를 유지한다. Notion 복습 일정은 웹에서 자동 조회하지 않는다.
+
+## 시험 연습장 (practice/)
+
+`practice/` 폴더는 IELTS on computer와 비슷한 화면의 리딩·리스닝·라이팅 연습장과 공용 단어장입니다. 주소: https://zekke47-lab.github.io/ielts-roadmap/practice/ — 문제 만드는 규칙과 파일 형식은 `practice/README.md`를 따릅니다. 로드맵(`index.html`)과는 따로 동작합니다.

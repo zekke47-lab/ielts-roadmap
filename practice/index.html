@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS 컴퓨터 시험 연습</title>
+<style>
+  :root { --bg:#ffffff; --fg:#1a1a1a; --muted:#666; --line:#d0d4da; --bar:#f2f4f7; --accent:#1f4e9c; --ans:#e8f0fe; --flag:#d9822b; --hl:#ffe066; --note:#a5d8ff; --fs:16px; }
+  body.c-bw { --bg:#ffffff; --fg:#000000; --bar:#ffffff; --line:#000; --ans:#ddd; }
+  body.c-wb { --bg:#000000; --fg:#ffffff; --muted:#ccc; --bar:#111; --line:#fff; --ans:#333; --accent:#9cc3ff; --hl:#7a6a00; --note:#1c4f73; }
+  body.c-yb { --bg:#000000; --fg:#ffe600; --muted:#e6d200; --bar:#111; --line:#ffe600; --ans:#333; --accent:#ffe600; --hl:#5c5200; --note:#1c4f73; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; }
+  body { font-family: Arial, Helvetica, sans-serif; background:var(--bg); color:var(--fg); font-size:var(--fs); }
+  body.fs-l { --fs:19px; } body.fs-xl { --fs:23px; }
+  button { font: inherit; cursor:pointer; }
+  .hidden { display:none !important; }
+
+  /* 시험 목록 */
+  #home { max-width:860px; margin:0 auto; padding:28px 18px; }
+  #home h1 { font-size:24px; margin:0 0 6px; }
+  #home .sub { color:var(--muted); font-size:14px; line-height:1.6; }
+  .tlist { margin-top:18px; border-top:1px solid var(--line); }
+  .titem { display:flex; gap:12px; align-items:center; padding:12px 4px; border-bottom:1px solid var(--line); }
+  .titem .k { width:86px; font-size:13px; color:var(--muted); }
+  .titem .t { flex:1; } .titem .t small { display:block; color:var(--muted); font-size:13px; margin-top:2px; }
+  .btn { background:var(--accent); color:#fff; border:0; border-radius:4px; padding:8px 14px; font-size:14px; }
+  .btn.ghost { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+  .links { margin-top:16px; font-size:14px; } .links a { color:var(--accent); margin-right:14px; }
+
+  /* 시험 화면 */
+  #exam { display:flex; flex-direction:column; height:100vh; }
+  .top { display:flex; align-items:center; gap:14px; padding:8px 14px; background:var(--bar); border-bottom:1px solid var(--line); font-size:14px; }
+  .top .who { font-weight:bold; }
+  .top .timer { margin-left:auto; font-weight:bold; font-size:16px; min-width:120px; text-align:center; }
+  .top .timer.warn { color:#c0392b; }
+  .top button.tb { background:transparent; border:1px solid var(--line); color:var(--fg); border-radius:4px; padding:4px 10px; font-size:13px; }
+  .partbar { padding:8px 14px; border-bottom:1px solid var(--line); font-size:14px; }
+  .partbar b { margin-right:8px; }
+  .main { flex:1; display:flex; min-height:0; }
+  .pane { overflow:auto; padding:18px 22px; line-height:1.65; }
+  #left { flex:1 1 50%; }
+  #divider { width:6px; background:var(--line); cursor:col-resize; flex:none; }
+  #right { flex:1 1 50%; }
+  #notesPane { width:260px; flex:none; border-left:1px solid var(--line); padding:12px; overflow:auto; font-size:14px; }
+  #notesPane h3 { margin:0 0 8px; font-size:15px; }
+  .noteItem { border:1px solid var(--line); border-radius:4px; padding:6px; margin-bottom:8px; }
+  .noteItem .q { font-size:12px; color:var(--muted); margin-bottom:4px; }
+  .noteItem textarea { width:100%; min-height:54px; font:inherit; font-size:14px; background:var(--bg); color:var(--fg); border:1px solid var(--line); }
+  .noteItem button { font-size:12px; margin-top:4px; background:transparent; border:1px solid var(--line); color:var(--fg); border-radius:3px; }
+  .passage h2 { font-size:1.15em; margin:0 0 10px; } .passage h3 { font-size:1em; margin:16px 0 6px; }
+  .passage p { margin:0 0 12px; }
+  .qgroup { margin-bottom:22px; }
+  .qgroup .ins { font-weight:bold; margin-bottom:4px; }
+  .qgroup .ins2 { margin-bottom:10px; }
+  .qgroup .box { border:1px solid var(--line); padding:10px 12px; margin-bottom:10px; }
+  .q { margin:10px 0; padding:6px 8px; border-left:3px solid transparent; }
+  .q.cur { border-left-color:var(--accent); background:var(--ans); }
+  .qn { display:inline-block; min-width:26px; font-weight:bold; }
+  .q input[type=text] { font:inherit; padding:3px 6px; width:12em; border:1px solid var(--fg); background:var(--bg); color:var(--fg); }
+  .q label { display:block; margin:4px 0 4px 26px; cursor:pointer; }
+  .q select { font:inherit; background:var(--bg); color:var(--fg); }
+  .flagbox { float:right; font-size:13px; color:var(--muted); cursor:pointer; user-select:none; }
+  .flagbox input { vertical-align:middle; }
+  .hl { background:var(--hl); color:inherit; }
+  .hl.noted { border-bottom:2px solid #1971c2; }
+  .writing { height:100%; display:flex; flex-direction:column; }
+  .writing textarea { width:100%; flex:1; min-height:300px; font:inherit; line-height:1.5; padding:10px; background:var(--bg); color:var(--fg); border:1px solid var(--line); resize:none; }
+  .wc { font-size:14px; color:var(--muted); margin-top:6px; }
+
+  .navbar { border-top:1px solid var(--line); background:var(--bar); padding:6px 10px; display:flex; align-items:center; gap:10px; overflow-x:auto; }
+  .navpart { display:flex; align-items:center; gap:3px; padding-right:10px; border-right:1px solid var(--line); white-space:nowrap; }
+  .navpart .pl { font-size:13px; margin-right:6px; cursor:pointer; font-weight:bold; }
+  .nb { width:30px; height:30px; border:1px solid var(--line); background:var(--bg); color:var(--fg); border-radius:3px; font-size:13px; padding:0; position:relative; }
+  .nb.ans { background:var(--ans); text-decoration:underline; }
+  .nb.cur { outline:2px solid var(--accent); }
+  .nb.flag::after { content:''; position:absolute; top:-1px; right:-1px; border-width:0 9px 9px 0; border-style:solid; border-color:transparent var(--flag) transparent transparent; }
+  .navbar .arrows { margin-left:auto; display:flex; gap:6px; }
+  .navbar .arrows button { width:38px; height:32px; border:1px solid var(--line); background:var(--bg); color:var(--fg); border-radius:3px; }
+  .navbar .arrows .submit { width:auto; background:var(--accent); color:#fff; border:0; border-radius:4px; padding:0 16px; white-space:nowrap; }
+
+  #ctx { position:fixed; z-index:50; background:#fff; color:#111; border:1px solid #999; box-shadow:0 2px 8px rgba(0,0,0,.25); font-size:14px; }
+  #ctx div { padding:7px 16px; cursor:pointer; } #ctx div:hover { background:#e8f0fe; }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center; z-index:60; }
+  .modal .card { background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:20px 22px; max-width:520px; width:92%; line-height:1.6; }
+  .modal h3 { margin:0 0 10px; } .modal p { white-space:pre-line; }
+  .modal .row { margin:10px 0; } .modal .row label { margin-right:12px; }
+  .audiobar { display:flex; align-items:center; gap:10px; font-size:14px; }
+  .audiobar input[type=range] { width:120px; }
+
+  #result { max-width:900px; margin:0 auto; padding:24px 18px; }
+  #result table { border-collapse:collapse; width:100%; font-size:14px; margin-top:12px; }
+  #result th, #result td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  .ok { color:#2b8a3e; font-weight:bold; } .ng { color:#c0392b; font-weight:bold; }
+  .rnote { color:var(--muted); font-size:13px; line-height:1.6; }
+</style>
+</head>
+<body>
+
+<!-- 시험 목록 -->
+<div id="home">
+  <h1>IELTS 컴퓨터 시험 연습 (General Training)</h1>
+  <div class="sub">실제 IELTS on computer 화면처럼 풀 수 있는 연습장입니다. 문제는 Claude·ChatGPT가 <code>practice/tests/</code> 폴더에 JSON 파일로 추가합니다.<br>
+  여기 문제는 AI가 만든 연습 문제이며 공식 문제가 아닙니다. 점수는 공식 모의고사 점수와 따로 보세요. 기록은 이 브라우저에만 저장됩니다.</div>
+  <div class="links"><a href="vocab.html">단어장 플래시카드</a><a href="README.md">문제 만드는 규칙 (AI용)</a></div>
+  <div class="tlist" id="tlist"><div class="titem">불러오는 중…</div></div>
+</div>
+
+<!-- 시험 화면 -->
+<div id="exam" class="hidden">
+  <div class="top">
+    <span class="who" id="exTitle"></span>
+    <span id="audioWrap" class="audiobar hidden">🔊 <input type="range" id="vol" min="0" max="100" value="80"><span id="audioState"></span></span>
+    <span class="timer" id="timer"></span>
+    <button class="tb" id="hideTimer">시간 숨기기</button>
+    <button class="tb" id="notesBtn">메모장</button>
+    <button class="tb" id="setBtn">설정</button>
+    <button class="tb" id="helpBtn">도움말</button>
+  </div>
+  <div class="partbar" id="partbar"></div>
+  <div class="main">
+    <div class="pane passage" id="left"></div>
+    <div id="divider" title="끌어서 화면 나누기 조절"></div>
+    <div class="pane" id="right"></div>
+    <div id="notesPane" class="hidden"><h3>메모</h3><div id="notesList"></div><div class="rnote">지문에서 글자를 고른 뒤 오른쪽 클릭 → '메모'를 누르면 여기에 메모가 생깁니다.</div></div>
+  </div>
+  <div class="navbar" id="navbar"></div>
+</div>
+
+<!-- 결과 -->
+<div id="result" class="hidden"></div>
+
+<div id="ctx" class="hidden"></div>
+<audio id="audio" preload="auto"></audio>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('ieltscbt:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('ieltscbt:' + k, JSON.stringify(v)); } catch (e) {} },
+    del(k) { try { localStorage.removeItem('ieltscbt:' + k); } catch (e) {} },
+  };
+  const SKILL_KO = { reading: '리딩', listening: '리스닝', writing: '라이팅' };
+
+  // ---------- 설정 (글자 크기·색) ----------
+  const prefs = store.get('prefs', { fs: '', c: '' });
+  const applyPrefs = () => { document.body.className = [prefs.fs, prefs.c].filter(Boolean).join(' '); };
+  applyPrefs();
+
+  // ---------- 시험 목록 ----------
+  async function loadList() {
+    try {
+      const idx = await (await fetch('tests/index.json', { cache: 'no-store' })).json();
+      const done = store.get('done', {});
+      $('tlist').innerHTML = idx.tests.map((t) => `
+        <div class="titem"><span class="k">${SKILL_KO[t.skill] || t.skill}</span>
+        <span class="t">${esc(t.title)}<small>${esc(t.note || '')}${done[t.id] ? ` · 마지막 응시 ${esc(done[t.id])}` : ''}</small></span>
+        <button class="btn" data-id="${esc(t.id)}" data-file="${esc(t.file)}">시작</button></div>`).join('');
+      $('tlist').querySelectorAll('button').forEach((b) => b.onclick = () => openTest(b.dataset.file));
+    } catch (e) {
+      $('tlist').innerHTML = '<div class="titem">문제 목록을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.</div>';
+    }
+  }
+
+  // ---------- 상태 ----------
+  let T = null, partIdx = 0, curQ = null, answers = {}, flags = {}, endAt = 0, tick = 0, finished = false, notes = [], audioPlayed = {};
+  const qList = () => T.parts.flatMap((p, pi) => (p.groups || []).flatMap((g) => g.items.map((it) => ({ ...it, pi, g }))));
+
+  async function openTest(file) {
+    T = await (await fetch('tests/' + file, { cache: 'no-store' })).json();
+    const saved = store.get('run:' + T.id, null);
+    if (saved && !saved.finished && confirm('풀던 기록이 있습니다. 이어서 풀까요?\n(취소를 누르면 처음부터 시작합니다)')) {
+      answers = saved.answers || {}; flags = saved.flags || {}; notes = saved.notes || []; endAt = saved.endAt; audioPlayed = saved.audioPlayed || {};
+    } else {
+      answers = {}; flags = {}; notes = []; audioPlayed = {};
+      endAt = Date.now() + T.timeLimitMin * 60 * 1000;
+      store.del('hl:' + T.id);
+    }
+    finished = false; partIdx = 0;
+    $('home').classList.add('hidden'); $('result').classList.add('hidden'); $('exam').classList.remove('hidden');
+    $('exTitle').textContent = `${SKILL_KO[T.skill]} · ${T.title}`;
+    $('audioWrap').classList.toggle('hidden', T.skill !== 'listening');
+    renderNav(); showPart(0); renderNotes(); startTimer();
+    if (T.skill === 'listening') listeningIntro();
+  }
+  const save = () => { if (T) store.set('run:' + T.id, { answers, flags, notes, endAt, finished, audioPlayed }); };
+
+  // ---------- 타이머 ----------
+  let timerHidden = false;
+  function startTimer() {
+    clearInterval(tick);
+    const step = () => {
+      const left = Math.max(0, Math.round((endAt - Date.now()) / 1000));
+      const m = Math.floor(left / 60), s = left % 60;
+      $('timer').textContent = timerHidden ? '' : `${m}분 ${String(s).padStart(2, '0')}초 남음`;
+      $('timer').classList.toggle('warn', left <= 600);
+      if (left === 600 || left === 300) flash(`${left / 60}분 남았습니다.`);
+      if (left <= 0) { clearInterval(tick); flash('시간이 끝났습니다. 답안이 자동으로 제출됩니다.'); setTimeout(submit, 1500); }
+    };
+    step(); tick = setInterval(step, 1000);
+  }
+  $('hideTimer').onclick = () => { timerHidden = !timerHidden; $('hideTimer').textContent = timerHidden ? '시간 보기' : '시간 숨기기'; };
+  function flash(msg) {
+    const m = document.createElement('div'); m.className = 'modal';
+    m.innerHTML = `<div class="card"><p>${esc(msg)}</p><button class="btn">확인</button></div>`;
+    m.querySelector('button').onclick = () => m.remove(); document.body.appendChild(m);
+  }
+
+  // ---------- 파트 화면 ----------
+  function showPart(pi) {
+    partIdx = pi; const P = T.parts[pi];
+    const qs = qList().filter((q) => q.pi === pi);
+    const range = qs.length ? `Questions ${qs[0].n}–${qs[qs.length - 1].n}` : '';
+    $('partbar').innerHTML = `<b>${esc(P.title)}</b>${esc(range)}${P.partNote ? ' · ' + esc(P.partNote) : ''}`;
+    // 왼쪽: 지문 (형광펜 기록이 있으면 그대로 복원)
+    const hl = store.get('hl:' + T.id, {});
+    if (T.skill === 'writing') {
+      $('left').innerHTML = `<div class="hlz">${P.prompt}</div>`;
+      $('right').innerHTML = `<div class="writing"><textarea id="wta" spellcheck="false" placeholder="여기에 답안을 쓰세요."></textarea><div class="wc" id="wc"></div></div>`;
+      const ta = $('wta'); const key = 'w' + pi; ta.value = answers[key] || '';
+      const wc = () => { const n = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0; $('wc').textContent = `단어 수: ${n}` + (P.minWords ? ` (최소 ${P.minWords}단어)` : ''); };
+      ta.oninput = () => { answers[key] = ta.value; wc(); save(); renderNav(); }; wc();
+      $('divider').style.display = ''; $('left').style.display = '';
+    } else {
+      const hasPassage = !!P.passage;
+      $('left').innerHTML = hasPassage ? (hl[pi] || `<div class="hlz">${P.passage}</div>`) : '';
+      $('left').style.display = hasPassage ? '' : 'none'; $('divider').style.display = hasPassage ? '' : 'none';
+      $('right').innerHTML = (P.groups || []).map(renderGroup).join('');
+      bindAnswers();
+    }
+    renderNav();
+  }
+  function renderGroup(g) {
+    let h = `<div class="qgroup"><div class="ins hlz">${esc(g.title || '')}</div><div class="ins2 hlz">${g.instructions || ''}</div>`;
+    if (g.box) h += `<div class="box hlz">${g.box}</div>`;
+    h += g.items.map((it) => renderItem(g, it)).join('');
+    return h + '</div>';
+  }
+  function renderItem(g, it) {
+    const n = it.n, v = answers[n] || '';
+    const flag = `<label class="flagbox"><input type="checkbox" data-flag="${n}" ${flags[n] ? 'checked' : ''}> 다시 볼 문제</label>`;
+    let body = '';
+    if (g.type === 'gap') {
+      const inp = `<input type="text" data-q="${n}" value="${esc(v)}" autocomplete="off" spellcheck="false" aria-label="Question ${n}">`;
+      body = it.text.includes('___') ? esc(it.text).replace(/_{3,}/, inp) : `${esc(it.text)} ${inp}`;
+      body = `<span class="hlz">${body}</span>`;
+    } else if (g.type === 'choice' || g.type === 'tfng' || g.type === 'ynng') {
+      const opts = g.type === 'tfng' ? ['TRUE', 'FALSE', 'NOT GIVEN'] : g.type === 'ynng' ? ['YES', 'NO', 'NOT GIVEN'] : (it.options || g.options);
+      body = `<span class="hlz">${esc(it.text)}</span>` + opts.map((o, i) => {
+        const val = g.type === 'choice' ? String.fromCharCode(65 + i) : o;
+        const lab = g.type === 'choice' ? `<b>${val}</b> ${esc(o)}` : esc(o);
+        return `<label><input type="radio" name="q${n}" data-q="${n}" value="${val}" ${v === val ? 'checked' : ''}> ${lab}</label>`;
+      }).join('');
+    } else if (g.type === 'match') {
+      const opts = g.options.map((o, i) => { const val = o.key || String.fromCharCode(65 + i); return `<option value="${val}" ${v === val ? 'selected' : ''}>${val}</option>`; }).join('');
+      body = `<span class="hlz">${esc(it.text)}</span> <select data-q="${n}"><option value=""></option>${opts}</select>`;
+    }
+    return `<div class="q" id="q${n}" data-n="${n}">${flag}<span class="qn">${n}</span>${body}</div>`;
+  }
+  function bindAnswers() {
+    $('right').querySelectorAll('[data-q]').forEach((el) => {
+      const n = el.dataset.q;
+      const on = () => {
+        if (el.type === 'radio') { if (el.checked) answers[n] = el.value; } else answers[n] = el.value;
+        save(); renderNav();
+      };
+      el.addEventListener(el.tagName === 'SELECT' || el.type === 'radio' ? 'change' : 'input', on);
+      el.addEventListener('focus', () => setCur(+n, false));
+    });
+    $('right').querySelectorAll('[data-flag]').forEach((el) => el.onchange = () => { flags[el.dataset.flag] = el.checked; save(); renderNav(); });
+    $('right').querySelectorAll('.q').forEach((el) => el.addEventListener('click', () => setCur(+el.dataset.n, false)));
+  }
+  function setCur(n, scroll) {
+    curQ = n;
+    document.querySelectorAll('.q.cur').forEach((e) => e.classList.remove('cur'));
+    const el = $('q' + n); if (el) { el.classList.add('cur'); if (scroll) { el.scrollIntoView({ block: 'center' }); const i = el.querySelector('input[type=text],select'); if (i) i.focus(); } }
+    renderNav();
+  }
+  function gotoQ(n) { const q = qList().find((x) => x.n === n); if (!q) return; if (q.pi !== partIdx) showPart(q.pi); setCur(n, true); }
+
+  // ---------- 아래쪽 문제 번호 막대 ----------
+  function renderNav() {
+    if (!T) return;
+    let h = '';
+    if (T.skill === 'writing') {
+      h = T.parts.map((p, pi) => `<div class="navpart"><span class="pl" data-p="${pi}">${esc(p.title)}</span><button class="nb ${answers['w' + pi] ? 'ans' : ''} ${pi === partIdx ? 'cur' : ''}" data-p="${pi}">${pi + 1}</button></div>`).join('');
+    } else {
+      const qs = qList();
+      h = T.parts.map((p, pi) => `<div class="navpart"><span class="pl" data-p="${pi}">${esc(p.title)}</span>` +
+        qs.filter((q) => q.pi === pi).map((q) => `<button class="nb ${answers[q.n] ? 'ans' : ''} ${flags[q.n] ? 'flag' : ''} ${curQ === q.n ? 'cur' : ''}" data-n="${q.n}">${q.n}</button>`).join('') + '</div>').join('');
+    }
+    h += `<div class="arrows"><button id="prevB" title="이전">◀</button><button id="nextB" title="다음">▶</button><button class="submit" id="subB">제출</button></div>`;
+    $('navbar').innerHTML = h;
+    $('navbar').querySelectorAll('[data-n]').forEach((b) => b.onclick = () => gotoQ(+b.dataset.n));
+    $('navbar').querySelectorAll('[data-p]').forEach((b) => b.onclick = () => showPart(+b.dataset.p));
+    $('prevB').onclick = () => step(-1); $('nextB').onclick = () => step(1);
+    $('subB').onclick = () => { if (confirm('제출하면 더 이상 답을 바꿀 수 없습니다. 제출할까요?')) submit(); };
+  }
+  function step(d) {
+    if (T.skill === 'writing') { const p = partIdx + d; if (p >= 0 && p < T.parts.length) showPart(p); return; }
+    const ns = qList().map((q) => q.n); const i = ns.indexOf(curQ);
+    const next = ns[i < 0 ? 0 : Math.min(ns.length - 1, Math.max(0, i + d))]; gotoQ(next);
+  }
+
+  // ---------- 형광펜·메모 (오른쪽 클릭) ----------
+  let ctxRange = null, ctxHl = null;
+  document.addEventListener('contextmenu', (e) => {
+    if ($('exam').classList.contains('hidden')) return;
+    const sel = window.getSelection();
+    const hlEl = e.target.closest && e.target.closest('.hl');
+    const inZone = (node) => node && (node.nodeType === 1 ? node : node.parentElement)?.closest('.hlz');
+    let items = [];
+    if (sel && !sel.isCollapsed && inZone(sel.anchorNode) && inZone(sel.focusNode)) {
+      ctxRange = sel.getRangeAt(0).cloneRange(); items = [['highlight', '형광펜'], ['note', '메모']];
+    } else if (hlEl) { ctxHl = hlEl; items = [['clear', '형광펜 지우기'], ['clearAll', '모든 형광펜 지우기']]; }
+    else return;
+    e.preventDefault();
+    const m = $('ctx'); m.innerHTML = items.map(([k, t]) => `<div data-k="${k}">${t}</div>`).join('');
+    m.style.left = e.clientX + 'px'; m.style.top = e.clientY + 'px'; m.classList.remove('hidden');
+    m.querySelectorAll('div').forEach((d) => d.onclick = () => { m.classList.add('hidden'); ctxAction(d.dataset.k); });
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('#ctx')) $('ctx').classList.add('hidden'); });
+  function wrap(range, cls) {
+    const span = document.createElement('span'); span.className = cls; span.dataset.id = 'h' + Date.now();
+    try { range.surroundContents(span); } catch (err) { span.appendChild(range.extractContents()); range.insertNode(span); }
+    window.getSelection().removeAllRanges(); return span;
+  }
+  function ctxAction(k) {
+    if (k === 'highlight' && ctxRange) wrap(ctxRange, 'hl');
+    if (k === 'note' && ctxRange) {
+      const text = ctxRange.toString().slice(0, 80); const span = wrap(ctxRange, 'hl noted');
+      notes.push({ id: span.dataset.id, quote: text, body: '' }); renderNotes(true);
+    }
+    if (k === 'clear' && ctxHl) { notes = notes.filter((n) => n.id !== ctxHl.dataset.id); unwrap(ctxHl); renderNotes(); }
+    if (k === 'clearAll') { document.querySelectorAll('#exam .hl').forEach(unwrap); notes = []; renderNotes(); }
+    persistHl(); save();
+  }
+  function unwrap(el) { const p = el.parentNode; while (el.firstChild) p.insertBefore(el.firstChild, el); p.removeChild(el); p.normalize(); }
+  function persistHl() { if (!T || T.skill === 'writing') return; const hl = store.get('hl:' + T.id, {}); if (T.parts[partIdx].passage) hl[partIdx] = $('left').innerHTML; store.set('hl:' + T.id, hl); }
+  function renderNotes(open) {
+    if (open) $('notesPane').classList.remove('hidden');
+    $('notesList').innerHTML = notes.map((n, i) => `<div class="noteItem"><div class="q">“${esc(n.quote)}”</div><textarea data-i="${i}">${esc(n.body)}</textarea><button data-del="${i}">삭제</button></div>`).join('');
+    $('notesList').querySelectorAll('textarea').forEach((t) => t.oninput = () => { notes[+t.dataset.i].body = t.value; save(); });
+    $('notesList').querySelectorAll('[data-del]').forEach((b) => b.onclick = () => {
+      const n = notes[+b.dataset.del]; const el = document.querySelector(`.hl[data-id="${n.id}"]`); if (el) el.classList.remove('noted');
+      notes.splice(+b.dataset.del, 1); renderNotes(); persistHl(); save();
+    });
+    const last = $('notesList').querySelector('.noteItem:last-child textarea'); if (open && last) last.focus();
+  }
+  $('notesBtn').onclick = () => $('notesPane').classList.toggle('hidden');
+
+  // ---------- 화면 나누기 조절 ----------
+  let drag = false;
+  $('divider').onmousedown = () => { drag = true; document.body.style.userSelect = 'none'; };
+  document.addEventListener('mouseup', () => { drag = false; document.body.style.userSelect = ''; });
+  document.addEventListener('mousemove', (e) => {
+    if (!drag) return; const w = $('exam').clientWidth - ($('notesPane').classList.contains('hidden') ? 0 : 260);
+    const pct = Math.min(80, Math.max(20, e.clientX / w * 100)); $('left').style.flex = `0 0 ${pct}%`; $('right').style.flex = '1 1 auto';
+  });
+
+  // ---------- 설정·도움말 ----------
+  $('setBtn').onclick = () => {
+    const m = document.createElement('div'); m.className = 'modal';
+    const r = (name, val, label, cur) => `<label><input type="radio" name="${name}" value="${val}" ${cur === val ? 'checked' : ''}> ${label}</label>`;
+    m.innerHTML = `<div class="card"><h3>화면 설정</h3>
+      <div class="row"><b>글자 크기</b><br>${r('fs', '', '보통', prefs.fs)}${r('fs', 'fs-l', '크게', prefs.fs)}${r('fs', 'fs-xl', '아주 크게', prefs.fs)}</div>
+      <div class="row"><b>색</b><br>${r('c', '', '기본', prefs.c)}${r('c', 'c-bw', '흰 바탕 검은 글씨', prefs.c)}${r('c', 'c-wb', '검은 바탕 흰 글씨', prefs.c)}${r('c', 'c-yb', '검은 바탕 노란 글씨', prefs.c)}</div>
+      <button class="btn">닫기</button></div>`;
+    m.querySelectorAll('input').forEach((i) => i.onchange = () => { prefs[i.name] = i.value; store.set('prefs', prefs); applyPrefs(); });
+    m.querySelector('button').onclick = () => m.remove(); document.body.appendChild(m);
+  };
+  $('helpBtn').onclick = () => flash('문제 번호: 아래 막대에서 번호를 누르면 그 문제로 갑니다. 밑줄이 있는 번호는 답을 적은 문제, 모서리가 주황색인 번호는 \'다시 볼 문제\'로 표시한 문제입니다.\n형광펜·메모: 글자를 마우스로 고른 뒤 오른쪽 클릭하세요. 형광펜 위에서 오른쪽 클릭하면 지울 수 있습니다.\n화면 나누기: 가운데 회색 막대를 끌어 지문과 문제 칸의 너비를 바꿀 수 있습니다.');
+
+  // ---------- 리스닝 음원 (한 번만 재생) ----------
+  const audio = $('audio');
+  $('vol').oninput = () => { audio.volume = $('vol').value / 100; };
+  function listeningIntro() {
+    const src = T.audio; if (!src) { $('audioState').textContent = '음원 없음'; return; }
+    if (audioPlayed.all) { $('audioState').textContent = '음원 재생 끝 — 답 확인 시간'; return; }
+    const m = document.createElement('div'); m.className = 'modal';
+    m.innerHTML = `<div class="card"><h3>리스닝</h3><p>실제 시험처럼 음원은 <b>한 번만</b> 재생되며 멈추거나 되감을 수 없습니다. 음원 안에 각 파트 문제를 미리 읽을 시간이 들어 있습니다. 음원이 끝나면 답을 확인할 시간 ${T.checkMin || 2}분이 주어집니다.</p><p>헤드폰을 쓰고, 위쪽 막대에서 음량을 맞추세요.</p><button class="btn">시작</button></div>`;
+    m.querySelector('button').onclick = () => {
+      m.remove(); audio.src = src; audio.volume = $('vol').value / 100;
+      audio.play().then(() => { $('audioState').textContent = '재생 중'; }).catch(() => { $('audioState').textContent = '재생 실패'; });
+    };
+    document.body.appendChild(m);
+    audio.onended = () => {
+      audioPlayed.all = true; save(); $('audioState').textContent = '음원 재생 끝 — 답 확인 시간';
+      endAt = Math.min(endAt, Date.now() + (T.checkMin || 2) * 60 * 1000); startTimer();
+    };
+  }
+
+  // ---------- 채점 ----------
+  const norm = (s) => String(s || '').toLowerCase().replace(/[’']/g, "'").replace(/[.,;:!?]+$/g, '').replace(/\s+/g, ' ').trim();
+  function isRight(q, v) {
+    const accepted = Array.isArray(q.answer) ? q.answer : [q.answer];
+    return accepted.some((a) => norm(a) === norm(v));
+  }
+  function wordLimitBroken(q, v) {
+    const lim = q.g.maxWords; if (!lim || !v) return false;
+    const words = String(v).trim().split(/\s+/).filter((w) => !/^[\d.,:%£$€-]+$/.test(w));
+    return words.length > lim;
+  }
+  function submit() {
+    if (finished) return; finished = true; clearInterval(tick); audio.pause(); save(); persistHl();
+    const doneMap = store.get('done', {}); doneMap[T.id] = new Date().toLocaleDateString('ko-KR'); store.set('done', doneMap);
+    $('exam').classList.add('hidden'); $('result').classList.remove('hidden');
+    if (T.skill === 'writing') return showWritingResult();
+    const qs = qList(); let ok = 0;
+    const rows = qs.map((q) => {
+      const v = answers[q.n] || ''; const r = isRight(q, v); if (r) ok++;
+      const lim = wordLimitBroken(q, v) ? ' (단어 수 초과)' : '';
+      return { q, v, r, lim };
+    });
+    const elapsed = Math.round((T.timeLimitMin * 60 - Math.max(0, (endAt - Date.now()) / 1000)) / 60);
+    const copyText = buildCopy(rows, ok, qs.length, elapsed);
+    $('result').innerHTML = `<h2>${SKILL_KO[T.skill]} 결과 · ${esc(T.title)}</h2>
+      <p><b>${ok} / ${qs.length}</b> 맞음 · 걸린 시간 약 ${elapsed}분</p>
+      <p class="rnote">AI가 만든 연습 문제라 공식 밴드로 바꾸지 않습니다. 공식 모의고사 점수와 따로 기록하세요.</p>
+      <button class="btn" id="copyRes">결과 복사 (AI에게 붙여 넣기)</button> <button class="btn ghost" id="backHome">목록으로</button> <span class="rnote" id="copyState"></span>
+      <table><tr><th>번호</th><th>내 답</th><th>정답</th><th>근거</th><th>판정</th></tr>
+      ${rows.map(({ q, v, r, lim }) => `<tr><td>${q.n}</td><td>${esc(v) || '<i>빈칸</i>'}${lim}</td><td>${esc([].concat(q.answer).join(' / '))}</td><td>${esc(q.evidence || '')}</td><td class="${r ? 'ok' : 'ng'}">${r ? '맞음' : '틀림'}</td></tr>`).join('')}</table>
+      ${T.transcript ? `<h3>대본</h3><div class="passage">${T.transcript}</div>` : ''}`;
+    $('copyRes').onclick = () => copy(copyText); $('backHome').onclick = goHome;
+  }
+  function buildCopy(rows, ok, total, elapsed) {
+    const flagged = Object.keys(flags).filter((k) => flags[k]).join(', ');
+    return `[IELTS 연습 기록 — AI가 만든 연습 문제, 공식 아님]\n시험: ${SKILL_KO[T.skill]} · ${T.title} (${T.id})\n점수: ${ok}/${total} · 걸린 시간 약 ${elapsed}분 / 제한 ${T.timeLimitMin}분\n다시 볼 문제로 표시: ${flagged || '없음'}\n` +
+      rows.map(({ q, v, r, lim }) => `${q.n}. 내 답: ${v || '(빈칸)'}${lim} / 정답: ${[].concat(q.answer).join(' / ')} / 근거: ${q.evidence || '-'} / ${r ? '맞음' : '틀림'}${q.skill ? ' / 노리는 약점: ' + q.skill : ''}`).join('\n') +
+      (notes.length ? `\n메모: ` + notes.map((n) => `"${n.quote}" → ${n.body}`).join(' / ') : '');
+  }
+  function showWritingResult() {
+    const parts = T.parts.map((p, pi) => { const t = (answers['w' + pi] || '').trim(); return { p, t, n: t ? t.split(/\s+/).length : 0 }; });
+    const copyText = `[IELTS 라이팅 답안 — AI가 만든 연습 문제, 공식 아님]\n시험: ${T.title} (${T.id})\n` +
+      parts.map(({ p, t, n }) => `\n### ${p.title} (${n}단어)\n[문제]\n${p.prompt.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}\n[내 답안]\n${t || '(빈칸)'}`).join('\n');
+    $('result').innerHTML = `<h2>라이팅 제출 · ${esc(T.title)}</h2>${parts.map(({ p, n }) => `<p>${esc(p.title)}: ${n}단어${p.minWords && n < p.minWords ? ` <span class="ng">(최소 ${p.minWords}단어보다 적음)</span>` : ''}</p>`).join('')}
+      <p class="rnote">'답안 복사'를 누른 뒤 IELTS 프로젝트 대화에 붙여 넣고 "라이팅 첨삭"이라고 하세요.</p>
+      <button class="btn" id="copyRes">답안 복사</button> <button class="btn ghost" id="backHome">목록으로</button> <span class="rnote" id="copyState"></span>`;
+    $('copyRes').onclick = () => copy(copyText); $('backHome').onclick = goHome;
+  }
+  async function copy(t) { try { await navigator.clipboard.writeText(t); $('copyState').textContent = '복사했습니다.'; } catch (e) { $('copyState').textContent = '복사하지 못했습니다. 다시 눌러 주세요.'; } }
+  function goHome() { T = null; $('result').classList.add('hidden'); $('home').classList.remove('hidden'); loadList(); }
+
+  // 단축키: 시험 중 Ctrl+←/→ 로 이전·다음 문제
+  document.addEventListener('keydown', (e) => { if (!T || finished) return; if (e.ctrlKey && e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.ctrlKey && e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
+
+  loadList();
+})();
+</script>
+</body>
+</html>
