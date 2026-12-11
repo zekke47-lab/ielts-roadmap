@@ -139,7 +139,11 @@
    "ko": "(격식 편지, 받는 사람 이름을 모를 때) 담당자님께",
    "example": "Dear Sir or Madam, I am writing to enquire about the evening courses at your college.",
    "pair": "이렇게 시작하면 끝은 Yours faithfully, / 이름을 알면 Dear Mr Brown,",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "cue": "격식 편지 첫 줄 · 받는 사람 이름을 모를 때 부르는 말",
+   "accept": [
+    "Dear Sir/Madam"
+   ]
   },
   {
    "id": "v014",
@@ -149,7 +153,12 @@
    "ko": "(격식) ~에 대해 불만을 말씀드리려고 편지를 씁니다",
    "example": "I am writing to complain about the broken heater in my apartment.",
    "pair": "complain 뒤에는 about + 명사",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "cue": "격식 편지 목적 문장 · '불만(항의)'하려고 쓴다고 밝히기",
+   "accept": [
+    "I am writing to make a complaint about",
+    "I'm writing to complain about"
+   ]
   },
   {
    "id": "v015",
@@ -160,7 +169,13 @@
    "example": "I am writing to enquire about the part-time position advertised on your website.",
    "syn": "ask about (덜 격식)",
    "pair": "enquire = 영국식 철자, inquire(미국식)도 맞음",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "cue": "격식 편지 목적 문장 · '물어보려고(문의)' 쓴다고 밝히기",
+   "accept": [
+    "I am writing to inquire about",
+    "I am writing to ask about",
+    "I'm writing to enquire about"
+   ]
   },
   {
    "id": "v016",
@@ -170,7 +185,12 @@
    "ko": "(격식) ~을 요청드리려고 편지를 씁니다",
    "example": "I am writing to request a refund for the faulty printer I bought last week.",
    "pair": "request 바로 뒤에 명사 (request for는 명사 request일 때: a request for a refund)",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "cue": "격식 편지 목적 문장 · '해 달라고(요청)' 쓴다고 밝히기 (뒤에 명사)",
+   "accept": [
+    "I am writing to ask for",
+    "I'm writing to request"
+   ]
   },
   {
    "id": "v017",
@@ -181,7 +201,13 @@
    "example": "I am writing regarding the noise from the building site next to my house.",
    "syn": "with regard to, concerning",
    "pair": "regarding 뒤에 about을 또 붙이지 않음",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "cue": "격식 편지 목적 문장 · 불만·문의·요청을 정하지 않고 '~건으로' 쓴다고 밝히기",
+   "accept": [
+    "I am writing with regard to",
+    "I am writing concerning",
+    "I'm writing regarding"
+   ]
   },
   {
    "id": "v018",
@@ -191,7 +217,13 @@
    "ko": "(친구에게) 연락 줘서 정말 반가웠어",
    "example": "Dear Tom, Thanks for your letter. It was great to hear from you.",
    "pair": "친구 편지는 Dear + 이름(first name)으로 시작",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "cue": "친구 편지 첫 문장 · 연락(편지) 받아서 반가웠다고 말하기",
+   "accept": [
+    "It was lovely to hear from you",
+    "It was nice to hear from you",
+    "It was good to hear from you"
+   ]
   },
   {
    "id": "v019",
@@ -202,7 +234,12 @@
    "example": "I would be grateful if you could repair the heater as soon as possible.",
    "syn": "I would appreciate it if you could",
    "pair": "could 뒤에는 동사원형",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "cue": "격식 편지 · 상대에게 정중하게 무언가를 해 달라고 부탁하기 (뒤에 동사원형)",
+   "accept": [
+    "I would appreciate it if you could",
+    "I'd be grateful if you could"
+   ]
   },
   {
    "id": "v020",
@@ -212,7 +249,11 @@
    "ko": "(격식) 언제든 편하게 연락 주세요",
    "example": "If you need any further information, please do not hesitate to contact me.",
    "pair": "hesitate to + 동사원형",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "cue": "격식 편지 마무리 · 더 궁금한 게 있으면 연락하라고 권하기",
+   "accept": [
+    "Please feel free to contact me"
+   ]
   },
   {
    "id": "v021",
@@ -222,7 +263,12 @@
    "ko": "(격식) 답장 기다리겠습니다",
    "example": "Thank you for your help. I look forward to hearing from you.",
    "pair": "look forward to 뒤에는 -ing (to hear X)",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "cue": "격식 편지 마지막 문장 · 답장을 기다린다고 말하기",
+   "accept": [
+    "I look forward to your reply",
+    "I am looking forward to hearing from you"
+   ]
   },
   {
    "id": "v022",
@@ -232,7 +278,8 @@
    "ko": "(격식) ~올림 — Dear Sir or Madam으로 시작한 편지의 마지막 인사",
    "example": "I look forward to hearing from you. Yours faithfully, Alex Kim",
    "pair": "이름을 모를 때 = faithfully / 이름을 알 때 = sincerely",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "cue": "격식 편지 끝인사 · Dear Sir or Madam(이름 모름)으로 시작한 편지"
   },
   {
    "id": "v023",
@@ -242,7 +289,8 @@
    "ko": "(격식) ~올림 — Dear Mr Brown처럼 이름으로 시작한 편지의 마지막 인사",
    "example": "Thank you for your time. Yours sincerely, Alex Kim",
    "pair": "Dear + 이름으로 시작했을 때만",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "cue": "격식 편지 끝인사 · Dear Mr Brown(이름 앎)으로 시작한 편지"
   },
   {
    "id": "v024",
@@ -253,7 +301,13 @@
    "example": "I can't wait to see you next month. Best wishes, Alex",
    "syn": "Take care, / Love, (아주 가까운 사이)",
    "pair": "친구 편지에 Yours faithfully를 쓰면 어색함",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "cue": "친구 편지 끝인사",
+   "accept": [
+    "Take care",
+    "All the best",
+    "Love"
+   ]
   },
   {
    "id": "v025",

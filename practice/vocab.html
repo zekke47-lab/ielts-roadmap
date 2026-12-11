@@ -128,7 +128,7 @@
   };
 
   // ---- 오늘 묶음: 복습 → 새 카드 → 오늘 틀린 카드 ----
-  let queue = [], cur = null, open = false, typed = '';
+  let queue = [], cur = null, open = false, typed = '', hinted = false;
   const inGroup = (c) => group === '전체' || c.group === group;
   const build = () => {
     const cards = allCards().filter(inGroup);
@@ -140,7 +140,7 @@
     $('sNew').textContent = fresh.length; $('sLearn').textContent = learn.length; $('sRev').textContent = rev.length;
     queue = [...rev, ...fresh, ...learn];
   };
-  const next = () => { build(); cur = queue[0] || null; open = false; typed = ''; show(); };
+  const next = () => { build(); cur = queue[0] || null; open = false; typed = ''; hinted = false; show(); };
 
   // ---- 화면 ----
   const findBlank = (c) => {
@@ -159,9 +159,12 @@
     return esc(c.example.slice(0, r[0])) + (hide ? `<span class="blank">${esc(mid)}</span>` : `<b>${esc(mid)}</b>`) + esc(c.example.slice(r[1]));
   };
   const producing = (c) => c.kind === 'fix' || dir === 'ko';
-  const diffHtml = (mineTxt, right) => {
+  // 첫 글자 힌트: 단어마다 첫 글자만 보여 줌 (예: I a_ w______ t_ c_______ a____)
+  const hintOf = (t) => t.split(/\s+/).map((w) => w.replace(/^([^A-Za-z]*[A-Za-z])([A-Za-z']*)/, (m, a, b) => a + '_'.repeat(b.length))).join(' ');
+  const diffHtml = (mineTxt, right, accept = []) => {
     if (!mineTxt.trim()) return '<div class="typed">내 답: (비움)</div>';
     if (norm(mineTxt) === norm(right)) return `<div class="typed ok">내 답: ${esc(mineTxt)} — 정확합니다</div>`;
+    if (accept.some((a) => norm(a) === norm(mineTxt))) return `<div class="typed ok">내 답: ${esc(mineTxt)} — 이 표현도 맞습니다</div>`;
     const rightWords = norm(right).split(' ');
     const words = mineTxt.trim().split(/\s+/).map((w) => rightWords.includes(norm(w)) ? esc(w) : `<span class="bad">${esc(w)}</span>`).join(' ');
     return `<div class="typed">내 답: ${words}</div>`;
@@ -189,8 +192,12 @@
       if (open) h += `<hr><div class="ko">${esc(c.ko)}</div>`;
     } else {
       const ex = exampleHtml(c, !open);
-      h += `<div class="ko">${esc(c.ko)}</div>` + (ex ? `<div class="ex">${ex}</div>` : '');
-      if (open) h += `<hr><div class="w">${esc(c.word)}</div>` + (typing ? diffHtml(typed, answerOf(c)) : '');
+      h += `<div class="ko">${esc(c.cue || c.ko)}</div>` + (ex ? `<div class="ex">${ex}</div>` : '');
+      if (!open && hinted) h += `<div class="pair" style="font-family:monospace;font-size:15px">${esc(hintOf(answerOf(c)))}</div>`;
+      if (open) {
+        h += `<hr><div class="w">${esc(c.word)}</div>` + (c.cue ? `<div class="ko">${esc(c.ko)}</div>` : '') + (typing ? diffHtml(typed, answerOf(c), c.accept) : '');
+        if (c.accept && c.accept.length) h += `<div class="syn">이것도 정답: ${c.accept.map(esc).join(' / ')}</div>`;
+      }
     }
     if (open) {
       if (c.syn) h += `<div class="syn">같은 뜻(알아보기용): ${esc(c.syn)}</div>`;
@@ -200,8 +207,10 @@
 
     if (!open) {
       const box = typing && producing(c) ? `<input type="text" id="ans" placeholder="${c.kind === 'fix' ? '고친 문장을 쓰세요' : '빈칸에 들어갈 영어를 쓰세요'}" autocomplete="off" autocapitalize="off" spellcheck="false">` : '';
-      $('actions').innerHTML = box + `<button class="show" id="showBtn">정답 보기 (${box ? 'Enter' : '스페이스'})</button>`;
+      const hintBtn = producing(c) && !hinted ? `<button id="hintBtn" style="width:100%;margin-top:8px">첫 글자 힌트 보기</button>` : '';
+      $('actions').innerHTML = box + `<button class="show" id="showBtn">정답 보기 (${box ? 'Enter' : '스페이스'})</button>` + hintBtn;
       $('showBtn').onclick = reveal;
+      if ($('hintBtn')) $('hintBtn').onclick = () => { const v = $('ans') ? $('ans').value : ''; hinted = true; show(); if ($('ans')) $('ans').value = v; };
       if (box) { const a = $('ans'); a.focus(); a.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); reveal(); } }; }
     } else {
       const names = ['다시', '어려움', '알맞음', '쉬움'];
