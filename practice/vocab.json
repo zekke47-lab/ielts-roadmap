@@ -436,6 +436,61 @@
    "syn": "apartment",
    "pair": "주소의 Flat + 번호는 그대로 받아 적기",
    "added": "2026-12-11"
+  },
+  {
+   "id": "v037",
+   "group": "단어",
+   "word": "half past (eight)",
+   "blank": "half past eight",
+   "ko": "(8시) 반, ~시 30분",
+   "example": "The engineer can come any time after half past eight.",
+   "syn": "8:30",
+   "pair": "past = ~시 지나서. eight thirty와 같은 뜻",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v038",
+   "group": "단어",
+   "word": "quarter past (eight)",
+   "blank": "quarter past eight",
+   "ko": "(8시) 15분",
+   "example": "The bus leaves at quarter past eight.",
+   "syn": "8:15",
+   "pair": "quarter = 15분",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v039",
+   "group": "단어",
+   "word": "quarter to (eight)",
+   "blank": "quarter to eight",
+   "ko": "(8시) 15분 전 = 7시 45분",
+   "example": "Please arrive by quarter to eight.",
+   "syn": "7:45",
+   "pair": "to = ~시 되기 전. 시각을 하나 빼서 계산",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v040",
+   "group": "단어",
+   "word": "ten past (eight)",
+   "blank": "ten past eight",
+   "ko": "(8시) 10분",
+   "example": "The meeting starts at ten past eight.",
+   "syn": "8:10",
+   "pair": "분 + past + 시",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v041",
+   "group": "단어",
+   "word": "twenty to (nine)",
+   "blank": "twenty to nine",
+   "ko": "(9시) 20분 전 = 8시 40분",
+   "example": "The office closes at twenty to nine on Fridays.",
+   "syn": "8:40",
+   "pair": "분 + to + 다음 시",
+   "added": "2026-12-11"
   }
  ]
 }
