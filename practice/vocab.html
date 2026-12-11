@@ -226,7 +226,7 @@
   document.addEventListener('keydown', (e) => {
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
     if (!open && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); reveal(); }
-    if (open && ['1', '2', '3', '4'].includes(e.key)) grade(+e.key);
+    if (open && ['1', '2', '3', '4'].includes(e.key)) { e.preventDefault(); grade(+e.key); }   // 숫자가 다음 카드 입력칸에 남지 않게
   });
   $('addBtn').onclick = () => { $('form').style.display = 'block'; $('fWrong').focus(); };
   $('fCancel').onclick = () => { $('form').style.display = 'none'; };
