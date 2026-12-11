@@ -319,6 +319,123 @@
    "syn": "inform you that",
    "pair": "통째로: notify 사람 that 문장 · 일(명사)이 오면 notify 사람 of 일",
    "added": "2026-12-11"
+  },
+  {
+   "id": "v026",
+   "group": "단어",
+   "word": "damp",
+   "blank": "damp patch",
+   "ko": "축축한, 습기 찬 (damp patch = 천장·벽의 습기 얼룩)",
+   "example": "There's a damp patch on the bedroom ceiling.",
+   "syn": "wet",
+   "pair": "dumb(멍청한)과 소리 비슷, 철자 주의",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v027",
+   "group": "단어",
+   "word": "mould",
+   "blank": "mould on",
+   "ko": "곰팡이 (미국식 mold)",
+   "example": "There is some black mould on the bathroom wall.",
+   "pair": "영국식 철자 mould가 IELTS에 자주 나옴",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v028",
+   "group": "단어",
+   "word": "dripping",
+   "blank": "dripping tap",
+   "ko": "물이 똑똑 떨어지는",
+   "example": "The kitchen has a dripping tap that keeps me awake.",
+   "syn": "leaking",
+   "pair": "dripping=방울로 떨어짐, leaking=새어 나옴",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v029",
+   "group": "단어",
+   "word": "drain",
+   "blank": "drain is blocked",
+   "ko": "배수구",
+   "example": "The drain is blocked, so the water won't go down.",
+   "pair": "blocked drain(막힌 배수구)으로 통째로",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v030",
+   "group": "단어",
+   "word": "faulty",
+   "blank": "faulty socket",
+   "ko": "고장 난, 결함이 있는",
+   "example": "We need an electrician to fix a faulty socket.",
+   "syn": "broken",
+   "pair": "faulty + 기계·전기 부품",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v031",
+   "group": "단어",
+   "word": "socket",
+   "blank": "socket",
+   "ko": "콘센트",
+   "example": "The socket next to the bed is not working.",
+   "syn": "power point",
+   "pair": "미국식 outlet",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v032",
+   "group": "단어",
+   "word": "plumber",
+   "blank": "send a plumber",
+   "ko": "배관공",
+   "example": "The agency will send a plumber on Saturday morning.",
+   "pair": "b는 소리 안 남: /ˈplʌmə/",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v033",
+   "group": "단어",
+   "word": "lease",
+   "blank": "sign the lease",
+   "ko": "임대 계약(서)",
+   "example": "You need to sign the lease before you move in.",
+   "syn": "tenancy agreement",
+   "pair": "lease(계약) ↔ least(가장 적은) 철자 주의",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v034",
+   "group": "단어",
+   "word": "condensation",
+   "blank": "condensation on the windows",
+   "ko": "결로(유리·벽에 맺히는 물방울)",
+   "example": "There's a lot of condensation on the windows in winter.",
+   "pair": "damp·mould와 같이 나오는 경우 많음",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v035",
+   "group": "단어",
+   "word": "ventilation",
+   "blank": "poor ventilation",
+   "ko": "환기",
+   "example": "Poor ventilation can cause damp and mould.",
+   "syn": "airflow",
+   "pair": "형용사는 ventilated",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v036",
+   "group": "단어",
+   "word": "flat",
+   "blank": "Flat 12B",
+   "ko": "(영국식) 아파트 (미국식 apartment)",
+   "example": "My address is Flat 12B, Waterside Gardens.",
+   "syn": "apartment",
+   "pair": "주소의 Flat + 번호는 그대로 받아 적기",
+   "added": "2026-12-11"
   }
  ]
 }
