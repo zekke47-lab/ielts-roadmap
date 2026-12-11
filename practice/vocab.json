@@ -1,33 +1,270 @@
 {
-  "about": "IELTS 공용 단어장. Claude·ChatGPT가 함께 읽고 추가합니다. 개인 점수나 답안 원문은 넣지 않습니다.",
-  "groups": ["단어", "편지 시작말", "편지 끝말"],
-  "words": [
-    { "id": "v001", "group": "단어", "word": "reserved (for)", "blank": "reserved for", "ko": "(특정 사람·용도를 위해) 따로 잡아 둔, 예약된", "example": "Ten parking spaces are reserved for staff on early shifts.", "pair": "preserve와 헷갈림", "added": "2026-12-09" },
-    { "id": "v002", "group": "단어", "word": "preserve", "blank": "preserved", "ko": "보존하다, (좋은 상태를) 지키다", "example": "Volunteers are trained so that the collection is preserved for future generations.", "pair": "reserve와 헷갈림", "added": "2026-12-09" },
-    { "id": "v003", "group": "단어", "word": "exclusively (to / for / through)", "blank": "exclusively to", "ko": "오직 ~에게만, ~만을 통해서 (= only)", "example": "Access to the booking system is granted exclusively to volunteers who have completed both stages.", "pair": "문제에서는 only로 바꿔 나오는 경우가 많음", "added": "2026-12-09" },
-    { "id": "v004", "group": "단어", "word": "conflict resolution", "blank": "conflict resolution", "ko": "갈등 해결, 분쟁 조정", "example": "All front-desk staff receive training in conflict resolution.", "pair": "resolution을 '해상도'로 오해했음", "added": "2026-12-09" },
-    { "id": "v005", "group": "단어", "word": "provided that", "blank": "provided that", "ko": "~라는 조건으로, ~라면 (= if, as long as)", "example": "Travel expenses can be claimed, provided that receipts are submitted within one month.", "pair": "", "added": "2026-12-09" },
-    { "id": "v006", "group": "단어", "word": "under exceptional circumstances", "blank": "Under exceptional circumstances", "ko": "예외적인 상황에서는, 특별한 사정이 있을 때는", "example": "Under exceptional circumstances, such as sudden illness, a volunteer may phone the duty librarian.", "pair": "circumstances = 상황, 사정", "added": "2026-12-09" },
-    { "id": "v007", "group": "단어", "word": "obtain (approval)", "blank": "obtain approval", "ko": "(허가·승인을) 받다, 얻다", "example": "Staff must obtain approval from the Duty Manager before their shift begins.", "pair": "obtain = get (조금 격식 있는 말)", "added": "2026-12-09" },
-
-    { "id": "v008", "group": "단어", "word": "set aside time to (+ 동사원형)", "blank": "set aside some time", "ko": "(~할) 시간을 따로 내다", "example": "Could you set aside some time next week to discuss this matter?", "syn": "make time to", "pair": "뒤에 명사가 오면 set aside time for (예: for a meeting)", "added": "2026-12-11" },
-    { "id": "v009", "group": "단어", "word": "sincere", "blank": "sincere", "ko": "진심 어린, 진실된", "example": "Please accept my sincere apologies for the inconvenience.", "syn": "genuine", "pair": "편지 끝말 Yours sincerely의 sincere와 같은 단어 (sincerely = 부사)", "added": "2026-12-11" },
-    { "id": "v010", "group": "단어", "word": "notify (사람 of 일)", "blank": "notify", "ko": "(공식적으로) 알리다, 통지하다", "example": "Please notify us of any changes to your contact details.", "syn": "inform, let ~ know", "pair": "notify + 사람 + of 일 / notify + 사람 + that ~ (notify to 사람은 틀림)", "added": "2026-12-11" },
-    { "id": "v011", "group": "단어", "word": "prevent (A from -ing)", "blank": "prevent", "ko": "막다, 예방하다 (A가 ~하지 못하게 하다)", "example": "Please take steps to prevent this from happening again.", "syn": "stop A from -ing", "pair": "'같은 문제가 다시 생기지 않게 해 주세요'를 쓸 때 바로 쓰는 문장", "added": "2026-12-11" },
-    { "id": "v012", "group": "단어", "word": "confirm", "blank": "confirm", "ko": "(맞다고) 확인해 주다, (예약 등을) 확정하다", "example": "Could you please confirm my booking by email?", "syn": "verify (사실이 맞는지 확인할 때)", "pair": "check = 내가 살펴보다 / confirm = 상대에게 맞다고 확정해 주다", "added": "2026-12-11" },
-
-    { "id": "v013", "group": "편지 시작말", "word": "Dear Sir or Madam,", "blank": "Dear Sir or Madam", "ko": "(격식 편지, 받는 사람 이름을 모를 때) 담당자님께", "example": "Dear Sir or Madam, I am writing to enquire about the evening courses at your college.", "pair": "이렇게 시작하면 끝은 Yours faithfully, / 이름을 알면 Dear Mr Brown,", "added": "2026-12-11" },
-    { "id": "v014", "group": "편지 시작말", "word": "I am writing to complain about ~", "blank": "I am writing to complain about", "ko": "(격식) ~에 대해 불만을 말씀드리려고 편지를 씁니다", "example": "I am writing to complain about the broken heater in my apartment.", "pair": "complain 뒤에는 about + 명사", "added": "2026-12-11" },
-    { "id": "v015", "group": "편지 시작말", "word": "I am writing to enquire about ~", "blank": "I am writing to enquire about", "ko": "(격식) ~에 대해 문의드리려고 편지를 씁니다", "example": "I am writing to enquire about the part-time position advertised on your website.", "syn": "ask about (덜 격식)", "pair": "enquire = 영국식 철자, inquire(미국식)도 맞음", "added": "2026-12-11" },
-    { "id": "v016", "group": "편지 시작말", "word": "I am writing to request ~", "blank": "I am writing to request", "ko": "(격식) ~을 요청드리려고 편지를 씁니다", "example": "I am writing to request a refund for the faulty printer I bought last week.", "pair": "request 바로 뒤에 명사 (request for는 명사 request일 때: a request for a refund)", "added": "2026-12-11" },
-    { "id": "v017", "group": "편지 시작말", "word": "I am writing regarding ~", "blank": "I am writing regarding", "ko": "(격식) ~와 관련하여 편지를 씁니다 (목적을 넓게 밝힐 때)", "example": "I am writing regarding the noise from the building site next to my house.", "syn": "with regard to, concerning", "pair": "regarding 뒤에 about을 또 붙이지 않음", "added": "2026-12-11" },
-    { "id": "v018", "group": "편지 시작말", "word": "It was great to hear from you.", "blank": "It was great to hear from you", "ko": "(친구에게) 연락 줘서 정말 반가웠어", "example": "Dear Tom, Thanks for your letter. It was great to hear from you.", "pair": "친구 편지는 Dear + 이름(first name)으로 시작", "added": "2026-12-11" },
-
-    { "id": "v019", "group": "편지 끝말", "word": "I would be grateful if you could ~", "blank": "I would be grateful if you could", "ko": "(격식) ~해 주시면 감사하겠습니다 (정중한 요청)", "example": "I would be grateful if you could repair the heater as soon as possible.", "syn": "I would appreciate it if you could", "pair": "could 뒤에는 동사원형", "added": "2026-12-11" },
-    { "id": "v020", "group": "편지 끝말", "word": "Please do not hesitate to contact me ~", "blank": "Please do not hesitate to contact me", "ko": "(격식) 언제든 편하게 연락 주세요", "example": "If you need any further information, please do not hesitate to contact me.", "pair": "hesitate to + 동사원형", "added": "2026-12-11" },
-    { "id": "v021", "group": "편지 끝말", "word": "I look forward to hearing from you.", "blank": "I look forward to hearing from you", "ko": "(격식) 답장 기다리겠습니다", "example": "Thank you for your help. I look forward to hearing from you.", "pair": "look forward to 뒤에는 -ing (to hear X)", "added": "2026-12-11" },
-    { "id": "v022", "group": "편지 끝말", "word": "Yours faithfully,", "blank": "Yours faithfully", "ko": "(격식) ~올림 — Dear Sir or Madam으로 시작한 편지의 마지막 인사", "example": "I look forward to hearing from you. Yours faithfully, Alex Kim", "pair": "이름을 모를 때 = faithfully / 이름을 알 때 = sincerely", "added": "2026-12-11" },
-    { "id": "v023", "group": "편지 끝말", "word": "Yours sincerely,", "blank": "Yours sincerely", "ko": "(격식) ~올림 — Dear Mr Brown처럼 이름으로 시작한 편지의 마지막 인사", "example": "Thank you for your time. Yours sincerely, Alex Kim", "pair": "Dear + 이름으로 시작했을 때만", "added": "2026-12-11" },
-    { "id": "v024", "group": "편지 끝말", "word": "Best wishes,", "blank": "Best wishes", "ko": "(친구에게) 잘 지내, ~가 — 친구 편지의 마지막 인사", "example": "I can't wait to see you next month. Best wishes, Alex", "syn": "Take care, / Love, (아주 가까운 사이)", "pair": "친구 편지에 Yours faithfully를 쓰면 어색함", "added": "2026-12-11" }
-  ]
+ "about": "IELTS 공용 단어장. Claude·ChatGPT가 함께 읽고 추가합니다. 개인 점수나 답안 원문은 넣지 않습니다.",
+ "groups": [
+  "단어",
+  "편지 시작말",
+  "편지 끝말"
+ ],
+ "words": [
+  {
+   "id": "v001",
+   "group": "단어",
+   "word": "reserved (for)",
+   "blank": "reserved for",
+   "ko": "(특정 사람·용도를 위해) 따로 잡아 둔, 예약된",
+   "example": "Ten parking spaces are reserved for staff on early shifts.",
+   "pair": "preserve와 헷갈림",
+   "added": "2026-12-09"
+  },
+  {
+   "id": "v002",
+   "group": "단어",
+   "word": "preserve",
+   "blank": "preserved",
+   "ko": "보존하다, (좋은 상태를) 지키다",
+   "example": "Volunteers are trained so that the collection is preserved for future generations.",
+   "pair": "reserve와 헷갈림",
+   "added": "2026-12-09"
+  },
+  {
+   "id": "v003",
+   "group": "단어",
+   "word": "exclusively (to / for / through)",
+   "blank": "exclusively to",
+   "ko": "오직 ~에게만, ~만을 통해서 (= only)",
+   "example": "Access to the booking system is granted exclusively to volunteers who have completed both stages.",
+   "pair": "문제에서는 only로 바꿔 나오는 경우가 많음",
+   "added": "2026-12-09"
+  },
+  {
+   "id": "v004",
+   "group": "단어",
+   "word": "conflict resolution",
+   "blank": "conflict resolution",
+   "ko": "갈등 해결, 분쟁 조정",
+   "example": "All front-desk staff receive training in conflict resolution.",
+   "pair": "resolution을 '해상도'로 오해했음",
+   "added": "2026-12-09"
+  },
+  {
+   "id": "v005",
+   "group": "단어",
+   "word": "provided that",
+   "blank": "provided that",
+   "ko": "~라는 조건으로, ~라면 (= if, as long as)",
+   "example": "Travel expenses can be claimed, provided that receipts are submitted within one month.",
+   "pair": "",
+   "added": "2026-12-09"
+  },
+  {
+   "id": "v006",
+   "group": "단어",
+   "word": "under exceptional circumstances",
+   "blank": "Under exceptional circumstances",
+   "ko": "예외적인 상황에서는, 특별한 사정이 있을 때는",
+   "example": "Under exceptional circumstances, such as sudden illness, a volunteer may phone the duty librarian.",
+   "pair": "circumstances = 상황, 사정",
+   "added": "2026-12-09"
+  },
+  {
+   "id": "v007",
+   "group": "단어",
+   "word": "obtain (approval)",
+   "blank": "obtain approval",
+   "ko": "(허가·승인을) 받다, 얻다",
+   "example": "Staff must obtain approval from the Duty Manager before their shift begins.",
+   "pair": "obtain = get (조금 격식 있는 말)",
+   "added": "2026-12-09"
+  },
+  {
+   "id": "v008",
+   "group": "단어",
+   "word": "set aside time to (+ 동사원형)",
+   "blank": "set aside some time",
+   "ko": "(~할) 시간을 따로 내다",
+   "example": "Could you set aside some time next week to discuss this matter?",
+   "syn": "make time to",
+   "pair": "뒤에 명사가 오면 set aside time for (예: for a meeting)",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v009",
+   "group": "단어",
+   "word": "sincere",
+   "blank": "sincere",
+   "ko": "진심 어린, 진실된",
+   "example": "Please accept my sincere apologies for the inconvenience.",
+   "syn": "genuine",
+   "pair": "편지 끝말 Yours sincerely의 sincere와 같은 단어 (sincerely = 부사)",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v010",
+   "group": "단어",
+   "word": "notify + 사람 + of + 일",
+   "blank": "notify us of",
+   "ko": "(공식적으로) ~에게 …을 알리다",
+   "example": "Please notify us of any changes to your contact details.",
+   "syn": "inform, let ~ know",
+   "pair": "통째로: notify 사람 of 일 (notify to 사람은 틀림) · that 문장이 오는 틀은 다음 카드",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v011",
+   "group": "단어",
+   "word": "prevent + A + from + -ing",
+   "blank": "prevent this from happening",
+   "ko": "A가 ~하지 못하게 막다",
+   "example": "Please take steps to prevent this from happening again.",
+   "syn": "stop A from -ing",
+   "pair": "'같은 문제가 다시 생기지 않게 해 주세요'를 쓸 때 바로 쓰는 문장",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v012",
+   "group": "단어",
+   "word": "confirm",
+   "blank": "confirm",
+   "ko": "(맞다고) 확인해 주다, (예약 등을) 확정하다",
+   "example": "Could you please confirm my booking by email?",
+   "syn": "verify (사실이 맞는지 확인할 때)",
+   "pair": "check = 내가 살펴보다 / confirm = 상대에게 맞다고 확정해 주다",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v013",
+   "group": "편지 시작말",
+   "word": "Dear Sir or Madam,",
+   "blank": "Dear Sir or Madam",
+   "ko": "(격식 편지, 받는 사람 이름을 모를 때) 담당자님께",
+   "example": "Dear Sir or Madam, I am writing to enquire about the evening courses at your college.",
+   "pair": "이렇게 시작하면 끝은 Yours faithfully, / 이름을 알면 Dear Mr Brown,",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v014",
+   "group": "편지 시작말",
+   "word": "I am writing to complain about ~",
+   "blank": "I am writing to complain about",
+   "ko": "(격식) ~에 대해 불만을 말씀드리려고 편지를 씁니다",
+   "example": "I am writing to complain about the broken heater in my apartment.",
+   "pair": "complain 뒤에는 about + 명사",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v015",
+   "group": "편지 시작말",
+   "word": "I am writing to enquire about ~",
+   "blank": "I am writing to enquire about",
+   "ko": "(격식) ~에 대해 문의드리려고 편지를 씁니다",
+   "example": "I am writing to enquire about the part-time position advertised on your website.",
+   "syn": "ask about (덜 격식)",
+   "pair": "enquire = 영국식 철자, inquire(미국식)도 맞음",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v016",
+   "group": "편지 시작말",
+   "word": "I am writing to request ~",
+   "blank": "I am writing to request",
+   "ko": "(격식) ~을 요청드리려고 편지를 씁니다",
+   "example": "I am writing to request a refund for the faulty printer I bought last week.",
+   "pair": "request 바로 뒤에 명사 (request for는 명사 request일 때: a request for a refund)",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v017",
+   "group": "편지 시작말",
+   "word": "I am writing regarding ~",
+   "blank": "I am writing regarding",
+   "ko": "(격식) ~와 관련하여 편지를 씁니다 (목적을 넓게 밝힐 때)",
+   "example": "I am writing regarding the noise from the building site next to my house.",
+   "syn": "with regard to, concerning",
+   "pair": "regarding 뒤에 about을 또 붙이지 않음",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v018",
+   "group": "편지 시작말",
+   "word": "It was great to hear from you.",
+   "blank": "It was great to hear from you",
+   "ko": "(친구에게) 연락 줘서 정말 반가웠어",
+   "example": "Dear Tom, Thanks for your letter. It was great to hear from you.",
+   "pair": "친구 편지는 Dear + 이름(first name)으로 시작",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v019",
+   "group": "편지 끝말",
+   "word": "I would be grateful if you could ~",
+   "blank": "I would be grateful if you could",
+   "ko": "(격식) ~해 주시면 감사하겠습니다 (정중한 요청)",
+   "example": "I would be grateful if you could repair the heater as soon as possible.",
+   "syn": "I would appreciate it if you could",
+   "pair": "could 뒤에는 동사원형",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v020",
+   "group": "편지 끝말",
+   "word": "Please do not hesitate to contact me ~",
+   "blank": "Please do not hesitate to contact me",
+   "ko": "(격식) 언제든 편하게 연락 주세요",
+   "example": "If you need any further information, please do not hesitate to contact me.",
+   "pair": "hesitate to + 동사원형",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v021",
+   "group": "편지 끝말",
+   "word": "I look forward to hearing from you.",
+   "blank": "I look forward to hearing from you",
+   "ko": "(격식) 답장 기다리겠습니다",
+   "example": "Thank you for your help. I look forward to hearing from you.",
+   "pair": "look forward to 뒤에는 -ing (to hear X)",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v022",
+   "group": "편지 끝말",
+   "word": "Yours faithfully,",
+   "blank": "Yours faithfully",
+   "ko": "(격식) ~올림 — Dear Sir or Madam으로 시작한 편지의 마지막 인사",
+   "example": "I look forward to hearing from you. Yours faithfully, Alex Kim",
+   "pair": "이름을 모를 때 = faithfully / 이름을 알 때 = sincerely",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v023",
+   "group": "편지 끝말",
+   "word": "Yours sincerely,",
+   "blank": "Yours sincerely",
+   "ko": "(격식) ~올림 — Dear Mr Brown처럼 이름으로 시작한 편지의 마지막 인사",
+   "example": "Thank you for your time. Yours sincerely, Alex Kim",
+   "pair": "Dear + 이름으로 시작했을 때만",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v024",
+   "group": "편지 끝말",
+   "word": "Best wishes,",
+   "blank": "Best wishes",
+   "ko": "(친구에게) 잘 지내, ~가 — 친구 편지의 마지막 인사",
+   "example": "I can't wait to see you next month. Best wishes, Alex",
+   "syn": "Take care, / Love, (아주 가까운 사이)",
+   "pair": "친구 편지에 Yours faithfully를 쓰면 어색함",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "v025",
+   "group": "단어",
+   "word": "notify + 사람 + that ~",
+   "blank": "notify you that",
+   "ko": "(공식적으로) ~에게 …라고 알리다 (뒤에 문장)",
+   "example": "I am writing to notify you that I will be moving out of the flat on 30 June.",
+   "syn": "inform you that",
+   "pair": "통째로: notify 사람 that 문장 · 일(명사)이 오면 notify 사람 of 일",
+   "added": "2026-12-11"
+  }
+ ]
 }
