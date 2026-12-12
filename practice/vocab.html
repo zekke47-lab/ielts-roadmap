@@ -301,6 +301,7 @@
   .card.answer-card {
     display: grid;
     grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     align-items: stretch;
     padding: 15px clamp(13px, 2.4vw, 29px);
     overflow: clip;
@@ -670,6 +671,7 @@
     if (!viewport || !viewport.clientWidth || !viewport.clientHeight) return;
     const sheet = viewport.firstElementChild;
     const pager = cardEl.querySelector('.answer-pages');
+    const focused = document.activeElement;
     pager.hidden = true;
     cardEl.classList.remove('is-paged');
     sheet.style.transform = '';
@@ -685,11 +687,12 @@
     sheet.style.transform = `translateX(${-answerPage * pageWidth}px)`;
     pager.querySelector('output').textContent = `${answerPage + 1} / ${pages}`;
     const previous = pager.firstElementChild, nextPage = pager.lastElementChild;
-    const focused = document.activeElement;
     previous.disabled = answerPage === 0;
     nextPage.disabled = answerPage === pages - 1;
-    if (focused === previous && previous.disabled) nextPage.focus({ preventScroll: true });
-    if (focused === nextPage && nextPage.disabled) previous.focus({ preventScroll: true });
+    if (focused === previous || focused === nextPage) {
+      const target = focused.disabled ? (focused === previous ? nextPage : previous) : focused;
+      if (!target.disabled) target.focus({ preventScroll: true });
+    }
   };
 
   const renderCard = (main, extra = null) => {
