@@ -567,7 +567,7 @@
   const next = () => { stopAll(); build(); cur = queue[0] || null; open = false; typed = ''; hinted = false; said = ''; heard = ''; recErr = ''; if (recUrl) { URL.revokeObjectURL(recUrl); recUrl = null; } show(); };
 
   // ---- 예문 돌려 보기: example(첫 예문) + examples(추가 예문, 최대 6개) ----
-  const exList = (c) => c.kind === 'fix' ? [] : modeOf(c) === 'say' ? (c.drills || []) : [{ en: c.example, blank: c.blank }, ...(c.examples || [])];
+  const exList = (c) => c.kind === 'fix' ? [] : modeOf(c) === 'say' ? (c.drills || []) : [{ en: c.example, blank: c.blank, ko: c.exampleKo }, ...(c.examples || [])];
   const exIdx = (c) => { const n = exList(c).length; return n ? (exSeen[c.id] || 0) % n : 0; };
   const view = (c) => {
     if (c.kind === 'fix') return c;

@@ -24,29 +24,36 @@
    "examples": [
     {
      "en": "The front two rows are reserved for guests with mobility needs.",
-     "blank": "reserved for"
+     "blank": "reserved for",
+     "ko": "(~을 위해) 따로 잡아 둔"
     },
     {
      "en": "This meeting room is reserved for training sessions on Mondays.",
-     "blank": "reserved for"
+     "blank": "reserved for",
+     "ko": "(~ 용도로) 따로 잡아 둔"
     },
     {
      "en": "I would like to reserve a table for four at seven o'clock.",
-     "blank": "reserve a table"
+     "blank": "reserve a table",
+     "ko": "테이블을 예약하다"
     },
     {
      "en": "Several seats on the coach have been reserved for volunteers.",
-     "blank": "reserved for"
+     "blank": "reserved for",
+     "ko": "(~을 위해) 따로 잡아 둔"
     },
     {
      "en": "Please reserve a place on the course by Friday.",
-     "blank": "reserve a place"
+     "blank": "reserve a place",
+     "ko": "(강좌 등에) 자리를 예약하다"
     },
     {
      "en": "Free parking is reserved for residents with a valid permit.",
-     "blank": "reserved for"
+     "blank": "reserved for",
+     "ko": "(~ 전용으로) 따로 잡아 둔"
     }
-   ]
+   ],
+   "exampleKo": "(~을 위해) 따로 잡아 둔"
   },
   {
    "id": "v002",
@@ -66,29 +73,36 @@
    "examples": [
     {
      "en": "These ancient woodlands must be preserved for future generations.",
-     "blank": "preserved for future generations"
+     "blank": "preserved for future generations",
+     "ko": "후손을 위해 보존되는"
     },
     {
      "en": "The castle is remarkably well preserved, considering its age.",
-     "blank": "well preserved"
+     "blank": "well preserved",
+     "ko": "잘 보존된"
     },
     {
      "en": "Recycling helps to preserve natural resources.",
-     "blank": "preserve natural resources"
+     "blank": "preserve natural resources",
+     "ko": "천연자원을 보존하다"
     },
     {
      "en": "Local groups are working hard to preserve the character of the village.",
-     "blank": "preserve the character"
+     "blank": "preserve the character",
+     "ko": "(마을의) 특색을 지키다"
     },
     {
      "en": "Photographs should be kept in a dry place to preserve their quality.",
-     "blank": "preserve their quality"
+     "blank": "preserve",
+     "ko": "보존하다, (좋은 상태를) 지키다"
     },
     {
      "en": "The town council has promised to preserve the old market building.",
-     "blank": "preserve"
+     "blank": "preserve",
+     "ko": "보존하다"
     }
-   ]
+   ],
+   "exampleKo": "후손을 위해 보존되는"
   },
   {
    "id": "v003",
@@ -108,35 +122,42 @@
    "examples": [
     {
      "en": "The discount is available exclusively to members of the sports centre.",
-     "blank": "exclusively to"
+     "blank": "exclusively to",
+     "ko": "오직 ~에게만"
     },
     {
      "en": "The car park is used exclusively for delivery vehicles.",
-     "blank": "exclusively for"
+     "blank": "exclusively for",
+     "ko": "오직 ~ 용도로만"
     },
     {
      "en": "Tickets can be purchased exclusively through our official website.",
-     "blank": "exclusively through"
+     "blank": "exclusively through",
+     "ko": "오직 ~을 통해서만"
     },
     {
      "en": "This room is reserved exclusively for staff.",
-     "blank": "exclusively for"
+     "blank": "exclusively for",
+     "ko": "오직 ~만을 위해"
     },
     {
      "en": "Applications are accepted exclusively through the online form.",
-     "blank": "exclusively through"
+     "blank": "exclusively through",
+     "ko": "오직 ~을 통해서만"
     },
     {
      "en": "The course is aimed almost exclusively at beginners.",
-     "blank": "almost exclusively"
+     "blank": "almost exclusively",
+     "ko": "거의 전적으로, 거의 ~만"
     }
-   ]
+   ],
+   "exampleKo": "오직 ~에게만"
   },
   {
    "id": "v004",
    "group": "단어",
    "word": "conflict resolution",
-   "blank": "training in conflict resolution",
+   "blank": "conflict resolution",
    "ko": "갈등 해결, 분쟁 조정",
    "example": "All front-desk staff receive training in conflict resolution.",
    "pair": "resolution을 '해상도'로 오해했음",
@@ -149,29 +170,36 @@
    "examples": [
     {
      "en": "Good conflict resolution skills are essential for team leaders.",
-     "blank": "conflict resolution skills"
+     "blank": "conflict resolution skills",
+     "ko": "갈등 해결 능력"
     },
     {
      "en": "The manager stepped in to resolve the conflict between the two departments.",
-     "blank": "resolve the conflict"
+     "blank": "resolve the conflict",
+     "ko": "갈등을 해결하다"
     },
     {
      "en": "We offer a free conflict resolution service for tenants and landlords.",
-     "blank": "conflict resolution service"
+     "blank": "conflict resolution",
+     "ko": "갈등 해결, 분쟁 조정"
     },
     {
      "en": "New volunteers attend a session on conflict resolution in their first week.",
-     "blank": "session on conflict resolution"
+     "blank": "conflict resolution",
+     "ko": "갈등 해결"
     },
     {
      "en": "It took several meetings to resolve the dispute over parking.",
-     "blank": "resolve the dispute"
+     "blank": "resolve the dispute",
+     "ko": "분쟁을 해결하다"
     },
     {
      "en": "The workshop focuses on conflict resolution between neighbours.",
-     "blank": "conflict resolution"
+     "blank": "conflict resolution",
+     "ko": "갈등 해결"
     }
-   ]
+   ],
+   "exampleKo": "갈등 해결"
   },
   {
    "id": "v005",
@@ -190,29 +218,36 @@
    "examples": [
     {
      "en": "You may bring a guest, provided that you inform reception in advance.",
-     "blank": "provided that"
+     "blank": "provided that",
+     "ko": "~라는 조건으로"
     },
     {
      "en": "The refund will be issued provided that the item is returned unused.",
-     "blank": "provided that"
+     "blank": "provided that",
+     "ko": "~라는 조건으로"
     },
     {
      "en": "Staff can work from home on Fridays, provided that their manager agrees.",
-     "blank": "provided that"
+     "blank": "provided that",
+     "ko": "~라는 조건으로"
     },
     {
      "en": "I would be happy to help, provided that the meeting finishes by six.",
-     "blank": "provided that"
+     "blank": "provided that",
+     "ko": "~라는 조건으로"
     },
     {
      "en": "Pets are allowed in the flat, providing that they do not disturb the neighbours.",
-     "blank": "providing that"
+     "blank": "providing that",
+     "ko": "~라는 조건으로 (provided의 -ing 형태)"
     },
     {
      "en": "You can borrow the equipment as long as you return it by Monday.",
-     "blank": "as long as"
+     "blank": "as long as",
+     "ko": "~하기만 하면 (일상에서 더 흔한 말)"
     }
-   ]
+   ],
+   "exampleKo": "~라는 조건으로"
   },
   {
    "id": "v006",
@@ -232,28 +267,47 @@
    "examples": [
     {
      "en": "Late submissions are accepted only under exceptional circumstances.",
-     "blank": "under exceptional circumstances"
+     "blank": "under exceptional circumstances",
+     "ko": "예외적인 상황에서만",
+     "accept": [
+      "in exceptional circumstances"
+     ]
     },
     {
      "en": "In exceptional circumstances, the deadline may be extended by one week.",
-     "blank": "In exceptional circumstances"
+     "blank": "In exceptional circumstances",
+     "ko": "예외적인 상황에서는",
+     "accept": [
+      "under exceptional circumstances"
+     ]
     },
     {
      "en": "Due to unforeseen circumstances, the concert has been cancelled.",
-     "blank": "Due to unforeseen circumstances"
+     "blank": "Due to unforeseen circumstances",
+     "ko": "예상치 못한 사정으로"
     },
     {
      "en": "Under no circumstances should the fire doors be locked.",
-     "blank": "Under no circumstances"
+     "blank": "Under no circumstances",
+     "ko": "어떤 경우에도 (~해서는 안 된다)"
     },
     {
      "en": "Refunds are given only in exceptional circumstances.",
-     "blank": "in exceptional circumstances"
+     "blank": "in exceptional circumstances",
+     "ko": "예외적인 상황에서만",
+     "accept": [
+      "under exceptional circumstances"
+     ]
     },
     {
      "en": "Due to circumstances beyond our control, the train will arrive late.",
-     "blank": "circumstances beyond our control"
+     "blank": "circumstances beyond our control",
+     "ko": "어쩔 수 없는 사정(으로)"
     }
+   ],
+   "exampleKo": "예외적인 상황에서는",
+   "accept": [
+    "In exceptional circumstances"
    ]
   },
   {
@@ -274,29 +328,36 @@
    "examples": [
     {
      "en": "You need to obtain permission before using the hall for private events.",
-     "blank": "obtain permission"
+     "blank": "obtain permission",
+     "ko": "허락을 받다"
     },
     {
      "en": "Further information can be obtained from the main office.",
-     "blank": "obtained from"
+     "blank": "obtained from",
+     "ko": "~에서 얻을 수 있다"
     },
     {
      "en": "Residents must obtain a parking permit from the council.",
-     "blank": "obtain a parking permit"
+     "blank": "obtain",
+     "ko": "(허가증 등을) 받다, 발급받다"
     },
     {
      "en": "All visitors must obtain approval from security before entering the lab.",
-     "blank": "obtain approval from"
+     "blank": "obtain approval from",
+     "ko": "~에게서 승인을 받다"
     },
     {
      "en": "I was unable to obtain a copy of the receipt.",
-     "blank": "obtain a copy"
+     "blank": "obtain a copy",
+     "ko": "사본을 받다"
     },
     {
      "en": "Students should obtain written permission from their tutor.",
-     "blank": "obtain written permission"
+     "blank": "obtain written permission",
+     "ko": "서면 허락을 받다"
     }
-   ]
+   ],
+   "exampleKo": "~에게서 승인을 받다"
   },
   {
    "id": "v008",
@@ -316,29 +377,36 @@
    "examples": [
     {
      "en": "I try to set aside time every evening to study English.",
-     "blank": "set aside time"
+     "blank": "set aside time",
+     "ko": "시간을 따로 내다"
     },
     {
      "en": "Please set aside time for a short meeting on Friday.",
-     "blank": "set aside time for"
+     "blank": "set aside time for",
+     "ko": "~을 위해 시간을 따로 내다"
     },
     {
      "en": "We have set aside money for repairs to the roof.",
-     "blank": "set aside money for"
+     "blank": "set aside money for",
+     "ko": "~에 쓸 돈을 떼어 두다"
     },
     {
      "en": "Managers should set aside time each month to review progress.",
-     "blank": "set aside time"
+     "blank": "set aside time",
+     "ko": "시간을 따로 내다"
     },
     {
      "en": "I would appreciate it if you could set aside half an hour to look at my proposal.",
-     "blank": "set aside half an hour"
+     "blank": "set aside half an hour",
+     "ko": "30분을 따로 내다"
     },
     {
      "en": "The council has set aside funds for a new playground.",
-     "blank": "set aside funds for"
+     "blank": "set aside funds for",
+     "ko": "~에 쓸 자금을 떼어 두다"
     }
-   ]
+   ],
+   "exampleKo": "시간을 좀 따로 내다"
   },
   {
    "id": "v009",
@@ -358,29 +426,36 @@
    "examples": [
     {
      "en": "I would like to express my sincere thanks to all the volunteers.",
-     "blank": "sincere thanks"
+     "blank": "sincere thanks",
+     "ko": "진심 어린 감사"
     },
     {
      "en": "We offer our sincere apologies for the delay in replying.",
-     "blank": "sincere apologies"
+     "blank": "sincere apologies",
+     "ko": "진심 어린 사과"
     },
     {
      "en": "Please pass on my sincere gratitude to your team.",
-     "blank": "sincere gratitude"
+     "blank": "sincere gratitude",
+     "ko": "진심 어린 감사 (thanks보다 격식)"
     },
     {
      "en": "I sincerely hope that this problem can be solved soon.",
-     "blank": "sincerely hope"
+     "blank": "sincerely hope",
+     "ko": "진심으로 바라다"
     },
     {
      "en": "She gave a sincere apology to the customers who had waited.",
-     "blank": "sincere apology"
+     "blank": "sincere apology",
+     "ko": "진심 어린 사과 (한 번의 사과)"
     },
     {
      "en": "He seemed sincere in his wish to help.",
-     "blank": "sincere in"
+     "blank": "sincere",
+     "ko": "진심인, 진정성 있는"
     }
-   ]
+   ],
+   "exampleKo": "진심 어린 사과"
   },
   {
    "id": "v010",
@@ -399,30 +474,37 @@
    ],
    "examples": [
     {
-     "en": "Tenants must notify the landlord of any damage to the property.",
-     "blank": "notify the landlord of"
+     "en": "The agency will notify you of any changes to the rent.",
+     "blank": "notify you of",
+     "ko": "당신에게 ~을 알리다"
     },
     {
      "en": "You will be notified of the results by email.",
-     "blank": "notified of"
+     "blank": "notified of",
+     "ko": "~을 통지받다"
     },
     {
      "en": "I am writing to notify you of a change of address.",
-     "blank": "notify you of"
+     "blank": "notify you of",
+     "ko": "당신에게 ~을 알리다"
     },
     {
-     "en": "Please notify staff of any problems with the equipment.",
-     "blank": "notify staff of"
+     "en": "Please notify us of any problems with the equipment.",
+     "blank": "notify us of",
+     "ko": "우리에게 ~을 알리다"
     },
     {
      "en": "Customers will be notified of any delays in advance.",
-     "blank": "notified of"
+     "blank": "notified of",
+     "ko": "~을 통지받다"
     },
     {
      "en": "Please notify us in writing if you wish to cancel.",
-     "blank": "notify us in writing"
+     "blank": "notify us in writing",
+     "ko": "우리에게 서면으로 알리다"
     }
-   ]
+   ],
+   "exampleKo": "우리에게 ~을 알리다"
   },
   {
    "id": "v011",
@@ -441,29 +523,36 @@
    "examples": [
     {
      "en": "The heavy rain prevented us from leaving on time.",
-     "blank": "prevented us from leaving"
+     "blank": "prevented us from leaving",
+     "ko": "우리가 ~하지 못하게 막았다"
     },
     {
      "en": "The noise prevents me from sleeping at night.",
-     "blank": "prevents me from sleeping"
+     "blank": "prevents me from",
+     "ko": "내가 ~하지 못하게 막다"
     },
     {
-     "en": "New locks have been fitted to prevent thieves from entering.",
-     "blank": "prevent thieves from entering"
+     "en": "New locks have been fitted to prevent anyone from entering.",
+     "blank": "prevent anyone from",
+     "ko": "누구도 ~하지 못하게 막다"
     },
     {
      "en": "Illness prevented her from attending the interview.",
-     "blank": "prevented her from attending"
+     "blank": "prevented her from",
+     "ko": "그녀가 ~하지 못하게 막았다"
     },
     {
      "en": "Regular cleaning helps prevent mould from growing.",
-     "blank": "prevent mould from growing"
+     "blank": "prevent mould from",
+     "ko": "곰팡이가 ~하지 못하게 막다"
     },
     {
      "en": "Nothing should prevent you from asking for help.",
-     "blank": "prevent you from asking"
+     "blank": "prevent you from",
+     "ko": "당신이 ~하지 못하게 막다"
     }
-   ]
+   ],
+   "exampleKo": "이런 일이 생기지 않게 하다"
   },
   {
    "id": "v012",
@@ -484,29 +573,36 @@
    "examples": [
     {
      "en": "I am writing to confirm that I will attend the interview on Monday.",
-     "blank": "confirm that"
+     "blank": "confirm that",
+     "ko": "~라고 확인해 드리다"
     },
     {
      "en": "Please confirm your attendance by Friday.",
-     "blank": "confirm your attendance"
+     "blank": "confirm your attendance",
+     "ko": "참석 여부를 확정해 주다"
     },
     {
      "en": "The hotel has confirmed the reservation in writing.",
-     "blank": "confirmed the reservation"
+     "blank": "confirmed the reservation",
+     "ko": "예약을 확정했다"
     },
     {
      "en": "Could you confirm the date and time of the appointment?",
-     "blank": "confirm the date"
+     "blank": "confirm the date",
+     "ko": "날짜를 확인해 주다"
     },
     {
      "en": "We will send you a confirmation email within 24 hours.",
-     "blank": "confirmation email"
+     "blank": "confirmation email",
+     "ko": "확인 메일"
     },
     {
      "en": "Can you confirm whether the price includes delivery?",
-     "blank": "confirm whether"
+     "blank": "confirm whether",
+     "ko": "~인지 확인해 주다"
     }
-   ]
+   ],
+   "exampleKo": "내 예약을 확정해 주다"
   },
   {
    "id": "v013",
@@ -961,25 +1057,26 @@
    "examples": [
     {
      "en": "We regret to notify you that the course has been cancelled.",
-     "blank": "notify you that"
-    },
-    {
-     "en": "Please notify the office that you will be absent.",
-     "blank": "notify the office that"
+     "blank": "notify you that",
+     "ko": "당신에게 ~라고 알리다"
     },
     {
      "en": "I was notified that my application had been successful.",
-     "blank": "notified that"
+     "blank": "notified that",
+     "ko": "~라는 통지를 받았다"
     },
     {
      "en": "I am writing to notify you that my contact number has changed.",
-     "blank": "notify you that"
+     "blank": "notify you that",
+     "ko": "당신에게 ~라고 알리다"
     },
     {
      "en": "Tenants were notified that the water would be turned off on Monday.",
-     "blank": "notified that"
+     "blank": "notified that",
+     "ko": "~라는 통지를 받았다"
     }
-   ]
+   ],
+   "exampleKo": "당신에게 ~라고 알리다"
   },
   {
    "id": "v026",
@@ -999,31 +1096,37 @@
    "examples": [
     {
      "en": "We have damp walls in the bathroom.",
-     "blank": "damp walls"
+     "blank": "damp walls",
+     "ko": "축축한 벽"
     },
     {
      "en": "Don't leave damp towels on the floor.",
-     "blank": "damp towels"
+     "blank": "damp towels",
+     "ko": "젖은 수건"
     },
     {
      "en": "The flat suffers from damp in the winter months.",
-     "blank": "suffers from damp"
+     "blank": "suffers from damp",
+     "ko": "습기로 고생하다"
     },
     {
      "en": "A large damp patch has appeared near the window.",
-     "blank": "damp patch"
+     "blank": "damp patch",
+     "ko": "습기 얼룩"
     },
     {
      "en": "My clothes are still damp because there is nowhere to dry them.",
-     "blank": "still damp"
+     "blank": "damp",
+     "ko": "축축한"
     }
-   ]
+   ],
+   "exampleKo": "습기 얼룩"
   },
   {
    "id": "v027",
    "group": "단어",
    "word": "mould",
-   "blank": "mould on",
+   "blank": "black mould",
    "ko": "곰팡이 (미국식 mold)",
    "example": "There is some black mould on the bathroom wall.",
    "pair": "영국식 철자 mould가 IELTS에 자주 나옴",
@@ -1037,25 +1140,31 @@
    "examples": [
     {
      "en": "Mould grows quickly in damp rooms.",
-     "blank": "Mould grows"
+     "blank": "Mould grows",
+     "ko": "곰팡이가 생기다"
     },
     {
      "en": "The landlord promised to remove the mould from the kitchen ceiling.",
-     "blank": "remove the mould"
+     "blank": "remove the mould",
+     "ko": "곰팡이를 없애다"
     },
     {
      "en": "Black mould can cause health problems.",
-     "blank": "Black mould"
+     "blank": "Black mould",
+     "ko": "검은 곰팡이"
     },
     {
      "en": "I noticed mould on the inside of the wardrobe.",
-     "blank": "mould on"
+     "blank": "mould",
+     "ko": "곰팡이"
     },
     {
      "en": "Poor ventilation has caused mould to spread across the ceiling.",
-     "blank": "mould to spread"
+     "blank": "mould",
+     "ko": "곰팡이"
     }
-   ]
+   ],
+   "exampleKo": "검은 곰팡이"
   },
   {
    "id": "v028",
@@ -1075,25 +1184,31 @@
    "examples": [
     {
      "en": "Could you send someone to fix the dripping tap in the bathroom?",
-     "blank": "dripping tap"
+     "blank": "dripping tap",
+     "ko": "물이 새는 수도꼭지"
     },
     {
      "en": "Water is dripping from the ceiling in the hall.",
-     "blank": "dripping from"
+     "blank": "dripping",
+     "ko": "(물이) 똑똑 떨어지는"
     },
     {
      "en": "The shower has been dripping for days.",
-     "blank": "been dripping"
+     "blank": "dripping",
+     "ko": "(물이) 똑똑 떨어지는"
     },
     {
      "en": "I can hear water dripping through the ceiling.",
-     "blank": "dripping through"
+     "blank": "dripping",
+     "ko": "(물이) 똑똑 떨어지는"
     },
     {
      "en": "There is a leaking pipe under the sink.",
-     "blank": "leaking pipe"
+     "blank": "leaking pipe",
+     "ko": "새는 배관 (dripping과 다른 단어)"
     }
-   ]
+   ],
+   "exampleKo": "물이 새는 수도꼭지"
   },
   {
    "id": "v029",
@@ -1113,25 +1228,31 @@
    "examples": [
     {
      "en": "We have a blocked drain in the kitchen.",
-     "blank": "blocked drain"
+     "blank": "blocked drain",
+     "ko": "막힌 배수구"
     },
     {
      "en": "Please don't pour cooking oil down the drain.",
-     "blank": "down the drain"
+     "blank": "down the drain",
+     "ko": "배수구에 (붓다)"
     },
     {
      "en": "The water drains away very slowly in the shower.",
-     "blank": "drains away"
+     "blank": "drains away",
+     "ko": "(물이) 빠지다"
     },
     {
      "en": "A plumber came to unblock the drain.",
-     "blank": "unblock the drain"
+     "blank": "unblock the drain",
+     "ko": "배수구를 뚫다"
     },
     {
      "en": "Hair often blocks the shower drain.",
-     "blank": "blocks the shower drain"
+     "blank": "drain",
+     "ko": "배수구"
     }
-   ]
+   ],
+   "exampleKo": "배수구가 막혔다"
   },
   {
    "id": "v030",
@@ -1151,25 +1272,31 @@
    "examples": [
     {
      "en": "I am writing to request a refund for a faulty printer.",
-     "blank": "faulty printer"
+     "blank": "faulty",
+     "ko": "고장 난"
     },
     {
      "en": "The fire was caused by faulty wiring.",
-     "blank": "faulty wiring"
+     "blank": "faulty wiring",
+     "ko": "결함 있는 배선"
     },
     {
      "en": "The heater turned out to be faulty.",
-     "blank": "turned out to be faulty"
+     "blank": "faulty",
+     "ko": "고장 난"
     },
     {
      "en": "Please return any faulty goods within 30 days.",
-     "blank": "faulty goods"
+     "blank": "faulty goods",
+     "ko": "불량품"
     },
     {
      "en": "The lift has been out of order because of a faulty part.",
-     "blank": "faulty part"
+     "blank": "faulty part",
+     "ko": "결함 있는 부품"
     }
-   ]
+   ],
+   "exampleKo": "고장 난 콘센트"
   },
   {
    "id": "v031",
@@ -1189,25 +1316,31 @@
    "examples": [
     {
      "en": "Please plug the charger into the socket by the desk.",
-     "blank": "into the socket"
+     "blank": "socket",
+     "ko": "콘센트"
     },
     {
      "en": "The kitchen socket is not working.",
-     "blank": "socket is not working"
+     "blank": "socket",
+     "ko": "콘센트"
     },
     {
      "en": "There is a loose socket in the living room that could be dangerous.",
-     "blank": "loose socket"
+     "blank": "loose socket",
+     "ko": "헐거운 콘센트"
     },
     {
      "en": "Never plug too many devices into one socket.",
-     "blank": "into one socket"
+     "blank": "socket",
+     "ko": "콘센트"
     },
     {
      "en": "Is there a spare socket near the bed?",
-     "blank": "spare socket"
+     "blank": "spare socket",
+     "ko": "남는 콘센트"
     }
-   ]
+   ],
+   "exampleKo": "콘센트"
   },
   {
    "id": "v032",
@@ -1226,21 +1359,26 @@
    "examples": [
     {
      "en": "We had to call a plumber to fix the leaking pipe.",
-     "blank": "call a plumber"
+     "blank": "call a plumber",
+     "ko": "배관공을 부르다"
     },
     {
      "en": "Could you arrange for a plumber to visit this week?",
-     "blank": "arrange for a plumber"
+     "blank": "arrange for a plumber",
+     "ko": "배관공이 오도록 잡아 주다"
     },
     {
      "en": "I have been waiting for a plumber for three days.",
-     "blank": "waiting for a plumber"
+     "blank": "plumber",
+     "ko": "배관공"
     },
     {
      "en": "A qualified plumber should check the gas boiler.",
-     "blank": "qualified plumber"
+     "blank": "qualified plumber",
+     "ko": "자격 있는 배관공"
     }
-   ]
+   ],
+   "exampleKo": "배관공을 보내다"
   },
   {
    "id": "v033",
@@ -1261,31 +1399,37 @@
    "examples": [
     {
      "en": "My lease ends at the end of June.",
-     "blank": "lease ends"
+     "blank": "lease ends",
+     "ko": "임대 계약이 끝나다"
     },
     {
      "en": "I would like to renew the lease for another year.",
-     "blank": "renew the lease"
+     "blank": "renew the lease",
+     "ko": "임대 계약을 연장하다"
     },
     {
      "en": "Under the terms of the lease, tenants cannot keep pets.",
-     "blank": "terms of the lease"
+     "blank": "terms of the lease",
+     "ko": "임대 계약 조건"
     },
     {
      "en": "We signed a twelve-month lease on the flat.",
-     "blank": "twelve-month lease"
+     "blank": "lease",
+     "ko": "임대 계약"
     },
     {
      "en": "I am writing to ask whether I can end my lease early.",
-     "blank": "end my lease early"
+     "blank": "lease",
+     "ko": "임대 계약"
     }
-   ]
+   ],
+   "exampleKo": "임대 계약서에 서명하다"
   },
   {
    "id": "v034",
    "group": "단어",
    "word": "condensation",
-   "blank": "condensation on the windows",
+   "blank": "condensation",
    "ko": "결로(유리·벽에 맺히는 물방울)",
    "example": "There's a lot of condensation on the windows in winter.",
    "pair": "damp·mould와 같이 나오는 경우 많음",
@@ -1298,17 +1442,21 @@
    "examples": [
     {
      "en": "Drying clothes indoors causes condensation.",
-     "blank": "causes condensation"
+     "blank": "causes condensation",
+     "ko": "결로를 일으키다"
     },
     {
      "en": "Condensation forms on the bathroom mirror every morning.",
-     "blank": "Condensation forms on"
+     "blank": "Condensation forms",
+     "ko": "결로가 생기다"
     },
     {
      "en": "Opening the window helps reduce condensation.",
-     "blank": "reduce condensation"
+     "blank": "reduce condensation",
+     "ko": "결로를 줄이다"
     }
-   ]
+   ],
+   "exampleKo": "결로"
   },
   {
    "id": "v035",
@@ -1328,31 +1476,37 @@
    "examples": [
     {
      "en": "The bathroom has no window, so ventilation is very poor.",
-     "blank": "ventilation is very poor"
+     "blank": "ventilation",
+     "ko": "환기"
     },
     {
      "en": "Good ventilation is important in kitchens.",
-     "blank": "Good ventilation"
+     "blank": "Good ventilation",
+     "ko": "환기가 잘 됨"
     },
     {
      "en": "The landlord has agreed to improve the ventilation in the bedroom.",
-     "blank": "improve the ventilation"
+     "blank": "improve the ventilation",
+     "ko": "환기를 개선하다"
     },
     {
      "en": "The room is well ventilated, with two large windows.",
-     "blank": "well ventilated"
+     "blank": "well ventilated",
+     "ko": "환기가 잘 되는"
     },
     {
      "en": "A fan was installed to provide better ventilation.",
-     "blank": "provide better ventilation"
+     "blank": "better ventilation",
+     "ko": "더 나은 환기"
     }
-   ]
+   ],
+   "exampleKo": "환기가 잘 안 됨"
   },
   {
    "id": "v036",
    "group": "단어",
    "word": "flat",
-   "blank": "Flat 12B",
+   "blank": "Flat",
    "ko": "(영국식) 아파트 (미국식 apartment)",
    "example": "My address is Flat 12B, Waterside Gardens.",
    "syn": "apartment",
@@ -1367,25 +1521,31 @@
    "examples": [
     {
      "en": "I live in a two-bedroom flat on the third floor.",
-     "blank": "two-bedroom flat"
+     "blank": "two-bedroom flat",
+     "ko": "방 두 개짜리 아파트"
     },
     {
      "en": "We are looking for a flat to rent near the city centre.",
-     "blank": "flat to rent"
+     "blank": "flat to rent",
+     "ko": "세놓는 집"
     },
     {
      "en": "I am moving out of the flat at the end of the month.",
-     "blank": "moving out of the flat"
+     "blank": "flat",
+     "ko": "아파트, 집"
     },
     {
      "en": "The rent for the flat includes water and heating.",
-     "blank": "rent for the flat"
+     "blank": "flat",
+     "ko": "아파트, 집"
     },
     {
      "en": "Please send the letter to Flat 4, 27 Park Road.",
-     "blank": "Flat 4"
+     "blank": "Flat",
+     "ko": "(주소) ~호 아파트"
     }
-   ]
+   ],
+   "exampleKo": "(주소) ~호 아파트"
   },
   {
    "id": "v037",
@@ -1421,7 +1581,8 @@
      "blank": "half past eleven",
      "ko": "11시 반, 11시 30분"
     }
-   ]
+   ],
+   "exampleKo": "8시 반, 8시 30분"
   },
   {
    "id": "v038",
@@ -1461,7 +1622,8 @@
       "a quarter past six"
      ]
     }
-   ]
+   ],
+   "exampleKo": "8시 15분"
   },
   {
    "id": "v039",
@@ -1501,7 +1663,8 @@
       "a quarter to four"
      ]
     }
-   ]
+   ],
+   "exampleKo": "8시 15분 전 = 7시 45분"
   },
   {
    "id": "v040",
@@ -1532,7 +1695,8 @@
      "blank": "five past ten",
      "ko": "10시 5분"
     }
-   ]
+   ],
+   "exampleKo": "8시 10분"
   },
   {
    "id": "v041",
@@ -1563,7 +1727,8 @@
      "blank": "five to twelve",
      "ko": "12시 5분 전 = 11시 55분"
     }
-   ]
+   ],
+   "exampleKo": "9시 20분 전 = 8시 40분"
   },
   {
    "id": "v042",
@@ -2175,25 +2340,31 @@
    "examples": [
     {
      "en": "Exercise helps me relax after work.",
-     "blank": "helps me relax"
+     "blank": "helps me relax",
+     "ko": "내가 긴장을 풀도록 돕다"
     },
     {
      "en": "This app helps students learn new words.",
-     "blank": "helps students learn"
+     "blank": "helps students learn",
+     "ko": "학생들이 배우도록 돕다"
     },
     {
      "en": "Could you help me carry these boxes?",
-     "blank": "help me carry"
+     "blank": "help me carry",
+     "ko": "내가 나르는 걸 돕다"
     },
     {
      "en": "Working from home helps people save time.",
-     "blank": "helps people save"
+     "blank": "helps people save",
+     "ko": "사람들이 아끼도록 돕다"
     },
     {
      "en": "A shared calendar helps families avoid missing important events.",
-     "blank": "helps families avoid"
+     "blank": "helps families avoid",
+     "ko": "가족들이 피하도록 돕다"
     }
-   ]
+   ],
+   "exampleKo": "우리가 개선하도록 돕다"
   },
   {
    "id": "v052",
@@ -2213,25 +2384,31 @@
    "examples": [
     {
      "en": "The more we meet, the happier we get.",
-     "blank": "The more we meet, the happier we get"
+     "blank": "The more we meet, the happier we get",
+     "ko": "우리가 만날수록 더 행복해진다"
     },
     {
      "en": "The earlier you leave, the easier it is to find a seat.",
-     "blank": "The earlier you leave, the easier it is"
+     "blank": "The earlier you leave, the easier it is",
+     "ko": "일찍 떠날수록 더 쉽다"
     },
     {
      "en": "The more I read, the more I understand.",
-     "blank": "The more I read, the more I understand"
+     "blank": "The more I read, the more I understand",
+     "ko": "많이 읽을수록 더 많이 이해한다"
     },
     {
      "en": "The older I get, the more I enjoy quiet weekends.",
-     "blank": "The older I get, the more I enjoy"
+     "blank": "The older I get, the more I enjoy",
+     "ko": "나이가 들수록 더 즐긴다"
     },
     {
      "en": "The busier the road is, the longer the trip takes.",
-     "blank": "The busier the road is, the longer the trip takes"
+     "blank": "The busier the road is, the longer the trip takes",
+     "ko": "길이 붐빌수록 이동이 오래 걸린다"
     }
-   ]
+   ],
+   "exampleKo": "연습할수록 더 잘하게 된다"
   },
   {
    "id": "v053",
@@ -2251,25 +2428,31 @@
    "examples": [
     {
      "en": "I spend about an hour cooking every evening.",
-     "blank": "spend about an hour cooking"
+     "blank": "spend about an hour cooking",
+     "ko": "요리하는 데 한 시간쯤 쓰다"
     },
     {
      "en": "Children spend too much time playing games online.",
-     "blank": "spend too much time playing"
+     "blank": "spend too much time playing",
+     "ko": "노는 데 너무 많은 시간을 쓰다"
     },
     {
      "en": "I spent the whole weekend studying for the exam.",
-     "blank": "spent the whole weekend studying"
+     "blank": "spent the whole weekend studying",
+     "ko": "주말 내내 공부하며 보냈다"
     },
     {
      "en": "Online shopping helps us save time and spend it on our hobbies.",
-     "blank": "save time"
+     "blank": "save time",
+     "ko": "시간을 아끼다"
     },
     {
      "en": "We wasted a lot of time waiting for the bus.",
-     "blank": "wasted a lot of time waiting"
+     "blank": "wasted a lot of time waiting",
+     "ko": "기다리느라 시간을 많이 낭비했다"
     }
-   ]
+   ],
+   "exampleKo": "~하는 데 더 많은 시간을 쓰다"
   },
   {
    "id": "v054",
@@ -2293,25 +2476,31 @@
    "examples": [
     {
      "en": "Flexible hours allow parents to spend more time with their children.",
-     "blank": "allow parents to spend"
+     "blank": "allow parents to spend",
+     "ko": "부모가 (시간을) 쓸 수 있게 해 주다"
     },
     {
      "en": "The new system allows customers to book online.",
-     "blank": "allows customers to book"
+     "blank": "allows customers to book",
+     "ko": "고객이 예약할 수 있게 해 주다"
     },
     {
      "en": "Technology allows people to work from anywhere.",
-     "blank": "allows people to work"
+     "blank": "allows people to work",
+     "ko": "사람들이 일할 수 있게 해 주다"
     },
     {
      "en": "Pets are not allowed in the building.",
-     "blank": "are not allowed in"
+     "blank": "are not allowed in",
+     "ko": "~ 안에 들어올 수 없다"
     },
     {
      "en": "Staff are not allowed to park in front of the entrance.",
-     "blank": "are not allowed to park"
+     "blank": "are not allowed to park",
+     "ko": "주차하면 안 된다"
     }
-   ]
+   ],
+   "exampleKo": "우리가 ~에 집중할 수 있게 해 주다"
   },
   {
    "id": "v055",
@@ -2334,25 +2523,31 @@
    "examples": [
     {
      "en": "I'd recommend booking a table in advance.",
-     "blank": "recommend booking"
+     "blank": "recommend booking",
+     "ko": "예약하는 걸 추천하다"
     },
     {
      "en": "Doctors recommend drinking plenty of water.",
-     "blank": "recommend drinking"
+     "blank": "recommend drinking",
+     "ko": "마시는 걸 추천하다"
     },
     {
      "en": "I wouldn't recommend taking a taxi at that time of day.",
-     "blank": "recommend taking"
+     "blank": "recommend taking",
+     "ko": "타는 걸 추천하다"
     },
     {
      "en": "I recommend that you arrive early.",
-     "blank": "recommend that you arrive"
+     "blank": "recommend that you arrive",
+     "ko": "당신이 도착하기를 권하다 (that 문장)"
     },
     {
      "en": "Can you recommend a good restaurant near here?",
-     "blank": "recommend a good restaurant"
+     "blank": "recommend a good restaurant",
+     "ko": "좋은 식당을 추천하다"
     }
-   ]
+   ],
+   "exampleKo": "운동하는 걸 추천하다"
   },
   {
    "id": "v056",
@@ -2372,25 +2567,31 @@
    "examples": [
     {
      "en": "Thank you for helping me with my homework.",
-     "blank": "Thank you for helping"
+     "blank": "Thank you for helping",
+     "ko": "도와줘서 고마워요"
     },
     {
      "en": "I'd like to thank you for replying so quickly.",
-     "blank": "thank you for replying"
+     "blank": "thank you for replying",
+     "ko": "답장해 줘서 고맙다고 하다"
     },
     {
      "en": "She thanked us for coming to the party.",
-     "blank": "thanked us for coming"
+     "blank": "thanked us for coming",
+     "ko": "와 줘서 우리에게 고맙다고 했다"
     },
     {
      "en": "Thank you for your help last week.",
-     "blank": "Thank you for your help"
+     "blank": "Thank you for your help",
+     "ko": "도움에 감사해요 (명사)"
     },
     {
      "en": "We thanked the volunteers for giving up their weekend.",
-     "blank": "thanked the volunteers for giving up"
+     "blank": "thanked the volunteers for giving up",
+     "ko": "봉사자들에게 (주말을) 내줘서 고맙다고 했다"
     }
-   ]
+   ],
+   "exampleKo": "간호사에게 돌봐 줘서 고맙다고 하다"
   },
   {
    "id": "v057",
@@ -2603,25 +2804,31 @@
    "examples": [
     {
      "en": "The bus isn't coming, so we might as well walk.",
-     "blank": "might as well walk"
+     "blank": "might as well walk",
+     "ko": "그냥 걷는 게 낫겠다"
     },
     {
      "en": "If I can't go out, I might as well scroll through my phone.",
-     "blank": "might as well scroll"
+     "blank": "might as well scroll",
+     "ko": "그냥 (폰을) 넘겨 보는 게 낫겠다"
     },
     {
      "en": "We're already here, so we might as well have a look.",
-     "blank": "might as well have"
+     "blank": "might as well have",
+     "ko": "그냥 (구경을) 하는 게 낫겠다"
     },
     {
      "en": "The shop is closed, so you may as well go home.",
-     "blank": "may as well go"
+     "blank": "may as well go",
+     "ko": "그냥 가는 게 낫겠다 (might 대신)"
     },
     {
      "en": "Since the tickets are free, we might as well go.",
-     "blank": "might as well go"
+     "blank": "might as well go",
+     "ko": "그냥 가는 게 낫겠다"
     }
-   ]
+   ],
+   "exampleKo": "그냥 머무는 게 낫겠다"
   },
   {
    "id": "v061",
@@ -2641,25 +2848,31 @@
    "examples": [
     {
      "en": "I fell asleep during the film.",
-     "blank": "during the film"
+     "blank": "during the film",
+     "ko": "영화 보는 동안"
     },
     {
      "en": "Please turn off your phone during the exam.",
-     "blank": "during the exam"
+     "blank": "during the exam",
+     "ko": "시험 동안"
     },
     {
      "en": "I usually listen to podcasts while I'm driving.",
-     "blank": "while I'm driving"
+     "blank": "while I'm driving",
+     "ko": "내가 운전하는 동안"
     },
     {
      "en": "The power went out while we were having dinner.",
-     "blank": "while we were having dinner"
+     "blank": "while we were having dinner",
+     "ko": "우리가 저녁을 먹던 동안"
     },
     {
      "en": "Many shops close during the holidays.",
-     "blank": "during the holidays"
+     "blank": "during the holidays",
+     "ko": "휴일 동안"
     }
-   ]
+   ],
+   "exampleKo": "근무 시간 동안"
   },
   {
    "id": "v062",
@@ -2683,25 +2896,31 @@
    "examples": [
     {
      "en": "Lack of sleep can have a negative effect on your health.",
-     "blank": "have a negative effect on"
+     "blank": "have a negative effect on",
+     "ko": "~에 나쁜 영향을 주다"
     },
     {
      "en": "Regular exercise has a positive effect on concentration.",
-     "blank": "has a positive effect on"
+     "blank": "has a positive effect on",
+     "ko": "~에 좋은 영향을 주다"
     },
     {
      "en": "The new law had little effect on prices.",
-     "blank": "had little effect on"
+     "blank": "had little effect on",
+     "ko": "~에 거의 영향을 주지 않았다"
     },
     {
      "en": "Short breaks have a refreshing effect on workers.",
-     "blank": "have a refreshing effect on"
+     "blank": "have a refreshing effect on",
+     "ko": "~에 기분 전환 효과를 주다"
     },
     {
      "en": "Noise can affect how well people sleep.",
-     "blank": "affect how well"
+     "blank": "affect how well",
+     "ko": "얼마나 잘 ~하는지에 영향을 주다 (동사)"
     }
-   ]
+   ],
+   "exampleKo": "~에 큰 영향을 주다"
   },
   {
    "id": "v063",
@@ -2848,25 +3067,31 @@
    "examples": [
     {
      "en": "Please don't distract the driver.",
-     "blank": "distract the driver"
+     "blank": "distract",
+     "ko": "(주의를) 흐트러뜨리다"
     },
     {
-     "en": "Phones can distract students from their studies.",
-     "blank": "distract students from"
+     "en": "Phones can distract you from your studies.",
+     "blank": "distract you from",
+     "ko": "당신이 ~에 집중하지 못하게 하다"
     },
     {
      "en": "I was distracted by the noise outside.",
-     "blank": "distracted by"
+     "blank": "distracted by",
+     "ko": "~ 때문에 집중이 흐트러진"
     },
     {
      "en": "Social media is a big distraction for young people.",
-     "blank": "distraction"
+     "blank": "distraction",
+     "ko": "방해 요소"
     },
     {
      "en": "Music helps me focus, but TV distracts me.",
-     "blank": "distracts me"
+     "blank": "distracts me",
+     "ko": "나를 방해하다"
     }
-   ]
+   ],
+   "exampleKo": "나를 방해하다"
   },
   {
    "id": "v066",
@@ -2890,25 +3115,31 @@
    "examples": [
     {
      "en": "Research shows that people who sleep well are more productive.",
-     "blank": "Research shows that"
+     "blank": "Research shows that",
+     "ko": "연구에 따르면 ~"
     },
     {
      "en": "Studies have shown that reading to children improves their vocabulary.",
-     "blank": "Studies have shown that"
+     "blank": "Studies have shown that",
+     "ko": "여러 연구에서 ~라는 것이 밝혀졌다"
     },
     {
      "en": "According to recent research, more people are working from home.",
-     "blank": "According to recent research"
+     "blank": "According to recent research",
+     "ko": "최근 연구에 따르면"
     },
     {
      "en": "There is evidence that green spaces reduce stress.",
-     "blank": "There is evidence that"
+     "blank": "There is evidence that",
+     "ko": "~라는 증거가 있다"
     },
     {
      "en": "Research suggests that short breaks help workers stay focused.",
-     "blank": "Research suggests that"
+     "blank": "Research suggests that",
+     "ko": "연구에 따르면 ~인 것 같다 (shows보다 약함)"
     }
-   ]
+   ],
+   "exampleKo": "~라는 것을 보여 주는 연구"
   }
  ]
 }

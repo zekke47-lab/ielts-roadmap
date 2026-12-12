@@ -78,6 +78,11 @@ practice/
 
 `{ "id": "v025", "group": "단어", "word": "단어나 표현", "blank": "예문 속 그 표현 그대로", "ko": "한국어 뜻", "example": "IELTS에 나올 만한 예문", "syn": "같은 뜻 1~2개(알아보기용, 선택)", "pair": "헷갈리는 짝·메모", "added": "YYYY-MM-DD" }` — `id`는 이어서 붙이고, 이미 있는 단어는 다시 넣지 않는다.
 
+빈칸과 뜻 규칙(2026-12-12, 사용자 요청):
+- 빈칸(`blank`)에는 표제어만 넣거나, 실제로 자주 붙어 다니는 짝(콜로케이션: set aside time 같은 동사구, conflict resolution 같은 명사+명사, sincere apologies 같은 형용사+명사)까지만 넣는다. 그 문장에서만 우연히 붙은 말(turned out to be, the landlord, socket is not working 등)은 빈칸에 넣지 않는다.
+- 예문마다 빈칸에 들어갈 말의 한국어 뜻을 단다. 첫 예문은 `exampleKo`, 추가 예문은 `examples[].ko`. 빈칸이 sincere apologies면 뜻도 '진심 어린 사과'처럼 빈칸 전체의 뜻을 쓴다(화면 위에 이 뜻이 나온다).
+- 같은 뜻으로 맞는 다른 표현은 `accept`에 넣는다.
+
 - `blank`는 단어 하나가 아니라 **같이 쓰는 말까지 포함한 덩어리**로 잡는다 (예: `notify the landlord of`, `prevented us from leaving`, `faulty wiring`). 화면이 이 덩어리 전체를 빈칸으로 만든다.
 - `chunks`: 자주 같이 쓰는 덩어리 목록 (문자열 배열, 한국어 뜻 괄호). 정답을 펼쳤을 때 보인다. 예: `["exclusively to + 사람 (~에게만)", "exclusively for + 사람·용도 (~만을 위해)"]`
 - `examples`: 추가 예문 배열 (최대 6개, `example`까지 합쳐 7개). 각 항목은 `{ "en": "예문", "blank": "예문 속 덩어리 그대로" }`이고, 뜻이 예문마다 달라지면 `"ko"`, 다른 정답 형태가 있으면 `"accept": [...]`를 붙인다. 카드를 채점할 때마다 다음 예문으로 넘어가고, 앞서 본 예문은 정답 화면에 쌓여 보인다. 예문마다 덩어리의 다른 형태(전치사·목적어·시제)가 나오게 만든다.
