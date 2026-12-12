@@ -6,23 +6,25 @@
 <title>IELTS 단어장</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=Newsreader:wght@400;600&amp;display=swap">
 <style>
   :root {
     color-scheme: light;
-    --page: #f4eee4;
-    --surface: #fffdf8;
-    --ink: #2b241c;
-    --muted: #625646;
-    --line: #e3d8c8;
-    --accent: #4f3d2d;
-    --accent-hover: #392a1f;
-    --accent-soft: #eee1cb;
+    --page: #eee6da;
+    --surface: #fdf9f1;
+    --ink: #29211a;
+    --muted: #615344;
+    --line: #dfd0bf;
+    --accent: #403128;
+    --accent-hover: #2f231c;
+    --accent-soft: #eee1ce;
+    --bronze: #846447;
+    --serif: "Newsreader", Georgia, serif;
     --success: #405d45;
     --danger: #8e3c34;
     --warm: #7f532b;
     --info: #3d5861;
-    --shadow: 0 14px 38px rgb(69 53 35 / 7%);
+    --shadow: 0 16px 38px -18px rgb(66 48 32 / 29%), 0 2px 6px rgb(66 48 32 / 4%);
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -36,21 +38,24 @@
     overflow-wrap: anywhere;
   }
 
-  .wrap { width: min(100% - 64px, 1072px); margin-inline: auto; }
+  .wrap { width: min(100% - 64px, 1104px); margin-inline: auto; }
 
-  .masthead { background: var(--surface); border-bottom: 1px solid var(--line); }
-  .masthead .wrap { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .masthead { background: #f9f4ea; border-top: 3px solid #3e2d23; border-bottom: 1px solid var(--line); }
+  .masthead .wrap { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
   h1 {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 13px;
     margin: 0;
-    font-size: clamp(19px, 2.4vw, 23px);
+    font-size: clamp(17px, 2.1vw, 22px);
     font-weight: 700;
     letter-spacing: -.045em;
     line-height: 1.25;
   }
+
+  .wordmark { display: flex; align-items: baseline; gap: .42em; white-space: nowrap; }
+  .wordmark-en { font: 600 clamp(27px, 3.3vw, 37px)/1 var(--serif); letter-spacing: -.065em; }
 
   .brand-mark {
     position: relative;
@@ -58,7 +63,8 @@
     width: 38px;
     height: 38px;
     background: var(--accent);
-    border-radius: 12px;
+    border: 1px solid #5a4334;
+    border-radius: 8px;
   }
 
   .brand-mark::before, .brand-mark::after { content: ""; position: absolute; border-radius: 3px; width: 14px; height: 17px; }
@@ -71,8 +77,8 @@
     gap: 7px;
     min-height: 40px;
     padding: 6px 12px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
+    border: 1px solid #d9c9b5;
+    border-radius: 7px;
     color: var(--muted);
     font-size: 13px;
     font-weight: 600;
@@ -84,27 +90,50 @@
 
   .study-layout {
     display: grid;
-    grid-template-columns: minmax(0, 246px) minmax(0, 1fr);
-    grid-template-areas: "controls review" "help review";
-    grid-template-rows: auto 1fr;
-    gap: 12px 26px;
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    grid-template-areas: "controls review" "art review" "help review";
+    grid-template-rows: auto auto 1fr;
+    gap: 13px 26px;
     align-items: start;
-    padding-block: 40px;
+    padding-block: 34px 44px;
   }
 
   .controls { grid-area: controls; }
   .review { grid-area: review; min-width: 0; }
   .sub { grid-area: help; padding: 4px 14px; }
 
-  .controls, .card, .form, .foot {
+  .card, .form, .foot {
     border: 1px solid var(--line);
     background: var(--surface);
     border-radius: 12px;
   }
 
-  .controls { padding: 18px; }
-  .control-label { display: block; margin: 0 0 8px; color: var(--muted); font-size: 12px; font-weight: 700; }
-  .filter-label { margin-top: 20px; }
+  .controls {
+    --panel-muted: #d6c3ae;
+    --panel-line: #695547;
+    --panel-text: #f9eee0;
+    padding: 17px;
+    border: 1px solid #4a392d;
+    border-radius: 12px;
+    background: linear-gradient(155deg, #463529, #30241e 79%);
+    box-shadow: var(--shadow);
+  }
+
+  .control-label { display: block; margin: 0 0 8px; color: var(--panel-muted); font-size: 12px; font-weight: 600; }
+  .filter-label { margin-top: 18px; }
+
+  .study-art { display: none; }
+  @media (min-width: 741px) {
+    .study-art {
+      display: block;
+      grid-area: art;
+      aspect-ratio: 5 / 3;
+      border: 1px solid #76583e;
+      border-radius: 11px;
+      background: #543925 url("vocab-walnut-study.jpg") center / cover no-repeat;
+      box-shadow: var(--shadow);
+    }
+  }
   .bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
   button, input, textarea { font: inherit; }
@@ -128,12 +157,29 @@
   button.on { background: var(--accent-soft); color: var(--accent); border-color: #dcc8ac; }
   :is(button, a, input, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
+  .controls button { background: rgb(255 255 255 / 3%); border-color: var(--panel-line); color: var(--panel-text); }
+  .controls button.on, .controls button:not(:disabled):hover { background: #624b39; color: #fff6e8; border-color: #a78764; }
+  .controls button:focus-visible { outline-color: #ead5b5; }
+
   .modebar { display: grid; grid-template-columns: 1fr; gap: 6px; }
-  .modebar button { width: 100%; min-height: 44px; padding-inline: 12px; text-align: left; font-size: 14px; font-weight: 600; }
-  .modebar button.on,
-  .modebar button.on:hover { color: #fffdf8; background: var(--accent); border-color: var(--accent); box-shadow: 0 4px 10px rgb(79 61 45 / 19%); }
-  #groupBar button { min-height: 36px; border-radius: 7px; padding-inline: 10px; }
-  #writeBar { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .modebar button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    padding-inline: 11px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .modebar button::after { content: ""; flex: 0 0 7px; height: 7px; border: 1px solid #b59e85; border-radius: 50%; }
+  .controls .modebar button.on,
+  .controls .modebar button.on:hover { color: #31251d; background: #ede0cc; border-color: #ede0cc; }
+  .modebar button.on::after { border-color: #6b4e32; background: #6b4e32; }
+  #groupBar button { min-height: 35px; border-radius: 6px; padding-inline: 9px; }
+  #writeBar { margin-top: 13px; padding-top: 13px; border-top: 1px solid var(--panel-line); }
   #writeBar button { min-height: 36px; font-size: 12px; }
 
   .sub { color: var(--muted); font-size: 13px; line-height: 1.65; }
@@ -142,22 +188,28 @@
   .sub summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
   .sub #subText { padding-block: 3px 7px; }
 
-  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 13px;
+    padding-block: 8px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: #f8f2e7;
+  }
   .stats > span {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    min-height: 64px;
-    padding: 10px clamp(11px, 2vw, 18px);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--surface);
+    min-height: 43px;
+    padding: 3px clamp(11px, 2vw, 19px);
     color: var(--muted);
     font-size: 13px;
     font-weight: 600;
   }
-  .stats b { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: -.05em; }
+  .stats > span + span { border-inline-start: 1px solid var(--line); }
+  .stats b { font: 600 29px/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.04em; }
   .stats .n { color: var(--accent); } .stats .r { color: var(--warm); } .stats .v { color: var(--success); }
 
   .card {
@@ -169,45 +221,37 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    min-height: 316px;
-    padding: 36px clamp(20px, 4vw, 48px);
-    background: radial-gradient(ellipse at 100% 0%, #f6ecda 0, transparent 55%), var(--surface);
+    min-height: 310px;
+    padding: 34px clamp(25px, 4vw, 48px);
+    background: linear-gradient(145deg, #fffcf5 15%, #f8efe1);
     box-shadow: var(--shadow);
   }
 
-  .card::before, .card::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    width: 145px;
-    height: 145px;
-    border: 1px solid #ecdfcc;
-    border-radius: 16px;
-    transform: rotate(-16deg);
-    pointer-events: none;
-  }
-  .card::before { top: -92px; right: -32px; }
-  .card::after { top: -74px; right: -49px; }
+  .card::before, .card::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+  .card::before { inset: 7px; border: 1px solid #eadcca; border-radius: 7px; }
+  .card::after { top: 0; inset-inline-start: 50%; width: 45px; height: 2px; transform: translateX(-50%); background: #b5906a; }
 
   .card .tag {
     max-width: 100%;
-    margin-bottom: 19px;
-    padding: 4px 11px;
-    border: 1px solid #e4d1b5;
-    border-radius: 999px;
-    background: var(--accent-soft);
+    margin-bottom: 16px;
+    padding: 3px 9px;
+    border: 1px solid #e1cfb6;
+    border-radius: 5px;
+    background: #f2e7d6;
     color: #694926;
     font-size: 12px;
     font-weight: 600;
   }
 
   .card .w, .card .ko, .card .model { max-width: 25em; margin: 0; letter-spacing: -.026em; }
-  .card .w, .card .ko { font-size: clamp(22px, 3.15vw, 34px); font-weight: 700; line-height: 1.42; }
-  .card .model { font-size: clamp(20px, 2.5vw, 28px); font-weight: 600; line-height: 1.48; }
+  .card .w, .card .ko { font-size: clamp(22px, 2.8vw, 32px); font-weight: 700; line-height: 1.42; }
+  .card .w, .card .model, .card .ex { font-family: var(--serif); letter-spacing: -.012em; }
+  .card .w { font-size: clamp(28px, 3.4vw, 40px); font-weight: 600; }
+  .card .model { font-size: clamp(23px, 2.9vw, 33px); font-weight: 600; line-height: 1.38; }
   .card .w + .ko, .card .model + .ko { margin-top: 5px; color: var(--muted); font-size: 17px; font-weight: 500; }
-  .card .ex { max-width: 36em; margin-top: 20px; color: #42372b; font-size: clamp(16px, 1.9vw, 20px); line-height: 1.85; }
+  .card .ex { max-width: 31em; margin-top: 19px; color: #423428; font-size: clamp(19px, 2.1vw, 25px); line-height: 1.56; }
   .card .ex b, .card .model b, .card .box b { color: #784b25; }
-  .card .blank { display: inline-block; width: clamp(28px, 7vw, 56px); margin: 0 2px; border-bottom: 2px solid #a0794f; border-radius: 5px 5px 1px 1px; background: #f1e4cf; }
+  .card .blank { display: inline-block; width: clamp(26px, 6vw, 52px); margin: 0 2px; border-bottom: 1.5px solid var(--bronze); border-radius: 4px 4px 0 0; background: rgb(214 182 143 / 24%); }
   .card .wrong { color: var(--danger); font-size: clamp(18px, 2.7vw, 25px); font-weight: 600; line-height: 1.5; }
 
   .card .syn, .card .pair, .card .hint, .card .small, .card .ok, .card .no { font-size: 13px; line-height: 1.65; }
@@ -232,10 +276,11 @@
   input[type=text], textarea { display: block; width: 100%; min-height: 48px; padding: 10px 14px; font-size: 16px; }
   input::placeholder { color: #695d4f; }
   #ans { box-shadow: 0 2px 7px rgb(69 53 35 / 5%); }
+  #ans:focus-visible { outline-color: #977352; outline-offset: 2px; }
   textarea { resize: vertical; }
 
   .show, .rec { width: 100%; min-height: 52px; padding: 12px 16px; color: #fffdf8; font-size: 15px; font-weight: 700; }
-  .show, .rec { background: var(--accent); border-color: var(--accent); }
+  .show, .rec { background: var(--accent); border-color: var(--accent); box-shadow: inset 0 1px rgb(255 248 235 / 12%), 0 3px 6px rgb(59 42 28 / 12%); }
   .show:not(:disabled):hover, .rec:not(:disabled):hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fffdf8; }
   #ans + .show { margin-top: 10px; }
   .rec.on { background: #8e3c34; border-color: #8e3c34; color: #fffdf8; }
@@ -296,12 +341,13 @@
     .control-label { margin-bottom: 6px; }
     .filter-label { margin-top: 9px; }
     .modebar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .modebar button { text-align: center; }
+    .modebar button { justify-content: center; text-align: center; }
+    .modebar button::after { display: none; }
     #writeBar { margin-top: 9px; padding-top: 9px; }
-    .stats { gap: 6px; margin-bottom: 9px; }
-    .stats > span { min-height: 52px; gap: 4px; padding: 7px 9px; font-size: 11px; border-radius: 8px; }
-    .stats b { font-size: 20px; }
-    .card { min-height: 230px; padding-block: 24px; }
+    .stats { padding-block: 6px; margin-bottom: 9px; }
+    .stats > span { min-height: 36px; gap: 4px; padding: 4px 9px; font-size: 11px; }
+    .stats b { font-size: 23px; }
+    .card { min-height: 230px; padding: 24px 19px; }
     .card .tag { margin-bottom: 12px; }
     .card .ex { margin-top: 12px; }
     .sub { padding: 0 2px; }
@@ -323,7 +369,7 @@
 <body>
 <header class="masthead">
   <div class="wrap">
-    <h1><span class="brand-mark" aria-hidden="true"></span>IELTS 단어장</h1>
+    <h1><span class="brand-mark" aria-hidden="true"></span><span class="wordmark"><span class="wordmark-en">IELTS</span> 단어장</span></h1>
     <a class="back-link" href="./"><span aria-hidden="true">←</span> 시험 연습</a>
   </div>
 </header>
@@ -367,6 +413,8 @@
       <div id="footNote" role="status"></div>
     </div>
   </section>
+
+  <div class="study-art" aria-hidden="true"></div>
 
   <details class="sub">
     <summary>사용 방법</summary>
