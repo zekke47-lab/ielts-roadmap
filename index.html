@@ -197,7 +197,6 @@ const LK={
  grammar:'https://app.notion.com/p/4b1c062b770d4c5b979de8ca1d628609',
  qa:'https://app.notion.com/p/41d665d486e6812db751ca3250d57720',
  ieltsRv:'https://app.notion.com/p/430665d486e681b6bc7ccaf88987b708',
- ieltsEx:'https://app.notion.com/p/42c665d486e68132b5f3fc09236a846a',
  claude:'https://claude.ai/project/01a23516-c0ba-751f-98b6-dd22d536a1cf',
  rec:'https://zekke47-lab.github.io/pronunciation-recorder/',
  lab:'https://ieltslab.app/',
@@ -221,7 +220,7 @@ const ROUTINE=[
  {id:'rv-qa',g:'일상회화',t:'회화 💬 문답 복습',d:'',L:[['노션 열기','qa']]},
  {id:'rv-ielts-sp',g:'일상회화',t:'IELTS 스피킹 복습 (이전 항목)',d:'2026-12-11까지 기록용',cond:true,until:'2026-12-11'},
 
- {id:'rv-ielts-rlw',g:'IELTS',t:'IELTS 복습',min:30,d:"노션 'IELTS 복습'과 'IELTS 표현'의 오늘 복습 탭 확인 → IELTS 프로젝트에 '복습'. 도래한 항목이 없으면 오늘 해당 없음",cond:true,since:'2026-12-08',L:[['IELTS 복습','ieltsRv'],['IELTS 표현','ieltsEx'],['Claude IELTS','claude']]},
+ {id:'rv-ielts-rlw',g:'IELTS',t:'IELTS 복습',min:30,d:"노션 'IELTS 복습'의 오늘 복습 탭 확인 → IELTS 프로젝트에 '복습'. 도래한 항목이 없으면 오늘 해당 없음 (청크·단어는 단어장에서)",cond:true,since:'2026-12-08',L:[['IELTS 복습','ieltsRv'],['Claude IELTS','claude']]},
 
  {id:'i6-s',plan:'6',days:WK,g:'IELTS',t:'스피킹',min:90,d:SP_D,L:LS_S},
  {id:'i6-l',plan:'6',days:WK,g:'IELTS',t:'리스닝',min:50,d:L_D,L:LS_L},
