@@ -2,6 +2,8 @@
  "about": "IELTS 공용 단어장. Claude·ChatGPT가 함께 읽고 추가합니다. 개인 점수나 답안 원문은 넣지 않습니다.",
  "groups": [
   "단어",
+  "스피킹 틀",
+  "문법 틀",
   "편지 시작말",
   "편지 끝말"
  ],
@@ -1560,6 +1562,994 @@
      "en": "The meeting ends at five to twelve.",
      "blank": "five to twelve",
      "ko": "12시 5분 전 = 11시 55분"
+    }
+   ]
+  },
+  {
+   "id": "v042",
+   "group": "스피킹 틀",
+   "word": "The main reason is that ~",
+   "blank": "The main reason is that",
+   "ko": "가장 큰 이유는 ~라는 거예요 (의견 뒤에 이유 붙이기)",
+   "example": "I prefer cooking at home. The main reason is that it's much cheaper.",
+   "pair": "reason 뒤에는 is that + 문장 (The reason is because는 피하기)",
+   "added": "2026-12-12",
+   "cue": "Part 1·3 · 의견을 말한 바로 다음 문장에서 '가장 큰 이유'를 꺼내기",
+   "accept": [
+    "The main reason is",
+    "The biggest reason is that"
+   ],
+   "chunks": [
+    "The main reason is that + 문장",
+    "One reason is that ~ / Another reason is that ~",
+    "mainly because + 문장 (주로 ~ 때문에)"
+   ],
+   "examples": [
+    {
+     "en": "I don't watch much TV. The main reason is that I'm too busy with work.",
+     "blank": "The main reason is that"
+    },
+    {
+     "en": "I think more people work from home now. The main reason is that the internet is much faster.",
+     "blank": "The main reason is that"
+    },
+    {
+     "en": "I like winter best. The main reason is that I hate hot weather.",
+     "blank": "The main reason is that"
+    },
+    {
+     "en": "One reason is that public transport is cheap, and another reason is that it's quick.",
+     "blank": "One reason is that"
+    },
+    {
+     "en": "Young people use social media a lot, mainly because it's free and easy to use.",
+     "blank": "mainly because"
+    }
+   ]
+  },
+  {
+   "id": "v043",
+   "group": "스피킹 틀",
+   "word": "What I ~ is that ~",
+   "blank": "What I learned from it is that",
+   "ko": "내가 ~한 것은 …라는 거예요 (핵심을 한 문장으로 말하기)",
+   "example": "What I learned from it is that small habits make a big difference.",
+   "pair": "What I ~ 전체가 주어 → 바로 뒤에 is",
+   "added": "2026-12-12",
+   "cue": "Part 2 마무리·Part 1 · '내가 배운(좋아하는) 점은 ~라는 것'이라고 핵심 말하기",
+   "chunks": [
+    "What I learned from it is that ~ (그걸로 배운 건 ~)",
+    "What I like about ~ is that ~ (~의 좋은 점은 ~)",
+    "What surprised me is that ~ (놀라웠던 건 ~)"
+   ],
+   "examples": [
+    {
+     "en": "What I like about my job is that I meet new people every day.",
+     "blank": "What I like about my job is that"
+    },
+    {
+     "en": "What surprised me is that the tickets were free.",
+     "blank": "What surprised me is that"
+    },
+    {
+     "en": "What I got from the experience is that planning really matters.",
+     "blank": "What I got from the experience is that"
+    },
+    {
+     "en": "What I don't like about big cities is that they're too crowded.",
+     "blank": "What I don't like about big cities is that"
+    },
+    {
+     "en": "What I enjoy most about weekends is that I can sleep in.",
+     "blank": "What I enjoy most about weekends is that"
+    }
+   ]
+  },
+  {
+   "id": "v044",
+   "group": "스피킹 틀",
+   "word": "I had a hard time + -ing",
+   "blank": "I had a hard time understanding",
+   "ko": "~하느라 애를 먹었어요 (어려웠던 점 말하기)",
+   "example": "At first, I had a hard time understanding native speakers.",
+   "pair": "hard time 뒤에 to 동사원형이 아니라 -ing",
+   "added": "2026-12-12",
+   "cue": "Part 2 '어려웠던 점' 줄 · ~하느라 힘들었다고 말하기 (뒤에 -ing)",
+   "accept": [
+    "I had trouble understanding",
+    "I had difficulty understanding"
+   ],
+   "chunks": [
+    "had a hard time + -ing (과거)",
+    "have a hard time + -ing (지금·일반)",
+    "have trouble + -ing (같은 뜻)"
+   ],
+   "examples": [
+    {
+     "en": "I had a hard time finding a parking space this morning.",
+     "blank": "I had a hard time finding"
+    },
+    {
+     "en": "When I moved to the city, I had a hard time making new friends.",
+     "blank": "I had a hard time making"
+    },
+    {
+     "en": "I had a hard time getting used to the night shifts.",
+     "blank": "I had a hard time getting used to"
+    },
+    {
+     "en": "Many older people have a hard time using smartphones.",
+     "blank": "have a hard time using"
+    },
+    {
+     "en": "I had trouble sleeping because of the noise.",
+     "blank": "I had trouble sleeping"
+    }
+   ]
+  },
+  {
+   "id": "v045",
+   "group": "스피킹 틀",
+   "word": "I can't imagine my life without ~",
+   "blank": "I can't imagine my life without",
+   "ko": "~ 없는 삶은 상상할 수 없어요 (그것이 얼마나 중요한지)",
+   "example": "I use my phone for everything, so I can't imagine my life without it.",
+   "added": "2026-12-12",
+   "cue": "Part 2 'how your life would be different without it' · 그게 없으면 안 된다고 강조하기",
+   "chunks": [
+    "can't imagine my life without + 명사",
+    "can't imagine + -ing (~하는 건 상상이 안 된다)",
+    "It would be hard to live without + 명사"
+   ],
+   "examples": [
+    {
+     "en": "I can't imagine my life without coffee in the morning.",
+     "blank": "I can't imagine my life without"
+    },
+    {
+     "en": "My dog is like family. I can't imagine my life without him.",
+     "blank": "I can't imagine my life without"
+    },
+    {
+     "en": "Many people can't imagine their lives without the internet.",
+     "blank": "can't imagine their lives without"
+    },
+    {
+     "en": "I can't imagine living without a washing machine.",
+     "blank": "I can't imagine living without"
+    },
+    {
+     "en": "It would be hard to live without my car because I drive to work every day.",
+     "blank": "hard to live without"
+    }
+   ]
+  },
+  {
+   "id": "v046",
+   "group": "스피킹 틀",
+   "word": "~ has made it much easier to ~",
+   "blank": "has made it much easier to",
+   "ko": "~ 덕분에 …하기가 훨씬 쉬워졌어요 (변화 설명)",
+   "example": "Online banking has made it much easier to pay bills.",
+   "pair": "made it easier to (it 빠뜨리지 않기) · 주어가 복수면 have made",
+   "added": "2026-12-12",
+   "cue": "Part 3 · 기술·변화 덕분에 무엇이 쉬워졌는지 의견 첫 문장으로 말하기",
+   "chunks": [
+    "A has made it much easier to + 동사원형",
+    "A has made it easier for + 사람 + to ~",
+    "A has made it harder / possible to ~"
+   ],
+   "examples": [
+    {
+     "en": "The internet has made it much easier to stay in touch with friends abroad.",
+     "blank": "has made it much easier to"
+    },
+    {
+     "en": "Smartphones have made it much easier to find information.",
+     "blank": "have made it much easier to"
+    },
+    {
+     "en": "Online shopping has made it much easier for older people to get what they need.",
+     "blank": "has made it much easier for older people to"
+    },
+    {
+     "en": "The new bus route has made it much easier to get to the city centre.",
+     "blank": "has made it much easier to"
+    },
+    {
+     "en": "Social media has made it harder for young people to concentrate.",
+     "blank": "has made it harder for young people to"
+    },
+    {
+     "en": "Video calls have made it possible to work from anywhere.",
+     "blank": "have made it possible to"
+    }
+   ]
+  },
+  {
+   "id": "v047",
+   "group": "스피킹 틀",
+   "word": "I'd like to talk about ~",
+   "blank": "I'd like to talk about",
+   "ko": "~에 대해 말씀드릴게요 (Part 2 첫 문장)",
+   "example": "I'd like to talk about a park near my house.",
+   "added": "2026-12-12",
+   "cue": "Part 2 시작 · 무엇을 말할지 첫 문장에서 밝히기",
+   "accept": [
+    "I'm going to talk about",
+    "I'd like to tell you about",
+    "I would like to talk about"
+   ],
+   "chunks": [
+    "I'd like to talk about + 명사",
+    "I'd like to tell you about + 명사",
+    "I'm going to talk about + 명사"
+   ],
+   "examples": [
+    {
+     "en": "I'd like to talk about my best friend from university.",
+     "blank": "I'd like to talk about"
+    },
+    {
+     "en": "I'd like to talk about a time when I helped a stranger.",
+     "blank": "I'd like to talk about"
+    },
+    {
+     "en": "I'd like to tell you about a trip I took to Jeju Island.",
+     "blank": "I'd like to tell you about"
+    },
+    {
+     "en": "I'm going to talk about a book that changed the way I think.",
+     "blank": "I'm going to talk about"
+    },
+    {
+     "en": "I'd like to talk about a skill I learned last year.",
+     "blank": "I'd like to talk about"
+    }
+   ]
+  },
+  {
+   "id": "v048",
+   "group": "스피킹 틀",
+   "word": "If I didn't have ~, I would ~",
+   "blank": "If I didn't have",
+   "ko": "~이 없다면 …할 거예요 (지금과 반대 상황 가정)",
+   "example": "If I didn't have a car, I would need much more time to get to work.",
+   "pair": "if 쪽은 과거형(didn't have·had), 뒤쪽은 would + 동사원형",
+   "added": "2026-12-12",
+   "cue": "Part 2·3 · 지금 없는 상황을 가정해서 '그러면 ~할 것'이라고 말하기",
+   "chunks": [
+    "If I didn't have + 명사, I would + 동사원형",
+    "If I had more ~, I would ~",
+    "If there were no + 명사, ~ would ~"
+   ],
+   "examples": [
+    {
+     "en": "If I didn't have my phone, I would feel lost.",
+     "blank": "If I didn't have"
+    },
+    {
+     "en": "If I had more free time, I would learn to play the guitar.",
+     "blank": "If I had more free time, I would"
+    },
+    {
+     "en": "If I lived closer to work, I would walk every day.",
+     "blank": "If I lived closer to work, I would"
+    },
+    {
+     "en": "If there were no buses, many people would have to drive.",
+     "blank": "If there were no buses"
+    },
+    {
+     "en": "If I didn't have the internet, I would have to go to the library much more often.",
+     "blank": "If I didn't have"
+    }
+   ]
+  },
+  {
+   "id": "v049",
+   "group": "스피킹 틀",
+   "word": "I've been -ing for ~",
+   "blank": "I've been using it for",
+   "ko": "~ 동안 계속 …해 오고 있어요 (지금도 하는 중)",
+   "example": "I've been using it for about a year and a half.",
+   "pair": "for + 기간(six years) / since + 시작 시점(2022)",
+   "added": "2026-12-12",
+   "cue": "Part 1·2 · 예전에 시작해서 지금도 계속하는 일과 그 기간 말하기",
+   "chunks": [
+    "have been + -ing + for + 기간",
+    "have been + -ing + since + 시작 시점",
+    "How long have you been + -ing?"
+   ],
+   "examples": [
+    {
+     "en": "I've been working at this company for six years.",
+     "blank": "I've been working at this company for"
+    },
+    {
+     "en": "I've been learning English for a long time.",
+     "blank": "I've been learning English for"
+    },
+    {
+     "en": "I've been living in this neighbourhood since 2022.",
+     "blank": "I've been living in this neighbourhood since"
+    },
+    {
+     "en": "She has been playing the piano since she was a child.",
+     "blank": "has been playing the piano since"
+    },
+    {
+     "en": "How long have you been studying for the exam?",
+     "blank": "have you been studying"
+    }
+   ]
+  },
+  {
+   "id": "v050",
+   "group": "문법 틀",
+   "word": "be good at + -ing",
+   "blank": "good at cooking",
+   "ko": "~하는 걸 잘하다",
+   "example": "I'm not very good at cooking, so I usually eat out.",
+   "pair": "at 뒤에 동사원형(cook)이 아니라 -ing(cooking)",
+   "added": "2026-12-12",
+   "cue": "'~하는 걸 잘한다' · at 뒤 동사 모양에 주의",
+   "chunks": [
+    "be good at + -ing / 명사",
+    "be bad at + -ing (~을 못하다)",
+    "be not very good at + -ing"
+   ],
+   "examples": [
+    {
+     "en": "She is really good at explaining things clearly.",
+     "blank": "good at explaining"
+    },
+    {
+     "en": "I'm pretty good at remembering people's names.",
+     "blank": "good at remembering"
+    },
+    {
+     "en": "Children are often good at learning languages.",
+     "blank": "good at learning"
+    },
+    {
+     "en": "I've never been good at drawing.",
+     "blank": "good at drawing"
+    },
+    {
+     "en": "He is bad at managing his time.",
+     "blank": "bad at managing"
+    }
+   ]
+  },
+  {
+   "id": "v051",
+   "group": "문법 틀",
+   "word": "help + 목적어 + 동사원형",
+   "blank": "help us improve",
+   "ko": "…가 ~하도록 돕다",
+   "example": "Regular feedback can help us improve our work.",
+   "pair": "help us to make improve ✗ → help us improve (동사 하나만)",
+   "added": "2026-12-12",
+   "cue": "라이팅 장점 문장 · 'A가 B를 ~하게 돕는다' (뒤에 동사원형)",
+   "accept": [
+    "help us to improve"
+   ],
+   "chunks": [
+    "help + 사람 + 동사원형",
+    "help + 사람 + to 동사원형 (같은 뜻, 조금 격식)",
+    "help + 사람 + with + 명사"
+   ],
+   "examples": [
+    {
+     "en": "Exercise helps me relax after work.",
+     "blank": "helps me relax"
+    },
+    {
+     "en": "This app helps students learn new words.",
+     "blank": "helps students learn"
+    },
+    {
+     "en": "Could you help me carry these boxes?",
+     "blank": "help me carry"
+    },
+    {
+     "en": "Working from home helps people save time.",
+     "blank": "helps people save"
+    },
+    {
+     "en": "A shared calendar helps families avoid missing important events.",
+     "blank": "helps families avoid"
+    }
+   ]
+  },
+  {
+   "id": "v052",
+   "group": "문법 틀",
+   "word": "The 비교급 ~, the 비교급 ~",
+   "blank": "The more you practise, the better you get",
+   "ko": "~할수록 더 …하다",
+   "example": "The more you practise, the better you get.",
+   "pair": "양쪽 모두 주어+동사 필요 · 두 번째 the는 소문자 · happy → happier",
+   "added": "2026-12-12",
+   "cue": "라이팅·스피킹 · '~할수록 더 …해진다' (두 덩어리 모두 주어+동사)",
+   "chunks": [
+    "The 비교급 + 주어 + 동사, the 비교급 + 주어 + 동사",
+    "the more + 주어 + 동사 (더 많이 ~할수록)",
+    "the 형용사-er + 주어 + get (더 ~해지다)"
+   ],
+   "examples": [
+    {
+     "en": "The more we meet, the happier we get.",
+     "blank": "The more we meet, the happier we get"
+    },
+    {
+     "en": "The earlier you leave, the easier it is to find a seat.",
+     "blank": "The earlier you leave, the easier it is"
+    },
+    {
+     "en": "The more I read, the more I understand.",
+     "blank": "The more I read, the more I understand"
+    },
+    {
+     "en": "The older I get, the more I enjoy quiet weekends.",
+     "blank": "The older I get, the more I enjoy"
+    },
+    {
+     "en": "The busier the road is, the longer the trip takes.",
+     "blank": "The busier the road is, the longer the trip takes"
+    }
+   ]
+  },
+  {
+   "id": "v053",
+   "group": "문법 틀",
+   "word": "spend + 시간 + -ing",
+   "blank": "spend more time doing",
+   "ko": "~하는 데 시간을 쓰다",
+   "example": "Working from home lets people spend more time doing things they enjoy.",
+   "pair": "spend time to work ✗ → spend time working · save our time보다 save time",
+   "added": "2026-12-12",
+   "cue": "라이팅 장점·스피킹 · 시간을 어디에 쓰는지 말하기 (뒤에 -ing)",
+   "chunks": [
+    "spend + 시간 + -ing",
+    "spend + 시간 + on + 명사",
+    "save time (시간을 아끼다, our 없이) / waste time + -ing"
+   ],
+   "examples": [
+    {
+     "en": "I spend about an hour cooking every evening.",
+     "blank": "spend about an hour cooking"
+    },
+    {
+     "en": "Children spend too much time playing games online.",
+     "blank": "spend too much time playing"
+    },
+    {
+     "en": "I spent the whole weekend studying for the exam.",
+     "blank": "spent the whole weekend studying"
+    },
+    {
+     "en": "Online shopping helps us save time and spend it on our hobbies.",
+     "blank": "save time"
+    },
+    {
+     "en": "We wasted a lot of time waiting for the bus.",
+     "blank": "wasted a lot of time waiting"
+    }
+   ]
+  },
+  {
+   "id": "v054",
+   "group": "문법 틀",
+   "word": "allow + 사람 + to + 동사원형",
+   "blank": "allows us to focus on",
+   "ko": "…가 ~할 수 있게 해 주다",
+   "example": "Online shopping allows us to focus on our work.",
+   "pair": "주어가 it·단수면 allows (it allow ✗)",
+   "added": "2026-12-12",
+   "cue": "라이팅 장점 문장 · 'A 덕분에 사람들이 ~할 수 있다' (to 동사원형)",
+   "accept": [
+    "enables us to focus on",
+    "lets us focus on"
+   ],
+   "chunks": [
+    "allow + 사람 + to 동사원형 (~하게 해 주다)",
+    "be allowed to + 동사원형 (~해도 된다)",
+    "be not allowed in / on + 장소 (~에 들어가면 안 된다)"
+   ],
+   "examples": [
+    {
+     "en": "Flexible hours allow parents to spend more time with their children.",
+     "blank": "allow parents to spend"
+    },
+    {
+     "en": "The new system allows customers to book online.",
+     "blank": "allows customers to book"
+    },
+    {
+     "en": "Technology allows people to work from anywhere.",
+     "blank": "allows people to work"
+    },
+    {
+     "en": "Pets are not allowed in the building.",
+     "blank": "are not allowed in"
+    },
+    {
+     "en": "Staff are not allowed to park in front of the entrance.",
+     "blank": "are not allowed to park"
+    }
+   ]
+  },
+  {
+   "id": "v055",
+   "group": "문법 틀",
+   "word": "recommend + -ing",
+   "blank": "recommend working out",
+   "ko": "~하는 걸 추천하다",
+   "example": "I highly recommend working out during your lunch break.",
+   "pair": "recommend 뒤 동작은 -ing (recommend work out ✗, recommend to work ✗)",
+   "added": "2026-12-12",
+   "cue": "'~하는 걸 추천한다' · 동작을 바로 붙일 때 동사 모양",
+   "accept": [
+    "suggest working out"
+   ],
+   "chunks": [
+    "recommend + -ing",
+    "recommend that + 사람 + 동사원형",
+    "recommend + 명사 (~을 추천하다)"
+   ],
+   "examples": [
+    {
+     "en": "I'd recommend booking a table in advance.",
+     "blank": "recommend booking"
+    },
+    {
+     "en": "Doctors recommend drinking plenty of water.",
+     "blank": "recommend drinking"
+    },
+    {
+     "en": "I wouldn't recommend taking a taxi at that time of day.",
+     "blank": "recommend taking"
+    },
+    {
+     "en": "I recommend that you arrive early.",
+     "blank": "recommend that you arrive"
+    },
+    {
+     "en": "Can you recommend a good restaurant near here?",
+     "blank": "recommend a good restaurant"
+    }
+   ]
+  },
+  {
+   "id": "v056",
+   "group": "문법 틀",
+   "word": "thank + 사람 + for + -ing",
+   "blank": "thank the nurse for taking",
+   "ko": "…에게 ~해 줘서 고맙다고 하다",
+   "example": "Patients often thank the nurse for taking such good care of them.",
+   "pair": "thank 뒤에 사람을 바로 · for 뒤는 -ing",
+   "added": "2026-12-12",
+   "cue": "편지·스피킹 · 누가 무엇을 해 줘서 고맙다고 말하기 (for 뒤 동사 모양)",
+   "chunks": [
+    "thank + 사람 + for + -ing",
+    "thank + 사람 + for + 명사",
+    "Thank you for + -ing / 명사"
+   ],
+   "examples": [
+    {
+     "en": "Thank you for helping me with my homework.",
+     "blank": "Thank you for helping"
+    },
+    {
+     "en": "I'd like to thank you for replying so quickly.",
+     "blank": "thank you for replying"
+    },
+    {
+     "en": "She thanked us for coming to the party.",
+     "blank": "thanked us for coming"
+    },
+    {
+     "en": "Thank you for your help last week.",
+     "blank": "Thank you for your help"
+    },
+    {
+     "en": "We thanked the volunteers for giving up their weekend.",
+     "blank": "thanked the volunteers for giving up"
+    }
+   ]
+  },
+  {
+   "id": "v057",
+   "group": "문법 틀",
+   "word": "be used to + -ing",
+   "blank": "I'm used to working",
+   "ko": "~하는 데 익숙하다 (지금)",
+   "example": "I'm used to working long hours, so it doesn't bother me.",
+   "pair": "익숙하다: be used to + -ing / 예전에 ~했다: used to + 동사원형 (I used to using ✗)",
+   "added": "2026-12-12",
+   "cue": "'지금 ~하는 데 익숙하다' (be 동사 + used to + -ing)",
+   "chunks": [
+    "be used to + -ing (~에 익숙하다)",
+    "get used to + -ing (~에 익숙해지다)",
+    "used to + 동사원형 (예전에 ~하곤 했다)"
+   ],
+   "examples": [
+    {
+     "en": "I'm not used to getting up so early.",
+     "blank": "used to getting up"
+    },
+    {
+     "en": "It took me a month to get used to driving on the left.",
+     "blank": "get used to driving"
+    },
+    {
+     "en": "She is used to living alone.",
+     "blank": "is used to living"
+    },
+    {
+     "en": "I used to play football every weekend, but I don't anymore.",
+     "blank": "I used to play"
+    },
+    {
+     "en": "We used to live in a small village.",
+     "blank": "used to live"
+    }
+   ]
+  },
+  {
+   "id": "v058",
+   "group": "문법 틀",
+   "word": "make + 사람 + feel + 형용사",
+   "blank": "makes me feel",
+   "ko": "…를 ~한 기분이 들게 하다",
+   "example": "Rainy weather makes me feel a little sad.",
+   "pair": "feel 뒤에는 형용사 (feel to sad ✗) · 주어가 it·단수면 makes",
+   "added": "2026-12-12",
+   "cue": "Part 1 · 날씨·음악·운동이 내 기분을 어떻게 만드는지 말하기",
+   "chunks": [
+    "make + 사람 + feel + 형용사",
+    "make + 사람 + 형용사 (make me happy)",
+    "make + 사람 + 동사원형 (make me laugh)"
+   ],
+   "examples": [
+    {
+     "en": "Listening to calm music makes me feel relaxed.",
+     "blank": "makes me feel"
+    },
+    {
+     "en": "A short walk after lunch makes me feel more awake.",
+     "blank": "makes me feel"
+    },
+    {
+     "en": "Long meetings make people feel tired.",
+     "blank": "make people feel"
+    },
+    {
+     "en": "Living near the sea made me feel calm.",
+     "blank": "made me feel"
+    },
+    {
+     "en": "Exercise always makes me feel better.",
+     "blank": "makes me feel"
+    }
+   ]
+  },
+  {
+   "id": "v059",
+   "group": "문법 틀",
+   "word": "barely + 동사원형",
+   "blank": "I barely sing",
+   "ko": "거의 ~하지 않다",
+   "example": "These days, I barely sing.",
+   "pair": "I 뒤에서는 barely sing (sings ✗) · barely 자체가 부정이라 not을 붙이지 않음",
+   "added": "2026-12-12",
+   "cue": "Part 1 · 요즘 거의 하지 않는 일을 말하기 (주어에 맞는 동사 모양)",
+   "accept": [
+    "I hardly sing",
+    "I rarely sing"
+   ],
+   "chunks": [
+    "barely + 동사 (거의 ~ 않다)",
+    "could barely + 동사원형 (겨우 ~할 수 있었다)",
+    "hardly ever / rarely + 동사 (거의 ~ 않다)"
+   ],
+   "examples": [
+    {
+     "en": "I barely watch TV anymore.",
+     "blank": "I barely watch"
+    },
+    {
+     "en": "I was so tired that I could barely keep my eyes open.",
+     "blank": "could barely keep"
+    },
+    {
+     "en": "We barely had time to eat lunch.",
+     "blank": "barely had"
+    },
+    {
+     "en": "I hardly ever eat fast food.",
+     "blank": "I hardly ever eat"
+    },
+    {
+     "en": "She rarely goes out on weeknights.",
+     "blank": "rarely goes"
+    }
+   ]
+  },
+  {
+   "id": "v060",
+   "group": "문법 틀",
+   "word": "might as well + 동사원형",
+   "blank": "might as well stay",
+   "ko": "(다른 선택이 별로 없으니) ~하는 게 낫겠다",
+   "example": "It's raining, so I might as well stay home and watch a film.",
+   "pair": "might as well 뒤에 -ing 금지 (might as well scrolling ✗)",
+   "added": "2026-12-12",
+   "cue": "Part 1 · 딱히 할 게 없으니 '그냥 ~하는 게 낫다'고 말하기",
+   "chunks": [
+    "might as well + 동사원형",
+    "may as well + 동사원형 (같은 뜻)",
+    "might as well + 동사원형 + while ~ (~하는 김에)"
+   ],
+   "examples": [
+    {
+     "en": "The bus isn't coming, so we might as well walk.",
+     "blank": "might as well walk"
+    },
+    {
+     "en": "If I can't go out, I might as well scroll through my phone.",
+     "blank": "might as well scroll"
+    },
+    {
+     "en": "We're already here, so we might as well have a look.",
+     "blank": "might as well have"
+    },
+    {
+     "en": "The shop is closed, so you may as well go home.",
+     "blank": "may as well go"
+    },
+    {
+     "en": "Since the tickets are free, we might as well go.",
+     "blank": "might as well go"
+    }
+   ]
+  },
+  {
+   "id": "v061",
+   "group": "문법 틀",
+   "word": "during + 명사 / while + 주어 + 동사",
+   "blank": "during my working hours",
+   "ko": "~ 동안에 (during 뒤는 명사, while 뒤는 문장)",
+   "example": "I sometimes exercise during my working hours.",
+   "pair": "while my working hours ✗ → during my working hours",
+   "added": "2026-12-12",
+   "cue": "'~ 동안에' · 뒤에 명사가 오는 쪽",
+   "chunks": [
+    "during + 명사 (the meeting, my break)",
+    "while + 주어 + 동사 (while I was working)",
+    "during the day / during the week"
+   ],
+   "examples": [
+    {
+     "en": "I fell asleep during the film.",
+     "blank": "during the film"
+    },
+    {
+     "en": "Please turn off your phone during the exam.",
+     "blank": "during the exam"
+    },
+    {
+     "en": "I usually listen to podcasts while I'm driving.",
+     "blank": "while I'm driving"
+    },
+    {
+     "en": "The power went out while we were having dinner.",
+     "blank": "while we were having dinner"
+    },
+    {
+     "en": "Many shops close during the holidays.",
+     "blank": "during the holidays"
+    }
+   ]
+  },
+  {
+   "id": "v062",
+   "group": "문법 틀",
+   "word": "have a (strong) effect on",
+   "blank": "has a strong effect on",
+   "ko": "~에 (큰) 영향을 주다",
+   "example": "The weather has a strong effect on my mood.",
+   "pair": "effect는 명사(have an effect on), affect는 동사(affects my mood) · cause effect ✗",
+   "added": "2026-12-12",
+   "cue": "라이팅·Part 3 · 무엇이 무엇에 좋은(나쁜) 영향을 주는지 말하기 (명사 effect)",
+   "accept": [
+    "has a big effect on",
+    "has a great effect on"
+   ],
+   "chunks": [
+    "have a positive / negative effect on + 명사",
+    "have little effect on (거의 영향이 없다)",
+    "affect + 명사 (동사: ~에 영향을 주다)"
+   ],
+   "examples": [
+    {
+     "en": "Lack of sleep can have a negative effect on your health.",
+     "blank": "have a negative effect on"
+    },
+    {
+     "en": "Regular exercise has a positive effect on concentration.",
+     "blank": "has a positive effect on"
+    },
+    {
+     "en": "The new law had little effect on prices.",
+     "blank": "had little effect on"
+    },
+    {
+     "en": "Short breaks have a refreshing effect on workers.",
+     "blank": "have a refreshing effect on"
+    },
+    {
+     "en": "Noise can affect how well people sleep.",
+     "blank": "affect how well"
+    }
+   ]
+  },
+  {
+   "id": "v063",
+   "group": "단어",
+   "word": "mostly",
+   "blank": "mostly",
+   "ko": "주로, 대부분",
+   "example": "I mostly listen to music when I work out at the gym.",
+   "syn": "usually, mainly",
+   "pair": "almost는 '거의'라서 동사 앞에 단독으로 쓰면 어색 (I almost listen ✗) · almost stores ✗ → most stores",
+   "added": "2026-12-12",
+   "cue": "'주로 ~한다' · 습관이 대부분 어떤지 말할 때 동사 앞에",
+   "chunks": [
+    "mostly + 동사 (주로 ~하다)",
+    "most + 복수 명사 (대부분의 ~)",
+    "almost all + 명사 (거의 모든 ~)"
+   ],
+   "examples": [
+    {
+     "en": "My friends are mostly people from university.",
+     "blank": "mostly"
+    },
+    {
+     "en": "I mostly eat at home on weekdays.",
+     "blank": "mostly"
+    },
+    {
+     "en": "Most people in my office take the subway.",
+     "blank": "Most people"
+    },
+    {
+     "en": "Almost all the shops close at nine.",
+     "blank": "Almost all the shops"
+    },
+    {
+     "en": "The weather here is mostly dry in autumn.",
+     "blank": "mostly"
+    }
+   ]
+  },
+  {
+   "id": "v064",
+   "group": "단어",
+   "word": "once every (two weeks)",
+   "blank": "once every two weeks",
+   "ko": "(2주)에 한 번",
+   "example": "I go to the cinema about once every two weeks.",
+   "pair": "once every two week ✗ → weeks (복수) · once a week에는 every 없음",
+   "added": "2026-12-12",
+   "cue": "Part 1 How often 질문 · 얼마나 자주 하는지 횟수로 답하기",
+   "chunks": [
+    "once every + 숫자 + 복수 명사 (~에 한 번)",
+    "once / twice / three times a + 단수 명사",
+    "every + 숫자 + 복수 명사 (~마다)"
+   ],
+   "examples": [
+    {
+     "en": "We visit my grandparents once every three months.",
+     "blank": "once every three months"
+    },
+    {
+     "en": "The bins are collected once a week.",
+     "blank": "once a week"
+    },
+    {
+     "en": "I get my hair cut every six weeks or so.",
+     "blank": "every six weeks"
+    },
+    {
+     "en": "I go swimming twice a week.",
+     "blank": "twice a week"
+    },
+    {
+     "en": "The meeting is held once a month.",
+     "blank": "once a month"
+    }
+   ]
+  },
+  {
+   "id": "v065",
+   "group": "단어",
+   "word": "distract",
+   "blank": "distract me",
+   "ko": "(주의를) 방해하다, 딴 데로 돌리다",
+   "example": "I prefer exercising alone because other people distract me.",
+   "pair": "interrupt는 말·일을 '중간에 끊다', distract는 '집중을 흐트러뜨리다'",
+   "added": "2026-12-12",
+   "cue": "집중을 못 하게 '방해하다' · 혼자 운동하는 이유 같은 문장에서",
+   "chunks": [
+    "distract + 사람 (from + 명사)",
+    "be distracted by + 명사 (~ 때문에 집중이 흐트러지다)",
+    "a distraction (방해 요소, 명사)"
+   ],
+   "examples": [
+    {
+     "en": "Please don't distract the driver.",
+     "blank": "distract the driver"
+    },
+    {
+     "en": "Phones can distract students from their studies.",
+     "blank": "distract students from"
+    },
+    {
+     "en": "I was distracted by the noise outside.",
+     "blank": "distracted by"
+    },
+    {
+     "en": "Social media is a big distraction for young people.",
+     "blank": "distraction"
+    },
+    {
+     "en": "Music helps me focus, but TV distracts me.",
+     "blank": "distracts me"
+    }
+   ]
+  },
+  {
+   "id": "v066",
+   "group": "단어",
+   "word": "research shows that ~",
+   "blank": "research showing that",
+   "ko": "연구에 따르면 ~ (근거 대기)",
+   "example": "I've read research showing that regular exercise during breaks improves concentration.",
+   "pair": "research는 셀 수 없는 명사 (a research ✗, researches ✗) · 처음 꺼낼 때 the 없이",
+   "added": "2026-12-12",
+   "cue": "라이팅 Task 2·Part 3 · '연구 결과 ~라고 한다'로 이유에 근거 붙이기",
+   "accept": [
+    "research which shows that",
+    "studies showing that"
+   ],
+   "chunks": [
+    "Research shows / suggests that + 문장",
+    "Studies have shown that + 문장",
+    "According to (recent) research, ~"
+   ],
+   "examples": [
+    {
+     "en": "Research shows that people who sleep well are more productive.",
+     "blank": "Research shows that"
+    },
+    {
+     "en": "Studies have shown that reading to children improves their vocabulary.",
+     "blank": "Studies have shown that"
+    },
+    {
+     "en": "According to recent research, more people are working from home.",
+     "blank": "According to recent research"
+    },
+    {
+     "en": "There is evidence that green spaces reduce stress.",
+     "blank": "There is evidence that"
+    },
+    {
+     "en": "Research suggests that short breaks help workers stay focused.",
+     "blank": "Research suggests that"
     }
    ]
   }
