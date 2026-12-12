@@ -42,14 +42,24 @@
   .form label { font-size:13px; color:#9a9ba3; display:block; margin-top:8px; }
   .form input, .form textarea { margin-top:4px; }
   a { color:#9cc3ff; }
+  .modebar button { flex:1; padding:9px 10px; font-size:15px; } .modebar button.on { background:#2e6b45; }
+  .rec { width:100%; margin-top:12px; padding:14px; font-size:16px; background:#7a3b3b; } .rec.on { background:#c0392b; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px; }
+  .live { font-size:15px; color:#9cc3ff; margin-top:12px; min-height:22px; line-height:1.6; }
+  .lvl { height:5px; background:#1f2230; border-radius:3px; margin-top:10px; overflow:hidden; } .lvl i { display:block; height:100%; width:0; background:#7fd49a; }
+  .card .model { font-size:18px; line-height:1.6; } .card .model b { color:#ffd27a; }
+  .card .said { font-size:15px; line-height:1.6; margin-top:10px; color:#cfd0d6; }
+  .card .said b { color:#7fd49a; } .card .ok { color:#7fd49a; font-size:13px; margin-top:4px; } .card .no { color:#ff9d9d; font-size:13px; margin-top:4px; }
+  .card .small { font-size:12px; color:#8f93a3; margin-top:6px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>IELTS 단어장</h1>
-  <div class="sub">예문을 보고 답을 떠올리거나 직접 써 본 뒤 '정답 보기'를 누르고, 얼마나 쉽게 떠올렸는지 네 버튼 중 하나를 고릅니다. 버튼 아래 글자가 다음에 다시 나오는 때입니다. <a href="./">← 시험 연습</a></div>
+  <div class="bar modebar" id="modeBar"></div>
+  <div class="sub" id="subText">예문을 보고 답을 떠올리거나 직접 써 본 뒤 '정답 보기'를 누르고, 얼마나 쉽게 떠올렸는지 네 버튼 중 하나를 고릅니다. 버튼 아래 글자가 다음에 다시 나오는 때입니다. <a href="./">← 시험 연습</a></div>
   <div class="bar" id="groupBar"></div>
-  <div class="bar">
+  <div class="bar" id="writeBar">
     <button id="dirBtn"></button>
     <button id="typeBtn"></button>
   </div>
@@ -95,12 +105,21 @@
   let newLimit = load('newLimit', 10);
   let exSeen = load('exSeen', {});           // id -> 지금까지 채점한 횟수 (볼 때마다 다음 예문으로 넘어감)
   let dir = load('dir2', 'ko'), typing = load('typing', true), group = load('group', '전체');
+  let mode = load('mode', 'write');          // write: 뜻 보고 쓰기 / say: 한국어 문장 보고 청크 넣어 말하기
+  const modeOf = (c) => (c.mode === 'say' && c.kind !== 'fix') ? 'say' : 'write';
+  const SUB = {
+    write: document.getElementById('subText').innerHTML,
+    say: "한국어 문장을 보고, 청크를 넣어 영어로 소리 내어 말합니다. 'R'로 녹음을 시작하고 다시 'R'로 멈추면 내 받아쓰기와 모범 문장을 비교해 줍니다. 같은 카드가 다시 나올 때마다 청크는 그대로, 나머지 단어만 바뀐 새 문장이 나옵니다. <a href=\"./\">← 시험 연습</a>"
+  };
 
   const allCards = () => [
     ...data.words.map((w) => ({ ...w, group: w.group || '단어', kind: 'word' })),
     ...mine.map((m) => ({ ...m, group: '내 실수', kind: 'fix' })),
   ];
-  const groups = () => ['전체', ...(data.groups || []), ...(mine.length ? ['내 실수'] : [])];
+  const groups = () => {
+    const has = new Set(allCards().filter((c) => modeOf(c) === mode).map((c) => c.group));
+    return ['전체', ...(data.groups || []), '내 실수'].filter((g) => g === '전체' || has.has(g));
+  };
   if (!groups().includes(group)) group = '전체';
 
   // ---- 상태 판정 ----
@@ -133,24 +152,26 @@
 
   // ---- 오늘 묶음: 복습 → 새 카드 → 오늘 틀린 카드 ----
   let queue = [], cur = null, open = false, typed = '', hinted = false;
-  const inGroup = (c) => group === '전체' || c.group === group;
+  const inGroup = (c) => modeOf(c) === mode && (group === '전체' || c.group === group);
   const build = () => {
     const cards = allCards().filter(inGroup);
     const learn = cards.filter(inLearning);
     const rev = cards.filter(isReview);
-    const newLeft = Math.max(0, newLimit - newDay.ids.length);
+    const modeIds = new Set(allCards().filter((c) => modeOf(c) === mode).map((c) => c.id));
+    const newLeft = Math.max(0, newLimit - newDay.ids.filter((id) => modeIds.has(id)).length);   // 하루 새 카드 수는 모드마다 따로
     // 내 실수 카드는 하루 새 카드 수에 넣지 않고 바로 나옴 (가장 먼저 고쳐야 할 것이므로)
     const fresh = [...cards.filter((c) => isNew(c) && c.kind === 'fix'), ...cards.filter((c) => isNew(c) && c.kind !== 'fix').slice(0, newLeft)];
     $('sNew').textContent = fresh.length; $('sLearn').textContent = learn.length; $('sRev').textContent = rev.length;
     queue = [...rev, ...fresh, ...learn];
   };
-  const next = () => { build(); cur = queue[0] || null; open = false; typed = ''; hinted = false; show(); };
+  const next = () => { stopAll(); build(); cur = queue[0] || null; open = false; typed = ''; hinted = false; said = ''; heard = ''; recErr = ''; if (recUrl) { URL.revokeObjectURL(recUrl); recUrl = null; } show(); };
 
   // ---- 예문 돌려 보기: example(첫 예문) + examples(추가 예문, 최대 6개) ----
-  const exList = (c) => c.kind === 'fix' ? [] : [{ en: c.example, blank: c.blank }, ...(c.examples || [])];
+  const exList = (c) => c.kind === 'fix' ? [] : modeOf(c) === 'say' ? (c.drills || []) : [{ en: c.example, blank: c.blank }, ...(c.examples || [])];
   const exIdx = (c) => { const n = exList(c).length; return n ? (exSeen[c.id] || 0) % n : 0; };
   const view = (c) => {
     if (c.kind === 'fix') return c;
+    if (modeOf(c) === 'say') return { ...c, drill: exList(c)[exIdx(c)] || { ko: c.ko, en: c.example } };
     const e = exList(c)[exIdx(c)];
     const sameBlank = norm(e.blank) === norm(c.blank);
     return { ...c, example: e.en, blank: e.blank || c.blank, ko: e.ko || c.ko, cue: e.ko ? '' : c.cue, accept: e.accept || (sameBlank ? c.accept : []) };
@@ -185,6 +206,11 @@
   };
 
   const show = () => {
+    const cnt = (m) => allCards().filter((c) => modeOf(c) === m).length;
+    $('modeBar').innerHTML = `<button data-m="write" class="${mode === 'write' ? 'on' : ''}">쓰기 카드 (${cnt('write')})</button><button data-m="say" class="${mode === 'say' ? 'on' : ''}">말하기 카드 (${cnt('say')})</button>`;
+    $('modeBar').querySelectorAll('button').forEach((b) => { b.onclick = () => { if (mode === b.dataset.m) return; mode = b.dataset.m; save('mode', mode); group = '전체'; save('group', group); next(); }; });
+    $('subText').innerHTML = SUB[mode];
+    $('writeBar').style.display = mode === 'write' ? '' : 'none';
     $('groupBar').innerHTML = groups().map((g) => `<button data-g="${esc(g)}" class="${g === group ? 'on' : ''}">${esc(g)}</button>`).join('');
     $('groupBar').querySelectorAll('button').forEach((b) => { b.onclick = () => { group = b.dataset.g; save('group', group); next(); }; });
     $('dirBtn').textContent = dir === 'ko' ? '뜻 → 영어 (쓰기용)' : '영어 → 뜻 (읽기용)';
@@ -195,6 +221,7 @@
       $('card').innerHTML = `<div class="ko">오늘 할 카드를 모두 마쳤습니다.</div>` + (later ? `<div class="hint">다음 복습: ${later}</div>` : '');
       $('actions').innerHTML = ''; return;
     }
+    if (modeOf(cur) === 'say') { showSay(); return; }
     const c = view(cur), r = rec(c.id), list = exList(cur);
     const state = isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
     let h = `<div class="tag">${esc(c.group)} · ${state}${list.length > 1 ? ` · 예문 ${exIdx(cur) + 1}/${list.length}` : ''}</div>`;
@@ -241,6 +268,122 @@
       if ($('delBtn')) $('delBtn').onclick = () => { if (confirm('이 내 실수 카드를 지울까요? 되돌릴 수 없습니다.')) { mine = mine.filter((m) => m.id !== c.id); delete srs[c.id]; save('mine', mine); save('srs2', srs); next(); } };
     }
   };
+  // ---- 말하기 카드 ----
+  let stream = null, recorder = null, chunksA = [], recUrl = null, recognizing = null, said = '', heard = '', recErr = '', recOn = false, raf = 0, actx = null, analyser = null;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const escRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const chunkRx = (c) => new RegExp(c.check || escRe(c.blank), 'i');
+  const findChunk = (text, c) => { const m = chunkRx(c).exec(text || ''); return m ? [m.index, m.index + m[0].length] : null; };
+  const markChunk = (text, c) => { const r = findChunk(text, c); return r ? esc(text.slice(0, r[0])) + `<b>${esc(text.slice(r[0], r[1]))}</b>` + esc(text.slice(r[1])) : esc(text); };
+  const speak = (t) => {
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = 0.95;
+      const v = speechSynthesis.getVoices().find((x) => /en-GB/i.test(x.lang)) || speechSynthesis.getVoices().find((x) => /^en/i.test(x.lang));
+      if (v) u.voice = v;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  };
+  let player = null;
+  const playMine = () => { if (!recUrl) return; if (player && !player.paused) { player.pause(); return; } player = new Audio(recUrl); player.play(); };
+  const stopAll = () => {
+    try { if (player) player.pause(); } catch (e) {}
+    try { speechSynthesis.cancel(); } catch (e) {}
+    if (recOn) { recOn = false; cancelAnimationFrame(raf); try { recorder.onstop = null; recorder.stop(); } catch (e) {} try { recognizing && recognizing.abort(); } catch (e) {} }
+  };
+  const meter = () => {
+    const d = new Float32Array(analyser.fftSize);
+    const step = () => { if (!recOn) return; analyser.getFloatTimeDomainData(d); let p = 0; for (const x of d) p = Math.max(p, Math.abs(x)); const el = document.getElementById('lvlI'); if (el) el.style.width = Math.min(100, p * 140) + '%'; raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
+  };
+  const startSay = async () => {
+    if (!cur || open || recOn) return;
+    if (!stream) {
+      try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: false } }); }
+      catch (e) { recErr = '마이크를 쓸 수 없습니다. 주소창 왼쪽 자물쇠 아이콘에서 마이크를 허용해 주세요.'; showSay(); return; }
+      try { actx = new (window.AudioContext || window.webkitAudioContext)(); analyser = actx.createAnalyser(); analyser.fftSize = 1024; actx.createMediaStreamSource(stream).connect(analyser); } catch (e) { analyser = null; }
+    }
+    if (actx && actx.state === 'suspended') await actx.resume();
+    said = ''; heard = ''; recErr = ''; chunksA = [];
+    if (recUrl) { URL.revokeObjectURL(recUrl); recUrl = null; }
+    let recDone, srDone;
+    const pRec = new Promise((r) => { recDone = r; }), pSr = new Promise((r) => { srDone = r; });
+    recorder = new MediaRecorder(stream);
+    recorder.ondataavailable = (e) => { if (e.data.size) chunksA.push(e.data); };
+    recorder.onstop = () => { recUrl = URL.createObjectURL(new Blob(chunksA, { type: recorder.mimeType })); recDone(); };
+    recorder.start();
+    recognizing = null;
+    if (SR) {
+      try {
+        const sr = new SR(); sr.lang = 'en-US'; sr.continuous = true; sr.interimResults = true;
+        let fin = '';
+        sr.onresult = (e) => {
+          let inter = '';
+          for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t + ' '; else inter += t; }
+          said = fin.trim(); heard = (fin + inter).trim();
+          const el = document.getElementById('live'); if (el) el.textContent = heard;
+        };
+        sr.onerror = (e) => { if (e.error === 'not-allowed') recErr = '받아쓰기 권한이 막혀 있습니다.'; };
+        sr.onend = () => srDone();
+        sr.start(); recognizing = sr;
+      } catch (e) { srDone(); }
+    } else srDone();
+    recOn = true; showSay(); if (analyser) meter();
+    recorder.__wait = Promise.all([pRec, Promise.race([pSr, new Promise((r) => setTimeout(r, 2500))])]);
+  };
+  const stopSay = async () => {
+    if (!recOn) return;
+    recOn = false; cancelAnimationFrame(raf);
+    const wait = recorder.__wait;
+    try { recorder.stop(); } catch (e) {}
+    try { recognizing && recognizing.stop(); } catch (e) {}
+    $('actions').innerHTML = '<div class="live">받아쓰기를 정리하는 중…</div>';
+    await wait;
+    if (!said && heard) said = heard;
+    open = true; showSay();
+  };
+  const showSay = () => {
+    const c = view(cur), r = rec(c.id), list = exList(cur), dr = c.drill;
+    const state = isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
+    let h = `<div class="tag">${esc(c.group)} · 말하기 · ${state}${list.length > 1 ? ` · 문장 ${exIdx(cur) + 1}/${list.length}` : ''}</div>`;
+    h += `<div class="ko">${esc(dr.ko)}</div>`;
+    if (!open) {
+      h += `<div class="hint" style="margin-top:10px">${esc(c.sayCue || c.cue || '청크를 넣어 영어로 말해 보세요')}</div>`;
+      if (hinted) h += `<div class="pair" style="font-size:15px">청크: ${esc(c.word)}</div>`;
+      if (recOn) h += `<div class="lvl"><i id="lvlI"></i></div><div class="live" id="live">${esc(heard) || (SR ? '듣는 중… 말해 보세요' : '녹음 중… (이 브라우저는 받아쓰기를 지원하지 않습니다)')}</div>`;
+      if (recErr) h += `<div class="no">${esc(recErr)}</div>`;
+    } else {
+      h += `<hr><div class="model">${markChunk(dr.en, c)}</div>`;
+      if (!recUrl && !said) h += `<div class="small">녹음하지 않고 정답을 봤습니다.</div>`;
+      else if (SR) {
+        const ok = findChunk(said, c);
+        h += said ? `<div class="said">내가 말한 것: ${markChunk(said, c)}</div>` : `<div class="said">내가 말한 것: (받아쓰기 없음)</div>`;
+        if (said) h += ok ? `<div class="ok">청크가 들어갔습니다.</div>` : `<div class="no">받아쓰기에서 청크가 보이지 않습니다. 음성 인식이 잘못 받아 적었을 수도 있으니 내 녹음을 들어 보고 판단하세요.</div>`;
+      } else h += `<div class="small">이 브라우저는 받아쓰기를 지원하지 않습니다. 내 녹음과 모범 문장을 들어 보고 직접 비교하세요. (Chrome 권장)</div>`;
+      if (recErr) h += `<div class="no">${esc(recErr)}</div>`;
+      h += `<div class="w" style="font-size:19px;margin-top:14px">${esc(c.word)}</div><div class="ko" style="font-size:15px">${esc(c.ko)}</div>`;
+      if (c.chunks && c.chunks.length) h += `<div class="box chunks"><div class="t">자주 같이 쓰는 덩어리</div>${c.chunks.map((t) => '▸ ' + esc(t)).join('<br>')}</div>`;
+      const seenN = Math.min(list.length, (exSeen[cur.id] || 0) + 1), now = exIdx(cur);
+      const before = list.slice(0, seenN).map((e, k) => ({ e, k })).filter((o) => o.k !== now);
+      if (before.length) h += `<div class="box seen"><div class="t">앞서 연습한 문장</div>${before.map((o) => '● ' + markChunk(o.e.en, c)).join('<br>')}</div>`;
+      if (c.pair) h += `<div class="pair">${esc(c.pair)}</div>`;
+    }
+    $('card').innerHTML = h;
+    if (!open) {
+      $('actions').innerHTML = `<button class="rec ${recOn ? 'on' : ''}" id="recBtn">${recOn ? '■ 멈추고 비교하기 (R)' : '● 말하기 시작 (R)'}</button>`
+        + (recOn ? '' : `<div class="row2"><button id="hintBtn"${hinted ? ' disabled' : ''}>청크 힌트 (H)</button><button id="skipBtn">말하지 않고 정답 보기</button></div>`);
+      $('recBtn').onclick = () => recOn ? stopSay() : startSay();
+      if ($('hintBtn')) $('hintBtn').onclick = () => { hinted = true; showSay(); };
+      if ($('skipBtn')) $('skipBtn').onclick = () => { open = true; showSay(); };
+    } else {
+      const names = ['다시', '어려움', '알맞음', '쉬움'];
+      $('actions').innerHTML = `<div class="row2" style="margin-top:12px"><button id="mineBtn"${recUrl ? '' : ' disabled'}>내 녹음 듣기 (스페이스)</button><button id="modelBtn">모범 문장 듣기 (L)</button></div>`
+        + `<div class="grade">${names.map((n, k) => `<button class="g${k + 1}" data-g="${k + 1}">${n} (${k + 1})<small>${label(c, k + 1)}</small></button>`).join('')}</div>`;
+      $('mineBtn').onclick = playMine; $('modelBtn').onclick = () => speak(dr.en);
+      $('actions').querySelectorAll('.grade button').forEach((b) => { b.onclick = () => grade(+b.dataset.g); });
+    }
+  };
+
   const reveal = () => { if (!cur || open) return; typed = $('ans') ? $('ans').value : ''; open = true; show(); };
   const grade = (g) => {
     if (!cur || !open) return;
@@ -257,9 +400,20 @@
   $('newLimit').onchange = () => { newLimit = Math.max(1, Math.min(50, +$('newLimit').value || 10)); save('newLimit', newLimit); next(); };
   document.addEventListener('keydown', (e) => {
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    if (cur && modeOf(cur) === 'say') {
+      if (e.code === 'KeyR') { e.preventDefault(); recOn ? stopSay() : startSay(); return; }
+      if (!open && e.code === 'KeyH' && !recOn) { e.preventDefault(); hinted = true; showSay(); return; }
+      if (open && e.code === 'Space') { e.preventDefault(); playMine(); return; }
+      if (open && e.code === 'KeyL') { e.preventDefault(); speak(view(cur).drill.en); return; }
+      if (open && ['1', '2', '3', '4'].includes(e.key)) { e.preventDefault(); grade(+e.key); }
+      if (e.code === 'Space') e.preventDefault();
+      return;
+    }
     if (!open && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); reveal(); }
     if (open && ['1', '2', '3', '4'].includes(e.key)) { e.preventDefault(); grade(+e.key); }   // 숫자가 다음 카드 입력칸에 남지 않게
   });
+  document.addEventListener('keyup', (e) => { if (e.code === 'Space' && cur && modeOf(cur) === 'say') e.preventDefault(); }, true);
   $('addBtn').onclick = () => { $('form').style.display = 'block'; $('fWrong').focus(); };
   $('fCancel').onclick = () => { $('form').style.display = 'none'; };
   $('fSave').onclick = () => {
@@ -270,7 +424,7 @@
     $('form').style.display = 'none'; $('footNote').textContent = '내 실수 카드를 추가했습니다.'; next();
   };
   $('expBtn').onclick = async () => {
-    const text = JSON.stringify({ srs2: srs, mine, newDay, newLimit, exSeen });
+    const text = JSON.stringify({ srs2: srs, mine, newDay, newLimit, exSeen, mode });
     try { await navigator.clipboard.writeText(text); $('footNote').textContent = '기록을 복사했습니다. 다른 기기의 단어장에서 \'기록 가져오기\'에 붙여 넣으세요.'; }
     catch (e) { prompt('아래 내용을 전부 복사하세요', text); }
   };
