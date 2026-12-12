@@ -541,7 +541,7 @@
 
   <aside class="foot" aria-label="학습 기록 및 도움말">
     <div class="utility-top">
-      <label class="limit">하루 새 카드 <input type="number" id="newLimit" min="1" max="50"> 개</label>
+      <label class="limit">하루 새 <span id="limitMode">쓰기</span> 카드 <input type="number" id="newLimit" min="1" max="50"> 개</label>
       <details class="sub">
         <summary>사용 방법</summary>
         <div id="subText">예문을 보고 답을 떠올리거나 직접 써 본 뒤 '정답 보기'를 누르고, 얼마나 쉽게 떠올렸는지 네 버튼 중 하나를 고릅니다. 버튼 아래 글자가 다음에 다시 나오는 때입니다.</div>
@@ -576,7 +576,10 @@
   }
   let mine = load('mine', []);             // 내 실수 카드 (브라우저에만)
   let newDay = load('newDay', { date: today, ids: [] }); if (newDay.date !== today) newDay = { date: today, ids: [] };
+  // 하루 새 카드 수: 쓰기 카드와 말하기 카드를 따로 정함 (이전 버전의 숫자 하나는 둘 다에 적용)
   let newLimit = load('newLimit', 10);
+  if (typeof newLimit !== 'object' || !newLimit) newLimit = { write: +newLimit || 10, say: +newLimit || 10 };
+  const limitOf = (m) => newLimit[m] || 10;
   let exSeen = load('exSeen', {});           // id -> 지금까지 채점한 횟수 (볼 때마다 다음 예문으로 넘어감)
   let dir = load('dir2', 'ko'), typing = load('typing', true), group = load('group', '전체');
   let mode = load('mode', 'write');          // write: 뜻 보고 쓰기 / say: 한국어 문장 보고 청크 넣어 말하기
@@ -632,7 +635,7 @@
     const learn = cards.filter(inLearning);
     const rev = cards.filter(isReview);
     const modeIds = new Set(allCards().filter((c) => modeOf(c) === mode).map((c) => c.id));
-    const newLeft = Math.max(0, newLimit - newDay.ids.filter((id) => modeIds.has(id)).length);   // 하루 새 카드 수는 모드마다 따로
+    const newLeft = Math.max(0, limitOf(mode) - newDay.ids.filter((id) => modeIds.has(id)).length);   // 하루 새 카드 수는 모드마다 따로
     // 내 실수 카드는 하루 새 카드 수에 넣지 않고 바로 나옴 (가장 먼저 고쳐야 할 것이므로)
     const fresh = [...cards.filter((c) => isNew(c) && c.kind === 'fix'), ...cards.filter((c) => isNew(c) && c.kind !== 'fix').slice(0, newLeft)];
     $('sNew').textContent = fresh.length; $('sLearn').textContent = learn.length; $('sRev').textContent = rev.length;
@@ -735,7 +738,7 @@
   const show = () => {
     const cnt = (m) => allCards().filter((c) => modeOf(c) === m).length;
     $('modeBar').innerHTML = `<button data-m="write" aria-pressed="${mode === 'write'}" class="${mode === 'write' ? 'on' : ''}">쓰기 카드 (${cnt('write')})</button><button data-m="say" aria-pressed="${mode === 'say'}" class="${mode === 'say' ? 'on' : ''}">말하기 카드 (${cnt('say')})</button>`;
-    $('modeBar').querySelectorAll('button').forEach((b) => { b.onclick = () => { if (mode === b.dataset.m) return; mode = b.dataset.m; save('mode', mode); group = '전체'; save('group', group); next(); }; });
+    $('modeBar').querySelectorAll('button').forEach((b) => { b.onclick = () => { if (mode === b.dataset.m) return; mode = b.dataset.m; save('mode', mode); showLimit(); group = '전체'; save('group', group); next(); }; });
     $('subText').innerHTML = SUB[mode];
     $('writeBar').style.display = mode === 'write' ? '' : 'none';
     $('groupBar').innerHTML = groups().map((g) => `<button data-g="${esc(g)}" aria-pressed="${g === group}" class="${g === group ? 'on' : ''}">${esc(g)}</button>`).join('');
@@ -925,8 +928,9 @@
   // ---- 버튼·단축키 ----
   $('dirBtn').onclick = () => { dir = dir === 'ko' ? 'en' : 'ko'; save('dir2', dir); open = false; show(); };
   $('typeBtn').onclick = () => { typing = !typing; save('typing', typing); open = false; show(); };
-  $('newLimit').value = newLimit;
-  $('newLimit').onchange = () => { newLimit = Math.max(1, Math.min(50, +$('newLimit').value || 10)); save('newLimit', newLimit); next(); };
+  const showLimit = () => { $('newLimit').value = limitOf(mode); $('limitMode').textContent = mode === 'say' ? '말하기' : '쓰기'; };
+  showLimit();
+  $('newLimit').onchange = () => { newLimit = { ...newLimit, [mode]: Math.max(1, Math.min(50, +$('newLimit').value || 10)) }; save('newLimit', newLimit); next(); };
   document.addEventListener('keydown', (e) => {
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
     if (e.ctrlKey || e.altKey || e.metaKey) return;
@@ -961,8 +965,8 @@
   $('impBtn').onclick = () => {
     const text = prompt('다른 기기에서 내보낸 기록을 붙여 넣으세요. 지금 이 기기의 기록은 덮어씁니다.');
     if (!text) return;
-    try { const o = JSON.parse(text); srs = o.srs2 || {}; mine = o.mine || []; newDay = o.newDay || newDay; newLimit = o.newLimit || newLimit; exSeen = o.exSeen || exSeen; save('exSeen', exSeen);
-      save('srs2', srs); save('mine', mine); save('newDay', newDay); save('newLimit', newLimit); $('newLimit').value = newLimit;
+    try { const o = JSON.parse(text); srs = o.srs2 || {}; mine = o.mine || []; newDay = o.newDay || newDay; newLimit = o.newLimit || newLimit; if (typeof newLimit !== 'object') newLimit = { write: +newLimit || 10, say: +newLimit || 10 }; exSeen = o.exSeen || exSeen; save('exSeen', exSeen);
+      save('srs2', srs); save('mine', mine); save('newDay', newDay); save('newLimit', newLimit); showLimit();
       $('footNote').textContent = '기록을 가져왔습니다.'; next();
     } catch (e) { alert('기록 형식이 맞지 않습니다.'); }
   };
