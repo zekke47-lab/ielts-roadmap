@@ -5,82 +5,371 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IELTS 단어장</title>
 <style>
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: Arial, "Malgun Gothic", sans-serif; background:#1b1d24; color:#e8e8ea; display:flex; justify-content:center; padding:20px 12px 40px; }
-  .wrap { width:100%; max-width:580px; }
-  h1 { font-size:20px; margin:0 0 4px; } .sub { color:#9a9ba3; font-size:13px; margin-bottom:12px; line-height:1.6; }
-  .bar { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:8px; font-size:14px; }
-  button { font:inherit; cursor:pointer; background:#34384a; color:#e8e8ea; border:0; border-radius:8px; padding:7px 11px; }
-  button:hover { background:#454a60; } button.on { background:#3b4a7a; }
-  .stats { display:flex; gap:14px; justify-content:center; font-size:14px; margin:6px 0 10px; }
-  .stats .n { color:#7fb3ff; } .stats .r { color:#ff8c8c; } .stats .v { color:#7fd49a; }
-  .card { background:#242733; border-radius:14px; min-height:250px; padding:22px 18px; display:flex; flex-direction:column; justify-content:center; text-align:center; }
-  .card .tag { font-size:12px; color:#8f93a3; margin-bottom:10px; }
-  .card .w { font-size:23px; font-weight:700; line-height:1.4; }
-  .card .ko { font-size:18px; margin-top:6px; line-height:1.5; }
-  .card .ex { font-size:15px; color:#cfd0d6; margin-top:14px; line-height:1.7; }
-  .card .ex b { color:#ffd27a; }
-  .card .blank { display:inline-block; width:64px; border-bottom:2px solid #ffd27a; margin:0 3px; }
-  .card .wrong { font-size:17px; color:#ff9d9d; line-height:1.6; }
-  .card .syn { font-size:13px; color:#9cc3ff; margin-top:10px; }
-  .card .pair { font-size:13px; color:#ffd27a; margin-top:8px; line-height:1.5; }
-  .card .hint { font-size:12px; color:#6f7280; margin-top:16px; }
-  .card .box { text-align:left; font-size:13px; line-height:1.7; margin-top:12px; background:#1f2230; border-radius:10px; padding:9px 12px; }
-  .card .box .t { font-size:12px; color:#8f93a3; margin-bottom:2px; }
-  .card .box.chunks { color:#ffd27a; } .card .box.seen { color:#cfd0d6; } .card .box b { color:#ffd27a; }
-  .card hr { border:0; border-top:1px solid #3a3e4e; width:100%; margin:16px 0 8px; }
-  .typed { font-size:15px; margin-top:10px; line-height:1.7; }
-  .typed .bad { color:#ff8c8c; text-decoration:line-through; } .typed.ok { color:#7fd49a; }
-  input[type=text], textarea { width:100%; font:inherit; font-size:16px; background:#1b1d24; color:#e8e8ea; border:1px solid #454a60; border-radius:8px; padding:10px; margin-top:14px; }
-  .grade { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:12px; }
-  .grade button { padding:10px 4px; font-size:14px; line-height:1.3; } .grade small { display:block; font-size:11px; color:#c8c9d0; }
-  .grade .g1 { background:#7a3b3b; } .grade .g2 { background:#6b5a2e; } .grade .g3 { background:#2e6b45; } .grade .g4 { background:#2e526b; }
-  .show { width:100%; margin-top:12px; padding:12px; background:#3b4a7a; }
-  .foot { font-size:12px; color:#9a9ba3; margin-top:18px; line-height:1.7; }
-  .foot button { font-size:12px; padding:5px 9px; }
-  .form { background:#242733; border-radius:12px; padding:12px; margin-top:10px; display:none; }
-  .form label { font-size:13px; color:#9a9ba3; display:block; margin-top:8px; }
-  .form input, .form textarea { margin-top:4px; }
-  a { color:#9cc3ff; }
-  .modebar button { flex:1; padding:9px 10px; font-size:15px; } .modebar button.on { background:#2e6b45; }
-  .rec { width:100%; margin-top:12px; padding:14px; font-size:16px; background:#7a3b3b; } .rec.on { background:#c0392b; }
-  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px; }
-  .live { font-size:15px; color:#9cc3ff; margin-top:12px; min-height:22px; line-height:1.6; }
-  .lvl { height:5px; background:#1f2230; border-radius:3px; margin-top:10px; overflow:hidden; } .lvl i { display:block; height:100%; width:0; background:#7fd49a; }
-  .card .model { font-size:18px; line-height:1.6; } .card .model b { color:#ffd27a; }
-  .card .said { font-size:15px; line-height:1.6; margin-top:10px; color:#cfd0d6; }
-  .card .said b { color:#7fd49a; } .card .ok { color:#7fd49a; font-size:13px; margin-top:4px; } .card .no { color:#ff9d9d; font-size:13px; margin-top:4px; }
-  .card .small { font-size:12px; color:#8f93a3; margin-top:6px; }
+  :root {
+    color-scheme: light;
+    --page: #f4f5fa;
+    --surface: #fff;
+    --ink: #212039;
+    --muted: #5e6077;
+    --line: #e1e2ec;
+    --accent: #503ac8;
+    --accent-hover: #402bb0;
+    --accent-soft: #efebff;
+    --success: #216350;
+    --danger: #a03652;
+    --warm: #7c4e23;
+    --info: #2e578b;
+    --shadow: 0 14px 38px rgb(37 28 86 / 7%);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 400 15px/1.6 "Inter", "Pretendard", system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .wrap { width: min(100% - 64px, 1072px); margin-inline: auto; }
+
+  .masthead { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .masthead .wrap { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+  h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-size: clamp(19px, 2.4vw, 23px);
+    font-weight: 750;
+    letter-spacing: -.045em;
+    line-height: 1.2;
+  }
+
+  .brand-mark {
+    position: relative;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    background: var(--accent);
+    border-radius: 12px;
+  }
+
+  .brand-mark::before, .brand-mark::after { content: ""; position: absolute; border-radius: 3px; width: 14px; height: 17px; }
+  .brand-mark::before { top: 11px; left: 10px; border: 1.5px solid #d5ccff; transform: rotate(-11deg); }
+  .brand-mark::after { top: 9px; left: 15px; background: linear-gradient(#7865dc, #7865dc) center 6px / 7px 1.5px no-repeat, linear-gradient(#7865dc, #7865dc) center 10px / 7px 1.5px no-repeat, #fff; transform: rotate(9deg); }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .back-link:hover { background: var(--accent-soft); color: var(--accent); }
+
+  .study-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 246px) minmax(0, 1fr);
+    grid-template-areas: "controls review" "help review";
+    grid-template-rows: auto 1fr;
+    gap: 12px 26px;
+    align-items: start;
+    padding-block: 40px;
+  }
+
+  .controls { grid-area: controls; }
+  .review { grid-area: review; min-width: 0; }
+  .sub { grid-area: help; padding: 4px 14px; }
+
+  .controls, .card, .form, .foot {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 18px;
+  }
+
+  .controls { padding: 18px; }
+  .control-label { display: block; margin: 0 0 8px; color: var(--muted); font-size: 12px; font-weight: 700; }
+  .filter-label { margin-top: 20px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+  button, input, textarea { font: inherit; }
+  button, .back-link, input, textarea { -webkit-tap-highlight-color: transparent; }
+  button {
+    cursor: pointer;
+    min-height: 40px;
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 640;
+    line-height: 1.4;
+    transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s;
+  }
+
+  button:not(.g1, .g2, .g3, .g4):not(:disabled):hover { background: #f6f5fd; border-color: #c7baf6; color: var(--accent); }
+  button:disabled { cursor: default; color: #64667a; background: #f2f2f6; }
+  button.on { background: var(--accent-soft); color: var(--accent); border-color: #d7cdfa; }
+  :is(button, a, input, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .modebar { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  .modebar button { width: 100%; min-height: 44px; padding-inline: 12px; text-align: left; font-size: 14px; font-weight: 680; }
+  .modebar button.on,
+  .modebar button.on:hover { color: #fff; background: var(--accent); border-color: var(--accent); box-shadow: 0 4px 10px rgb(80 58 200 / 19%); }
+  #groupBar button { min-height: 36px; border-radius: 999px; padding-inline: 10px; }
+  #writeBar { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+  #writeBar button { min-height: 36px; font-size: 12px; }
+
+  .sub { color: var(--muted); font-size: 13px; line-height: 1.65; }
+  .sub summary { width: fit-content; min-height: 32px; padding-block: 4px; color: var(--muted); cursor: pointer; font-weight: 680; }
+  .sub summary:hover { color: var(--accent); }
+  .sub summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .sub #subText { padding-block: 3px 7px; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .stats > span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 64px;
+    padding: 10px clamp(11px, 2vw, 18px);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 640;
+  }
+  .stats b { font-size: 24px; font-weight: 720; font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: -.05em; }
+  .stats .n { color: var(--accent); } .stats .r { color: var(--warm); } .stats .v { color: var(--success); }
+
+  .card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 316px;
+    padding: 36px clamp(20px, 4vw, 48px);
+    background: radial-gradient(ellipse at 100% 0%, #f1ecff 0, transparent 55%), var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .card::before, .card::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 145px;
+    height: 145px;
+    border: 1px solid #e6ddfa;
+    border-radius: 34px;
+    transform: rotate(-23deg);
+    pointer-events: none;
+  }
+  .card::before { top: -92px; right: -32px; }
+  .card::after { top: -74px; right: -49px; }
+
+  .card .tag {
+    max-width: 100%;
+    margin-bottom: 19px;
+    padding: 4px 11px;
+    border: 1px solid #e5ddfb;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: #5441a0;
+    font-size: 12px;
+    font-weight: 660;
+  }
+
+  .card .w, .card .ko, .card .model { max-width: 25em; margin: 0; letter-spacing: -.034em; }
+  .card .w, .card .ko { font-size: clamp(22px, 3.15vw, 34px); font-weight: 720; line-height: 1.42; }
+  .card .model { font-size: clamp(20px, 2.5vw, 28px); font-weight: 660; line-height: 1.48; }
+  .card .w + .ko, .card .model + .ko { margin-top: 5px; color: var(--muted); font-size: 17px; font-weight: 580; }
+  .card .ex { max-width: 36em; margin-top: 20px; color: #393950; font-size: clamp(16px, 1.9vw, 20px); line-height: 1.85; }
+  .card .ex b, .card .model b, .card .box b { color: #583bb8; }
+  .card .blank { display: inline-block; width: clamp(28px, 7vw, 56px); margin: 0 2px; border-bottom: 2px solid #8068d6; border-radius: 5px 5px 1px 1px; background: #eee8ff; }
+  .card .wrong { color: var(--danger); font-size: clamp(18px, 2.7vw, 25px); font-weight: 650; line-height: 1.5; }
+
+  .card .syn, .card .pair, .card .hint, .card .small, .card .ok, .card .no { font-size: 13px; line-height: 1.65; }
+  .card .syn { margin-top: 8px; color: var(--info); }
+  .card .pair { margin-top: 8px; color: #63478c; }
+  .card .hint { margin-top: 12px; color: var(--muted); }
+  .card .small { margin-top: 8px; color: var(--muted); }
+  .card .ok { margin-top: 5px; color: var(--success); }
+  .card .no { margin-top: 5px; color: var(--danger); }
+  .card .said { margin-top: 12px; color: var(--muted); }
+  .card .said b, .card .typed.ok { color: var(--success); }
+  .typed { margin-top: 9px; color: var(--muted); }
+  .typed .bad { color: var(--danger); text-decoration: line-through; }
+
+  .card hr { width: 100%; margin: 22px 0 17px; border: 0; border-top: 1px solid var(--line); }
+  .card .box { width: 100%; padding: 10px 14px; margin-top: 12px; border: 1px solid #e7e3f6; border-radius: 12px; background: #faf8ff; color: #393950; text-align: left; font-size: 14px; line-height: 1.65; }
+  .card .box.seen { border-color: var(--line); background: #f7f8fc; }
+  .card .box .t { margin-bottom: 3px; color: var(--muted); font-size: 12px; font-weight: 700; }
+
+  #actions:not(:empty) { margin-top: 12px; }
+  input, textarea { color: var(--ink); border: 1px solid #cfd0df; background: var(--surface); border-radius: 10px; }
+  input[type=text], textarea { display: block; width: 100%; min-height: 48px; padding: 10px 14px; font-size: 16px; }
+  input::placeholder { color: #66677c; }
+  #ans { box-shadow: 0 2px 7px rgb(37 28 86 / 5%); }
+  textarea { resize: vertical; }
+
+  .show, .rec { width: 100%; min-height: 52px; padding: 12px 16px; color: #fff; font-size: 15px; font-weight: 700; }
+  .show, .rec { background: var(--accent); border-color: var(--accent); }
+  .show:not(:disabled):hover, .rec:not(:disabled):hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+  #ans + .show { margin-top: 10px; }
+  .rec.on { background: #a03652; border-color: #a03652; color: #fff; }
+  .rec.on:not(:disabled):hover { background: #892941; border-color: #892941; color: #fff; }
+
+  .grade, .row2 { display: grid; gap: 8px; }
+  .grade { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grade button { min-height: 62px; padding: 8px 4px; font-size: 14px; }
+  .grade small { display: block; margin-top: 4px; font-size: 12px; font-weight: 560; }
+  .grade .g1 { color: #9a2d4a; background: #fcecf1; border-color: #f2ced9; }
+  .grade .g2 { color: #7a4b23; background: #fff3e5; border-color: #f0dcc3; }
+  .grade .g3 { color: #216350; background: #e8f5ee; border-color: #cee8dc; }
+  .grade .g4 { color: #315990; background: #eaf2ff; border-color: #d3e1f9; }
+  .grade button:not(:disabled):hover { border-color: currentColor; box-shadow: 0 3px 10px rgb(37 28 86 / 10%); }
+
+  .row2 { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 8px; }
+  .row2 button { min-height: 44px; }
+  .row2 + .grade { margin-top: 10px; }
+
+  .live { margin-top: 12px; min-height: 22px; color: var(--info); }
+  .lvl { width: min(100%, 240px); height: 6px; margin-top: 12px; border-radius: 999px; overflow: hidden; background: var(--accent-soft); }
+  .lvl i { display: block; height: 100%; width: 0; background: var(--accent); }
+
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    column-gap: 14px;
+    row-gap: 10px;
+    margin-top: 22px;
+    padding: 12px 14px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .limit { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; }
+  #newLimit { width: 58px; min-height: 36px; padding: 3px 5px 3px 8px; font-variant-numeric: tabular-nums; }
+  .foot button { min-height: 36px; font-size: 12px; }
+  .foot #addBtn { color: var(--accent); }
+  #footNote { width: 100%; color: var(--info); }
+  #footNote:empty { display: none; }
+
+  .form { display: none; margin-top: 14px; padding: 18px; box-shadow: var(--shadow); }
+  .form b { font-size: 16px; }
+  .form .privacy { color: var(--muted); font-size: 12px; }
+  .form label { display: block; margin-top: 12px; color: var(--muted); font-size: 13px; font-weight: 650; }
+  .form input, .form textarea { margin-top: 5px; }
+  .form .bar { margin-top: 12px; }
+  #fSave { background: var(--accent); border-color: var(--accent); color: #fff; }
+  #fSave:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+
+  @media (max-width: 740px) {
+    .wrap { width: min(100% - 32px, 540px); }
+    .study-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "controls" "review" "help"; grid-template-rows: auto; gap: 12px; padding-block: 14px 30px; }
+    .masthead .wrap { min-height: 62px; }
+    .brand-mark { width: 36px; height: 36px; flex-basis: 36px; }
+    .controls { padding: 12px; border-radius: 14px; }
+    .control-label { margin-bottom: 6px; }
+    .filter-label { margin-top: 9px; }
+    .modebar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .modebar button { text-align: center; }
+    #writeBar { margin-top: 9px; padding-top: 9px; }
+    .stats { gap: 6px; margin-bottom: 9px; }
+    .stats > span { min-height: 52px; gap: 4px; padding: 7px 9px; font-size: 11px; border-radius: 11px; }
+    .stats b { font-size: 20px; }
+    .card { min-height: 230px; padding-block: 24px; }
+    .card .tag { margin-bottom: 12px; }
+    .card .ex { margin-top: 12px; }
+    .sub { padding: 0 2px; }
+    .foot { margin-top: 14px; }
+  }
+
+  @media (max-width: 360px) {
+    .wrap { width: calc(100% - 24px); }
+    .stats > span { padding-inline: 6px; }
+    .grade button { font-size: 12px; }
+    .grade small { font-size: 11px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button { transition: none; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>IELTS 단어장</h1>
-  <div class="bar modebar" id="modeBar"></div>
-  <div class="sub" id="subText">예문을 보고 답을 떠올리거나 직접 써 본 뒤 '정답 보기'를 누르고, 얼마나 쉽게 떠올렸는지 네 버튼 중 하나를 고릅니다. 버튼 아래 글자가 다음에 다시 나오는 때입니다. <a href="./">← 시험 연습</a></div>
-  <div class="bar" id="groupBar"></div>
-  <div class="bar" id="writeBar">
-    <button id="dirBtn"></button>
-    <button id="typeBtn"></button>
+<header class="masthead">
+  <div class="wrap">
+    <h1><span class="brand-mark" aria-hidden="true"></span>IELTS 단어장</h1>
+    <a class="back-link" href="./"><span aria-hidden="true">←</span> 시험 연습</a>
   </div>
-  <div class="stats"><span>새 카드 <b class="n" id="sNew">0</b></span><span>다시 볼 카드 <b class="r" id="sLearn">0</b></span><span>복습 <b class="v" id="sRev">0</b></span></div>
-  <div class="card" id="card"></div>
-  <div id="actions"></div>
-  <div class="form" id="form">
-    <b>내 실수 카드 추가</b> <span style="font-size:12px;color:#9a9ba3">(이 브라우저에만 저장, 공개되지 않음)</span>
-    <label>내가 쓴 틀린 문장<textarea id="fWrong" rows="2"></textarea></label>
-    <label>고친 문장 (정답)<textarea id="fRight" rows="2"></textarea></label>
-    <label>힌트 (선택, 답을 다 알려 주지 않는 짧은 말)<input type="text" id="fHint"></label>
-    <div class="bar" style="margin-top:10px"><button id="fSave">추가</button><button id="fCancel">닫기</button></div>
-  </div>
-  <div class="foot">
-    하루 새 카드 <input type="number" id="newLimit" min="1" max="50" style="width:56px;font:inherit;background:#1b1d24;color:#e8e8ea;border:1px solid #454a60;border-radius:6px;padding:3px"> 개 ·
-    <button id="addBtn">내 실수 카드 추가</button>
-    <button id="expBtn">기록 내보내기</button>
-    <button id="impBtn">기록 가져오기</button>
-    <div id="footNote"></div>
-  </div>
-</div>
+</header>
+
+<main class="wrap study-layout">
+  <section class="controls" aria-label="학습 설정">
+    <div class="control-label" id="modeLabel">학습 모드</div>
+    <div class="bar modebar" id="modeBar" role="group" aria-labelledby="modeLabel"></div>
+    <div class="control-label filter-label" id="groupLabel">카드 유형</div>
+    <div class="bar" id="groupBar" role="group" aria-labelledby="groupLabel"></div>
+    <div class="bar" id="writeBar" role="group" aria-label="쓰기 설정">
+      <button id="dirBtn"></button>
+      <button id="typeBtn"></button>
+    </div>
+  </section>
+
+  <section class="review" aria-label="카드 학습">
+    <div class="stats">
+      <span>새 카드 <b class="n" id="sNew">0</b></span>
+      <span>다시 볼 카드 <b class="r" id="sLearn">0</b></span>
+      <span>복습 <b class="v" id="sRev">0</b></span>
+    </div>
+    <div class="card" id="card"></div>
+    <div id="actions"></div>
+
+    <div class="form" id="form">
+      <b>내 실수 카드 추가</b> <span class="privacy">(이 브라우저에만 저장, 공개되지 않음)</span>
+      <label>내가 쓴 틀린 문장<textarea id="fWrong" rows="2"></textarea></label>
+      <label>고친 문장 (정답)<textarea id="fRight" rows="2"></textarea></label>
+      <label>힌트 (선택, 답을 다 알려 주지 않는 짧은 말)<input type="text" id="fHint"></label>
+      <div class="bar"><button id="fSave">추가</button><button id="fCancel">닫기</button></div>
+    </div>
+
+    <div class="foot">
+      <label class="limit">하루 새 카드 <input type="number" id="newLimit" min="1" max="50"> 개</label>
+      <div class="bar">
+        <button id="addBtn">내 실수 카드 추가</button>
+        <button id="expBtn">기록 내보내기</button>
+        <button id="impBtn">기록 가져오기</button>
+      </div>
+      <div id="footNote" role="status"></div>
+    </div>
+  </section>
+
+  <details class="sub">
+    <summary>사용 방법</summary>
+    <div id="subText">예문을 보고 답을 떠올리거나 직접 써 본 뒤 '정답 보기'를 누르고, 얼마나 쉽게 떠올렸는지 네 버튼 중 하나를 고릅니다. 버튼 아래 글자가 다음에 다시 나오는 때입니다.</div>
+  </details>
+</main>
 <script>
 (async () => {
   const $ = (id) => document.getElementById(id);
@@ -109,7 +398,7 @@
   const modeOf = (c) => (c.mode === 'say' && c.kind !== 'fix') ? 'say' : 'write';
   const SUB = {
     write: document.getElementById('subText').innerHTML,
-    say: "한국어 문장을 보고, 청크를 넣어 영어로 소리 내어 말합니다. 'R'로 녹음을 시작하고 다시 'R'로 멈추면 내 받아쓰기와 모범 문장을 비교해 줍니다. 같은 카드가 다시 나올 때마다 청크는 그대로, 나머지 단어만 바뀐 새 문장이 나옵니다. <a href=\"./\">← 시험 연습</a>"
+    say: "한국어 문장을 보고, 청크를 넣어 영어로 소리 내어 말합니다. 'R'로 녹음을 시작하고 다시 'R'로 멈추면 내 받아쓰기와 모범 문장을 비교해 줍니다. 같은 카드가 다시 나올 때마다 청크는 그대로, 나머지 단어만 바뀐 새 문장이 나옵니다."
   };
 
   const allCards = () => [
@@ -207,14 +496,14 @@
 
   const show = () => {
     const cnt = (m) => allCards().filter((c) => modeOf(c) === m).length;
-    $('modeBar').innerHTML = `<button data-m="write" class="${mode === 'write' ? 'on' : ''}">쓰기 카드 (${cnt('write')})</button><button data-m="say" class="${mode === 'say' ? 'on' : ''}">말하기 카드 (${cnt('say')})</button>`;
+    $('modeBar').innerHTML = `<button data-m="write" aria-pressed="${mode === 'write'}" class="${mode === 'write' ? 'on' : ''}">쓰기 카드 (${cnt('write')})</button><button data-m="say" aria-pressed="${mode === 'say'}" class="${mode === 'say' ? 'on' : ''}">말하기 카드 (${cnt('say')})</button>`;
     $('modeBar').querySelectorAll('button').forEach((b) => { b.onclick = () => { if (mode === b.dataset.m) return; mode = b.dataset.m; save('mode', mode); group = '전체'; save('group', group); next(); }; });
     $('subText').innerHTML = SUB[mode];
     $('writeBar').style.display = mode === 'write' ? '' : 'none';
-    $('groupBar').innerHTML = groups().map((g) => `<button data-g="${esc(g)}" class="${g === group ? 'on' : ''}">${esc(g)}</button>`).join('');
+    $('groupBar').innerHTML = groups().map((g) => `<button data-g="${esc(g)}" aria-pressed="${g === group}" class="${g === group ? 'on' : ''}">${esc(g)}</button>`).join('');
     $('groupBar').querySelectorAll('button').forEach((b) => { b.onclick = () => { group = b.dataset.g; save('group', group); next(); }; });
     $('dirBtn').textContent = dir === 'ko' ? '뜻 → 영어 (쓰기용)' : '영어 → 뜻 (읽기용)';
-    $('typeBtn').textContent = typing ? '직접 쓰기 켬' : '직접 쓰기 끔'; $('typeBtn').classList.toggle('on', typing);
+    $('typeBtn').textContent = typing ? '직접 쓰기 켬' : '직접 쓰기 끔'; $('typeBtn').classList.toggle('on', typing); $('typeBtn').setAttribute('aria-pressed', typing);
 
     if (!cur) {
       const later = allCards().filter(inGroup).filter((c) => rec(c.id) && rec(c.id).due > today).map((c) => rec(c.id).due).sort()[0];
@@ -401,6 +690,7 @@
   document.addEventListener('keydown', (e) => {
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
     if (e.ctrlKey || e.altKey || e.metaKey) return;
+    if ((e.key === ' ' || e.key === 'Enter') && document.activeElement.matches('.back-link, summary')) return;
     if (cur && modeOf(cur) === 'say') {
       if (e.code === 'KeyR') { e.preventDefault(); recOn ? stopSay() : startSay(); return; }
       if (!open && e.code === 'KeyH' && !recOn) { e.preventDefault(); hinted = true; showSay(); return; }
