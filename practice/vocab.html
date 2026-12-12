@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>IELTS 단어장</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,8 +30,16 @@
   *, *::before, *::after { box-sizing: border-box; }
 
   body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
     margin: 0;
-    background: var(--page);
+    background:
+      radial-gradient(ellipse at 8% 0%, rgb(255 251 241 / 92%), transparent 65%),
+      radial-gradient(ellipse at 97% 100%, rgb(131 85 48 / 13%), transparent 60%),
+      repeating-linear-gradient(128deg, transparent 0 8px, rgb(95 67 42 / 2.5%) 8px 9px),
+      var(--page);
     color: var(--ink);
     font: 400 15px/1.6 "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
     word-break: keep-all;
@@ -40,8 +48,8 @@
 
   .wrap { width: min(100% - 64px, 1104px); margin-inline: auto; }
 
-  .masthead { background: #f9f4ea; border-top: 3px solid #3e2d23; border-bottom: 1px solid var(--line); }
-  .masthead .wrap { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .masthead { flex-shrink: 0; background: rgb(250 246 237 / 78%); border-top: 2px solid #3e2d23; border-bottom: 1px solid var(--line); }
+  .masthead .wrap { min-height: 57px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
   h1 {
     display: flex;
@@ -75,8 +83,8 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    min-height: 40px;
-    padding: 6px 12px;
+    min-height: 33px;
+    padding: 4px 10px;
     border: 1px solid #d9c9b5;
     border-radius: 7px;
     color: var(--muted);
@@ -89,18 +97,32 @@
   .back-link:hover { background: var(--accent-soft); color: var(--accent); }
 
   .study-layout {
+    flex: 1 1 auto;
     display: grid;
     grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
-    grid-template-areas: "controls review" "art review" "help review";
-    grid-template-rows: auto auto 1fr;
-    gap: 13px 26px;
+    grid-template-areas: "controls review" "tools review" ". review";
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: 10px 20px;
     align-items: start;
-    padding-block: 34px 44px;
+    min-height: 0;
+    max-height: 760px;
+    padding-block: clamp(10px, 2.6vh, 24px);
   }
 
   .controls { grid-area: controls; }
-  .review { grid-area: review; min-width: 0; }
-  .sub { grid-area: help; padding: 4px 14px; }
+  .foot { grid-area: tools; }
+  .review {
+    grid-area: review;
+    display: grid;
+    grid-template: "stats" auto "card" minmax(0, 1fr) "actions" auto / minmax(0, 1fr);
+    align-self: stretch;
+    min-width: 0;
+    min-height: 0;
+  }
+  .stats { grid-area: stats; }
+  .card { grid-area: card; }
+  #actions { grid-area: actions; }
+  .form { grid-area: card / card / actions / actions; }
 
   .card, .form, .foot {
     border: 1px solid var(--line);
@@ -122,18 +144,6 @@
   .control-label { display: block; margin: 0 0 8px; color: var(--panel-muted); font-size: 12px; font-weight: 600; }
   .filter-label { margin-top: 18px; }
 
-  .study-art { display: none; }
-  @media (min-width: 741px) {
-    .study-art {
-      display: block;
-      grid-area: art;
-      aspect-ratio: 5 / 3;
-      border: 1px solid #76583e;
-      border-radius: 11px;
-      background: #543925 url("vocab-walnut-study.jpg") center / cover no-repeat;
-      box-shadow: var(--shadow);
-    }
-  }
   .bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
   button, input, textarea { font: inherit; }
@@ -182,17 +192,29 @@
   #writeBar { margin-top: 13px; padding-top: 13px; border-top: 1px solid var(--panel-line); }
   #writeBar button { min-height: 36px; font-size: 12px; }
 
-  .sub { color: var(--muted); font-size: 13px; line-height: 1.65; }
-  .sub summary { width: fit-content; min-height: 32px; padding-block: 4px; color: var(--muted); cursor: pointer; font-weight: 600; }
+  .sub { color: var(--muted); font-size: 12px; line-height: 1.55; }
+  .sub summary { padding: 5px 0 5px 4px; cursor: pointer; font-weight: 600; }
   .sub summary:hover { color: var(--accent); }
-  .sub summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-  .sub #subText { padding-block: 3px 7px; }
+  .sub summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .sub #subText {
+    position: absolute;
+    z-index: 4;
+    inset-inline: 0;
+    bottom: calc(100% + 6px);
+    max-height: 30dvh;
+    overflow: auto;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
 
   .stats {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-bottom: 13px;
-    padding-block: 8px;
+    margin-bottom: 9px;
+    padding-block: 6px;
     border: 1px solid var(--line);
     border-radius: 11px;
     background: #f8f2e7;
@@ -202,8 +224,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    min-height: 43px;
-    padding: 3px clamp(11px, 2vw, 19px);
+    min-height: 38px;
+    padding: 2px clamp(11px, 2vw, 19px);
     color: var(--muted);
     font-size: 13px;
     font-weight: 600;
@@ -215,20 +237,24 @@
   .card {
     position: relative;
     isolation: isolate;
-    overflow: hidden;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: #b89a79 transparent;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: safe center;
     text-align: center;
-    min-height: 310px;
-    padding: 34px clamp(25px, 4vw, 48px);
+    min-height: 0;
+    padding: clamp(13px, 3vh, 29px) clamp(19px, 4vw, 39px);
     background: linear-gradient(145deg, #fffcf5 15%, #f8efe1);
     box-shadow: var(--shadow);
   }
 
   .card::before, .card::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
-  .card::before { inset: 7px; border: 1px solid #eadcca; border-radius: 7px; }
+  .card > * { flex: 0 0 auto; }
+  .card:focus-visible { outline: 2px solid var(--bronze); outline-offset: 2px; }
+  .card::before { inset: 6px; border: 1px solid #eadcca; border-radius: 7px; }
   .card::after { top: 0; inset-inline-start: 50%; width: 45px; height: 2px; transform: translateX(-50%); background: #b5906a; }
 
   .card .tag {
@@ -271,25 +297,33 @@
   .card .box.seen { border-color: var(--line); background: #f7f2e9; }
   .card .box .t { margin-bottom: 3px; color: var(--muted); font-size: 12px; font-weight: 700; }
 
-  #actions:not(:empty) { margin-top: 12px; }
+  #actions:not(:empty) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 7px;
+    margin-top: 8px;
+  }
+  #actions > * { grid-column: 1 / -1; min-width: 0; }
+  #actions:has(> #hintBtn) > #showBtn { grid-column: 1; }
+  #actions > #hintBtn { grid-column: 2; }
+  #actions .row2, #actions .live { margin-top: 0; }
   input, textarea { color: var(--ink); border: 1px solid #d6c9b7; background: var(--surface); border-radius: 8px; }
-  input[type=text], textarea { display: block; width: 100%; min-height: 48px; padding: 10px 14px; font-size: 16px; }
+  input[type=text], textarea { display: block; width: 100%; min-height: 42px; padding: 7px 12px; font-size: 16px; }
   input::placeholder { color: #695d4f; }
   #ans { box-shadow: 0 2px 7px rgb(69 53 35 / 5%); }
   #ans:focus-visible { outline-color: #977352; outline-offset: 2px; }
   textarea { resize: vertical; }
 
-  .show, .rec { width: 100%; min-height: 52px; padding: 12px 16px; color: #fffdf8; font-size: 15px; font-weight: 700; }
+  .show, .rec { width: 100%; min-height: 44px; padding: 7px 10px; color: #fffdf8; font-size: 14px; font-weight: 700; }
   .show, .rec { background: var(--accent); border-color: var(--accent); box-shadow: inset 0 1px rgb(255 248 235 / 12%), 0 3px 6px rgb(59 42 28 / 12%); }
   .show:not(:disabled):hover, .rec:not(:disabled):hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fffdf8; }
-  #ans + .show { margin-top: 10px; }
   .rec.on { background: #8e3c34; border-color: #8e3c34; color: #fffdf8; }
   .rec.on:not(:disabled):hover { background: #743029; border-color: #743029; color: #fffdf8; }
 
   .grade, .row2 { display: grid; gap: 8px; }
   .grade { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .grade button { min-height: 62px; padding: 8px 4px; font-size: 14px; }
-  .grade small { display: block; margin-top: 4px; font-size: 12px; font-weight: 500; }
+  .grade button { min-height: 51px; padding: 5px 3px; font-size: 14px; }
+  .grade small { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; }
   .grade .g1 { color: #8c3932; background: #f6e6e0; border-color: #e9cfc5; }
   .grade .g2 { color: #754b26; background: #f7eddb; border-color: #e9d7b7; }
   .grade .g3 { color: #405d45; background: #e9eee3; border-color: #d4dfcd; }
@@ -298,32 +332,38 @@
 
   .row2 { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 8px; }
   .row2 button { min-height: 44px; }
-  .row2 + .grade { margin-top: 10px; }
 
   .live { margin-top: 12px; min-height: 22px; color: var(--info); }
   .lvl { width: min(100%, 240px); height: 6px; margin-top: 12px; border-radius: 999px; overflow: hidden; background: var(--accent-soft); }
   .lvl i { display: block; height: 100%; width: 0; background: var(--accent); }
 
   .foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    column-gap: 14px;
-    row-gap: 10px;
-    margin-top: 22px;
-    padding: 12px 14px;
+    position: relative;
+    display: grid;
+    gap: 7px;
+    padding: 9px 10px;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 12px;
   }
-  .limit { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
-  #newLimit { width: 58px; min-height: 36px; padding: 3px 5px 3px 8px; font-variant-numeric: tabular-nums; }
-  .foot button { min-height: 36px; font-size: 12px; }
-  .foot #addBtn { color: var(--accent); }
-  #footNote { width: 100%; color: var(--info); }
+  .utility-top { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+  .limit { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+  #newLimit { width: 44px; min-height: 31px; padding: 2px 2px 2px 5px; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .foot .bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot button { min-height: 33px; padding: 4px 6px; font-size: 12px; }
+  .foot #addBtn { grid-column: 1 / -1; color: var(--accent); background: #f0e6d7; }
+  #footNote { color: var(--info); }
   #footNote:empty { display: none; }
 
-  .form { display: none; margin-top: 14px; padding: 18px; box-shadow: var(--shadow); }
+  .form {
+    z-index: 2;
+    min-height: 0;
+    padding: 14px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    box-shadow: var(--shadow);
+  }
+  .form[hidden] { display: none; }
+  .review:has(.form:not([hidden])) > :is(.card, #actions) { visibility: hidden; }
   .form b { font-size: 16px; }
   .form .privacy { color: var(--muted); font-size: 12px; }
   .form label { display: block; margin-top: 12px; color: var(--muted); font-size: 13px; font-weight: 600; }
@@ -333,32 +373,52 @@
   #fSave:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fffdf8; }
 
   @media (max-width: 740px) {
-    .wrap { width: min(100% - 32px, 540px); }
-    .study-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "controls" "review" "help"; grid-template-rows: auto; gap: 12px; padding-block: 14px 30px; }
-    .masthead .wrap { min-height: 62px; }
-    .brand-mark { width: 36px; height: 36px; flex-basis: 36px; }
-    .controls { padding: 12px; border-radius: 12px; }
-    .control-label { margin-bottom: 6px; }
-    .filter-label { margin-top: 9px; }
+    .wrap { width: min(100% - 24px, 540px); }
+    .study-layout {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "controls" "review" "tools";
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 7px;
+      padding-block: 8px;
+    }
+    .masthead .wrap { min-height: 47px; }
+    .brand-mark { width: 34px; height: 34px; flex-basis: 34px; }
+    h1 { gap: 8px; }
+    .controls { padding: 8px; }
+    .control-label { margin-bottom: 4px; }
+    .filter-label { margin-top: 5px; }
     .modebar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .modebar button { justify-content: center; text-align: center; }
+    .modebar button { min-height: 34px; justify-content: center; text-align: center; font-size: 13px; padding-block: 4px; }
     .modebar button::after { display: none; }
-    #writeBar { margin-top: 9px; padding-top: 9px; }
-    .stats { padding-block: 6px; margin-bottom: 9px; }
-    .stats > span { min-height: 36px; gap: 4px; padding: 4px 9px; font-size: 11px; }
-    .stats b { font-size: 23px; }
-    .card { min-height: 230px; padding: 24px 19px; }
-    .card .tag { margin-bottom: 12px; }
-    .card .ex { margin-top: 12px; }
-    .sub { padding: 0 2px; }
-    .foot { margin-top: 14px; }
+    #groupBar { gap: 4px; }
+    #groupBar button { min-height: 31px; padding: 4px 7px; font-size: 12px; }
+    #writeBar { margin-top: 5px; padding-top: 5px; }
+    #writeBar button { min-height: 31px; padding-block: 3px; }
+    .stats { padding-block: 4px; margin-bottom: 6px; }
+    .stats > span { min-height: 29px; gap: 4px; padding: 2px 7px; font-size: 11px; }
+    .stats b { font-size: 22px; }
+    .card { padding: 13px 16px; }
+    .card .tag { margin-bottom: 8px; }
+    .card .ko { font-size: clamp(19px, 4.9vw, 25px); }
+    .card .ex { margin-top: 9px; line-height: 1.4; }
+    .card .hint { margin-top: 7px; }
+    .foot { padding: 5px 7px 7px; gap: 4px; }
+    .foot .bar { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+    .foot #addBtn { grid-column: auto; }
+    .foot button { padding-inline: 3px; }
   }
 
   @media (max-width: 360px) {
-    .wrap { width: calc(100% - 24px); }
-    .stats > span { padding-inline: 6px; }
+    .wrap { width: calc(100% - 16px); }
+    .stats > span { padding-inline: 5px; }
     .grade button { font-size: 12px; }
     .grade small { font-size: 11px; }
+  }
+
+  @media (max-height: 500px) {
+    body { height: auto; min-height: 100vh; min-height: 100dvh; }
+    .study-layout { max-height: none; }
+    .review { min-height: 325px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -392,10 +452,10 @@
       <span>다시 볼 카드 <b class="r" id="sLearn">0</b></span>
       <span>복습 <b class="v" id="sRev">0</b></span>
     </div>
-    <div class="card" id="card"></div>
+    <div class="card" id="card" tabindex="0" aria-label="학습 카드"></div>
     <div id="actions"></div>
 
-    <div class="form" id="form">
+    <div class="form" id="form" hidden>
       <b>내 실수 카드 추가</b> <span class="privacy">(이 브라우저에만 저장, 공개되지 않음)</span>
       <label>내가 쓴 틀린 문장<textarea id="fWrong" rows="2"></textarea></label>
       <label>고친 문장 (정답)<textarea id="fRight" rows="2"></textarea></label>
@@ -403,23 +463,23 @@
       <div class="bar"><button id="fSave">추가</button><button id="fCancel">닫기</button></div>
     </div>
 
-    <div class="foot">
-      <label class="limit">하루 새 카드 <input type="number" id="newLimit" min="1" max="50"> 개</label>
-      <div class="bar">
-        <button id="addBtn">내 실수 카드 추가</button>
-        <button id="expBtn">기록 내보내기</button>
-        <button id="impBtn">기록 가져오기</button>
-      </div>
-      <div id="footNote" role="status"></div>
-    </div>
   </section>
 
-  <div class="study-art" aria-hidden="true"></div>
-
-  <details class="sub">
-    <summary>사용 방법</summary>
-    <div id="subText">예문을 보고 답을 떠올리거나 직접 써 본 뒤 '정답 보기'를 누르고, 얼마나 쉽게 떠올렸는지 네 버튼 중 하나를 고릅니다. 버튼 아래 글자가 다음에 다시 나오는 때입니다.</div>
-  </details>
+  <aside class="foot" aria-label="학습 기록 및 도움말">
+    <div class="utility-top">
+      <label class="limit">하루 새 카드 <input type="number" id="newLimit" min="1" max="50"> 개</label>
+      <details class="sub">
+        <summary>사용 방법</summary>
+        <div id="subText">예문을 보고 답을 떠올리거나 직접 써 본 뒤 '정답 보기'를 누르고, 얼마나 쉽게 떠올렸는지 네 버튼 중 하나를 고릅니다. 버튼 아래 글자가 다음에 다시 나오는 때입니다.</div>
+      </details>
+    </div>
+    <div class="bar">
+      <button id="addBtn">내 실수 카드 추가</button>
+      <button id="expBtn">기록 내보내기</button>
+      <button id="impBtn">기록 가져오기</button>
+    </div>
+    <div id="footNote" role="status"></div>
+  </aside>
 </main>
 <script>
 (async () => {
@@ -595,11 +655,11 @@
 
     if (!open) {
       const box = typing && producing(c) ? `<input type="text" id="ans" placeholder="${c.kind === 'fix' ? '고친 문장을 쓰세요' : '빈칸에 들어갈 영어를 쓰세요'}" autocomplete="off" autocapitalize="off" spellcheck="false">` : '';
-      const hintBtn = producing(c) && !hinted ? `<button id="hintBtn" style="width:100%;margin-top:8px">첫 글자 힌트 보기</button>` : '';
+      const hintBtn = producing(c) && !hinted ? `<button id="hintBtn">첫 글자 힌트 보기</button>` : '';
       $('actions').innerHTML = box + `<button class="show" id="showBtn">정답 보기 (${box ? 'Enter' : '스페이스'})</button>` + hintBtn;
       $('showBtn').onclick = reveal;
       if ($('hintBtn')) $('hintBtn').onclick = () => { const v = $('ans') ? $('ans').value : ''; hinted = true; show(); if ($('ans')) $('ans').value = v; };
-      if (box) { const a = $('ans'); a.focus(); a.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); reveal(); } }; }
+      if (box) { const a = $('ans'); if (matchMedia('(pointer: fine) and (min-width: 741px)').matches) a.focus({ preventScroll: true }); a.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); reveal(); } }; }
     } else {
       const names = ['다시', '어려움', '알맞음', '쉬움'];
       $('actions').innerHTML = `<div class="grade">${names.map((n, k) => `<button class="g${k + 1}" data-g="${k + 1}">${n} (${k + 1})<small>${label(c, k + 1)}</small></button>`).join('')}</div>`
@@ -717,7 +777,7 @@
       if ($('skipBtn')) $('skipBtn').onclick = () => { open = true; showSay(); };
     } else {
       const names = ['다시', '어려움', '알맞음', '쉬움'];
-      $('actions').innerHTML = `<div class="row2" style="margin-top:12px"><button id="mineBtn"${recUrl ? '' : ' disabled'}>내 녹음 듣기 (스페이스)</button><button id="modelBtn">모범 문장 듣기 (L)</button></div>`
+      $('actions').innerHTML = `<div class="row2"><button id="mineBtn"${recUrl ? '' : ' disabled'}>내 녹음 듣기 (스페이스)</button><button id="modelBtn">모범 문장 듣기 (L)</button></div>`
         + `<div class="grade">${names.map((n, k) => `<button class="g${k + 1}" data-g="${k + 1}">${n} (${k + 1})<small>${label(c, k + 1)}</small></button>`).join('')}</div>`;
       $('mineBtn').onclick = playMine; $('modelBtn').onclick = () => speak(dr.en);
       $('actions').querySelectorAll('.grade button').forEach((b) => { b.onclick = () => grade(+b.dataset.g); });
@@ -755,14 +815,14 @@
     if (open && ['1', '2', '3', '4'].includes(e.key)) { e.preventDefault(); grade(+e.key); }   // 숫자가 다음 카드 입력칸에 남지 않게
   });
   document.addEventListener('keyup', (e) => { if (e.code === 'Space' && cur && modeOf(cur) === 'say') e.preventDefault(); }, true);
-  $('addBtn').onclick = () => { $('form').style.display = 'block'; $('fWrong').focus(); };
-  $('fCancel').onclick = () => { $('form').style.display = 'none'; };
+  $('addBtn').onclick = () => { $('form').hidden = false; $('fWrong').focus(); };
+  $('fCancel').onclick = () => { $('form').hidden = true; };
   $('fSave').onclick = () => {
     const wrong = $('fWrong').value.trim(), right = $('fRight').value.trim();
     if (!wrong || !right) { alert('틀린 문장과 고친 문장을 모두 써 주세요.'); return; }
     mine.push({ id: 'm' + Date.now(), wrong, right, hint: $('fHint').value.trim(), added: today });
     save('mine', mine); $('fWrong').value = $('fRight').value = $('fHint').value = '';
-    $('form').style.display = 'none'; $('footNote').textContent = '내 실수 카드를 추가했습니다.'; next();
+    $('form').hidden = true; $('footNote').textContent = '내 실수 카드를 추가했습니다.'; next();
   };
   $('expBtn').onclick = async () => {
     const text = JSON.stringify({ srs2: srs, mine, newDay, newLimit, exSeen, mode });
