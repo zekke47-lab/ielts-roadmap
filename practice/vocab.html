@@ -25,6 +25,9 @@
   .card .syn { font-size:13px; color:#9cc3ff; margin-top:10px; }
   .card .pair { font-size:13px; color:#ffd27a; margin-top:8px; line-height:1.5; }
   .card .hint { font-size:12px; color:#6f7280; margin-top:16px; }
+  .card .box { text-align:left; font-size:13px; line-height:1.7; margin-top:12px; background:#1f2230; border-radius:10px; padding:9px 12px; }
+  .card .box .t { font-size:12px; color:#8f93a3; margin-bottom:2px; }
+  .card .box.chunks { color:#ffd27a; } .card .box.seen { color:#cfd0d6; } .card .box b { color:#ffd27a; }
   .card hr { border:0; border-top:1px solid #3a3e4e; width:100%; margin:16px 0 8px; }
   .typed { font-size:15px; margin-top:10px; line-height:1.7; }
   .typed .bad { color:#ff8c8c; text-decoration:line-through; } .typed.ok { color:#7fd49a; }
@@ -90,6 +93,7 @@
   let mine = load('mine', []);             // 내 실수 카드 (브라우저에만)
   let newDay = load('newDay', { date: today, ids: [] }); if (newDay.date !== today) newDay = { date: today, ids: [] };
   let newLimit = load('newLimit', 10);
+  let exSeen = load('exSeen', {});           // id -> 지금까지 채점한 횟수 (볼 때마다 다음 예문으로 넘어감)
   let dir = load('dir2', 'ko'), typing = load('typing', true), group = load('group', '전체');
 
   const allCards = () => [
@@ -142,6 +146,16 @@
   };
   const next = () => { build(); cur = queue[0] || null; open = false; typed = ''; hinted = false; show(); };
 
+  // ---- 예문 돌려 보기: example(첫 예문) + examples(추가 예문, 최대 6개) ----
+  const exList = (c) => c.kind === 'fix' ? [] : [{ en: c.example, blank: c.blank }, ...(c.examples || [])];
+  const exIdx = (c) => { const n = exList(c).length; return n ? (exSeen[c.id] || 0) % n : 0; };
+  const view = (c) => {
+    if (c.kind === 'fix') return c;
+    const e = exList(c)[exIdx(c)];
+    const sameBlank = norm(e.blank) === norm(c.blank);
+    return { ...c, example: e.en, blank: e.blank || c.blank, ko: e.ko || c.ko, cue: e.ko ? '' : c.cue, accept: e.accept || (sameBlank ? c.accept : []) };
+  };
+
   // ---- 화면 ----
   const findBlank = (c) => {
     const target = (c.blank || c.word.split(' (')[0]).replace(/[,.]$/, '');
@@ -181,9 +195,9 @@
       $('card').innerHTML = `<div class="ko">오늘 할 카드를 모두 마쳤습니다.</div>` + (later ? `<div class="hint">다음 복습: ${later}</div>` : '');
       $('actions').innerHTML = ''; return;
     }
-    const c = cur, r = rec(c.id);
+    const c = view(cur), r = rec(c.id), list = exList(cur);
     const state = isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
-    let h = `<div class="tag">${esc(c.group)} · ${state}</div>`;
+    let h = `<div class="tag">${esc(c.group)} · ${state}${list.length > 1 ? ` · 예문 ${exIdx(cur) + 1}/${list.length}` : ''}</div>`;
     if (c.kind === 'fix') {
       h += `<div class="wrong">${esc(c.wrong)}</div><div class="hint" style="margin-top:8px">이 문장을 바르게 고쳐 쓰세요${c.hint ? ' · 힌트: ' + esc(c.hint) : ''}</div>`;
       if (open) h += `<hr><div class="w" style="font-size:19px">${esc(c.right)}</div>` + (typing ? diffHtml(typed, c.right) : '');
@@ -193,11 +207,18 @@
     } else {
       const ex = exampleHtml(c, !open);
       h += `<div class="ko">${esc(c.cue || c.ko)}</div>` + (ex ? `<div class="ex">${ex}</div>` : '');
+      if (!open && ex) h += `<div class="hint" style="margin-top:8px">빈칸 ${answerOf(c).trim().split(/\s+/).length}단어 · 같이 쓰는 말까지 통째로</div>`;
       if (!open && hinted) h += `<div class="pair" style="font-family:monospace;font-size:15px">${esc(hintOf(answerOf(c)))}</div>`;
       if (open) {
         h += `<hr><div class="w">${esc(c.word)}</div>` + (c.cue ? `<div class="ko">${esc(c.ko)}</div>` : '') + (typing ? diffHtml(typed, answerOf(c), c.accept) : '');
         if (c.accept && c.accept.length) h += `<div class="syn">이것도 정답: ${c.accept.map(esc).join(' / ')}</div>`;
       }
+    }
+    if (open && c.kind !== 'fix') {
+      if (c.chunks && c.chunks.length) h += `<div class="box chunks"><div class="t">자주 같이 쓰는 덩어리</div>${c.chunks.map((t) => '▸ ' + esc(t)).join('<br>')}</div>`;
+      const seenN = Math.min(list.length, (exSeen[cur.id] || 0) + 1), now = exIdx(cur);
+      const before = list.slice(0, seenN).map((e, k) => ({ e, k })).filter((o) => o.k !== now);
+      if (before.length) h += `<div class="box seen"><div class="t">앞서 본 예문 (${seenN}/${list.length}개째)</div>${before.map((o) => '● ' + exampleHtml({ word: c.word, example: o.e.en, blank: o.e.blank }, false)).join('<br>')}</div>`;
     }
     if (open) {
       if (c.syn) h += `<div class="syn">같은 뜻(알아보기용): ${esc(c.syn)}</div>`;
@@ -224,7 +245,9 @@
   const grade = (g) => {
     if (!cur || !open) return;
     if (isNew(cur) && cur.kind !== 'fix') { newDay.ids.push(cur.id); save('newDay', newDay); }
-    srs[cur.id] = schedule(cur, g); save('srs2', srs); next();
+    srs[cur.id] = schedule(cur, g); save('srs2', srs);
+    if (cur.kind !== 'fix') { exSeen[cur.id] = (exSeen[cur.id] || 0) + 1; save('exSeen', exSeen); }
+    next();
   };
 
   // ---- 버튼·단축키 ----
@@ -247,14 +270,14 @@
     $('form').style.display = 'none'; $('footNote').textContent = '내 실수 카드를 추가했습니다.'; next();
   };
   $('expBtn').onclick = async () => {
-    const text = JSON.stringify({ srs2: srs, mine, newDay, newLimit });
+    const text = JSON.stringify({ srs2: srs, mine, newDay, newLimit, exSeen });
     try { await navigator.clipboard.writeText(text); $('footNote').textContent = '기록을 복사했습니다. 다른 기기의 단어장에서 \'기록 가져오기\'에 붙여 넣으세요.'; }
     catch (e) { prompt('아래 내용을 전부 복사하세요', text); }
   };
   $('impBtn').onclick = () => {
     const text = prompt('다른 기기에서 내보낸 기록을 붙여 넣으세요. 지금 이 기기의 기록은 덮어씁니다.');
     if (!text) return;
-    try { const o = JSON.parse(text); srs = o.srs2 || {}; mine = o.mine || []; newDay = o.newDay || newDay; newLimit = o.newLimit || newLimit;
+    try { const o = JSON.parse(text); srs = o.srs2 || {}; mine = o.mine || []; newDay = o.newDay || newDay; newLimit = o.newLimit || newLimit; exSeen = o.exSeen || exSeen; save('exSeen', exSeen);
       save('srs2', srs); save('mine', mine); save('newDay', newDay); save('newLimit', newLimit); $('newLimit').value = newLimit;
       $('footNote').textContent = '기록을 가져왔습니다.'; next();
     } catch (e) { alert('기록 형식이 맞지 않습니다.'); }

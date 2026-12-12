@@ -14,17 +14,79 @@
    "ko": "(특정 사람·용도를 위해) 따로 잡아 둔, 예약된",
    "example": "Ten parking spaces are reserved for staff on early shifts.",
    "pair": "preserve와 헷갈림",
-   "added": "2026-12-09"
+   "added": "2026-12-09",
+   "chunks": [
+    "be reserved for + 사람·용도 (~을 위해 따로 잡아 두다)",
+    "reserve a table / room / place (동사: 예약하다)"
+   ],
+   "examples": [
+    {
+     "en": "The front two rows are reserved for guests with mobility needs.",
+     "blank": "reserved for"
+    },
+    {
+     "en": "This meeting room is reserved for training sessions on Mondays.",
+     "blank": "reserved for"
+    },
+    {
+     "en": "I would like to reserve a table for four at seven o'clock.",
+     "blank": "reserve a table"
+    },
+    {
+     "en": "Several seats on the coach have been reserved for volunteers.",
+     "blank": "reserved for"
+    },
+    {
+     "en": "Please reserve a place on the course by Friday.",
+     "blank": "reserve a place"
+    },
+    {
+     "en": "Free parking is reserved for residents with a valid permit.",
+     "blank": "reserved for"
+    }
+   ]
   },
   {
    "id": "v002",
    "group": "단어",
    "word": "preserve",
-   "blank": "preserved",
+   "blank": "preserved for future generations",
    "ko": "보존하다, (좋은 상태를) 지키다",
    "example": "Volunteers are trained so that the collection is preserved for future generations.",
    "pair": "reserve와 헷갈림",
-   "added": "2026-12-09"
+   "added": "2026-12-09",
+   "chunks": [
+    "preserve + 명사 (~을 보존하다)",
+    "be preserved for future generations (후손을 위해 보존되다)",
+    "well preserved (잘 보존된)",
+    "help (to) preserve (보존하는 데 도움이 되다)"
+   ],
+   "examples": [
+    {
+     "en": "These ancient woodlands must be preserved for future generations.",
+     "blank": "preserved for future generations"
+    },
+    {
+     "en": "The castle is remarkably well preserved, considering its age.",
+     "blank": "well preserved"
+    },
+    {
+     "en": "Recycling helps to preserve natural resources.",
+     "blank": "preserve natural resources"
+    },
+    {
+     "en": "Local groups are working hard to preserve the character of the village.",
+     "blank": "preserve the character"
+    },
+    {
+     "en": "Photographs should be kept in a dry place to preserve their quality.",
+     "blank": "preserve their quality"
+    },
+    {
+     "en": "The town council has promised to preserve the old market building.",
+     "blank": "preserve"
+    }
+   ]
   },
   {
    "id": "v003",
@@ -34,17 +96,80 @@
    "ko": "오직 ~에게만, ~만을 통해서 (= only)",
    "example": "Access to the booking system is granted exclusively to volunteers who have completed both stages.",
    "pair": "문제에서는 only로 바꿔 나오는 경우가 많음",
-   "added": "2026-12-09"
+   "added": "2026-12-09",
+   "chunks": [
+    "exclusively to + 사람 (~에게만)",
+    "exclusively for + 사람·용도 (~만을 위해)",
+    "exclusively through + 경로 (~을 통해서만)",
+    "almost exclusively (거의 전부)"
+   ],
+   "examples": [
+    {
+     "en": "The discount is available exclusively to members of the sports centre.",
+     "blank": "exclusively to"
+    },
+    {
+     "en": "The car park is used exclusively for delivery vehicles.",
+     "blank": "exclusively for"
+    },
+    {
+     "en": "Tickets can be purchased exclusively through our official website.",
+     "blank": "exclusively through"
+    },
+    {
+     "en": "This room is reserved exclusively for staff.",
+     "blank": "exclusively for"
+    },
+    {
+     "en": "Applications are accepted exclusively through the online form.",
+     "blank": "exclusively through"
+    },
+    {
+     "en": "The course is aimed almost exclusively at beginners.",
+     "blank": "almost exclusively"
+    }
+   ]
   },
   {
    "id": "v004",
    "group": "단어",
    "word": "conflict resolution",
-   "blank": "conflict resolution",
+   "blank": "training in conflict resolution",
    "ko": "갈등 해결, 분쟁 조정",
    "example": "All front-desk staff receive training in conflict resolution.",
    "pair": "resolution을 '해상도'로 오해했음",
-   "added": "2026-12-09"
+   "added": "2026-12-09",
+   "chunks": [
+    "training in conflict resolution (갈등 해결 교육)",
+    "conflict resolution skills (갈등 해결 능력)",
+    "resolve a conflict / dispute (갈등·분쟁을 해결하다)"
+   ],
+   "examples": [
+    {
+     "en": "Good conflict resolution skills are essential for team leaders.",
+     "blank": "conflict resolution skills"
+    },
+    {
+     "en": "The manager stepped in to resolve the conflict between the two departments.",
+     "blank": "resolve the conflict"
+    },
+    {
+     "en": "We offer a free conflict resolution service for tenants and landlords.",
+     "blank": "conflict resolution service"
+    },
+    {
+     "en": "New volunteers attend a session on conflict resolution in their first week.",
+     "blank": "session on conflict resolution"
+    },
+    {
+     "en": "It took several meetings to resolve the dispute over parking.",
+     "blank": "resolve the dispute"
+    },
+    {
+     "en": "The workshop focuses on conflict resolution between neighbours.",
+     "blank": "conflict resolution"
+    }
+   ]
   },
   {
    "id": "v005",
@@ -54,7 +179,38 @@
    "ko": "~라는 조건으로, ~라면 (= if, as long as)",
    "example": "Travel expenses can be claimed, provided that receipts are submitted within one month.",
    "pair": "",
-   "added": "2026-12-09"
+   "added": "2026-12-09",
+   "chunks": [
+    "provided that + 주어 + 동사 (~라는 조건으로)",
+    "providing that + 주어 + 동사 (같은 뜻)",
+    "as long as + 주어 + 동사 (일상에서 더 흔함)"
+   ],
+   "examples": [
+    {
+     "en": "You may bring a guest, provided that you inform reception in advance.",
+     "blank": "provided that"
+    },
+    {
+     "en": "The refund will be issued provided that the item is returned unused.",
+     "blank": "provided that"
+    },
+    {
+     "en": "Staff can work from home on Fridays, provided that their manager agrees.",
+     "blank": "provided that"
+    },
+    {
+     "en": "I would be happy to help, provided that the meeting finishes by six.",
+     "blank": "provided that"
+    },
+    {
+     "en": "Pets are allowed in the flat, providing that they do not disturb the neighbours.",
+     "blank": "providing that"
+    },
+    {
+     "en": "You can borrow the equipment as long as you return it by Monday.",
+     "blank": "as long as"
+    }
+   ]
   },
   {
    "id": "v006",
@@ -64,17 +220,81 @@
    "ko": "예외적인 상황에서는, 특별한 사정이 있을 때는",
    "example": "Under exceptional circumstances, such as sudden illness, a volunteer may phone the duty librarian.",
    "pair": "circumstances = 상황, 사정",
-   "added": "2026-12-09"
+   "added": "2026-12-09",
+   "chunks": [
+    "under / in exceptional circumstances (예외적인 상황에서)",
+    "due to unforeseen circumstances (예상치 못한 사정으로)",
+    "under no circumstances (어떤 경우에도 ~않다)",
+    "circumstances beyond our control (어쩔 수 없는 사정)"
+   ],
+   "examples": [
+    {
+     "en": "Late submissions are accepted only under exceptional circumstances.",
+     "blank": "under exceptional circumstances"
+    },
+    {
+     "en": "In exceptional circumstances, the deadline may be extended by one week.",
+     "blank": "In exceptional circumstances"
+    },
+    {
+     "en": "Due to unforeseen circumstances, the concert has been cancelled.",
+     "blank": "Due to unforeseen circumstances"
+    },
+    {
+     "en": "Under no circumstances should the fire doors be locked.",
+     "blank": "Under no circumstances"
+    },
+    {
+     "en": "Refunds are given only in exceptional circumstances.",
+     "blank": "in exceptional circumstances"
+    },
+    {
+     "en": "Due to circumstances beyond our control, the train will arrive late.",
+     "blank": "circumstances beyond our control"
+    }
+   ]
   },
   {
    "id": "v007",
    "group": "단어",
    "word": "obtain (approval)",
-   "blank": "obtain approval",
+   "blank": "obtain approval from",
    "ko": "(허가·승인을) 받다, 얻다",
    "example": "Staff must obtain approval from the Duty Manager before their shift begins.",
    "pair": "obtain = get (조금 격식 있는 말)",
-   "added": "2026-12-09"
+   "added": "2026-12-09",
+   "chunks": [
+    "obtain approval from + 사람 (~에게 승인을 받다)",
+    "obtain (written) permission (허락을 받다)",
+    "obtain a permit / copy (허가증·사본을 받다)",
+    "be obtained from + 장소 (~에서 얻을 수 있다)"
+   ],
+   "examples": [
+    {
+     "en": "You need to obtain permission before using the hall for private events.",
+     "blank": "obtain permission"
+    },
+    {
+     "en": "Further information can be obtained from the main office.",
+     "blank": "obtained from"
+    },
+    {
+     "en": "Residents must obtain a parking permit from the council.",
+     "blank": "obtain a parking permit"
+    },
+    {
+     "en": "All visitors must obtain approval from security before entering the lab.",
+     "blank": "obtain approval from"
+    },
+    {
+     "en": "I was unable to obtain a copy of the receipt.",
+     "blank": "obtain a copy"
+    },
+    {
+     "en": "Students should obtain written permission from their tutor.",
+     "blank": "obtain written permission"
+    }
+   ]
   },
   {
    "id": "v008",
@@ -85,18 +305,80 @@
    "example": "Could you set aside some time next week to discuss this matter?",
    "syn": "make time to",
    "pair": "뒤에 명사가 오면 set aside time for (예: for a meeting)",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "chunks": [
+    "set aside (some) time to + 동사원형",
+    "set aside time for + 명사",
+    "set aside money / funds for + 명사 (~에 쓸 돈을 떼어 두다)"
+   ],
+   "examples": [
+    {
+     "en": "I try to set aside time every evening to study English.",
+     "blank": "set aside time"
+    },
+    {
+     "en": "Please set aside time for a short meeting on Friday.",
+     "blank": "set aside time for"
+    },
+    {
+     "en": "We have set aside money for repairs to the roof.",
+     "blank": "set aside money for"
+    },
+    {
+     "en": "Managers should set aside time each month to review progress.",
+     "blank": "set aside time"
+    },
+    {
+     "en": "I would appreciate it if you could set aside half an hour to look at my proposal.",
+     "blank": "set aside half an hour"
+    },
+    {
+     "en": "The council has set aside funds for a new playground.",
+     "blank": "set aside funds for"
+    }
+   ]
   },
   {
    "id": "v009",
    "group": "단어",
    "word": "sincere",
-   "blank": "sincere",
+   "blank": "sincere apologies",
    "ko": "진심 어린, 진실된",
    "example": "Please accept my sincere apologies for the inconvenience.",
    "syn": "genuine",
    "pair": "편지 끝말 Yours sincerely의 sincere와 같은 단어 (sincerely = 부사)",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "chunks": [
+    "sincere apologies (진심 어린 사과)",
+    "sincere thanks / gratitude (진심 어린 감사)",
+    "sincerely hope (진심으로 바라다, 부사)"
+   ],
+   "examples": [
+    {
+     "en": "I would like to express my sincere thanks to all the volunteers.",
+     "blank": "sincere thanks"
+    },
+    {
+     "en": "We offer our sincere apologies for the delay in replying.",
+     "blank": "sincere apologies"
+    },
+    {
+     "en": "Please pass on my sincere gratitude to your team.",
+     "blank": "sincere gratitude"
+    },
+    {
+     "en": "I sincerely hope that this problem can be solved soon.",
+     "blank": "sincerely hope"
+    },
+    {
+     "en": "She gave a sincere apology to the customers who had waited.",
+     "blank": "sincere apology"
+    },
+    {
+     "en": "He seemed sincere in his wish to help.",
+     "blank": "sincere in"
+    }
+   ]
   },
   {
    "id": "v010",
@@ -107,7 +389,38 @@
    "example": "Please notify us of any changes to your contact details.",
    "syn": "inform, let ~ know",
    "pair": "통째로: notify 사람 of 일 (notify to 사람은 틀림) · that 문장이 오는 틀은 다음 카드",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "chunks": [
+    "notify + 사람 + of + 일",
+    "be notified of + 일 (~을 통지받다)",
+    "notify + 사람 + in writing (서면으로 알리다)"
+   ],
+   "examples": [
+    {
+     "en": "Tenants must notify the landlord of any damage to the property.",
+     "blank": "notify the landlord of"
+    },
+    {
+     "en": "You will be notified of the results by email.",
+     "blank": "notified of"
+    },
+    {
+     "en": "I am writing to notify you of a change of address.",
+     "blank": "notify you of"
+    },
+    {
+     "en": "Please notify staff of any problems with the equipment.",
+     "blank": "notify staff of"
+    },
+    {
+     "en": "Customers will be notified of any delays in advance.",
+     "blank": "notified of"
+    },
+    {
+     "en": "Please notify us in writing if you wish to cancel.",
+     "blank": "notify us in writing"
+    }
+   ]
   },
   {
    "id": "v011",
@@ -118,18 +431,80 @@
    "example": "Please take steps to prevent this from happening again.",
    "syn": "stop A from -ing",
    "pair": "'같은 문제가 다시 생기지 않게 해 주세요'를 쓸 때 바로 쓰는 문장",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "chunks": [
+    "prevent + A + from + -ing (A가 ~하지 못하게 막다)",
+    "prevent this from happening again (다시 생기지 않게 하다)"
+   ],
+   "examples": [
+    {
+     "en": "The heavy rain prevented us from leaving on time.",
+     "blank": "prevented us from leaving"
+    },
+    {
+     "en": "The noise prevents me from sleeping at night.",
+     "blank": "prevents me from sleeping"
+    },
+    {
+     "en": "New locks have been fitted to prevent thieves from entering.",
+     "blank": "prevent thieves from entering"
+    },
+    {
+     "en": "Illness prevented her from attending the interview.",
+     "blank": "prevented her from attending"
+    },
+    {
+     "en": "Regular cleaning helps prevent mould from growing.",
+     "blank": "prevent mould from growing"
+    },
+    {
+     "en": "Nothing should prevent you from asking for help.",
+     "blank": "prevent you from asking"
+    }
+   ]
   },
   {
    "id": "v012",
    "group": "단어",
    "word": "confirm",
-   "blank": "confirm",
+   "blank": "confirm my booking",
    "ko": "(맞다고) 확인해 주다, (예약 등을) 확정하다",
    "example": "Could you please confirm my booking by email?",
    "syn": "verify (사실이 맞는지 확인할 때)",
    "pair": "check = 내가 살펴보다 / confirm = 상대에게 맞다고 확정해 주다",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "chunks": [
+    "confirm a booking / reservation (예약을 확정하다)",
+    "confirm that + 문장 (~라고 확인해 주다)",
+    "confirm whether + 문장 (~인지 확인해 주다)",
+    "confirmation email (확인 메일, 명사형)"
+   ],
+   "examples": [
+    {
+     "en": "I am writing to confirm that I will attend the interview on Monday.",
+     "blank": "confirm that"
+    },
+    {
+     "en": "Please confirm your attendance by Friday.",
+     "blank": "confirm your attendance"
+    },
+    {
+     "en": "The hotel has confirmed the reservation in writing.",
+     "blank": "confirmed the reservation"
+    },
+    {
+     "en": "Could you confirm the date and time of the appointment?",
+     "blank": "confirm the date"
+    },
+    {
+     "en": "We will send you a confirmation email within 24 hours.",
+     "blank": "confirmation email"
+    },
+    {
+     "en": "Can you confirm whether the price includes delivery?",
+     "blank": "confirm whether"
+    }
+   ]
   },
   {
    "id": "v013",
@@ -143,6 +518,28 @@
    "cue": "격식 편지 첫 줄 · 받는 사람 이름을 모를 때 부르는 말",
    "accept": [
     "Dear Sir/Madam"
+   ],
+   "chunks": [
+    "Dear Sir or Madam, → Yours faithfully,",
+    "Dear Mr / Ms + 성, → Yours sincerely,"
+   ],
+   "examples": [
+    {
+     "en": "Dear Sir or Madam, I am writing to complain about the service I received at your restaurant.",
+     "blank": "Dear Sir or Madam"
+    },
+    {
+     "en": "Dear Sir or Madam, I am writing regarding the advertisement in yesterday's newspaper.",
+     "blank": "Dear Sir or Madam"
+    },
+    {
+     "en": "Dear Sir or Madam, I would like to apply for the position of receptionist.",
+     "blank": "Dear Sir or Madam"
+    },
+    {
+     "en": "Dear Sir or Madam, I am writing to request information about your summer courses.",
+     "blank": "Dear Sir or Madam"
+    }
    ]
   },
   {
@@ -158,6 +555,33 @@
    "accept": [
     "I am writing to make a complaint about",
     "I'm writing to complain about"
+   ],
+   "chunks": [
+    "complain about + 명사",
+    "complain to + 사람 (~에게 항의하다)",
+    "make a complaint about + 명사"
+   ],
+   "examples": [
+    {
+     "en": "I am writing to complain about the poor service I received at your hotel.",
+     "blank": "I am writing to complain about"
+    },
+    {
+     "en": "I am writing to complain about the noise from the flat above mine.",
+     "blank": "I am writing to complain about"
+    },
+    {
+     "en": "I am writing to complain about a delay in the delivery of my order.",
+     "blank": "I am writing to complain about"
+    },
+    {
+     "en": "I am writing to complain about the condition of the hire car.",
+     "blank": "I am writing to complain about"
+    },
+    {
+     "en": "I am writing to complain about the rude behaviour of one of your staff.",
+     "blank": "I am writing to complain about"
+    }
    ]
   },
   {
@@ -175,6 +599,33 @@
     "I am writing to inquire about",
     "I am writing to ask about",
     "I'm writing to enquire about"
+   ],
+   "chunks": [
+    "enquire about + 명사",
+    "enquire whether / if + 문장 (~인지 문의하다)",
+    "make an enquiry about + 명사"
+   ],
+   "examples": [
+    {
+     "en": "I am writing to enquire about the cost of hiring the community hall.",
+     "blank": "I am writing to enquire about"
+    },
+    {
+     "en": "I am writing to enquire about evening classes at your college.",
+     "blank": "I am writing to enquire about"
+    },
+    {
+     "en": "I am writing to enquire about the availability of rooms in July.",
+     "blank": "I am writing to enquire about"
+    },
+    {
+     "en": "I am writing to enquire about volunteering opportunities at your museum.",
+     "blank": "I am writing to enquire about"
+    },
+    {
+     "en": "I am writing to enquire about the opening hours of the library.",
+     "blank": "I am writing to enquire about"
+    }
    ]
   },
   {
@@ -190,6 +641,33 @@
    "accept": [
     "I am writing to ask for",
     "I'm writing to request"
+   ],
+   "chunks": [
+    "request + 명사 (동사 request 뒤에 for 없음)",
+    "a request for + 명사 (명사 request일 때)",
+    "request that + 주어 + 동사원형"
+   ],
+   "examples": [
+    {
+     "en": "I am writing to request further information about the course.",
+     "blank": "I am writing to request"
+    },
+    {
+     "en": "I am writing to request a change to my working hours.",
+     "blank": "I am writing to request"
+    },
+    {
+     "en": "I am writing to request a copy of my contract.",
+     "blank": "I am writing to request"
+    },
+    {
+     "en": "I am writing to request a meeting to discuss the problem.",
+     "blank": "I am writing to request"
+    },
+    {
+     "en": "I am writing to request a replacement for the damaged item.",
+     "blank": "I am writing to request"
+    }
    ]
   },
   {
@@ -207,6 +685,33 @@
     "I am writing with regard to",
     "I am writing concerning",
     "I'm writing regarding"
+   ],
+   "chunks": [
+    "regarding + 명사 (about 없이)",
+    "with regard to + 명사",
+    "concerning + 명사"
+   ],
+   "examples": [
+    {
+     "en": "I am writing regarding my recent stay at your hotel.",
+     "blank": "I am writing regarding"
+    },
+    {
+     "en": "I am writing regarding the job advertised in the local newspaper.",
+     "blank": "I am writing regarding"
+    },
+    {
+     "en": "I am writing regarding the parking arrangements for residents.",
+     "blank": "I am writing regarding"
+    },
+    {
+     "en": "I am writing regarding an error on my latest bill.",
+     "blank": "I am writing regarding"
+    },
+    {
+     "en": "I am writing regarding the community event planned for next month.",
+     "blank": "I am writing regarding"
+    }
    ]
   },
   {
@@ -223,6 +728,25 @@
     "It was lovely to hear from you",
     "It was nice to hear from you",
     "It was good to hear from you"
+   ],
+   "chunks": [
+    "hear from + 사람 (~에게서 연락을 받다)",
+    "It was great to hear from you after such a long time.",
+    "Sorry for not writing sooner. (늦게 답해서 미안)"
+   ],
+   "examples": [
+    {
+     "en": "Hi Sarah, Thanks for your email. It was great to hear from you.",
+     "blank": "It was great to hear from you"
+    },
+    {
+     "en": "Dear Mike, It was great to hear from you after such a long time.",
+     "blank": "It was great to hear from you"
+    },
+    {
+     "en": "Dear Anna, It was great to hear from you and to know that you're settling in well.",
+     "blank": "It was great to hear from you"
+    }
    ]
   },
   {
@@ -239,6 +763,33 @@
    "accept": [
     "I would appreciate it if you could",
     "I'd be grateful if you could"
+   ],
+   "chunks": [
+    "I would be grateful if you could + 동사원형",
+    "I would appreciate it if you could + 동사원형",
+    "be grateful for + 명사 (~에 감사하다)"
+   ],
+   "examples": [
+    {
+     "en": "I would be grateful if you could send me a copy of the timetable.",
+     "blank": "I would be grateful if you could"
+    },
+    {
+     "en": "I would be grateful if you could reply by the end of the week.",
+     "blank": "I would be grateful if you could"
+    },
+    {
+     "en": "I would be grateful if you could look into this matter.",
+     "blank": "I would be grateful if you could"
+    },
+    {
+     "en": "I would be grateful if you could arrange a refund.",
+     "blank": "I would be grateful if you could"
+    },
+    {
+     "en": "I would be grateful if you could let me know the cost.",
+     "blank": "I would be grateful if you could"
+    }
    ]
   },
   {
@@ -253,6 +804,28 @@
    "cue": "격식 편지 마무리 · 더 궁금한 게 있으면 연락하라고 권하기",
    "accept": [
     "Please feel free to contact me"
+   ],
+   "chunks": [
+    "do not hesitate to + 동사원형 (주저하지 말고 ~하세요)",
+    "If you need any further information, ... (앞에 자주 붙는 말)"
+   ],
+   "examples": [
+    {
+     "en": "Please do not hesitate to contact me if you have any questions.",
+     "blank": "Please do not hesitate to contact me"
+    },
+    {
+     "en": "If anything is unclear, please do not hesitate to contact me.",
+     "blank": "please do not hesitate to contact me"
+    },
+    {
+     "en": "Please do not hesitate to contact me by phone or email.",
+     "blank": "Please do not hesitate to contact me"
+    },
+    {
+     "en": "Please do not hesitate to contact me at any time.",
+     "blank": "Please do not hesitate to contact me"
+    }
    ]
   },
   {
@@ -268,6 +841,25 @@
    "accept": [
     "I look forward to your reply",
     "I am looking forward to hearing from you"
+   ],
+   "chunks": [
+    "look forward to + -ing / 명사",
+    "I look forward to your reply.",
+    "at your earliest convenience (편하신 가장 빠른 때에)"
+   ],
+   "examples": [
+    {
+     "en": "Thank you for considering my application. I look forward to hearing from you.",
+     "blank": "I look forward to hearing from you"
+    },
+    {
+     "en": "I hope the problem can be solved quickly. I look forward to hearing from you.",
+     "blank": "I look forward to hearing from you"
+    },
+    {
+     "en": "I look forward to hearing from you at your earliest convenience.",
+     "blank": "I look forward to hearing from you"
+    }
    ]
   },
   {
@@ -279,7 +871,20 @@
    "example": "I look forward to hearing from you. Yours faithfully, Alex Kim",
    "pair": "이름을 모를 때 = faithfully / 이름을 알 때 = sincerely",
    "added": "2026-12-11",
-   "cue": "격식 편지 끝인사 · Dear Sir or Madam(이름 모름)으로 시작한 편지"
+   "cue": "격식 편지 끝인사 · Dear Sir or Madam(이름 모름)으로 시작한 편지",
+   "chunks": [
+    "Dear Sir or Madam, … Yours faithfully,"
+   ],
+   "examples": [
+    {
+     "en": "Thank you for your attention to this matter. Yours faithfully, Jordan Lee",
+     "blank": "Yours faithfully"
+    },
+    {
+     "en": "I would be grateful for a prompt reply. Yours faithfully, Sam Park",
+     "blank": "Yours faithfully"
+    }
+   ]
   },
   {
    "id": "v023",
@@ -290,7 +895,20 @@
    "example": "Thank you for your time. Yours sincerely, Alex Kim",
    "pair": "Dear + 이름으로 시작했을 때만",
    "added": "2026-12-11",
-   "cue": "격식 편지 끝인사 · Dear Mr Brown(이름 앎)으로 시작한 편지"
+   "cue": "격식 편지 끝인사 · Dear Mr Brown(이름 앎)으로 시작한 편지",
+   "chunks": [
+    "Dear Mr / Ms + 성, … Yours sincerely,"
+   ],
+   "examples": [
+    {
+     "en": "I look forward to meeting you next week. Yours sincerely, Jordan Lee",
+     "blank": "Yours sincerely"
+    },
+    {
+     "en": "Thank you again for your help with my application. Yours sincerely, Sam Park",
+     "blank": "Yours sincerely"
+    }
+   ]
   },
   {
    "id": "v024",
@@ -307,6 +925,20 @@
     "Take care",
     "All the best",
     "Love"
+   ],
+   "chunks": [
+    "Dear + 이름, … Best wishes,",
+    "Say hello to + 사람 + for me. (~에게 안부 전해 줘)"
+   ],
+   "examples": [
+    {
+     "en": "Say hello to your family for me. Best wishes, Alex",
+     "blank": "Best wishes"
+    },
+    {
+     "en": "Let me know when you're free. Best wishes, Jo",
+     "blank": "Best wishes"
+    }
    ]
   },
   {
@@ -318,7 +950,34 @@
    "example": "I am writing to notify you that I will be moving out of the flat on 30 June.",
    "syn": "inform you that",
    "pair": "통째로: notify 사람 that 문장 · 일(명사)이 오면 notify 사람 of 일",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "chunks": [
+    "notify + 사람 + that + 문장",
+    "be notified that + 문장 (~라는 통지를 받다)",
+    "We regret to notify you that ~ (유감스럽게도 ~를 알려 드립니다)"
+   ],
+   "examples": [
+    {
+     "en": "We regret to notify you that the course has been cancelled.",
+     "blank": "notify you that"
+    },
+    {
+     "en": "Please notify the office that you will be absent.",
+     "blank": "notify the office that"
+    },
+    {
+     "en": "I was notified that my application had been successful.",
+     "blank": "notified that"
+    },
+    {
+     "en": "I am writing to notify you that my contact number has changed.",
+     "blank": "notify you that"
+    },
+    {
+     "en": "Tenants were notified that the water would be turned off on Monday.",
+     "blank": "notified that"
+    }
+   ]
   },
   {
    "id": "v026",
@@ -329,7 +988,34 @@
    "example": "There's a damp patch on the bedroom ceiling.",
    "syn": "wet",
    "pair": "dumb(멍청한)과 소리 비슷, 철자 주의",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "chunks": [
+    "damp patch (습기 얼룩)",
+    "damp walls / towels / clothes",
+    "suffer from damp (습기로 고생하다, 명사 damp)"
+   ],
+   "examples": [
+    {
+     "en": "We have damp walls in the bathroom.",
+     "blank": "damp walls"
+    },
+    {
+     "en": "Don't leave damp towels on the floor.",
+     "blank": "damp towels"
+    },
+    {
+     "en": "The flat suffers from damp in the winter months.",
+     "blank": "suffers from damp"
+    },
+    {
+     "en": "A large damp patch has appeared near the window.",
+     "blank": "damp patch"
+    },
+    {
+     "en": "My clothes are still damp because there is nowhere to dry them.",
+     "blank": "still damp"
+    }
+   ]
   },
   {
    "id": "v027",
@@ -339,7 +1025,35 @@
    "ko": "곰팡이 (미국식 mold)",
    "example": "There is some black mould on the bathroom wall.",
    "pair": "영국식 철자 mould가 IELTS에 자주 나옴",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "chunks": [
+    "mould on + 장소 (~에 생긴 곰팡이)",
+    "black mould",
+    "mould grows / spreads (곰팡이가 생기다·번지다)",
+    "remove the mould"
+   ],
+   "examples": [
+    {
+     "en": "Mould grows quickly in damp rooms.",
+     "blank": "Mould grows"
+    },
+    {
+     "en": "The landlord promised to remove the mould from the kitchen ceiling.",
+     "blank": "remove the mould"
+    },
+    {
+     "en": "Black mould can cause health problems.",
+     "blank": "Black mould"
+    },
+    {
+     "en": "I noticed mould on the inside of the wardrobe.",
+     "blank": "mould on"
+    },
+    {
+     "en": "Poor ventilation has caused mould to spread across the ceiling.",
+     "blank": "mould to spread"
+    }
+   ]
   },
   {
    "id": "v028",
@@ -350,7 +1064,34 @@
    "example": "The kitchen has a dripping tap that keeps me awake.",
    "syn": "leaking",
    "pair": "dripping=방울로 떨어짐, leaking=새어 나옴",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "chunks": [
+    "a dripping tap (물이 떨어지는 수도꼭지)",
+    "drip from / through + 장소",
+    "a leaking pipe (새는 배관)"
+   ],
+   "examples": [
+    {
+     "en": "Could you send someone to fix the dripping tap in the bathroom?",
+     "blank": "dripping tap"
+    },
+    {
+     "en": "Water is dripping from the ceiling in the hall.",
+     "blank": "dripping from"
+    },
+    {
+     "en": "The shower has been dripping for days.",
+     "blank": "been dripping"
+    },
+    {
+     "en": "I can hear water dripping through the ceiling.",
+     "blank": "dripping through"
+    },
+    {
+     "en": "There is a leaking pipe under the sink.",
+     "blank": "leaking pipe"
+    }
+   ]
   },
   {
    "id": "v029",
@@ -360,7 +1101,35 @@
    "ko": "배수구",
    "example": "The drain is blocked, so the water won't go down.",
    "pair": "blocked drain(막힌 배수구)으로 통째로",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "chunks": [
+    "the drain is blocked / a blocked drain",
+    "unblock the drain (뚫다)",
+    "pour ~ down the drain (배수구에 붓다)",
+    "drain away (물이 빠지다, 동사)"
+   ],
+   "examples": [
+    {
+     "en": "We have a blocked drain in the kitchen.",
+     "blank": "blocked drain"
+    },
+    {
+     "en": "Please don't pour cooking oil down the drain.",
+     "blank": "down the drain"
+    },
+    {
+     "en": "The water drains away very slowly in the shower.",
+     "blank": "drains away"
+    },
+    {
+     "en": "A plumber came to unblock the drain.",
+     "blank": "unblock the drain"
+    },
+    {
+     "en": "Hair often blocks the shower drain.",
+     "blank": "blocks the shower drain"
+    }
+   ]
   },
   {
    "id": "v030",
@@ -371,7 +1140,34 @@
    "example": "We need an electrician to fix a faulty socket.",
    "syn": "broken",
    "pair": "faulty + 기계·전기 부품",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "chunks": [
+    "faulty + 기계·부품 (faulty wiring / goods / part)",
+    "turn out to be faulty (고장 난 것으로 드러나다)",
+    "return / replace faulty goods"
+   ],
+   "examples": [
+    {
+     "en": "I am writing to request a refund for a faulty printer.",
+     "blank": "faulty printer"
+    },
+    {
+     "en": "The fire was caused by faulty wiring.",
+     "blank": "faulty wiring"
+    },
+    {
+     "en": "The heater turned out to be faulty.",
+     "blank": "turned out to be faulty"
+    },
+    {
+     "en": "Please return any faulty goods within 30 days.",
+     "blank": "faulty goods"
+    },
+    {
+     "en": "The lift has been out of order because of a faulty part.",
+     "blank": "faulty part"
+    }
+   ]
   },
   {
    "id": "v031",
@@ -382,7 +1178,34 @@
    "example": "The socket next to the bed is not working.",
    "syn": "power point",
    "pair": "미국식 outlet",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "chunks": [
+    "plug ~ into the socket (콘센트에 꽂다)",
+    "the socket is not working",
+    "a loose / faulty socket"
+   ],
+   "examples": [
+    {
+     "en": "Please plug the charger into the socket by the desk.",
+     "blank": "into the socket"
+    },
+    {
+     "en": "The kitchen socket is not working.",
+     "blank": "socket is not working"
+    },
+    {
+     "en": "There is a loose socket in the living room that could be dangerous.",
+     "blank": "loose socket"
+    },
+    {
+     "en": "Never plug too many devices into one socket.",
+     "blank": "into one socket"
+    },
+    {
+     "en": "Is there a spare socket near the bed?",
+     "blank": "spare socket"
+    }
+   ]
   },
   {
    "id": "v032",
@@ -392,7 +1215,30 @@
    "ko": "배관공",
    "example": "The agency will send a plumber on Saturday morning.",
    "pair": "b는 소리 안 남: /ˈplʌmə/",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "chunks": [
+    "call / send a plumber",
+    "arrange for a plumber to + 동사원형",
+    "a qualified plumber (자격 있는 배관공)"
+   ],
+   "examples": [
+    {
+     "en": "We had to call a plumber to fix the leaking pipe.",
+     "blank": "call a plumber"
+    },
+    {
+     "en": "Could you arrange for a plumber to visit this week?",
+     "blank": "arrange for a plumber"
+    },
+    {
+     "en": "I have been waiting for a plumber for three days.",
+     "blank": "waiting for a plumber"
+    },
+    {
+     "en": "A qualified plumber should check the gas boiler.",
+     "blank": "qualified plumber"
+    }
+   ]
   },
   {
    "id": "v033",
@@ -403,7 +1249,35 @@
    "example": "You need to sign the lease before you move in.",
    "syn": "tenancy agreement",
    "pair": "lease(계약) ↔ least(가장 적은) 철자 주의",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "chunks": [
+    "sign the lease",
+    "renew the lease (계약을 연장하다)",
+    "the lease ends / expires",
+    "under the terms of the lease (계약 조건상)"
+   ],
+   "examples": [
+    {
+     "en": "My lease ends at the end of June.",
+     "blank": "lease ends"
+    },
+    {
+     "en": "I would like to renew the lease for another year.",
+     "blank": "renew the lease"
+    },
+    {
+     "en": "Under the terms of the lease, tenants cannot keep pets.",
+     "blank": "terms of the lease"
+    },
+    {
+     "en": "We signed a twelve-month lease on the flat.",
+     "blank": "twelve-month lease"
+    },
+    {
+     "en": "I am writing to ask whether I can end my lease early.",
+     "blank": "end my lease early"
+    }
+   ]
   },
   {
    "id": "v034",
@@ -413,7 +1287,26 @@
    "ko": "결로(유리·벽에 맺히는 물방울)",
    "example": "There's a lot of condensation on the windows in winter.",
    "pair": "damp·mould와 같이 나오는 경우 많음",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "chunks": [
+    "condensation on + 장소",
+    "cause / reduce condensation",
+    "condensation forms (결로가 생기다)"
+   ],
+   "examples": [
+    {
+     "en": "Drying clothes indoors causes condensation.",
+     "blank": "causes condensation"
+    },
+    {
+     "en": "Condensation forms on the bathroom mirror every morning.",
+     "blank": "Condensation forms on"
+    },
+    {
+     "en": "Opening the window helps reduce condensation.",
+     "blank": "reduce condensation"
+    }
+   ]
   },
   {
    "id": "v035",
@@ -424,7 +1317,34 @@
    "example": "Poor ventilation can cause damp and mould.",
    "syn": "airflow",
    "pair": "형용사는 ventilated",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "chunks": [
+    "poor / good ventilation",
+    "improve the ventilation",
+    "well ventilated (환기가 잘 되는)"
+   ],
+   "examples": [
+    {
+     "en": "The bathroom has no window, so ventilation is very poor.",
+     "blank": "ventilation is very poor"
+    },
+    {
+     "en": "Good ventilation is important in kitchens.",
+     "blank": "Good ventilation"
+    },
+    {
+     "en": "The landlord has agreed to improve the ventilation in the bedroom.",
+     "blank": "improve the ventilation"
+    },
+    {
+     "en": "The room is well ventilated, with two large windows.",
+     "blank": "well ventilated"
+    },
+    {
+     "en": "A fan was installed to provide better ventilation.",
+     "blank": "provide better ventilation"
+    }
+   ]
   },
   {
    "id": "v036",
@@ -435,7 +1355,35 @@
    "example": "My address is Flat 12B, Waterside Gardens.",
    "syn": "apartment",
    "pair": "주소의 Flat + 번호는 그대로 받아 적기",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "chunks": [
+    "Flat + 번호 (주소)",
+    "a two-bedroom flat (방 두 개짜리 집)",
+    "a flat to rent (세놓는 집)",
+    "move into / out of the flat"
+   ],
+   "examples": [
+    {
+     "en": "I live in a two-bedroom flat on the third floor.",
+     "blank": "two-bedroom flat"
+    },
+    {
+     "en": "We are looking for a flat to rent near the city centre.",
+     "blank": "flat to rent"
+    },
+    {
+     "en": "I am moving out of the flat at the end of the month.",
+     "blank": "moving out of the flat"
+    },
+    {
+     "en": "The rent for the flat includes water and heating.",
+     "blank": "rent for the flat"
+    },
+    {
+     "en": "Please send the letter to Flat 4, 27 Park Road.",
+     "blank": "Flat 4"
+    }
+   ]
   },
   {
    "id": "v037",
@@ -446,7 +1394,32 @@
    "example": "The engineer can come any time after half past eight.",
    "syn": "8:30",
    "pair": "past = ~시 지나서. eight thirty와 같은 뜻",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "chunks": [
+    "at half past + 시 (~시 반에)"
+   ],
+   "examples": [
+    {
+     "en": "The museum opens at half past nine.",
+     "blank": "half past nine",
+     "ko": "9시 반, 9시 30분"
+    },
+    {
+     "en": "I finish work at half past five.",
+     "blank": "half past five",
+     "ko": "5시 반, 5시 30분"
+    },
+    {
+     "en": "Lunch will be served at half past twelve.",
+     "blank": "half past twelve",
+     "ko": "12시 반, 12시 30분"
+    },
+    {
+     "en": "The last train leaves at half past eleven.",
+     "blank": "half past eleven",
+     "ko": "11시 반, 11시 30분"
+    }
+   ]
   },
   {
    "id": "v038",
@@ -457,7 +1430,36 @@
    "example": "The bus leaves at quarter past eight.",
    "syn": "8:15",
    "pair": "quarter = 15분",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "chunks": [
+    "at (a) quarter past + 시 (~시 15분에)"
+   ],
+   "examples": [
+    {
+     "en": "The class begins at quarter past ten.",
+     "blank": "quarter past ten",
+     "ko": "10시 15분",
+     "accept": [
+      "a quarter past ten"
+     ]
+    },
+    {
+     "en": "Please arrive at a quarter past seven.",
+     "blank": "quarter past seven",
+     "ko": "7시 15분",
+     "accept": [
+      "a quarter past seven"
+     ]
+    },
+    {
+     "en": "The film starts at quarter past six.",
+     "blank": "quarter past six",
+     "ko": "6시 15분",
+     "accept": [
+      "a quarter past six"
+     ]
+    }
+   ]
   },
   {
    "id": "v039",
@@ -468,7 +1470,36 @@
    "example": "Please arrive by quarter to eight.",
    "syn": "7:45",
    "pair": "to = ~시 되기 전. 시각을 하나 빼서 계산",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "chunks": [
+    "at (a) quarter to + 다음 시 (~시 15분 전에)"
+   ],
+   "examples": [
+    {
+     "en": "The shop closes at quarter to six.",
+     "blank": "quarter to six",
+     "ko": "6시 15분 전 = 5시 45분",
+     "accept": [
+      "a quarter to six"
+     ]
+    },
+    {
+     "en": "We should leave at a quarter to nine.",
+     "blank": "quarter to nine",
+     "ko": "9시 15분 전 = 8시 45분",
+     "accept": [
+      "a quarter to nine"
+     ]
+    },
+    {
+     "en": "The doctor can see you at quarter to four.",
+     "blank": "quarter to four",
+     "ko": "4시 15분 전 = 3시 45분",
+     "accept": [
+      "a quarter to four"
+     ]
+    }
+   ]
   },
   {
    "id": "v040",
@@ -479,7 +1510,27 @@
    "example": "The meeting starts at ten past eight.",
    "syn": "8:10",
    "pair": "분 + past + 시",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "chunks": [
+    "분 + past + 시 (five / ten / twenty past)"
+   ],
+   "examples": [
+    {
+     "en": "The bus arrives at ten past three.",
+     "blank": "ten past three",
+     "ko": "3시 10분"
+    },
+    {
+     "en": "The talk begins at twenty past seven.",
+     "blank": "twenty past seven",
+     "ko": "7시 20분"
+    },
+    {
+     "en": "The tour starts at five past ten.",
+     "blank": "five past ten",
+     "ko": "10시 5분"
+    }
+   ]
   },
   {
    "id": "v041",
@@ -490,7 +1541,27 @@
    "example": "The office closes at twenty to nine on Fridays.",
    "syn": "8:40",
    "pair": "분 + to + 다음 시",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "chunks": [
+    "분 + to + 다음 시 (five / ten / twenty to)"
+   ],
+   "examples": [
+    {
+     "en": "The train leaves at twenty to six.",
+     "blank": "twenty to six",
+     "ko": "6시 20분 전 = 5시 40분"
+    },
+    {
+     "en": "Please call me back at ten to four.",
+     "blank": "ten to four",
+     "ko": "4시 10분 전 = 3시 50분"
+    },
+    {
+     "en": "The meeting ends at five to twelve.",
+     "blank": "five to twelve",
+     "ko": "12시 5분 전 = 11시 55분"
+    }
+   ]
   }
  ]
 }
