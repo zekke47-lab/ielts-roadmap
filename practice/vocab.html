@@ -297,6 +297,62 @@
   .card .box.seen { border-color: var(--line); background: #f7f2e9; }
   .card .box .t { margin-bottom: 3px; color: var(--muted); font-size: 12px; font-weight: 700; }
 
+
+  .card.answer-card {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+    padding: 15px clamp(13px, 2.4vw, 29px);
+    overflow: clip;
+    text-align: left;
+  }
+  .card.answer-card.is-paged { grid-template-rows: minmax(0, 1fr) auto; gap: 6px; }
+  .answer-viewport { min-width: 0; min-height: 0; overflow: clip; container-type: inline-size; }
+  .answer-sheet { display: grid; gap: 12px; align-content: start; min-width: 0; line-height: 1.45; }
+  .answer-main, .answer-extra { min-width: 0; }
+  .answer-card .tag { display: inline-block; margin: 0 0 6px; padding: 2px 6px; font-size: 11px; }
+  .answer-card .ko, .answer-card .w, .answer-card .model, .answer-card .wrong { max-width: none; font-size: clamp(16px, 2vw, 23px); line-height: 1.3; }
+  .answer-card .w, .answer-card .model { font-size: clamp(20px, 2.3vw, 28px); }
+  .answer-card .ex { max-width: none; margin-top: 6px; font-size: clamp(17px, 1.8vw, 22px); line-height: 1.32; }
+  .answer-card hr { margin: 7px 0 8px; }
+  .answer-card .hint, .answer-card .typed, .answer-card .said, .answer-card .pair,
+  .answer-card .syn, .answer-card .small, .answer-card .ok, .answer-card .no {
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .answer-card .box { margin-top: 0; padding: 6px 8px; border-radius: 7px; font-size: 13px; line-height: 1.42; }
+  .answer-card .box + .box { margin-top: 5px; }
+  .answer-card .box .t { margin-bottom: 2px; break-after: avoid-column; }
+  .answer-item { break-inside: avoid-column; }
+  .answer-card .w + .ko, .answer-card .model + .ko { font-size: 15px; }
+  .is-paged .answer-sheet { display: block; height: 100%; column-count: 1; column-gap: 18px; column-fill: auto; }
+  .is-paged .answer-extra { margin-top: 8px; }
+  .answer-pages {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 0;
+    color: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .answer-pages[hidden] { display: none; }
+  .answer-pages button { min-height: 28px; padding: 2px 10px; font-size: inherit; }
+
+  @container (min-width: 520px) {
+    .answer-sheet:has(.answer-extra) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: 18px; }
+    .answer-extra { border-left: 1px solid var(--line); padding-left: 14px; }
+    .is-paged .answer-sheet { column-count: 2; }
+    .is-paged .answer-extra { border-left: 0; padding-left: 0; }
+  }
+
+  @media (max-width: 740px) {
+    .card.answer-card { padding: 9px 11px; }
+    .answer-sheet { gap: 7px; }
+  }
+
   #actions:not(:empty) {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
@@ -605,6 +661,53 @@
     return `<div class="typed">내 답: ${words}</div>`;
   };
 
+
+  const cardEl = $('card');
+  let answerPage = 0;
+
+  const fitAnswer = () => {
+    const viewport = cardEl.querySelector('.answer-viewport');
+    if (!viewport || !viewport.clientWidth || !viewport.clientHeight) return;
+    const sheet = viewport.firstElementChild;
+    const pager = cardEl.querySelector('.answer-pages');
+    pager.hidden = true;
+    cardEl.classList.remove('is-paged');
+    sheet.style.transform = '';
+    const paged = sheet.scrollHeight > viewport.clientHeight + 1;
+    cardEl.classList.toggle('is-paged', paged);
+    pager.hidden = !paged;
+    if (!paged) { answerPage = 0; return; }
+
+    const gap = parseFloat(getComputedStyle(sheet).columnGap);
+    const pageWidth = viewport.clientWidth + gap;
+    const pages = Math.max(1, Math.ceil((sheet.scrollWidth + gap - 1) / pageWidth));
+    answerPage = Math.max(0, Math.min(answerPage, pages - 1));
+    sheet.style.transform = `translateX(${-answerPage * pageWidth}px)`;
+    pager.querySelector('output').textContent = `${answerPage + 1} / ${pages}`;
+    const previous = pager.firstElementChild, nextPage = pager.lastElementChild;
+    const focused = document.activeElement;
+    previous.disabled = answerPage === 0;
+    nextPage.disabled = answerPage === pages - 1;
+    if (focused === previous && previous.disabled) nextPage.focus({ preventScroll: true });
+    if (focused === nextPage && nextPage.disabled) previous.focus({ preventScroll: true });
+  };
+
+  const renderCard = (main, extra = null) => {
+    const revealed = extra !== null;
+    answerPage = 0;
+    cardEl.classList.toggle('answer-card', revealed);
+    cardEl.classList.remove('is-paged');
+    cardEl.innerHTML = revealed ? `<div class="answer-viewport"><div class="answer-sheet"><div class="answer-main">${main}</div>${extra ? `<div class="answer-extra">${extra}</div>` : ''}</div></div><div class="answer-pages" role="group" aria-label="정답 페이지" hidden><button type="button" aria-label="이전 페이지">← 이전</button><output aria-live="polite"></output><button type="button" aria-label="다음 페이지">다음 →</button></div>` : main;
+    cardEl.scrollTop = 0;
+    if (!revealed) return;
+    const pager = cardEl.querySelector('.answer-pages');
+    pager.firstElementChild.onclick = () => { answerPage--; fitAnswer(); };
+    pager.lastElementChild.onclick = () => { answerPage++; fitAnswer(); };
+    requestAnimationFrame(fitAnswer);
+  };
+  new ResizeObserver(fitAnswer).observe(cardEl);
+  document.fonts?.addEventListener('loadingdone', fitAnswer);
+
   const show = () => {
     const cnt = (m) => allCards().filter((c) => modeOf(c) === m).length;
     $('modeBar').innerHTML = `<button data-m="write" aria-pressed="${mode === 'write'}" class="${mode === 'write' ? 'on' : ''}">쓰기 카드 (${cnt('write')})</button><button data-m="say" aria-pressed="${mode === 'say'}" class="${mode === 'say' ? 'on' : ''}">말하기 카드 (${cnt('say')})</button>`;
@@ -618,13 +721,14 @@
 
     if (!cur) {
       const later = allCards().filter(inGroup).filter((c) => rec(c.id) && rec(c.id).due > today).map((c) => rec(c.id).due).sort()[0];
-      $('card').innerHTML = `<div class="ko">오늘 할 카드를 모두 마쳤습니다.</div>` + (later ? `<div class="hint">다음 복습: ${later}</div>` : '');
+      renderCard(`<div class="ko">오늘 할 카드를 모두 마쳤습니다.</div>` + (later ? `<div class="hint">다음 복습: ${later}</div>` : ''));
       $('actions').innerHTML = ''; return;
     }
     if (modeOf(cur) === 'say') { showSay(); return; }
     const c = view(cur), r = rec(c.id), list = exList(cur);
     const state = isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
     let h = `<div class="tag">${esc(c.group)} · ${state}${list.length > 1 ? ` · 예문 ${exIdx(cur) + 1}/${list.length}` : ''}</div>`;
+    let extra = '';
     if (c.kind === 'fix') {
       h += `<div class="wrong">${esc(c.wrong)}</div><div class="hint" style="margin-top:8px">이 문장을 바르게 고쳐 쓰세요${c.hint ? ' · 힌트: ' + esc(c.hint) : ''}</div>`;
       if (open) h += `<hr><div class="w" style="font-size:19px">${esc(c.right)}</div>` + (typing ? diffHtml(typed, c.right) : '');
@@ -642,16 +746,16 @@
       }
     }
     if (open && c.kind !== 'fix') {
-      if (c.chunks && c.chunks.length) h += `<div class="box chunks"><div class="t">자주 같이 쓰는 덩어리</div>${c.chunks.map((t) => '▸ ' + esc(t)).join('<br>')}</div>`;
+      if (c.chunks && c.chunks.length) extra += `<div class="box chunks"><div class="t">자주 같이 쓰는 덩어리</div>${c.chunks.map((t) => `<div class="answer-item">▸ ${esc(t)}</div>`).join('')}</div>`;
       const seenN = Math.min(list.length, (exSeen[cur.id] || 0) + 1), now = exIdx(cur);
       const before = list.slice(0, seenN).map((e, k) => ({ e, k })).filter((o) => o.k !== now);
-      if (before.length) h += `<div class="box seen"><div class="t">앞서 본 예문 (${seenN}/${list.length}개째)</div>${before.map((o) => '● ' + exampleHtml({ word: c.word, example: o.e.en, blank: o.e.blank }, false)).join('<br>')}</div>`;
+      if (before.length) extra += `<div class="box seen"><div class="t">앞서 본 예문 (${seenN}/${list.length}개째)</div>${before.map((o) => `<div class="answer-item">● ${exampleHtml({ word: c.word, example: o.e.en, blank: o.e.blank }, false)}</div>`).join('')}</div>`;
     }
     if (open) {
-      if (c.syn) h += `<div class="syn">같은 뜻(알아보기용): ${esc(c.syn)}</div>`;
-      if (c.pair) h += `<div class="pair">${esc(c.pair)}</div>`;
+      if (c.syn) extra += `<div class="syn">같은 뜻(알아보기용): ${esc(c.syn)}</div>`;
+      if (c.pair) extra += `<div class="pair">${esc(c.pair)}</div>`;
     }
-    $('card').innerHTML = h;
+    renderCard(h, open ? extra : null);
 
     if (!open) {
       const box = typing && producing(c) ? `<input type="text" id="ans" placeholder="${c.kind === 'fix' ? '고친 문장을 쓰세요' : '빈칸에 들어갈 영어를 쓰세요'}" autocomplete="off" autocapitalize="off" spellcheck="false">` : '';
@@ -746,6 +850,7 @@
     const c = view(cur), r = rec(c.id), list = exList(cur), dr = c.drill;
     const state = isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
     let h = `<div class="tag">${esc(c.group)} · 말하기 · ${state}${list.length > 1 ? ` · 문장 ${exIdx(cur) + 1}/${list.length}` : ''}</div>`;
+    let extra = '';
     h += `<div class="ko">${esc(dr.ko)}</div>`;
     if (!open) {
       h += `<div class="hint" style="margin-top:10px">${esc(c.sayCue || c.cue || '청크를 넣어 영어로 말해 보세요')}</div>`;
@@ -762,13 +867,13 @@
       } else h += `<div class="small">이 브라우저는 받아쓰기를 지원하지 않습니다. 내 녹음과 모범 문장을 들어 보고 직접 비교하세요. (Chrome 권장)</div>`;
       if (recErr) h += `<div class="no">${esc(recErr)}</div>`;
       h += `<div class="w" style="font-size:19px;margin-top:14px">${esc(c.word)}</div><div class="ko" style="font-size:15px">${esc(c.ko)}</div>`;
-      if (c.chunks && c.chunks.length) h += `<div class="box chunks"><div class="t">자주 같이 쓰는 덩어리</div>${c.chunks.map((t) => '▸ ' + esc(t)).join('<br>')}</div>`;
+      if (c.chunks && c.chunks.length) extra += `<div class="box chunks"><div class="t">자주 같이 쓰는 덩어리</div>${c.chunks.map((t) => `<div class="answer-item">▸ ${esc(t)}</div>`).join('')}</div>`;
       const seenN = Math.min(list.length, (exSeen[cur.id] || 0) + 1), now = exIdx(cur);
       const before = list.slice(0, seenN).map((e, k) => ({ e, k })).filter((o) => o.k !== now);
-      if (before.length) h += `<div class="box seen"><div class="t">앞서 연습한 문장</div>${before.map((o) => '● ' + markChunk(o.e.en, c)).join('<br>')}</div>`;
-      if (c.pair) h += `<div class="pair">${esc(c.pair)}</div>`;
+      if (before.length) extra += `<div class="box seen"><div class="t">앞서 연습한 문장</div>${before.map((o) => `<div class="answer-item">● ${markChunk(o.e.en, c)}</div>`).join('')}</div>`;
+      if (c.pair) extra += `<div class="pair">${esc(c.pair)}</div>`;
     }
-    $('card').innerHTML = h;
+    renderCard(h, open ? extra : null);
     if (!open) {
       $('actions').innerHTML = `<button class="rec ${recOn ? 'on' : ''}" id="recBtn">${recOn ? '■ 멈추고 비교하기 (R)' : '● 말하기 시작 (R)'}</button>`
         + (recOn ? '' : `<div class="row2"><button id="hintBtn"${hinted ? ' disabled' : ''}>청크 힌트 (H)</button><button id="skipBtn">말하지 않고 정답 보기</button></div>`);
@@ -801,7 +906,7 @@
   document.addEventListener('keydown', (e) => {
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
     if (e.ctrlKey || e.altKey || e.metaKey) return;
-    if ((e.key === ' ' || e.key === 'Enter') && document.activeElement.matches('.back-link, summary')) return;
+    if ((e.key === ' ' || e.key === 'Enter') && document.activeElement.matches('.back-link, summary, .answer-pages button')) return;
     if (cur && modeOf(cur) === 'say') {
       if (e.code === 'KeyR') { e.preventDefault(); recOn ? stopSay() : startSay(); return; }
       if (!open && e.code === 'KeyH' && !recOn) { e.preventDefault(); hinted = true; showSay(); return; }
@@ -814,7 +919,7 @@
     if (!open && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); reveal(); }
     if (open && ['1', '2', '3', '4'].includes(e.key)) { e.preventDefault(); grade(+e.key); }   // 숫자가 다음 카드 입력칸에 남지 않게
   });
-  document.addEventListener('keyup', (e) => { if (e.code === 'Space' && cur && modeOf(cur) === 'say') e.preventDefault(); }, true);
+  document.addEventListener('keyup', (e) => { if (e.code === 'Space' && cur && modeOf(cur) === 'say' && !document.activeElement.matches('.answer-pages button')) e.preventDefault(); }, true);
   $('addBtn').onclick = () => { $('form').hidden = false; $('fWrong').focus(); };
   $('fCancel').onclick = () => { $('form').hidden = true; };
   $('fSave').onclick = () => {
