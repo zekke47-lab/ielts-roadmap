@@ -410,6 +410,15 @@
   .live { margin-top: 12px; min-height: 22px; color: var(--info); }
   .lvl { width: min(100%, 240px); height: 6px; margin-top: 12px; border-radius: 999px; overflow: hidden; background: var(--accent-soft); }
   .lvl i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .lat { margin-top: 6px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .card .cue { max-width: 26em; margin: 0; font: 600 clamp(21px, 2.6vw, 29px)/1.4 var(--serif); letter-spacing: -.012em; }
+  .card ul.bul { margin: 10px 0 0; padding-left: 1.2em; text-align: left; font: 400 clamp(16px, 1.8vw, 20px)/1.5 var(--serif); }
+  .answer-card .cue { font-size: clamp(16px, 1.9vw, 21px); }
+  .answer-card ul.bul { margin-top: 4px; font-size: 14px; line-height: 1.35; }
+  .card .box button.jump { display: block; width: 100%; min-height: 0; margin-top: 3px; padding: 3px 7px; border-radius: 6px; text-align: left; font-size: 13px; font-weight: 500; }
+  .card .box .good { color: var(--success); } .card .box .slow { color: var(--warm); } .card .box .late { color: var(--danger); }
+  #actions .row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  #actions .row3 button { min-height: 44px; }
 
   .foot {
     position: relative;
@@ -461,8 +470,8 @@
     .controls { padding: 8px; }
     .control-label { margin-bottom: 4px; }
     .filter-label { margin-top: 5px; }
-    .modebar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .modebar button { min-height: 34px; justify-content: center; text-align: center; font-size: 13px; padding-block: 4px; }
+    .modebar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .modebar button { min-height: 34px; justify-content: center; text-align: center; font-size: 12px; padding: 4px; }
     .modebar button::after { display: none; }
     #groupBar { gap: 4px; }
     #groupBar button { min-height: 31px; padding: 4px 7px; font-size: 12px; }
@@ -582,20 +591,22 @@
   const limitOf = (m) => newLimit[m] || 10;
   let exSeen = load('exSeen', {});           // id -> 지금까지 채점한 횟수 (볼 때마다 다음 예문으로 넘어감)
   let dir = load('dir2', 'ko'), typing = load('typing', true), group = load('group', '전체');
-  let mode = load('mode', 'write');          // write: 뜻 보고 쓰기 / say: 한국어 문장 보고 청크 넣어 말하기
-  const modeOf = (c) => (c.mode === 'say' && c.kind !== 'fix') ? 'say' : 'write';
+  let mode = load('mode', 'write');          // write: 뜻 보고 쓰기 / say: 한국어 문장 보고 청크 넣어 말하기 / ask: 영어 질문 듣고 알맞은 청크를 골라 대답하기
+  const modeOf = (c) => c.kind === 'ask' ? 'ask' : (c.mode === 'say' && c.kind !== 'fix') ? 'say' : 'write';
   const SUB = {
     write: document.getElementById('subText').innerHTML,
-    say: "한국어 문장을 보고, 청크를 넣어 영어로 소리 내어 말합니다. 'R'로 녹음을 시작하고 다시 'R'로 멈추면 내 받아쓰기와 모범 문장을 비교해 줍니다. 같은 카드가 다시 나올 때마다 청크는 그대로, 나머지 단어만 바뀐 새 문장이 나옵니다."
+    say: "한국어 문장을 보고, 청크를 넣어 영어로 소리 내어 말합니다. 'R'로 녹음을 시작하고 다시 'R'로 멈추면 내 받아쓰기와 모범 문장을 비교해 줍니다. 같은 카드가 다시 나올 때마다 청크는 그대로, 나머지 단어만 바뀐 새 문장이 나옵니다. 녹음을 시작한 뒤 첫 소리까지 걸린 시간과 2초 넘게 멈춘 곳도 보여 줍니다.",
+    ask: "시험관 질문이 영어 소리로만 나옵니다. 어떤 청크를 쓸지는 알려 주지 않으니, 질문을 듣고 알맞은 청크를 직접 골라 대답하세요. 'R'을 누르면 질문이 나오고, 질문이 끝나는 순간 녹음과 시간 재기가 시작됩니다. 다시 'R'로 멈추면 이 질문에 맞는 청크와 그 신호, 모범 답, 대답 시작까지 걸린 시간, 2초 넘게 멈춘 곳을 보여 줍니다. 'L'은 질문 다시 듣기, 'Q'는 질문 글자 보기입니다. Part 2는 실제 시험처럼 카드 글자가 보이고, 'R'로 바로 녹음을 시작합니다."
   };
 
   const allCards = () => [
     ...data.words.map((w) => ({ ...w, group: w.group || '단어', kind: 'word' })),
     ...mine.map((m) => ({ ...m, group: '내 실수', kind: 'fix' })),
+    ...(data.questions || []).map((q) => ({ ...q, group: 'Part ' + q.part, word: q.q, kind: 'ask' })),
   ];
   const groups = () => {
     const has = new Set(allCards().filter((c) => modeOf(c) === mode).map((c) => c.group));
-    return ['전체', ...(data.groups || []), '내 실수'].filter((g) => g === '전체' || has.has(g));
+    return ['전체', ...(data.groups || []), 'Part 1', 'Part 2', 'Part 3', '내 실수'].filter((g) => g === '전체' || has.has(g));
   };
   if (!groups().includes(group)) group = '전체';
 
@@ -637,17 +648,20 @@
     const modeIds = new Set(allCards().filter((c) => modeOf(c) === mode).map((c) => c.id));
     const newLeft = Math.max(0, limitOf(mode) - newDay.ids.filter((id) => modeIds.has(id)).length);   // 하루 새 카드 수는 모드마다 따로
     // 내 실수 카드는 하루 새 카드 수에 넣지 않고 바로 나옴 (가장 먼저 고쳐야 할 것이므로)
-    const fresh = [...cards.filter((c) => isNew(c) && c.kind === 'fix'), ...cards.filter((c) => isNew(c) && c.kind !== 'fix').slice(0, newLeft)];
+    // 질문 카드는 날마다 순서를 섞어서, 같은 청크가 줄지어 나오지 않게 함 (어떤 청크를 쓸지 직접 골라야 하므로)
+    const hsh = (t) => { let h = 2166136261; for (const ch of t) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
+    const mix = (arr) => mode === 'ask' ? [...arr].sort((a, b) => hsh(a.id + today) - hsh(b.id + today)) : arr;
+    const fresh = [...cards.filter((c) => isNew(c) && c.kind === 'fix'), ...mix(cards.filter((c) => isNew(c) && c.kind !== 'fix')).slice(0, newLeft)];
     $('sNew').textContent = fresh.length; $('sLearn').textContent = learn.length; $('sRev').textContent = rev.length;
-    queue = [...rev, ...fresh, ...learn];
+    queue = [...mix(rev), ...fresh, ...learn];
   };
-  const next = () => { stopAll(); build(); cur = queue[0] || null; open = false; typed = ''; hinted = false; said = ''; heard = ''; recErr = ''; if (recUrl) { URL.revokeObjectURL(recUrl); recUrl = null; } show(); };
+  const next = () => { stopAll(); build(); cur = queue[0] || null; open = false; typed = ''; hinted = false; said = ''; heard = ''; recErr = ''; vad = null; qShown = false; asking = false; myBuf = null; if (recUrl) { URL.revokeObjectURL(recUrl); recUrl = null; } show(); };
 
   // ---- 예문 돌려 보기: example(첫 예문) + examples(추가 예문, 최대 6개) ----
-  const exList = (c) => c.kind === 'fix' ? [] : modeOf(c) === 'say' ? (c.drills || []) : [{ en: c.example, blank: c.blank, ko: c.exampleKo }, ...(c.examples || [])];
+  const exList = (c) => (c.kind === 'fix' || c.kind === 'ask') ? [] : modeOf(c) === 'say' ? (c.drills || []) : [{ en: c.example, blank: c.blank, ko: c.exampleKo }, ...(c.examples || [])];
   const exIdx = (c) => { const n = exList(c).length; return n ? (exSeen[c.id] || 0) % n : 0; };
   const view = (c) => {
-    if (c.kind === 'fix') return c;
+    if (c.kind === 'fix' || c.kind === 'ask') return c;
     if (modeOf(c) === 'say') return { ...c, drill: exList(c)[exIdx(c)] || { ko: c.ko, en: c.example } };
     const e = exList(c)[exIdx(c)];
     const sameBlank = norm(e.blank) === norm(c.blank);
@@ -737,7 +751,7 @@
 
   const show = () => {
     const cnt = (m) => allCards().filter((c) => modeOf(c) === m).length;
-    $('modeBar').innerHTML = `<button data-m="write" aria-pressed="${mode === 'write'}" class="${mode === 'write' ? 'on' : ''}">쓰기 카드 (${cnt('write')})</button><button data-m="say" aria-pressed="${mode === 'say'}" class="${mode === 'say' ? 'on' : ''}">말하기 카드 (${cnt('say')})</button>`;
+    $('modeBar').innerHTML = `<button data-m="write" aria-pressed="${mode === 'write'}" class="${mode === 'write' ? 'on' : ''}">쓰기 카드 (${cnt('write')})</button><button data-m="say" aria-pressed="${mode === 'say'}" class="${mode === 'say' ? 'on' : ''}">말하기 카드 (${cnt('say')})</button><button data-m="ask" aria-pressed="${mode === 'ask'}" class="${mode === 'ask' ? 'on' : ''}">질문 카드 (${cnt('ask')})</button>`;
     $('modeBar').querySelectorAll('button').forEach((b) => { b.onclick = () => { if (mode === b.dataset.m) return; mode = b.dataset.m; save('mode', mode); showLimit(); group = '전체'; save('group', group); next(); }; });
     $('subText').innerHTML = SUB[mode];
     $('writeBar').style.display = mode === 'write' ? '' : 'none';
@@ -752,6 +766,7 @@
       $('actions').innerHTML = ''; return;
     }
     if (modeOf(cur) === 'say') { showSay(); return; }
+    if (modeOf(cur) === 'ask') { showAsk(); return; }
     const c = view(cur), r = rec(c.id), list = exList(cur);
     const state = isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
     let h = `<div class="tag">${esc(c.group)} · ${state}${list.length > 1 ? ` · 예문 ${exIdx(cur) + 1}/${list.length}` : ''}</div>`;
@@ -801,41 +816,129 @@
   };
   // ---- 말하기 카드 ----
   let stream = null, recorder = null, chunksA = [], recUrl = null, recognizing = null, said = '', heard = '', recErr = '', recOn = false, raf = 0, actx = null, analyser = null;
+  // 질문 카드 상태: qShown 질문 글자 보기 / asking 질문 소리가 나오는 중
+  let qShown = false, asking = false;
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const escRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const chunkRx = (c) => new RegExp(c.check || escRe(c.blank), 'i');
   const findChunk = (text, c) => { const m = chunkRx(c).exec(text || ''); return m ? [m.index, m.index + m[0].length] : null; };
-  const markChunk = (text, c) => { const r = findChunk(text, c); return r ? esc(text.slice(0, r[0])) + `<b>${esc(text.slice(r[0], r[1]))}</b>` + esc(text.slice(r[1])) : esc(text); };
-  const speak = (t) => {
+  const markChunk = (text, c) => markChunks(text, [c]);
+  // 여러 청크를 한꺼번에 굵게 (겹치는 구간은 합침)
+  const markChunks = (text, cs) => {
+    const rs = cs.map((c) => findChunk(text, c)).filter(Boolean).sort((x, y) => x[0] - y[0]);
+    const m = []; for (const r of rs) { if (m.length && r[0] <= m[m.length - 1][1]) m[m.length - 1][1] = Math.max(m[m.length - 1][1], r[1]); else m.push([...r]); }
+    let out = '', at = 0; for (const [x, y] of m) { out += esc(text.slice(at, x)) + `<b>${esc(text.slice(x, y))}</b>`; at = y; }
+    return out + esc(text.slice(at));
+  };
+  let utter = null;   // 크롬이 재생 중인 문장을 지워 끝 신호를 놓치지 않게 붙잡아 둠
+  const speak = (t, done) => {
+    let fired = false; const fin = () => { if (fired) return; fired = true; clearTimeout(guard); if (done) done(); };
+    // 끝 신호가 오지 않는 브라우저를 대비해, 문장 길이로 넉넉히 잡은 시간이 지나면 끝난 것으로 봄
+    const guard = done ? setTimeout(fin, 2500 + t.split(/\s+/).length * 550) : 0;
     try {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = 0.95;
       const v = speechSynthesis.getVoices().find((x) => /en-GB/i.test(x.lang)) || speechSynthesis.getVoices().find((x) => /^en/i.test(x.lang));
       if (v) u.voice = v;
+      u.onend = fin; u.onerror = fin; utter = u;
       speechSynthesis.speak(u);
-    } catch (e) {}
+    } catch (e) { fin(); }
   };
-  let player = null;
-  const playMine = () => { if (!recUrl) return; if (player && !player.paused) { player.pause(); return; } player = new Audio(recUrl); player.play(); };
+
+  // ---- 내 녹음 재생: 전체 듣기, 그리고 멈춘 곳부터 듣기 ----
+  let player = null, myBuf = null, srcNode = null;
+  const stopPlay = () => { try { if (player) player.pause(); } catch (e) {} try { if (srcNode) srcNode.stop(); } catch (e) {} srcNode = null; };
+  const playMine = () => { if (!recUrl) return; const was = (player && !player.paused) || srcNode; stopPlay(); if (was) return; player = new Audio(recUrl); player.play(); };
+  // 녹음 파일은 중간으로 바로 건너뛰기가 잘 안 되므로, 소리를 풀어 둔 뒤 그 지점부터 재생
+  const playFrom = async (t) => {
+    if (!recUrl || !actx) return;
+    stopPlay();
+    try {
+      if (!myBuf) myBuf = await actx.decodeAudioData(await (await fetch(recUrl)).arrayBuffer());
+      if (actx.state === 'suspended') await actx.resume();
+      const n = actx.createBufferSource(); n.buffer = myBuf; n.connect(actx.destination);
+      n.onended = () => { if (srcNode === n) srcNode = null; };
+      n.start(0, Math.max(0, Math.min(t, myBuf.duration - 0.05))); srcNode = n;
+    } catch (e) { playMine(); }
+  };
   const stopAll = () => {
-    try { if (player) player.pause(); } catch (e) {}
+    stopPlay();
     try { speechSynthesis.cancel(); } catch (e) {}
+    asking = false;
     if (recOn) { recOn = false; cancelAnimationFrame(raf); try { recorder.onstop = null; recorder.stop(); } catch (e) {} try { recognizing && recognizing.abort(); } catch (e) {} }
+  };
+
+  // ---- 시간 재기: 마이크 소리 크기로 '첫 소리'와 '2초 넘게 멈춘 곳'을 찾음 ----
+  // 녹음 시작 0.25초 동안의 조용한 소리 크기를 재서, 그보다 충분히 큰 소리가 0.08초 넘게 이어지면 말소리로 봄
+  const PAUSE = 2;
+  let vad = null;   // { t0, cal: [], thr, first, voiced, runStart, silStart, pauses: [] }
+  const vadStep = (rms) => {
+    const t = (performance.now() - vad.t0) / 1000;
+    if (vad.thr === null) {
+      vad.cal.push(rms);
+      if (t < 0.25) return;
+      const q = [...vad.cal].sort((a, b) => a - b)[Math.floor(vad.cal.length / 2)] || 0;
+      vad.thr = Math.min(0.05, Math.max(0.012, q * 4));
+    }
+    if (rms > vad.thr) {
+      if (vad.runStart === null) vad.runStart = t;
+      if (!vad.voiced && t - vad.runStart >= 0.08) {
+        vad.voiced = true;
+        if (vad.first === null) vad.first = vad.runStart;
+        else if (vad.silStart !== null && vad.runStart - vad.silStart >= PAUSE) vad.pauses.push({ at: vad.silStart, len: vad.runStart - vad.silStart });
+        vad.silStart = null;
+      }
+    } else {
+      vad.runStart = null;
+      if (vad.voiced) { vad.voiced = false; vad.silStart = t; }
+    }
+  };
+  const latText = () => {
+    if (!vad) return '';
+    if (vad.first !== null) return `대답 시작: ${vad.first.toFixed(1)}초`;
+    return `대답 시작까지 ${((performance.now() - vad.t0) / 1000).toFixed(1)}초…`;
   };
   const meter = () => {
     const d = new Float32Array(analyser.fftSize);
-    const step = () => { if (!recOn) return; analyser.getFloatTimeDomainData(d); let p = 0; for (const x of d) p = Math.max(p, Math.abs(x)); const el = document.getElementById('lvlI'); if (el) el.style.width = Math.min(100, p * 140) + '%'; raf = requestAnimationFrame(step); };
+    const step = () => {
+      if (!recOn) return;
+      analyser.getFloatTimeDomainData(d);
+      let p = 0, sq = 0; for (const x of d) { p = Math.max(p, Math.abs(x)); sq += x * x; }
+      if (vad) vadStep(Math.sqrt(sq / d.length));
+      const el = document.getElementById('lvlI'); if (el) el.style.width = Math.min(100, p * 140) + '%';
+      const lt = document.getElementById('lat'); if (lt) lt.textContent = latText();
+      raf = requestAnimationFrame(step);
+    };
     raf = requestAnimationFrame(step);
   };
-  const startSay = async () => {
-    if (!cur || open || recOn) return;
+  // 정답 화면의 '말하기 시간' 상자
+  const timingHtml = (startLabel) => {
+    if (!vad) return '';
+    let h = `<div class="box time"><div class="t">말하기 시간</div>`;
+    if (vad.first === null) h += `<div class="answer-item">● 말소리가 잡히지 않아 시간을 재지 못했습니다.</div>`;
+    else {
+      const f = vad.first, cls = f <= 2 ? 'good' : f <= 4 ? 'slow' : 'late';
+      const word = f <= 2 ? '바로 시작했습니다' : f <= 4 ? '조금 머뭇거렸습니다' : '시작이 늦었습니다 (시험에서는 2초 안에 말을 꺼내는 게 좋습니다)';
+      h += `<div class="answer-item">● ${startLabel}: <span class="${cls}">${f.toFixed(1)}초 — ${word}</span></div>`;
+      h += `<div class="answer-item">● ${PAUSE}초 넘게 멈춘 곳: ${vad.pauses.length ? vad.pauses.length + '번 (누르면 멈추기 바로 앞부터 재생)' : '없음'}</div>`;
+      h += vad.pauses.map((p) => `<button class="jump" data-at="${p.at.toFixed(2)}">▸ ${p.at.toFixed(1)}초 지점에서 ${p.len.toFixed(1)}초 멈춤</button>`).join('');
+    }
+    return h + `</div>`;
+  };
+  const bindJumps = () => { cardEl.querySelectorAll('button.jump').forEach((b) => { b.onclick = () => playFrom(Math.max(0, +b.dataset.at - 0.8)); }); };
+
+  // ---- 녹음: 마이크 준비(누른 순간에 해야 권한 창이 뜸) → 녹음 시작 ----
+  const ensureMic = async () => {
     if (!stream) {
       try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: false } }); }
-      catch (e) { recErr = '마이크를 쓸 수 없습니다. 주소창 왼쪽 자물쇠 아이콘에서 마이크를 허용해 주세요.'; showSay(); return; }
+      catch (e) { recErr = '마이크를 쓸 수 없습니다. 주소창 왼쪽 자물쇠 아이콘에서 마이크를 허용해 주세요.'; return false; }
       try { actx = new (window.AudioContext || window.webkitAudioContext)(); analyser = actx.createAnalyser(); analyser.fftSize = 1024; actx.createMediaStreamSource(stream).connect(analyser); } catch (e) { analyser = null; }
     }
     if (actx && actx.state === 'suspended') await actx.resume();
-    said = ''; heard = ''; recErr = ''; chunksA = [];
+    return true;
+  };
+  const beginRec = (redraw) => {
+    said = ''; heard = ''; recErr = ''; chunksA = []; myBuf = null;
     if (recUrl) { URL.revokeObjectURL(recUrl); recUrl = null; }
     let recDone, srDone;
     const pRec = new Promise((r) => { recDone = r; }), pSr = new Promise((r) => { srDone = r; });
@@ -843,6 +946,7 @@
     recorder.ondataavailable = (e) => { if (e.data.size) chunksA.push(e.data); };
     recorder.onstop = () => { recUrl = URL.createObjectURL(new Blob(chunksA, { type: recorder.mimeType })); recDone(); };
     recorder.start();
+    vad = analyser ? { t0: performance.now(), cal: [], thr: null, first: null, voiced: false, runStart: null, silStart: null, pauses: [] } : null;
     recognizing = null;
     if (SR) {
       try {
@@ -859,8 +963,22 @@
         sr.start(); recognizing = sr;
       } catch (e) { srDone(); }
     } else srDone();
-    recOn = true; showSay(); if (analyser) meter();
+    recOn = true; redraw(); if (analyser) meter();
     recorder.__wait = Promise.all([pRec, Promise.race([pSr, new Promise((r) => setTimeout(r, 2500))])]);
+  };
+  const startSay = async () => {
+    if (!cur || open || recOn) return;
+    if (!(await ensureMic())) { showSay(); return; }
+    beginRec(showSay);
+  };
+  // 질문 카드: 질문 소리가 끝나는 순간 녹음과 시간 재기를 시작 (Part 2는 카드 글자를 보고 바로 시작)
+  const startAsk = async () => {
+    if (!cur || open || recOn || asking) return;
+    if (!(await ensureMic())) { showAsk(); return; }
+    const card = cur;
+    if (cur.part === 2) { beginRec(showAsk); return; }
+    asking = true; showAsk();
+    speak(cur.q, () => { if (!asking || cur !== card) return; asking = false; beginRec(showAsk); });
   };
   const stopSay = async () => {
     if (!recOn) return;
@@ -871,7 +989,7 @@
     $('actions').innerHTML = '<div class="live">받아쓰기를 정리하는 중…</div>';
     await wait;
     if (!said && heard) said = heard;
-    open = true; showSay();
+    open = true; modeOf(cur) === 'ask' ? showAsk() : showSay();
   };
   const showSay = () => {
     const c = view(cur), r = rec(c.id), list = exList(cur), dr = c.drill;
@@ -882,7 +1000,7 @@
     if (!open) {
       h += `<div class="hint" style="margin-top:10px">${esc(c.sayCue || c.cue || '청크를 넣어 영어로 말해 보세요')}</div>`;
       if (hinted) h += `<div class="pair" style="font-size:15px">청크: ${esc(c.word)}</div>`;
-      if (recOn) h += `<div class="lvl"><i id="lvlI"></i></div><div class="live" id="live">${esc(heard) || (SR ? '듣는 중… 말해 보세요' : '녹음 중… (이 브라우저는 받아쓰기를 지원하지 않습니다)')}</div>`;
+      if (recOn) h += `<div class="lvl"><i id="lvlI"></i></div><div class="lat" id="lat">${latText()}</div><div class="live" id="live">${esc(heard) || (SR ? '듣는 중… 말해 보세요' : '녹음 중… (이 브라우저는 받아쓰기를 지원하지 않습니다)')}</div>`;
       if (recErr) h += `<div class="no">${esc(recErr)}</div>`;
     } else {
       h += `<hr><div class="model">${markChunk(dr.en, c)}</div>`;
@@ -899,8 +1017,10 @@
       const before = list.slice(0, seenN).map((e, k) => ({ e, k })).filter((o) => o.k !== now);
       if (before.length) extra += `<div class="box seen"><div class="t">앞서 연습한 문장</div>${before.map((o) => `<div class="answer-item">● ${markChunk(o.e.en, c)}</div>`).join('')}</div>`;
       if (c.pair) extra += `<div class="pair">${esc(c.pair)}</div>`;
+      extra = timingHtml('녹음 시작 후 첫 소리까지') + extra;
     }
     renderCard(h, open ? extra : null);
+    bindJumps();
     if (!open) {
       $('actions').innerHTML = `<button class="rec ${recOn ? 'on' : ''}" id="recBtn">${recOn ? '■ 멈추고 비교하기 (R)' : '● 말하기 시작 (R)'}</button>`
         + (recOn ? '' : `<div class="row2"><button id="hintBtn"${hinted ? ' disabled' : ''}>청크 힌트 (H)</button><button id="skipBtn">말하지 않고 정답 보기</button></div>`);
@@ -912,6 +1032,63 @@
       $('actions').innerHTML = `<div class="row2"><button id="mineBtn"${recUrl ? '' : ' disabled'}>내 녹음 듣기 (스페이스)</button><button id="modelBtn">모범 문장 듣기 (L)</button></div>`
         + `<div class="grade">${names.map((n, k) => `<button class="g${k + 1}" data-g="${k + 1}">${n} (${k + 1})<small>${label(c, k + 1)}</small></button>`).join('')}</div>`;
       $('mineBtn').onclick = playMine; $('modelBtn').onclick = () => speak(dr.en);
+      $('actions').querySelectorAll('.grade button').forEach((b) => { b.onclick = () => grade(+b.dataset.g); });
+    }
+  };
+
+  // ---- 질문 카드 ----
+  const sayCards = () => data.words.filter((w) => w.mode === 'say');
+  const byId = (id) => data.words.find((w) => w.id === id);
+  const cueHtml = (c) => `<div class="cue">${esc(c.q)}</div>` + (c.bullets ? `<div class="small" style="margin-top:6px">You should say:</div><ul class="bul">${c.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : '');
+  const showAsk = () => {
+    const c = cur, r = rec(c.id);
+    const state = isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
+    let h = `<div class="tag">${esc(c.group)} · 질문 · ${state}</div>`, extra = '';
+    const targets = c.targets.map(byId).filter(Boolean);
+    if (!open) {
+      if (c.part === 2) h += cueHtml(c) + `<div class="hint">카드를 보고 'R'로 바로 말을 시작하세요. 줄마다 어떤 청크가 어울릴지 떠올려 보세요.</div>`;
+      else if (qShown) h += cueHtml(c) + `<div class="hint">글자를 보지 않고 소리만 듣고 대답하는 게 목표입니다.</div>`;
+      else h += `<div class="ko">질문을 듣고 바로 영어로 대답하세요</div><div class="hint">질문은 소리로만 나옵니다. 어떤 청크를 쓸지는 직접 고르세요.</div>`;
+      if (asking) h += `<div class="live">질문이 나오는 중… 끝나면 바로 녹음이 시작됩니다.</div>`;
+      if (recOn) h += `<div class="lvl"><i id="lvlI"></i></div><div class="lat" id="lat">${latText()}</div><div class="live" id="live">${esc(heard) || (SR ? '듣는 중… 말해 보세요' : '녹음 중… (이 브라우저는 받아쓰기를 지원하지 않습니다)')}</div>`;
+      if (recErr) h += `<div class="no">${esc(recErr)}</div>`;
+    } else {
+      h += cueHtml(c) + `<div class="ko" style="font-size:15px;margin-top:4px">${esc(c.ko)}</div>`;
+      h += `<hr><div class="small">모범 답</div><div class="model">${markChunks(c.model, targets)}</div>`;
+      if (!recUrl && !said) h += `<div class="small">녹음하지 않고 정답을 봤습니다.</div>`;
+      else if (SR) {
+        if (!said) h += `<div class="said">내가 말한 것: (받아쓰기 없음)</div>`;
+        else {
+          const others = sayCards().filter((w) => !c.targets.includes(w.id) && findChunk(said, w));
+          h += `<div class="said">내가 말한 것: ${markChunks(said, [...targets, ...others])}</div>`;
+          const hit = targets.filter((w) => findChunk(said, w)), miss = targets.filter((w) => !findChunk(said, w));
+          if (hit.length) h += `<div class="ok">이 질문에 맞는 청크를 썼습니다: ${hit.map((w) => esc(w.word)).join(' / ')}</div>`;
+          if (miss.length) h += `<div class="no">받아쓰기에서 보이지 않는 청크: ${miss.map((w) => esc(w.word)).join(' / ')} — 음성 인식이 잘못 받아 적었을 수도 있으니 내 녹음을 들어 보고 판단하세요.</div>`;
+          if (others.length) h += `<div class="small">다른 청크도 썼습니다: ${others.map((w) => esc(w.word)).join(' / ')}</div>`;
+        }
+      } else h += `<div class="small">이 브라우저는 받아쓰기를 지원하지 않습니다. 내 녹음과 모범 답을 들어 보고 직접 비교하세요. (Chrome 권장)</div>`;
+      if (recErr) h += `<div class="no">${esc(recErr)}</div>`;
+      extra += timingHtml(c.part === 2 ? '녹음 시작 후 첫 소리까지' : '질문이 끝나고 대답 시작까지');
+      extra += `<div class="box"><div class="t">이 질문의 신호</div><div class="answer-item">${esc(c.signal)}</div></div>`;
+      extra += `<div class="box chunks"><div class="t">이 질문에 맞는 청크</div>${targets.map((w) => `<div class="answer-item">▸ <b>${esc(w.word)}</b> — ${esc(w.ko)}</div>`).join('')}</div>`;
+    }
+    renderCard(h, open ? extra : null);
+    bindJumps();
+    if (!open) {
+      const p2 = c.part === 2;
+      const recLabel = recOn ? '■ 멈추고 비교하기 (R)' : p2 ? '● 대답 시작 (R)' : '● 질문 듣고 대답하기 (R)';
+      $('actions').innerHTML = `<button class="rec ${recOn ? 'on' : ''}" id="recBtn"${asking ? ' disabled' : ''}>${asking ? '질문 듣는 중…' : recLabel}</button>`
+        + (recOn || asking ? '' : p2 ? `<div class="row2"><button id="skipBtn" style="grid-column:1/-1">말하지 않고 정답 보기</button></div>`
+          : `<div class="row3"><button id="qListen">질문만 듣기 (L)</button><button id="qText"${qShown ? ' disabled' : ''}>질문 글자 보기 (Q)</button><button id="skipBtn">말하지 않고 정답 보기</button></div>`);
+      $('recBtn').onclick = () => recOn ? stopSay() : startAsk();
+      if ($('qListen')) $('qListen').onclick = () => speak(c.q);
+      if ($('qText')) $('qText').onclick = () => { qShown = true; showAsk(); };
+      if ($('skipBtn')) $('skipBtn').onclick = () => { open = true; showAsk(); };
+    } else {
+      const names = ['다시', '어려움', '알맞음', '쉬움'];
+      $('actions').innerHTML = `<div class="row2"><button id="mineBtn"${recUrl ? '' : ' disabled'}>내 녹음 듣기 (스페이스)</button><button id="modelBtn">모범 답 듣기 (L)</button></div>`
+        + `<div class="grade">${names.map((n, k) => `<button class="g${k + 1}" data-g="${k + 1}">${n} (${k + 1})<small>${label(c, k + 1)}</small></button>`).join('')}</div>`;
+      $('mineBtn').onclick = playMine; $('modelBtn').onclick = () => speak(c.model);
       $('actions').querySelectorAll('.grade button').forEach((b) => { b.onclick = () => grade(+b.dataset.g); });
     }
   };
@@ -928,13 +1105,23 @@
   // ---- 버튼·단축키 ----
   $('dirBtn').onclick = () => { dir = dir === 'ko' ? 'en' : 'ko'; save('dir2', dir); open = false; show(); };
   $('typeBtn').onclick = () => { typing = !typing; save('typing', typing); open = false; show(); };
-  const showLimit = () => { $('newLimit').value = limitOf(mode); $('limitMode').textContent = mode === 'say' ? '말하기' : '쓰기'; };
+  const showLimit = () => { $('newLimit').value = limitOf(mode); $('limitMode').textContent = mode === 'say' ? '말하기' : mode === 'ask' ? '질문' : '쓰기'; };
   showLimit();
   $('newLimit').onchange = () => { newLimit = { ...newLimit, [mode]: Math.max(1, Math.min(50, +$('newLimit').value || 10)) }; save('newLimit', newLimit); next(); };
   document.addEventListener('keydown', (e) => {
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
     if (e.ctrlKey || e.altKey || e.metaKey) return;
     if ((e.key === ' ' || e.key === 'Enter') && document.activeElement.matches('.back-link, summary, .answer-pages button')) return;
+    if (cur && modeOf(cur) === 'ask') {
+      if (e.code === 'KeyR') { e.preventDefault(); if (!asking) (recOn ? stopSay() : startAsk()); return; }
+      if (!open && !recOn && !asking && e.code === 'KeyL' && cur.part !== 2) { e.preventDefault(); speak(cur.q); return; }
+      if (!open && !recOn && e.code === 'KeyQ' && cur.part !== 2) { e.preventDefault(); qShown = true; showAsk(); return; }
+      if (open && e.code === 'Space') { e.preventDefault(); playMine(); return; }
+      if (open && e.code === 'KeyL') { e.preventDefault(); speak(cur.model); return; }
+      if (open && ['1', '2', '3', '4'].includes(e.key)) { e.preventDefault(); grade(+e.key); }
+      if (e.code === 'Space') e.preventDefault();
+      return;
+    }
     if (cur && modeOf(cur) === 'say') {
       if (e.code === 'KeyR') { e.preventDefault(); recOn ? stopSay() : startSay(); return; }
       if (!open && e.code === 'KeyH' && !recOn) { e.preventDefault(); hinted = true; showSay(); return; }
@@ -947,7 +1134,7 @@
     if (!open && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); reveal(); }
     if (open && ['1', '2', '3', '4'].includes(e.key)) { e.preventDefault(); grade(+e.key); }   // 숫자가 다음 카드 입력칸에 남지 않게
   });
-  document.addEventListener('keyup', (e) => { if (e.code === 'Space' && cur && modeOf(cur) === 'say' && !document.activeElement.matches('.answer-pages button')) e.preventDefault(); }, true);
+  document.addEventListener('keyup', (e) => { if (e.code === 'Space' && cur && modeOf(cur) !== 'write' && !document.activeElement.matches('.answer-pages button')) e.preventDefault(); }, true);
   $('addBtn').onclick = () => { $('form').hidden = false; $('fWrong').focus(); };
   $('fCancel').onclick = () => { $('form').hidden = true; };
   $('fSave').onclick = () => {

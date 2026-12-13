@@ -2631,28 +2631,28 @@
     }
    ],
    "mode": "say",
-   "sayCue": "날씨·음악·운동 같은 것이 내 기분을 어떻게 만드는지 말하기",
-   "check": "(make|makes|made) (me|people|us|them|him|her) feel",
+   "sayCue": "지금은 어떤 일에 익숙하다고 말하기 (used to 뒤에 -ing)",
+   "check": "(am|'m|is|'s|are|'re|was|were|get|got|getting)( not)? used to \\w+ing",
    "drills": [
     {
-     "ko": "비 오는 날은 저를 좀 우울하게 해요.",
-     "en": "Rainy days make me feel a bit down."
+     "ko": "저는 일찍 일어나는 데 익숙해요.",
+     "en": "I'm used to getting up early."
     },
     {
-     "ko": "따뜻한 차 한 잔을 마시면 마음이 편안해져요.",
-     "en": "A cup of hot tea makes me feel relaxed."
+     "ko": "처음엔 힘들었지만, 지금은 혼자 사는 데 익숙해요.",
+     "en": "It was hard at first, but now I'm used to living alone."
     },
     {
-     "ko": "시끄러운 음악은 저를 피곤하게 해요.",
-     "en": "Loud music makes me feel tired."
+     "ko": "저는 사람 많은 곳에서 일하는 데 익숙해요.",
+     "en": "I'm used to working in busy places."
     },
     {
-     "ko": "아침에 운동하면 하루 종일 상쾌해요.",
-     "en": "Working out in the morning makes me feel fresh all day."
+     "ko": "대부분의 사람들은 휴대폰으로 돈을 내는 데 익숙해요.",
+     "en": "Most people are used to paying with their phones."
     },
     {
-     "ko": "그 영화를 보고 나니 행복한 기분이 들었어요.",
-     "en": "The film made me feel happy."
+     "ko": "저는 아직 영어로 말하는 데 익숙하지 않아요.",
+     "en": "I'm not used to speaking English yet."
     }
    ]
   },
@@ -2694,28 +2694,28 @@
     }
    ],
    "mode": "say",
-   "sayCue": "요즘 거의 하지 않는 일 말하기 (barely 뒤에 동사원형)",
-   "check": "barely \\w+",
+   "sayCue": "날씨·음악·운동 같은 것이 내 기분을 어떻게 만드는지 말하기",
+   "check": "(make|makes|made) (me|people|us|them|him|her) feel",
    "drills": [
     {
-     "ko": "요즘 저는 TV를 거의 안 봐요.",
-     "en": "These days, I barely watch TV."
+     "ko": "비 오는 날은 저를 좀 우울하게 해요.",
+     "en": "Rainy days make me feel a bit down."
     },
     {
-     "ko": "저는 평일에는 요리를 거의 안 해요.",
-     "en": "I barely cook on weekdays."
+     "ko": "따뜻한 차 한 잔을 마시면 마음이 편안해져요.",
+     "en": "A cup of hot tea makes me feel relaxed."
     },
     {
-     "ko": "너무 바빠서 점심 먹을 시간도 거의 없었어요.",
-     "en": "I was so busy that I barely had time for lunch."
+     "ko": "시끄러운 음악은 저를 피곤하게 해요.",
+     "en": "Loud music makes me feel tired."
     },
     {
-     "ko": "저는 요즘 친구들을 거의 못 만나요.",
-     "en": "I barely see my friends these days."
+     "ko": "아침에 운동하면 하루 종일 상쾌해요.",
+     "en": "Working out in the morning makes me feel fresh all day."
     },
     {
-     "ko": "제 아버지는 휴대폰을 거의 안 쓰세요.",
-     "en": "My father barely uses his phone."
+     "ko": "그 영화를 보고 나니 행복한 기분이 들었어요.",
+     "en": "The film made me feel happy."
     }
    ]
   },
@@ -2761,28 +2761,28 @@
     }
    ],
    "mode": "say",
-   "sayCue": "딱히 다른 선택이 없으니 '그냥 ~하는 게 낫겠다'고 말하기",
-   "check": "(might|may) as well \\w+",
+   "sayCue": "요즘 거의 하지 않는 일 말하기 (barely 뒤에 동사원형)",
+   "check": "barely \\w+",
    "drills": [
     {
-     "ko": "비가 오니까 그냥 집에서 영화나 보는 게 낫겠어요.",
-     "en": "It's raining, so I might as well stay home and watch a film."
+     "ko": "요즘 저는 TV를 거의 안 봐요.",
+     "en": "These days, I barely watch TV."
     },
     {
-     "ko": "버스가 안 오니까 그냥 걸어가는 게 낫겠어요.",
-     "en": "The bus isn't coming, so we might as well walk."
+     "ko": "저는 평일에는 요리를 거의 안 해요.",
+     "en": "I barely cook on weekdays."
     },
     {
-     "ko": "어차피 일찍 깼으니까 그냥 헬스장에 가는 게 낫겠어요.",
-     "en": "I'm already awake, so I might as well go to the gym."
+     "ko": "너무 바빠서 점심 먹을 시간도 거의 없었어요.",
+     "en": "I was so busy that I barely had time for lunch."
     },
     {
-     "ko": "할 일이 없으니까 그냥 방 청소나 하는 게 낫겠어요.",
-     "en": "I have nothing to do, so I might as well clean my room."
+     "ko": "저는 요즘 친구들을 거의 못 만나요.",
+     "en": "I barely see my friends these days."
     },
     {
-     "ko": "표가 공짜니까 그냥 가 보는 게 낫겠어요.",
-     "en": "The tickets are free, so we might as well go."
+     "ko": "제 아버지는 휴대폰을 거의 안 쓰세요.",
+     "en": "My father barely uses his phone."
     }
    ]
   },
@@ -2828,7 +2828,32 @@
      "ko": "그냥 가는 게 낫겠다"
     }
    ],
-   "exampleKo": "그냥 머무는 게 낫겠다"
+   "exampleKo": "그냥 머무는 게 낫겠다",
+   "mode": "say",
+   "sayCue": "딱히 다른 선택이 없으니 '그냥 ~하는 게 낫겠다'고 말하기",
+   "check": "(might|may) as well \\w+",
+   "drills": [
+    {
+     "ko": "비가 오니까 그냥 집에서 영화나 보는 게 낫겠어요.",
+     "en": "It's raining, so I might as well stay home and watch a film."
+    },
+    {
+     "ko": "버스가 안 오니까 그냥 걸어가는 게 낫겠어요.",
+     "en": "The bus isn't coming, so we might as well walk."
+    },
+    {
+     "ko": "어차피 일찍 깼으니까 그냥 헬스장에 가는 게 낫겠어요.",
+     "en": "I'm already awake, so I might as well go to the gym."
+    },
+    {
+     "ko": "할 일이 없으니까 그냥 방 청소나 하는 게 낫겠어요.",
+     "en": "I have nothing to do, so I might as well clean my room."
+    },
+    {
+     "ko": "표가 공짜니까 그냥 가 보는 게 낫겠어요.",
+     "en": "The tickets are free, so we might as well go."
+    }
+   ]
   },
   {
    "id": "v061",
@@ -3140,6 +3165,253 @@
     }
    ],
    "exampleKo": "~라는 것을 보여 주는 연구"
+  }
+ ],
+ "questions": [
+  {
+   "id": "q001",
+   "part": 1,
+   "q": "Do you prefer working out in the morning or in the evening?",
+   "ko": "운동은 아침에 하는 게 좋아요, 저녁에 하는 게 좋아요?",
+   "targets": [
+    "v042"
+   ],
+   "signal": "'A가 좋아요, B가 좋아요?'라고 고르게 하는 질문입니다. 하나를 고른 바로 다음 문장이 이유를 붙이는 자리입니다.",
+   "model": "I prefer working out in the evening. The main reason is that I'm too tired after work to do anything else."
+  },
+  {
+   "id": "q002",
+   "part": 1,
+   "q": "How often do you go hiking?",
+   "ko": "등산은 얼마나 자주 가세요?",
+   "targets": [
+    "v064"
+   ],
+   "signal": "How often으로 묻는 질문입니다. '~에 한 번'처럼 횟수로 답하는 자리입니다.",
+   "model": "Not very often. I go hiking about once every two months, usually with friends."
+  },
+  {
+   "id": "q003",
+   "part": 1,
+   "q": "What do you usually do in your free time?",
+   "ko": "쉬는 시간에는 보통 뭐 하세요?",
+   "targets": [
+    "v063"
+   ],
+   "signal": "usually(보통)로 습관을 묻는 질문입니다. 대부분 그렇다고 말하는 '주로'가 들어가는 자리입니다.",
+   "model": "I mostly go to the gym or study English. On weekends, I sometimes watch American dramas."
+  },
+  {
+   "id": "q004",
+   "part": 1,
+   "q": "Do you watch TV much?",
+   "ko": "TV를 많이 보세요?",
+   "targets": [
+    "v059"
+   ],
+   "signal": "'~를 많이 하세요?'라고 묻는 질문입니다. 거의 안 한다고 답하는 자리입니다.",
+   "model": "Not really. These days, I barely watch TV, because I watch everything on my phone."
+  },
+  {
+   "id": "q005",
+   "part": 1,
+   "q": "How does the weather affect your mood?",
+   "ko": "날씨가 기분에 어떤 영향을 주나요?",
+   "targets": [
+    "v058"
+   ],
+   "signal": "affect your mood(기분에 영향)를 묻는 질문입니다. 무엇이 내 기분을 어떻게 만드는지 말하는 자리입니다.",
+   "model": "Sunny days make me feel more energetic. But when it rains, I just want to stay in bed."
+  },
+  {
+   "id": "q006",
+   "part": 1,
+   "q": "Is there anything you're good at?",
+   "ko": "잘하는 게 있나요?",
+   "targets": [
+    "v050"
+   ],
+   "signal": "잘하는 것을 묻는 질문입니다. at 뒤에 -ing를 붙여 무엇을 잘하는지 말하는 자리입니다.",
+   "model": "I think I'm good at explaining things simply, because I explain procedures to patients every day."
+  },
+  {
+   "id": "q007",
+   "part": 1,
+   "q": "How long have you been learning English?",
+   "ko": "영어는 얼마나 오래 공부해 왔어요?",
+   "targets": [
+    "v049"
+   ],
+   "signal": "How long have you been으로 묻는 질문입니다. 예전에 시작해서 지금도 하는 일과 그 기간을 말하는 자리입니다.",
+   "model": "I've been studying English for about a year now, mostly with American TV dramas."
+  },
+  {
+   "id": "q008",
+   "part": 1,
+   "q": "What do you like about your job?",
+   "ko": "일에서 좋은 점은 뭔가요?",
+   "targets": [
+    "v043"
+   ],
+   "signal": "What do you like about ~로 좋은 점을 묻는 질문입니다. 좋은 점을 한 문장 핵심으로 말하는 자리입니다.",
+   "model": "What I like about my job is that I can actually help people. Patients often thank me after their scans."
+  },
+  {
+   "id": "q009",
+   "part": 1,
+   "q": "What do you do when it rains all weekend?",
+   "ko": "주말 내내 비가 오면 뭐 하세요?",
+   "targets": [
+    "v060"
+   ],
+   "signal": "밖에 나갈 수 없는 상황을 묻는 질문입니다. 다른 선택이 없으니 '그냥 ~하는 게 낫다'고 말하는 자리입니다.",
+   "model": "If it rains all weekend, I might as well stay home and catch up on my English study."
+  },
+  {
+   "id": "q010",
+   "part": 1,
+   "q": "Was it difficult to start your current job?",
+   "ko": "지금 일을 시작할 때 어려웠나요?",
+   "targets": [
+    "v044",
+    "v057"
+   ],
+   "signal": "처음에 어려웠는지 묻는 질문입니다. '처음엔 애를 먹었다'와 '지금은 익숙하다'를 이어 말하는 자리입니다.",
+   "model": "Yes, at first I had a hard time remembering all the procedures. But now I'm used to working fast."
+  },
+  {
+   "id": "q011",
+   "part": 1,
+   "q": "Are you a morning person?",
+   "ko": "아침형 인간이세요?",
+   "targets": [
+    "v057"
+   ],
+   "signal": "아침에 일찍 일어나는지 묻는 질문입니다. 오래 해 와서 이제는 익숙하다고 말하는 자리입니다.",
+   "model": "Yes, I think so. I'm used to getting up early, because I start work at eight."
+  },
+  {
+   "id": "q012",
+   "part": 1,
+   "q": "Do you like cooking?",
+   "ko": "요리하는 걸 좋아하세요?",
+   "targets": [
+    "v050",
+    "v063"
+   ],
+   "signal": "좋아하는지 묻는 질문이지만, 잘 못한다고 답할 수도 있는 자리입니다. 잘 못하니 주로 어떻게 하는지도 이어 말할 수 있습니다.",
+   "model": "Not really. I'm not very good at cooking, so I mostly eat out or order food."
+  },
+  {
+   "id": "q013",
+   "part": 1,
+   "q": "Do you think you'll live in another country in the future?",
+   "ko": "나중에 다른 나라에서 살 것 같아요?",
+   "targets": [
+    "v042"
+   ],
+   "signal": "예/아니오로 의견을 묻는 질문입니다. 답한 바로 다음 문장이 이유를 붙이는 자리입니다.",
+   "model": "Yes, I'd like to move to Canada. The main reason is that I want a better work-life balance."
+  },
+  {
+   "id": "q014",
+   "part": 2,
+   "q": "Describe a skill you learned as an adult.",
+   "bullets": [
+    "what the skill is",
+    "how you learned it",
+    "what was difficult about it",
+    "and explain what you learned from the experience"
+   ],
+   "ko": "어른이 되어 배운 기술을 묘사하세요. 무엇인지, 어떻게 배웠는지, 무엇이 어려웠는지, 그 경험에서 무엇을 배웠는지.",
+   "targets": [
+    "v047",
+    "v044",
+    "v043"
+   ],
+   "signal": "Part 2 카드는 줄마다 쓸 틀이 정해져 있습니다. 첫 문장은 무엇을 말할지 밝히고, 'difficult' 줄은 애먹은 점을, 'what you learned' 줄은 배운 점을 한 문장 핵심으로 말합니다.",
+   "model": "I'd like to talk about swimming, which I learned last year. At first, I had a hard time breathing properly. What I learned from it is that small progress every day really adds up."
+  },
+  {
+   "id": "q015",
+   "part": 2,
+   "q": "Describe a piece of technology you use every day.",
+   "bullets": [
+    "what it is",
+    "when you got it",
+    "what you use it for",
+    "and explain how your life would be different without it"
+   ],
+   "ko": "매일 쓰는 기술 제품을 묘사하세요. 무엇인지, 언제 샀는지, 무엇에 쓰는지, 그게 없으면 삶이 어떻게 달라질지.",
+   "targets": [
+    "v047",
+    "v045",
+    "v048"
+   ],
+   "signal": "'how your life would be different without it' 줄이 핵심입니다. 그게 없으면 안 된다고 강조하고, 없다고 가정하면 어떻게 될지 말하는 자리입니다.",
+   "model": "I'd like to talk about my smartphone. I honestly can't imagine my life without it. If I didn't have it, I would get lost all the time."
+  },
+  {
+   "id": "q016",
+   "part": 2,
+   "q": "Describe a hobby you have had for a long time.",
+   "bullets": [
+    "what the hobby is",
+    "when you started it",
+    "how often you do it",
+    "and explain why you enjoy it"
+   ],
+   "ko": "오래 해 온 취미를 묘사하세요. 무엇인지, 언제 시작했는지, 얼마나 자주 하는지, 왜 좋아하는지.",
+   "targets": [
+    "v049",
+    "v064"
+   ],
+   "signal": "'when you started'와 'how often' 줄이 있습니다. 지금도 하는 일의 기간과 횟수를 말하는 자리입니다.",
+   "model": "I've been working out for about five years. I usually go to the gym, and I go for a long run once every two weeks."
+  },
+  {
+   "id": "q017",
+   "part": 3,
+   "q": "How has technology changed the way people work?",
+   "ko": "기술은 사람들이 일하는 방식을 어떻게 바꿨나요?",
+   "targets": [
+    "v046"
+   ],
+   "signal": "기술이 무엇을 바꿨는지 묻는 Part 3 질문입니다. 덕분에 무엇이 쉬워졌는지 첫 문장에서 의견으로 말하는 자리입니다.",
+   "model": "I think technology has made it much easier to work from anywhere. For example, a lot of meetings happen online now."
+  },
+  {
+   "id": "q018",
+   "part": 3,
+   "q": "Why do you think many young people move to big cities?",
+   "ko": "왜 많은 젊은이들이 대도시로 간다고 생각하세요?",
+   "targets": [
+    "v042"
+   ],
+   "signal": "Why로 이유를 묻는 질문입니다. 첫 문장부터 가장 큰 이유를 꺼내는 자리입니다.",
+   "model": "I think the main reason is that there are more jobs in big cities. Salaries are usually higher there too."
+  },
+  {
+   "id": "q019",
+   "part": 3,
+   "q": "What would your life be like without the internet?",
+   "ko": "인터넷이 없으면 삶이 어떨까요?",
+   "targets": [
+    "v048"
+   ],
+   "signal": "without(~이 없으면)으로 가정을 묻는 질문입니다. 지금 없는 상황을 가정해서 '그러면 ~할 것'이라고 말하는 자리입니다.",
+   "model": "If I didn't have the internet, I would feel really bored. I couldn't study English with dramas either."
+  },
+  {
+   "id": "q020",
+   "part": 3,
+   "q": "Has the internet made it easier for people to learn new skills?",
+   "ko": "인터넷 덕분에 새 기술을 배우기가 쉬워졌나요?",
+   "targets": [
+    "v046"
+   ],
+   "signal": "무엇이 쉬워졌는지 묻는 질문입니다. 질문의 made it easier를 그대로 받아 내 의견으로 말하는 자리입니다.",
+   "model": "Yes, definitely. The internet has made it much easier to learn almost anything for free."
   }
  ]
 }
