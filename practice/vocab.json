@@ -3165,6 +3165,252 @@
     }
    ],
    "exampleKo": "~라는 것을 보여 주는 연구"
+  },
+  {
+   "id": "v067",
+   "group": "스피킹 틀",
+   "word": "The most important thing is (not) to ~",
+   "blank": "The most important thing is",
+   "ko": "가장 중요한 건 ~하는(안 하는) 거예요 (핵심 조언 말하기)",
+   "example": "The most important thing is not to lose sight of your goal.",
+   "pair": "is 뒤에 to + 동사원형. 하지 말라는 뜻이면 not to",
+   "added": "2026-12-13",
+   "cue": "Part 1·3 · 무엇이 가장 중요한지 묻거나 조언을 구할 때 핵심 한 가지 말하기",
+   "chunks": [
+    "The most important thing is to + 동사원형",
+    "The most important thing is not to + 동사원형 (~하지 않는 게 가장 중요)",
+    "The main thing is to ~ (더 가벼운 말투)"
+   ],
+   "mode": "say",
+   "sayCue": "가장 중요한 게 무엇인지 한 문장으로 말하기 (is 뒤에 to + 동사원형)",
+   "check": "(most important|main) thing is (not )?to \\w+",
+   "drills": [
+    {
+     "ko": "가장 중요한 건 목표를 잃지 않는 거예요.",
+     "en": "The most important thing is not to lose sight of your goal."
+    },
+    {
+     "ko": "가장 중요한 건 잠을 충분히 자는 거예요.",
+     "en": "The most important thing is to get enough sleep."
+    },
+    {
+     "ko": "새 언어를 배울 때 가장 중요한 건 포기하지 않는 거예요.",
+     "en": "When you learn a new language, the most important thing is not to give up."
+    },
+    {
+     "ko": "면접에서 가장 중요한 건 솔직하게 말하는 거예요.",
+     "en": "In an interview, the most important thing is to be honest."
+    },
+    {
+     "ko": "가장 중요한 건 자기 자신과 남을 비교하지 않는 거예요.",
+     "en": "The most important thing is not to compare yourself with others."
+    }
+   ]
+  },
+  {
+   "id": "v068",
+   "group": "스피킹 틀",
+   "word": "I (really) wanted to tell you (that) ~",
+   "blank": "I wanted to tell you",
+   "ko": "꼭 ~라고 전하고 싶었어요 (마음속 말을 전하기)",
+   "example": "I really wanted to tell you that I'm sorry.",
+   "pair": "tell 뒤에는 사람(you), say 뒤에는 바로 말(sorry)",
+   "added": "2026-12-13",
+   "cue": "Part 2 · 누군가에게 하고 싶었던 말·사과·고마움을 전한 일 말하기",
+   "chunks": [
+    "I wanted to tell you that ~ (~라고 말해 주고 싶었어요)",
+    "I wanted to say sorry / thank you (사과·고마움 전하기)",
+    "I just wanted to let you know that ~ (그냥 알려 주고 싶었어요)"
+   ],
+   "mode": "say",
+   "sayCue": "꼭 전하고 싶었던 말을 '~라고 말하고 싶었어요'로 말하기",
+   "check": "wanted to (tell|say)",
+   "drills": [
+    {
+     "ko": "꼭 미안하다고 전해 주고 싶었어요.",
+     "en": "I really wanted to tell you that I'm sorry."
+    },
+    {
+     "ko": "그날 도와줘서 고맙다고 말하고 싶었어요.",
+     "en": "I wanted to say thank you for helping me that day."
+    },
+    {
+     "ko": "네가 정말 자랑스럽다고 말해 주고 싶었어.",
+     "en": "I wanted to tell you that I'm really proud of you."
+    },
+    {
+     "ko": "늦어서 죄송하다고 말씀드리고 싶었어요.",
+     "en": "I wanted to say sorry for being late."
+    },
+    {
+     "ko": "네 조언이 큰 도움이 됐다고 말해 주고 싶었어.",
+     "en": "I wanted to tell you that your advice really helped me."
+    }
+   ]
+  },
+  {
+   "id": "v069",
+   "group": "스피킹 틀",
+   "word": "used to + 동사원형",
+   "blank": "used to eat out",
+   "ko": "예전엔 ~하곤 했어요 (지금은 안 하는 과거 습관)",
+   "example": "I used to eat out every day.",
+   "pair": "be used to + -ing(익숙하다)와 다름: used to 뒤에는 동사원형",
+   "added": "2026-12-13",
+   "cue": "Part 1·3 · 어릴 때나 예전 습관을 지금과 비교해서 말하기",
+   "chunks": [
+    "used to + 동사원형 (예전엔 ~했다)",
+    "didn't use to + 동사원형 (예전엔 안 했다)",
+    "be used to + -ing (~에 익숙하다, 다른 뜻)"
+   ],
+   "mode": "say",
+   "sayCue": "예전엔 ~하곤 했는데 지금은 아니라고 말하기 (used to 뒤에 동사원형)",
+   "check": "(?<!\\b(?:am|is|are|was|were|be|been|get|got|getting|'m|'s|'re) )used to (?!\\w+ing\\b)\\w+",
+   "drills": [
+    {
+     "ko": "예전엔 매일 밖에서 사 먹곤 했어요.",
+     "en": "I used to eat out every day."
+    },
+    {
+     "ko": "어렸을 때는 방과 후에 친구들이랑 축구를 하곤 했어요.",
+     "en": "When I was a kid, I used to play football with my friends after school."
+    },
+    {
+     "ko": "예전엔 버스로 출근했는데, 지금은 걸어가요.",
+     "en": "I used to take the bus to work, but now I walk."
+    },
+    {
+     "ko": "사람들은 예전엔 서로 손편지를 쓰곤 했어요.",
+     "en": "People used to write letters to each other."
+    },
+    {
+     "ko": "예전엔 늦게 자곤 했는데, 지금은 열한 시 전에 자요.",
+     "en": "I used to stay up late, but now I go to bed before eleven."
+    }
+   ]
+  },
+  {
+   "id": "v070",
+   "group": "스피킹 틀",
+   "word": "It depends on ~",
+   "blank": "It depends on",
+   "ko": "~에 따라 달라요 (한 가지로 답하기 어려울 때)",
+   "example": "It depends on the weather.",
+   "pair": "depends 뒤에 on. 뒤에 문장이 오면 on + 의문사(how, what, whether)",
+   "added": "2026-12-13",
+   "cue": "Part 1·3 · 'A냐 B냐' 질문에 딱 잘라 말하기 어려울 때 기준을 먼저 말하기",
+   "chunks": [
+    "It depends on + 명사 (~에 따라 달라요)",
+    "It depends on how/what/whether + 문장",
+    "It (all) depends. (상황에 따라 달라요, 짧게)"
+   ],
+   "mode": "say",
+   "sayCue": "딱 잘라 답하기 어려울 때 '~에 따라 달라요'로 시작하기",
+   "check": "(it|that) (all |really )?depends on",
+   "drills": [
+    {
+     "ko": "날씨에 따라 달라요.",
+     "en": "It depends on the weather."
+    },
+    {
+     "ko": "제가 얼마나 바쁜지에 따라 달라요.",
+     "en": "It depends on how busy I am."
+    },
+    {
+     "ko": "누구와 같이 가느냐에 따라 달라요.",
+     "en": "It depends on who I'm going with."
+    },
+    {
+     "ko": "그건 나이에 따라 달라요.",
+     "en": "It depends on your age."
+    },
+    {
+     "ko": "그건 돈이 얼마나 드느냐에 따라 달라요.",
+     "en": "It depends on how much it costs."
+    }
+   ]
+  },
+  {
+   "id": "v071",
+   "group": "스피킹 틀",
+   "word": "I ended up + -ing",
+   "blank": "ended up staying",
+   "ko": "결국 ~하게 됐어요 (계획과 다르게 흘러간 결과)",
+   "example": "It rained, so I ended up staying home all day.",
+   "pair": "ended up 뒤에 to 동사원형이 아니라 -ing",
+   "added": "2026-12-13",
+   "cue": "Part 1·2 · 계획과 다르게 결국 어떻게 됐는지 말하기 (up 뒤에 -ing)",
+   "chunks": [
+    "end up + -ing (결국 ~하게 되다)",
+    "end up in/at + 장소 (결국 ~에 가게 되다)",
+    "end up with + 명사 (결국 ~을 갖게 되다)"
+   ],
+   "mode": "say",
+   "sayCue": "원래 계획과 달리 '결국 ~하게 됐어요'라고 말하기 (뒤에 -ing)",
+   "check": "end(ed|s)? up \\w+ing",
+   "drills": [
+    {
+     "ko": "비가 와서 결국 하루 종일 집에 있었어요.",
+     "en": "It rained, so I ended up staying home all day."
+    },
+    {
+     "ko": "잠깐만 보려고 했는데 결국 시즌 전체를 다 봤어요.",
+     "en": "I only wanted to watch one episode, but I ended up watching the whole season."
+    },
+    {
+     "ko": "결국 제가 저녁값을 다 냈어요.",
+     "en": "I ended up paying for everyone's dinner."
+    },
+    {
+     "ko": "버스를 놓쳐서 결국 택시를 탔어요.",
+     "en": "I missed the bus, so I ended up taking a taxi."
+    },
+    {
+     "ko": "운동하러 갔다가 결국 친구랑 수다만 떨었어요.",
+     "en": "I went to the gym, but I ended up chatting with a friend the whole time."
+    }
+   ]
+  },
+  {
+   "id": "v072",
+   "group": "스피킹 틀",
+   "word": "I'm thinking of + -ing",
+   "blank": "I'm thinking of",
+   "ko": "~할까 생각 중이에요 (아직 정하지 않은 계획)",
+   "example": "I'm thinking of going to Japan next spring.",
+   "pair": "of(about) 뒤에 -ing. 확정된 계획이면 I'm going to ~",
+   "added": "2026-12-13",
+   "cue": "Part 1·3 · 앞으로의 계획을 아직 확정되지 않은 느낌으로 말하기 (of 뒤에 -ing)",
+   "chunks": [
+    "I'm thinking of + -ing (~할까 생각 중)",
+    "I'm thinking about + -ing (같은 뜻)",
+    "I've been thinking of + -ing (한동안 생각해 왔다)"
+   ],
+   "mode": "say",
+   "sayCue": "아직 확정하지 않은 계획을 '~할까 생각 중이에요'로 말하기 (뒤에 -ing)",
+   "check": "(thinking|think) (of|about) \\w+ing",
+   "drills": [
+    {
+     "ko": "내년 봄에 일본에 갈까 생각 중이에요.",
+     "en": "I'm thinking of going to Japan next spring."
+    },
+    {
+     "ko": "요가를 배워 볼까 생각 중이에요.",
+     "en": "I'm thinking of taking up yoga."
+    },
+    {
+     "ko": "더 큰 집으로 이사할까 생각 중이에요.",
+     "en": "I'm thinking of moving to a bigger place."
+    },
+    {
+     "ko": "새 휴대폰을 살까 생각 중이에요.",
+     "en": "I'm thinking of buying a new phone."
+    },
+    {
+     "ko": "이번 주말에 부모님을 뵈러 갈까 생각 중이에요.",
+     "en": "I'm thinking of visiting my parents this weekend."
+    }
+   ]
   }
  ],
  "questions": [
@@ -3412,6 +3658,165 @@
    ],
    "signal": "무엇이 쉬워졌는지 묻는 질문입니다. 질문의 made it easier를 그대로 받아 내 의견으로 말하는 자리입니다.",
    "model": "Yes, definitely. The internet has made it much easier to learn almost anything for free."
+  },
+  {
+   "id": "q021",
+   "part": 1,
+   "q": "What's the most important thing when you learn a new language?",
+   "ko": "새 언어를 배울 때 가장 중요한 건 뭐예요?",
+   "targets": [
+    "v067"
+   ],
+   "signal": "the most important thing을 묻는 질문입니다. 질문의 말을 그대로 받아 핵심 한 가지를 말하는 자리입니다.",
+   "model": "I think the most important thing is not to give up. Even ten minutes a day really helps."
+  },
+  {
+   "id": "q022",
+   "part": 3,
+   "q": "What do you think is the key to staying healthy?",
+   "ko": "건강을 지키는 비결이 뭐라고 생각해요?",
+   "targets": [
+    "v067"
+   ],
+   "signal": "the key to(~의 비결)를 묻는 질문입니다. 비결을 '가장 중요한 건 ~'으로 바꿔 핵심 한 가지를 말하는 자리입니다.",
+   "model": "I'd say the most important thing is to get enough sleep. Exercise helps too, but sleep comes first."
+  },
+  {
+   "id": "q023",
+   "part": 2,
+   "q": "Describe a time when you apologised to someone.",
+   "bullets": [
+    "who the person was",
+    "why you apologised",
+    "what you said",
+    "and explain how you felt afterwards"
+   ],
+   "ko": "누군가에게 사과했던 때를 묘사하세요. 누구였는지, 왜 사과했는지, 무슨 말을 했는지, 그 뒤 기분이 어땠는지.",
+   "targets": [
+    "v047",
+    "v068"
+   ],
+   "signal": "'what you said' 줄이 핵심입니다. 꼭 전하고 싶었던 말을 '~라고 말하고 싶었어요'로 옮기는 자리입니다.",
+   "model": "I'd like to talk about a time I apologised to an old friend. I called her and said, \"I really wanted to tell you that I'm sorry.\" After that, I felt much lighter."
+  },
+  {
+   "id": "q024",
+   "part": 2,
+   "q": "Describe an important message you sent to someone.",
+   "bullets": [
+    "who you sent it to",
+    "when you sent it",
+    "what you said in it",
+    "and explain why it was important"
+   ],
+   "ko": "누군가에게 보낸 중요한 메시지를 묘사하세요. 누구에게, 언제, 무슨 내용으로, 왜 중요했는지.",
+   "targets": [
+    "v047",
+    "v068"
+   ],
+   "signal": "'what you said in it' 줄에서 메시지 내용을 '~라고 전하고 싶었어요'로 말하는 자리입니다.",
+   "model": "I'd like to talk about a text I sent to my old teacher. I wanted to tell her that her advice changed my life."
+  },
+  {
+   "id": "q025",
+   "part": 1,
+   "q": "Did you eat out a lot when you were younger?",
+   "ko": "더 어렸을 때 외식을 많이 했어요?",
+   "targets": [
+    "v069"
+   ],
+   "signal": "when you were younger로 예전 습관을 묻는 질문입니다. 예전엔 ~했고 지금은 다르다고 말하는 자리입니다.",
+   "model": "Yes, I used to eat out almost every day when I lived alone. These days, I cook more."
+  },
+  {
+   "id": "q026",
+   "part": 1,
+   "q": "What games did you play when you were a child?",
+   "ko": "어렸을 때 무슨 놀이를 했어요?",
+   "targets": [
+    "v069"
+   ],
+   "signal": "when you were a child로 어릴 때를 묻는 질문입니다. 지금은 안 하는 그때의 습관을 말하는 자리입니다.",
+   "model": "I used to play football with my friends after school. We played until it got dark."
+  },
+  {
+   "id": "q027",
+   "part": 3,
+   "q": "How did people keep in touch before smartphones?",
+   "ko": "스마트폰이 없을 때 사람들은 어떻게 연락했을까요?",
+   "targets": [
+    "v069"
+   ],
+   "signal": "before(~ 전에)로 옛날 모습을 묻는 질문입니다. 사람들이 예전엔 어떻게 하곤 했는지 말하는 자리입니다.",
+   "model": "People used to call each other at home or write letters. It took much longer to get a reply."
+  },
+  {
+   "id": "q028",
+   "part": 1,
+   "q": "Do you prefer eating at home or eating out?",
+   "ko": "집에서 먹는 게 좋아요, 밖에서 먹는 게 좋아요?",
+   "targets": [
+    "v070",
+    "v063"
+   ],
+   "signal": "'A가 좋아요, B가 좋아요?' 질문이지만 상황마다 다를 때는 기준부터 말하는 자리입니다. 그 뒤 주로 어떻게 하는지 이어 말할 수 있습니다.",
+   "model": "It depends on how busy I am. On weekdays I mostly eat out, but at weekends I cook at home."
+  },
+  {
+   "id": "q029",
+   "part": 3,
+   "q": "Is it better to live in a city or in the countryside?",
+   "ko": "도시에 사는 게 나아요, 시골에 사는 게 나아요?",
+   "targets": [
+    "v070"
+   ],
+   "signal": "어느 쪽이 나은지 고르게 하는 Part 3 질문입니다. 딱 잘라 답하기 어려우니 무엇에 따라 다른지 기준부터 말하는 자리입니다.",
+   "model": "I think it depends on your age. Young people need jobs, so the city is better for them."
+  },
+  {
+   "id": "q030",
+   "part": 1,
+   "q": "Did you do anything interesting last weekend?",
+   "ko": "지난 주말에 재미있는 거 했어요?",
+   "targets": [
+    "v071"
+   ],
+   "signal": "지난 일을 묻는 질문입니다. 계획과 다르게 결국 어떻게 됐는지 말하는 자리입니다.",
+   "model": "Not really. I planned to go hiking, but it rained, so I ended up staying home all day."
+  },
+  {
+   "id": "q031",
+   "part": 1,
+   "q": "Are you planning to travel anywhere soon?",
+   "ko": "곧 어디 여행 갈 계획 있어요?",
+   "targets": [
+    "v072"
+   ],
+   "signal": "planning(계획)을 묻는 질문입니다. 아직 확정되지 않은 계획을 '~할까 생각 중'으로 말하는 자리입니다.",
+   "model": "Yes, I'm thinking of going to Japan next spring. I've never been there before."
+  },
+  {
+   "id": "q032",
+   "part": 1,
+   "q": "Could you live without your phone for a week?",
+   "ko": "일주일 동안 휴대폰 없이 살 수 있어요?",
+   "targets": [
+    "v045"
+   ],
+   "signal": "without(~ 없이)을 묻는 질문입니다. 그게 없으면 안 된다고 강조하는 자리입니다.",
+   "model": "No way. I can't imagine my life without my phone. I use it for almost everything."
+  },
+  {
+   "id": "q033",
+   "part": 3,
+   "q": "What should young people do to save money?",
+   "ko": "젊은 사람들이 돈을 모으려면 어떻게 해야 할까요?",
+   "targets": [
+    "v067",
+    "v069"
+   ],
+   "signal": "조언을 구하는 질문입니다. 가장 중요한 한 가지를 말한 뒤, 예전 내 습관을 예로 붙일 수 있는 자리입니다.",
+   "model": "The most important thing is to stop buying things you don't need. I used to buy coffee every day, and it really added up."
   }
  ]
 }
