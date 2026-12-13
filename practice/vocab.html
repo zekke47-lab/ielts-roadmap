@@ -417,6 +417,9 @@
   .answer-card ul.bul { margin-top: 4px; font-size: 14px; line-height: 1.35; }
   .card .box button.jump { display: block; width: 100%; min-height: 0; margin-top: 3px; padding: 3px 7px; border-radius: 6px; text-align: left; font-size: 13px; font-weight: 500; }
   .card .box .good { color: var(--success); } .card .box .slow { color: var(--warm); } .card .box .late { color: var(--danger); }
+  #actions .recg { color: var(--muted); font-size: 12px; line-height: 1.45; }
+  #actions .recg b { color: var(--accent); }
+  .grade button.pick { box-shadow: inset 0 0 0 2px currentColor; }
   #actions .row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   #actions .row3 button { min-height: 44px; }
 
@@ -927,6 +930,21 @@
   };
   const bindJumps = () => { cardEl.querySelectorAll('button.jump').forEach((b) => { b.onclick = () => playFrom(Math.max(0, +b.dataset.at - 0.8)); }); };
 
+  // ---- 채점 추천: 잰 시간을 보고 추천만 하고, 누르는 건 사용자가 정함 ----
+  // 멈춘 이유(청크·문법에서 막힘인지, 할 말을 생각하느라인지)는 시간만으로 구분할 수 없으므로 자동으로 채점하지 않음
+  const GNAMES = ['다시', '어려움', '알맞음', '쉬움'];
+  const recommend = () => {
+    if (!vad || vad.first === null) return null;
+    const f = vad.first, n = vad.pauses.length;
+    if (f > 4 || n) return { g: 2, why: [f > 4 ? `대답 시작 ${f.toFixed(1)}초` : '', n ? `${PAUSE}초 넘게 멈춘 곳 ${n}번` : ''].filter(Boolean).join(', ') + '. 청크나 청크 바로 뒤의 문법 모양에서 막혔다면 어려움, 할 말(내용)을 생각하느라 멈췄다면 알맞음을 누르세요.' };
+    if (f > 2) return { g: 3, why: `대답 시작 ${f.toFixed(1)}초로 조금 머뭇거렸으니 쉬움보다는 알맞음이 맞습니다.` };
+    return { g: 3, why: `대답 시작 ${f.toFixed(1)}초, 멈춤 없음. 아주 쉽게 나왔다면 쉬움을 눌러도 됩니다.` };
+  };
+  const gradeHtml = (c) => {
+    const r = recommend();
+    return (r ? `<div class="recg">추천: <b>${GNAMES[r.g - 1]}</b> — ${esc(r.why)}</div>` : '')
+      + `<div class="grade">${GNAMES.map((n, k) => `<button class="g${k + 1}${r && r.g === k + 1 ? ' pick' : ''}" data-g="${k + 1}">${n} (${k + 1})<small>${label(c, k + 1)}</small></button>`).join('')}</div>`;
+  };
   // ---- 녹음: 마이크 준비(누른 순간에 해야 권한 창이 뜸) → 녹음 시작 ----
   const ensureMic = async () => {
     if (!stream) {
@@ -1028,9 +1046,8 @@
       if ($('hintBtn')) $('hintBtn').onclick = () => { hinted = true; showSay(); };
       if ($('skipBtn')) $('skipBtn').onclick = () => { open = true; showSay(); };
     } else {
-      const names = ['다시', '어려움', '알맞음', '쉬움'];
       $('actions').innerHTML = `<div class="row2"><button id="mineBtn"${recUrl ? '' : ' disabled'}>내 녹음 듣기 (스페이스)</button><button id="modelBtn">모범 문장 듣기 (L)</button></div>`
-        + `<div class="grade">${names.map((n, k) => `<button class="g${k + 1}" data-g="${k + 1}">${n} (${k + 1})<small>${label(c, k + 1)}</small></button>`).join('')}</div>`;
+        + gradeHtml(c);
       $('mineBtn').onclick = playMine; $('modelBtn').onclick = () => speak(dr.en);
       $('actions').querySelectorAll('.grade button').forEach((b) => { b.onclick = () => grade(+b.dataset.g); });
     }
@@ -1085,9 +1102,8 @@
       if ($('qText')) $('qText').onclick = () => { qShown = true; showAsk(); };
       if ($('skipBtn')) $('skipBtn').onclick = () => { open = true; showAsk(); };
     } else {
-      const names = ['다시', '어려움', '알맞음', '쉬움'];
       $('actions').innerHTML = `<div class="row2"><button id="mineBtn"${recUrl ? '' : ' disabled'}>내 녹음 듣기 (스페이스)</button><button id="modelBtn">모범 답 듣기 (L)</button></div>`
-        + `<div class="grade">${names.map((n, k) => `<button class="g${k + 1}" data-g="${k + 1}">${n} (${k + 1})<small>${label(c, k + 1)}</small></button>`).join('')}</div>`;
+        + gradeHtml(c);
       $('mineBtn').onclick = playMine; $('modelBtn').onclick = () => speak(c.model);
       $('actions').querySelectorAll('.grade button').forEach((b) => { b.onclick = () => grade(+b.dataset.g); });
     }

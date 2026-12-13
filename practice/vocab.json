@@ -3329,88 +3329,6 @@
      "en": "It depends on how much it costs."
     }
    ]
-  },
-  {
-   "id": "v071",
-   "group": "스피킹 틀",
-   "word": "I ended up + -ing",
-   "blank": "ended up staying",
-   "ko": "결국 ~하게 됐어요 (계획과 다르게 흘러간 결과)",
-   "example": "It rained, so I ended up staying home all day.",
-   "pair": "ended up 뒤에 to 동사원형이 아니라 -ing",
-   "added": "2026-12-13",
-   "cue": "Part 1·2 · 계획과 다르게 결국 어떻게 됐는지 말하기 (up 뒤에 -ing)",
-   "chunks": [
-    "end up + -ing (결국 ~하게 되다)",
-    "end up in/at + 장소 (결국 ~에 가게 되다)",
-    "end up with + 명사 (결국 ~을 갖게 되다)"
-   ],
-   "mode": "say",
-   "sayCue": "원래 계획과 달리 '결국 ~하게 됐어요'라고 말하기 (뒤에 -ing)",
-   "check": "end(ed|s)? up \\w+ing",
-   "drills": [
-    {
-     "ko": "비가 와서 결국 하루 종일 집에 있었어요.",
-     "en": "It rained, so I ended up staying home all day."
-    },
-    {
-     "ko": "잠깐만 보려고 했는데 결국 시즌 전체를 다 봤어요.",
-     "en": "I only wanted to watch one episode, but I ended up watching the whole season."
-    },
-    {
-     "ko": "결국 제가 저녁값을 다 냈어요.",
-     "en": "I ended up paying for everyone's dinner."
-    },
-    {
-     "ko": "버스를 놓쳐서 결국 택시를 탔어요.",
-     "en": "I missed the bus, so I ended up taking a taxi."
-    },
-    {
-     "ko": "운동하러 갔다가 결국 친구랑 수다만 떨었어요.",
-     "en": "I went to the gym, but I ended up chatting with a friend the whole time."
-    }
-   ]
-  },
-  {
-   "id": "v072",
-   "group": "스피킹 틀",
-   "word": "I'm thinking of + -ing",
-   "blank": "I'm thinking of",
-   "ko": "~할까 생각 중이에요 (아직 정하지 않은 계획)",
-   "example": "I'm thinking of going to Japan next spring.",
-   "pair": "of(about) 뒤에 -ing. 확정된 계획이면 I'm going to ~",
-   "added": "2026-12-13",
-   "cue": "Part 1·3 · 앞으로의 계획을 아직 확정되지 않은 느낌으로 말하기 (of 뒤에 -ing)",
-   "chunks": [
-    "I'm thinking of + -ing (~할까 생각 중)",
-    "I'm thinking about + -ing (같은 뜻)",
-    "I've been thinking of + -ing (한동안 생각해 왔다)"
-   ],
-   "mode": "say",
-   "sayCue": "아직 확정하지 않은 계획을 '~할까 생각 중이에요'로 말하기 (뒤에 -ing)",
-   "check": "(thinking|think) (of|about) \\w+ing",
-   "drills": [
-    {
-     "ko": "내년 봄에 일본에 갈까 생각 중이에요.",
-     "en": "I'm thinking of going to Japan next spring."
-    },
-    {
-     "ko": "요가를 배워 볼까 생각 중이에요.",
-     "en": "I'm thinking of taking up yoga."
-    },
-    {
-     "ko": "더 큰 집으로 이사할까 생각 중이에요.",
-     "en": "I'm thinking of moving to a bigger place."
-    },
-    {
-     "ko": "새 휴대폰을 살까 생각 중이에요.",
-     "en": "I'm thinking of buying a new phone."
-    },
-    {
-     "ko": "이번 주말에 부모님을 뵈러 갈까 생각 중이에요.",
-     "en": "I'm thinking of visiting my parents this weekend."
-    }
-   ]
   }
  ],
  "questions": [
@@ -3772,28 +3690,6 @@
    ],
    "signal": "어느 쪽이 나은지 고르게 하는 Part 3 질문입니다. 딱 잘라 답하기 어려우니 무엇에 따라 다른지 기준부터 말하는 자리입니다.",
    "model": "I think it depends on your age. Young people need jobs, so the city is better for them."
-  },
-  {
-   "id": "q030",
-   "part": 1,
-   "q": "Did you do anything interesting last weekend?",
-   "ko": "지난 주말에 재미있는 거 했어요?",
-   "targets": [
-    "v071"
-   ],
-   "signal": "지난 일을 묻는 질문입니다. 계획과 다르게 결국 어떻게 됐는지 말하는 자리입니다.",
-   "model": "Not really. I planned to go hiking, but it rained, so I ended up staying home all day."
-  },
-  {
-   "id": "q031",
-   "part": 1,
-   "q": "Are you planning to travel anywhere soon?",
-   "ko": "곧 어디 여행 갈 계획 있어요?",
-   "targets": [
-    "v072"
-   ],
-   "signal": "planning(계획)을 묻는 질문입니다. 아직 확정되지 않은 계획을 '~할까 생각 중'으로 말하는 자리입니다.",
-   "model": "Yes, I'm thinking of going to Japan next spring. I've never been there before."
   },
   {
    "id": "q032",
