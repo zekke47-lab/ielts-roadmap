@@ -191,6 +191,14 @@
   #groupBar button { min-height: 35px; border-radius: 6px; padding-inline: 9px; }
   #writeBar { margin-top: 13px; padding-top: 13px; border-top: 1px solid var(--panel-line); }
   #writeBar button { min-height: 36px; font-size: 12px; }
+  #askBar { margin-top: 13px; padding-top: 13px; border-top: 1px solid var(--panel-line); }
+  #askBar button { width: 100%; min-height: 36px; font-size: 12px; }
+  .form .sg { margin-top: 12px; padding-top: 9px; border-top: 1px solid var(--line); }
+  .form .sgc b { font: 600 17px/1.4 var(--serif); color: #784b25; }
+  .form .sgc span { margin-left: 6px; color: var(--muted); font-size: 12px; }
+  .form .sgq { margin-top: 6px; font: 400 15px/1.45 var(--serif); }
+  .form .sgq .pt { display: inline-block; min-width: 28px; margin-right: 6px; padding: 0 4px; border: 1px solid #e1cfb6; border-radius: 4px; background: #f2e7d6; color: #694926; font: 600 11px/1.6 "IBM Plex Sans KR", sans-serif; text-align: center; }
+  .form .sgs { margin: 1px 0 0 38px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 
   .sub { color: var(--muted); font-size: 12px; line-height: 1.55; }
   .sub summary { padding: 5px 0 5px 4px; cursor: pointer; font-weight: 600; }
@@ -478,7 +486,8 @@
     .modebar button::after { display: none; }
     #groupBar { gap: 4px; }
     #groupBar button { min-height: 31px; padding: 4px 7px; font-size: 12px; }
-    #writeBar { margin-top: 5px; padding-top: 5px; }
+    #writeBar, #askBar { margin-top: 5px; padding-top: 5px; }
+    #askBar button { min-height: 31px; padding-block: 3px; }
     #writeBar button { min-height: 31px; padding-block: 3px; }
     .stats { padding-block: 4px; margin-bottom: 6px; }
     .stats > span { min-height: 29px; gap: 4px; padding: 2px 7px; font-size: 11px; }
@@ -530,6 +539,9 @@
       <button id="dirBtn"></button>
       <button id="typeBtn"></button>
     </div>
+    <div class="bar" id="askBar" role="group" aria-label="질문 카드 도구">
+      <button id="sigBtn">질문 신호 모아 보기</button>
+    </div>
   </section>
 
   <section class="review" aria-label="카드 학습">
@@ -547,6 +559,12 @@
       <label>고친 문장 (정답)<textarea id="fRight" rows="2"></textarea></label>
       <label>힌트 (선택, 답을 다 알려 주지 않는 짧은 말)<input type="text" id="fHint"></label>
       <div class="bar"><button id="fSave">추가</button><button id="fCancel">닫기</button></div>
+    </div>
+
+    <div class="form" id="sigPanel" hidden>
+      <b>질문 신호 모아 보기</b> <span class="privacy">질문에서 어떤 말이 들리면 어떤 청크를 꺼낼지 한눈에 봅니다. 시험 직전 훑어보기용.</span>
+      <div id="sigList"></div>
+      <div class="bar"><button id="sigClose">닫기 (Esc)</button></div>
     </div>
 
   </section>
@@ -598,8 +616,8 @@
   const modeOf = (c) => c.kind === 'ask' ? 'ask' : (c.mode === 'say' && c.kind !== 'fix') ? 'say' : 'write';
   const SUB = {
     write: document.getElementById('subText').innerHTML,
-    say: "한국어 문장을 보고, 청크를 넣어 영어로 소리 내어 말합니다. 'R'로 녹음을 시작하고 다시 'R'로 멈추면 내 받아쓰기와 모범 문장을 비교해 줍니다. 같은 카드가 다시 나올 때마다 청크는 그대로, 나머지 단어만 바뀐 새 문장이 나옵니다. 녹음을 시작한 뒤 첫 소리까지 걸린 시간과 2초 넘게 멈춘 곳도 보여 줍니다.",
-    ask: "시험관 질문이 영어 소리로만 나옵니다. 어떤 청크를 쓸지는 알려 주지 않으니, 질문을 듣고 알맞은 청크를 직접 골라 대답하세요. 'R'을 누르면 질문이 나오고, 질문이 끝나는 순간 녹음과 시간 재기가 시작됩니다. 다시 'R'로 멈추면 이 질문에 맞는 청크와 그 신호, 모범 답, 대답 시작까지 걸린 시간, 2초 넘게 멈춘 곳을 보여 줍니다. 'L'은 질문 다시 듣기, 'Q'는 질문 글자 보기입니다. Part 2는 실제 시험처럼 카드 글자가 보이고, 'R'로 바로 녹음을 시작합니다."
+    say: "한국어 문장을 보고, 청크를 넣어 영어로 소리 내어 말합니다. 'R'로 녹음을 시작하고 다시 'R'로 멈추면, 먼저 받아 적힌 내 대답을 확인·수정한 뒤 'Enter'로 모범 문장과 비교합니다. 같은 카드가 다시 나올 때마다 청크는 그대로, 나머지 단어만 바뀐 새 문장이 나옵니다. 녹음을 시작한 뒤 첫 소리까지 걸린 시간과 2초 넘게 멈춘 곳도 보여 줍니다.",
+    ask: "시험관 질문이 영어 소리로만 나옵니다. 어떤 청크를 쓸지는 알려 주지 않으니, 질문을 듣고 알맞은 청크를 직접 골라 대답하세요. 'R'을 누르면 질문이 나오고, 질문이 끝나는 순간 녹음과 시간 재기가 시작됩니다. 다시 'R'로 멈추면 받아 적힌 내 대답을 먼저 확인·수정하고, 'Enter'를 누르면 이 질문에 맞는 청크와 그 신호, 모범 답, 대답 시작까지 걸린 시간, 2초 넘게 멈춘 곳을 보여 줍니다. 'L'은 질문 다시 듣기, 'Q'는 질문 글자 보기입니다. Part 2는 실제 시험처럼 카드 글자가 보이고, 'R'로 바로 녹음을 시작합니다."
   };
 
   const allCards = () => [
@@ -658,7 +676,7 @@
     $('sNew').textContent = fresh.length; $('sLearn').textContent = learn.length; $('sRev').textContent = rev.length;
     queue = [...mix(rev), ...fresh, ...learn];
   };
-  const next = () => { stopAll(); build(); cur = queue[0] || null; open = false; typed = ''; hinted = false; said = ''; heard = ''; recErr = ''; vad = null; qShown = false; asking = false; myBuf = null; if (recUrl) { URL.revokeObjectURL(recUrl); recUrl = null; } show(); };
+  const next = () => { stopAll(); build(); cur = queue[0] || null; open = false; typed = ''; hinted = false; said = ''; heard = ''; recErr = ''; vad = null; qShown = false; asking = false; reviewing = false; myBuf = null; if (recUrl) { URL.revokeObjectURL(recUrl); recUrl = null; } show(); };
 
   // ---- 예문 돌려 보기: example(첫 예문) + examples(추가 예문, 최대 6개) ----
   const exList = (c) => (c.kind === 'fix' || c.kind === 'ask') ? [] : modeOf(c) === 'say' ? (c.drills || []) : [{ en: c.example, blank: c.blank, ko: c.exampleKo }, ...(c.examples || [])];
@@ -758,6 +776,7 @@
     $('modeBar').querySelectorAll('button').forEach((b) => { b.onclick = () => { if (mode === b.dataset.m) return; mode = b.dataset.m; save('mode', mode); showLimit(); group = '전체'; save('group', group); next(); }; });
     $('subText').innerHTML = SUB[mode];
     $('writeBar').style.display = mode === 'write' ? '' : 'none';
+    $('askBar').style.display = mode === 'ask' ? '' : 'none';
     $('groupBar').innerHTML = groups().map((g) => `<button data-g="${esc(g)}" aria-pressed="${g === group}" class="${g === group ? 'on' : ''}">${esc(g)}</button>`).join('');
     $('groupBar').querySelectorAll('button').forEach((b) => { b.onclick = () => { group = b.dataset.g; save('group', group); next(); }; });
     $('dirBtn').textContent = dir === 'ko' ? '뜻 → 영어 (쓰기용)' : '영어 → 뜻 (읽기용)';
@@ -821,6 +840,8 @@
   let stream = null, recorder = null, chunksA = [], recUrl = null, recognizing = null, said = '', heard = '', recErr = '', recOn = false, raf = 0, actx = null, analyser = null;
   // 질문 카드 상태: qShown 질문 글자 보기 / asking 질문 소리가 나오는 중
   let qShown = false, asking = false;
+  // reviewing: 녹음을 멈춘 뒤 정답을 보기 전에 받아쓰기를 확인·수정하는 단계
+  let reviewing = false;
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const escRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const chunkRx = (c) => new RegExp(c.check || escRe(c.blank), 'i');
@@ -956,7 +977,7 @@
     return true;
   };
   const beginRec = (redraw) => {
-    said = ''; heard = ''; recErr = ''; chunksA = []; myBuf = null;
+    said = ''; heard = ''; recErr = ''; chunksA = []; myBuf = null; reviewing = false;
     if (recUrl) { URL.revokeObjectURL(recUrl); recUrl = null; }
     let recDone, srDone;
     const pRec = new Promise((r) => { recDone = r; }), pSr = new Promise((r) => { srDone = r; });
@@ -986,12 +1007,14 @@
   };
   const startSay = async () => {
     if (!cur || open || recOn) return;
+    reviewing = false;
     if (!(await ensureMic())) { showSay(); return; }
     beginRec(showSay);
   };
   // 질문 카드: 질문 소리가 끝나는 순간 녹음과 시간 재기를 시작 (Part 2는 카드 글자를 보고 바로 시작)
   const startAsk = async () => {
     if (!cur || open || recOn || asking) return;
+    reviewing = false;
     if (!(await ensureMic())) { showAsk(); return; }
     const card = cur;
     if (cur.part === 2) { beginRec(showAsk); return; }
@@ -1007,7 +1030,18 @@
     $('actions').innerHTML = '<div class="live">받아쓰기를 정리하는 중…</div>';
     await wait;
     if (!said && heard) said = heard;
-    open = true; modeOf(cur) === 'ask' ? showAsk() : showSay();
+    reviewing = true; modeOf(cur) === 'ask' ? showAsk() : showSay();
+  };
+  // 받아쓰기 확인: 음성 인식이 잘못 받아 적은 곳을 고친 뒤 비교
+  const reviewNote = () => `<div class="live">${SR ? '받아 적힌 내 대답을 확인하세요. 잘못 받아 적은 곳은 아래 칸에서 고친 뒤 \'비교하기\'를 누르세요.' : '이 브라우저는 받아쓰기를 지원하지 않습니다. 내가 말한 문장을 직접 적거나, 비워 두고 비교해도 됩니다.'}</div>`;
+  const confirmReview = (redraw) => { const t = $('fixSaid'); if (t) said = t.value.trim(); reviewing = false; open = true; redraw(); };
+  const reviewActions = (redraw, restart) => {
+    $('actions').innerHTML = `<textarea id="fixSaid" rows="3" spellcheck="false" autocapitalize="off" aria-label="받아쓰기 확인·수정">${esc(said)}</textarea>`
+      + `<div class="row3"><button id="mineBtn"${recUrl ? '' : ' disabled'}>내 녹음 듣기</button><button id="reRec">다시 녹음</button><button class="show" id="okBtn">비교하기 (Enter)</button></div>`;
+    const t = $('fixSaid');
+    t.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); confirmReview(redraw); } };
+    if (matchMedia('(pointer: fine)').matches) { t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); }
+    $('mineBtn').onclick = playMine; $('reRec').onclick = restart; $('okBtn').onclick = () => confirmReview(redraw);
   };
   const showSay = () => {
     const c = view(cur), r = rec(c.id), list = exList(cur), dr = c.drill;
@@ -1018,6 +1052,7 @@
     if (!open) {
       h += `<div class="hint" style="margin-top:10px">${esc(c.sayCue || c.cue || '청크를 넣어 영어로 말해 보세요')}</div>`;
       if (hinted) h += `<div class="pair" style="font-size:15px">청크: ${esc(c.word)}</div>`;
+      if (reviewing) h += reviewNote();
       if (recOn) h += `<div class="lvl"><i id="lvlI"></i></div><div class="lat" id="lat">${latText()}</div><div class="live" id="live">${esc(heard) || (SR ? '듣는 중… 말해 보세요' : '녹음 중… (이 브라우저는 받아쓰기를 지원하지 않습니다)')}</div>`;
       if (recErr) h += `<div class="no">${esc(recErr)}</div>`;
     } else {
@@ -1039,8 +1074,9 @@
     }
     renderCard(h, open ? extra : null);
     bindJumps();
-    if (!open) {
-      $('actions').innerHTML = `<button class="rec ${recOn ? 'on' : ''}" id="recBtn">${recOn ? '■ 멈추고 비교하기 (R)' : '● 말하기 시작 (R)'}</button>`
+    if (!open && reviewing) reviewActions(showSay, startSay);
+    else if (!open) {
+      $('actions').innerHTML = `<button class="rec ${recOn ? 'on' : ''}" id="recBtn">${recOn ? '■ 말하기 끝 (R)' : '● 말하기 시작 (R)'}</button>`
         + (recOn ? '' : `<div class="row2"><button id="hintBtn"${hinted ? ' disabled' : ''}>청크 힌트 (H)</button><button id="skipBtn">말하지 않고 정답 보기</button></div>`);
       $('recBtn').onclick = () => recOn ? stopSay() : startSay();
       if ($('hintBtn')) $('hintBtn').onclick = () => { hinted = true; showSay(); };
@@ -1067,6 +1103,7 @@
       else if (qShown) h += cueHtml(c) + `<div class="hint">글자를 보지 않고 소리만 듣고 대답하는 게 목표입니다.</div>`;
       else h += `<div class="ko">질문을 듣고 바로 영어로 대답하세요</div><div class="hint">질문은 소리로만 나옵니다. 어떤 청크를 쓸지는 직접 고르세요.</div>`;
       if (asking) h += `<div class="live">질문이 나오는 중… 끝나면 바로 녹음이 시작됩니다.</div>`;
+      if (reviewing) h += reviewNote();
       if (recOn) h += `<div class="lvl"><i id="lvlI"></i></div><div class="lat" id="lat">${latText()}</div><div class="live" id="live">${esc(heard) || (SR ? '듣는 중… 말해 보세요' : '녹음 중… (이 브라우저는 받아쓰기를 지원하지 않습니다)')}</div>`;
       if (recErr) h += `<div class="no">${esc(recErr)}</div>`;
     } else {
@@ -1091,9 +1128,10 @@
     }
     renderCard(h, open ? extra : null);
     bindJumps();
-    if (!open) {
+    if (!open && reviewing) reviewActions(showAsk, startAsk);
+    else if (!open) {
       const p2 = c.part === 2;
-      const recLabel = recOn ? '■ 멈추고 비교하기 (R)' : p2 ? '● 대답 시작 (R)' : '● 질문 듣고 대답하기 (R)';
+      const recLabel = recOn ? '■ 말하기 끝 (R)' : p2 ? '● 대답 시작 (R)' : '● 질문 듣고 대답하기 (R)';
       $('actions').innerHTML = `<button class="rec ${recOn ? 'on' : ''}" id="recBtn"${asking ? ' disabled' : ''}>${asking ? '질문 듣는 중…' : recLabel}</button>`
         + (recOn || asking ? '' : p2 ? `<div class="row2"><button id="skipBtn" style="grid-column:1/-1">말하지 않고 정답 보기</button></div>`
           : `<div class="row3"><button id="qListen">질문만 듣기 (L)</button><button id="qText"${qShown ? ' disabled' : ''}>질문 글자 보기 (Q)</button><button id="skipBtn">말하지 않고 정답 보기</button></div>`);
@@ -1124,10 +1162,29 @@
   const showLimit = () => { $('newLimit').value = limitOf(mode); $('limitMode').textContent = mode === 'say' ? '말하기' : mode === 'ask' ? '질문' : '쓰기'; };
   showLimit();
   $('newLimit').onchange = () => { newLimit = { ...newLimit, [mode]: Math.max(1, Math.min(50, +$('newLimit').value || 10)) }; save('newLimit', newLimit); next(); };
+  // ---- 질문 신호 모아 보기: 청크마다 그 청크를 꺼내게 하는 질문과 신호 ----
+  const openSig = () => {
+    stopAll();
+    const qs = data.questions || [];
+    $('sigList').innerHTML = data.words.filter((w) => w.mode === 'say').map((w) => {
+      const mine = qs.filter((q) => q.targets.includes(w.id));
+      if (!mine.length) return '';
+      return `<div class="sg"><div class="sgc"><b>${esc(w.word)}</b><span>${esc(w.ko)}</span></div>`
+        + mine.map((q) => `<div class="sgq"><span class="pt">P${q.part}</span>${esc(q.q)}<div class="sgs">${esc(q.signal)}</div></div>`).join('') + `</div>`;
+    }).join('');
+    $('sigPanel').hidden = false; $('sigPanel').scrollTop = 0; $('sigClose').focus({ preventScroll: true });
+  };
+  const closeSig = () => { $('sigPanel').hidden = true; show(); };
+  $('sigBtn').onclick = openSig; $('sigClose').onclick = closeSig;
   document.addEventListener('keydown', (e) => {
+    if (!$('sigPanel').hidden) { if (e.key === 'Escape') { e.preventDefault(); closeSig(); } return; }
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
     if (e.ctrlKey || e.altKey || e.metaKey) return;
     if ((e.key === ' ' || e.key === 'Enter') && document.activeElement.matches('.back-link, summary, .answer-pages button')) return;
+    if (cur && reviewing && !open && modeOf(cur) !== 'write') {
+      if (e.key === 'Enter') { e.preventDefault(); confirmReview(modeOf(cur) === 'ask' ? showAsk : showSay); }
+      return;
+    }
     if (cur && modeOf(cur) === 'ask') {
       if (e.code === 'KeyR') { e.preventDefault(); if (!asking) (recOn ? stopSay() : startAsk()); return; }
       if (!open && !recOn && !asking && e.code === 'KeyL' && cur.part !== 2) { e.preventDefault(); speak(cur.q); return; }
