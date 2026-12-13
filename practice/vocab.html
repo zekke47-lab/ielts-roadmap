@@ -1155,7 +1155,7 @@
   const grade = (g) => {
     if (!cur || !open) return;
     if (isNew(cur) && cur.kind !== 'fix') { newDay.ids.push(cur.id); save('newDay', newDay); }
-    srs[cur.id] = schedule(cur, g); save('srs2', srs);
+    srs[cur.id] = { ...schedule(cur, g), at: Date.now() }; save('srs2', srs);   // at: 채점 시각 (기기 간 기록 합치기용)
     if (cur.kind !== 'fix') { exSeen[cur.id] = (exSeen[cur.id] || 0) + 1; save('exSeen', exSeen); }
     next();
   };
@@ -1223,16 +1223,35 @@
   };
   $('expBtn').onclick = async () => {
     const text = JSON.stringify({ srs2: srs, mine, newDay, newLimit, exSeen, mode });
-    try { await navigator.clipboard.writeText(text); $('footNote').textContent = '기록을 복사했습니다. 다른 기기의 단어장에서 \'기록 가져오기\'에 붙여 넣으세요.'; }
+    try { await navigator.clipboard.writeText(text); $('footNote').textContent = '기록을 복사했습니다. 다른 기기의 단어장에서 \'기록 가져오기\'에 붙여 넣으면 두 기기의 기록이 합쳐집니다.'; }
     catch (e) { prompt('아래 내용을 전부 복사하세요', text); }
   };
+  // ---- 기록 가져오기: 덮어쓰지 않고 카드마다 더 최근에 공부한 쪽으로 합침 ----
+  const newer = (a, b) => {   // a가 b보다 최근 기록이면 true
+    if (!b) return true; if (!a) return false;
+    if ((a.at || 0) !== (b.at || 0) && a.at && b.at) return a.at > b.at;
+    if ((a.last || '') !== (b.last || '')) return (a.last || '') > (b.last || '');
+    if ((a.reps || 0) !== (b.reps || 0)) return (a.reps || 0) > (b.reps || 0);
+    if ((a.at || 0) !== (b.at || 0)) return (a.at || 0) > (b.at || 0);
+    return (a.due || '') > (b.due || '');
+  };
   $('impBtn').onclick = () => {
-    const text = prompt('다른 기기에서 내보낸 기록을 붙여 넣으세요. 지금 이 기기의 기록은 덮어씁니다.');
+    const text = prompt('다른 기기에서 내보낸 기록을 붙여 넣으세요. 이 기기의 기록과 합쳐서, 카드마다 더 최근에 공부한 쪽을 남깁니다.');
     if (!text) return;
-    try { const o = JSON.parse(text); srs = o.srs2 || {}; mine = o.mine || []; newDay = o.newDay || newDay; newLimit = o.newLimit || newLimit; if (typeof newLimit !== 'object') newLimit = { write: +newLimit || 10, say: +newLimit || 10 }; exSeen = o.exSeen || exSeen; save('exSeen', exSeen);
-      save('srs2', srs); save('mine', mine); save('newDay', newDay); save('newLimit', newLimit); showLimit();
-      $('footNote').textContent = '기록을 가져왔습니다.'; next();
-    } catch (e) { alert('기록 형식이 맞지 않습니다.'); }
+    let o; try { o = JSON.parse(text); } catch (e) { alert('기록 형식이 맞지 않습니다.'); return; }
+    const inSrs = o.srs2 || {};
+    let took = 0, added = 0;
+    for (const [id, r] of Object.entries(inSrs)) {
+      if (!srs[id]) { srs[id] = r; added++; }
+      else if (newer(r, srs[id])) { srs[id] = r; took++; }
+    }
+    const ids = new Set(mine.map((m) => m.id));
+    for (const m of (o.mine || [])) if (!ids.has(m.id)) mine.push(m);
+    for (const [id, n] of Object.entries(o.exSeen || {})) exSeen[id] = Math.max(exSeen[id] || 0, n || 0);
+    if (o.newDay && o.newDay.date === today) newDay = { date: today, ids: [...new Set([...(newDay.date === today ? newDay.ids : []), ...o.newDay.ids])] };
+    save('srs2', srs); save('mine', mine); save('exSeen', exSeen); save('newDay', newDay);
+    $('footNote').textContent = `기록을 합쳤습니다. 이 기기에 없던 카드 ${added}장, 다른 기기 쪽이 더 최근인 카드 ${took}장을 반영했습니다.`;
+    next();
   };
   next();
 })();
