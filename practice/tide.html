@@ -646,7 +646,9 @@ input:focus,textarea:focus{outline-color:#10857f}
 
   <aside class="foot" aria-label="학습 기록 및 도움말">
     <div class="utility-top">
-      <label class="limit">하루 새 <span id="limitMode">쓰기</span> 카드 <input type="number" id="newLimit" min="1" max="50"> 개</label>
+      <label class="limit"><input id="legacyOnly" type="checkbox" checked> 이전 단어장 복습만</label>
+      <div id="dueModes" style="font-size:13px;width:100%;text-align:center" aria-live="polite"></div>
+      <label class="limit" id="limitRow" style="display:none">하루 새 <span id="limitMode">쓰기</span> 카드 <input type="number" id="newLimit" min="1" max="50"> 개</label>
       <details class="sub">
         <summary>사용 방법</summary>
         <div id="subText">여러 예문 중 놓친 표현은 다시(1)를 누르면 따로 복습합니다. 당일 재도전 → 다음 날 → 3일 뒤 순서입니다. 어렵게 맞히면 다음 날 다시 확인합니다. 핵심 청크와 문법 틀에서 대체 정답을 쓰면 정답으로 인정하고 목표 표현만 내일 다시 냅니다. 미등록 답은 뜻과 문법을 직접 판단하세요.</div>
@@ -1372,6 +1374,9 @@ input:focus,textarea:focus{outline-color:#10857f}
   if (typeof newLimit !== 'object' || !newLimit) newLimit = { write: +newLimit || 10, say: +newLimit || 10 };
   const limitOf = (m) => newLimit[m] || 10;
   let legacyOrder=load('legacyOrder',false);
+  let reviewOnly=load('reviewOnly',true)!==false;
+  let legacyIds=new Set(load('legacyIds',[])||[]);
+  const eligible=c=>!reviewOnly || (!!rec(c.id) && legacyIds.has(c.parent||c.id));
   let exSeen = load('exSeen', {});           // id -> 지금까지 채점한 횟수 (볼 때마다 다음 예문으로 넘어감)
   let dir = load('dir2', 'ko'), typing = load('typing', true), group = load('group', '전체');
   let mode = load('mode', 'write');          // write: 뜻 보고 쓰기 / say: 한국어 문장 보고 청크 넣어 말하기 / ask: 영어 질문 듣고 알맞은 청크를 골라 대답하기
@@ -1428,7 +1433,7 @@ input:focus,textarea:focus{outline-color:#10857f}
   let lastMiss=null; let queue = [], cur = null, open = false, typed = '', hinted = false;
   // 질문 카드는 그 질문의 청크를 말하기 카드에서 모두 한 번 이상 연습해야 열림 (모르는 청크를 고르라고 하지 않기 위해)
   const unlocked = (c) => c.kind !== 'ask' || c.targets.every((id) => !!rec(id));
-  const inGroup = (c) => modeOf(c) === mode && (group === '전체' || c.group === group) && unlocked(c);
+  const inGroup = (c) => eligible(c) && modeOf(c) === mode && (group === '전체' || c.group === group) && unlocked(c);
   const orderedFresh=arr=>{
     if(mode!=='write'||group!=='전체')return arr;
     const extra=arr.filter(w=>w.group==='필수 연어'),regular=arr.filter(w=>w.group!=='필수 연어');
@@ -1439,7 +1444,11 @@ input:focus,textarea:focus{outline-color:#10857f}
     return regular;
   };
   const build = () => {
-    const cards = allCards().filter(inGroup).filter(c=>c.kind!=='word'||(mode==='say'?c.drills.some((d,i)=>!active(c.id+'::say-'+i)):exList(c).some(e=>!active(retryKey(c.id,e.blank)))));
+    const available=c=>c.kind!=='word'||(modeOf(c)==='say'?c.drills.some((d,i)=>!active(c.id+'::say-'+i)):exList(c).some(e=>!active(retryKey(c.id,e.blank))));
+    const pool=allCards();
+    const cards=pool.filter(inGroup).filter(available);
+    const due=pool.filter(c=>eligible(c)&&unlocked(c)&&(inLearning(c)||isReview(c))&&available(c));
+    $('dueModes').textContent=reviewOnly&&!legacyIds.size?'기존 기록을 먼저 가져오세요': '오늘 남은 복습 · '+['쓰기','말하기','질문'].map((name,i)=>name+' '+due.filter(c=>modeOf(c)===['write','say','ask'][i]).length).join(' / ');
     const learn = cards.filter(inLearning);
     const rev = cards.filter(isReview);
     const modeIds = new Set(allCards().filter((c) => modeOf(c) === mode).map((c) => c.id));
@@ -1448,7 +1457,7 @@ input:focus,textarea:focus{outline-color:#10857f}
     // 질문 카드는 날마다 순서를 섞어서, 같은 청크가 줄지어 나오지 않게 함 (어떤 청크를 쓸지 직접 골라야 하므로)
     const hsh = (t) => { let h = 2166136261; for (const ch of t) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
     const mix = (arr) => mode === 'ask' ? [...arr].sort((a, b) => hsh(a.id + today) - hsh(b.id + today)) : arr;
-    const fresh = [...cards.filter((c) => isNew(c) && c.kind === 'fix'), ...orderedFresh(mix(cards.filter((c) => isNew(c) && c.kind !== 'fix'))).slice(0, newLeft)];
+    const fresh = reviewOnly ? [] : [...cards.filter((c) => isNew(c) && c.kind === 'fix'), ...orderedFresh(mix(cards.filter((c) => isNew(c) && c.kind !== 'fix'))).slice(0, newLeft)];
     $('sNew').textContent = fresh.length; $('sLearn').textContent = learn.length; $('sRev').textContent = rev.length;
     queue = [...learn.sort((a,b)=>rec(a.id).at-rec(b.id).at), ...mix(rev).sort((a,b)=>Number(b.kind==='retry')-Number(a.kind==='retry')), ...fresh];
     if(learn.length===1 && queue.length>1 && queue[0].id===lastMiss) queue.splice(1,0,queue.shift());
@@ -1579,8 +1588,8 @@ input:focus,textarea:focus{outline-color:#10857f}
 
     if (!cur) {
       const later = allCards().filter(inGroup).filter((c) => rec(c.id) && rec(c.id).due > today).map((c) => rec(c.id).due).sort()[0];
-      const locked = mode === 'ask' ? allCards().filter((c) => c.kind === 'ask' && (group === '전체' || c.group === group) && !unlocked(c)).length : 0;
-      renderCard(`<div class="ko">오늘 할 카드를 모두 마쳤습니다.</div>` + (later ? `<div class="hint">다음 복습: ${later}</div>` : '')
+      const locked = !reviewOnly && mode === 'ask' ? allCards().filter((c) => c.kind === 'ask' && (group === '전체' || c.group === group) && !unlocked(c)).length : 0;
+      renderCard(`<div class="ko">${reviewOnly&&!legacyIds.size?'이전 단어장 기록이 필요합니다.':'이 선택 범위에 남은 복습이 없습니다.'}</div>` + (later ? `<div class="hint">다음 복습: ${later}</div>` : '')
         + (locked ? `<div class="hint">아직 잠긴 질문 카드 ${locked}개 — 그 질문에 쓰는 청크를 말하기 카드에서 한 번 연습하면 열립니다.</div>` : ''));
       $('actions').innerHTML = ''; return;
     }
@@ -2043,8 +2052,9 @@ input:focus,textarea:focus{outline-color:#10857f}
   // ---- 버튼·단축키 ----
   $('dirBtn').onclick = () => { dir = dir === 'ko' ? 'en' : 'ko'; save('dir2', dir); open = false; show(); };
   $('typeBtn').onclick = () => { typing = !typing; save('typing', typing); open = false; show(); };
-  const showLimit = () => { $('newLimit').value = limitOf(mode); $('limitMode').textContent = mode === 'say' ? '말하기' : mode === 'ask' ? '질문' : '쓰기'; };
+  const showLimit = () => { $('legacyOnly').checked=reviewOnly; $('limitRow').style.display=reviewOnly?'none':'inline-flex'; $('newLimit').value = limitOf(mode); $('limitMode').textContent = mode === 'say' ? '말하기' : mode === 'ask' ? '질문' : '쓰기'; };
   showLimit();
+  $('legacyOnly').onchange=()=>{reviewOnly=$('legacyOnly').checked; save('reviewOnly',reviewOnly);showLimit();next()};
   $('newLimit').onchange = () => { newLimit = { ...newLimit, [mode]: Math.max(1, Math.min(50, +$('newLimit').value || 10)) }; save('newLimit', newLimit); next(); };
   // ---- 질문 신호 모아 보기: 청크마다 그 청크를 꺼내게 하는 질문과 신호 ----
   const openSig = () => {
@@ -2128,9 +2138,11 @@ input:focus,textarea:focus{outline-color:#10857f}
   $('rankClose').onclick=()=>$('rankPanel').close();
   const legacyRead=k=>{try{return JSON.parse(localStorage.getItem('ieltsvocab:'+k))}catch{return null}};
   const legacyData=()=>Object.fromEntries(['srs2','exSeen','newDay','newLimit','mine','mode'].map(k=>[k,legacyRead(k)]));
+  for(const id of Object.keys(legacyRead('srs2')||{}))legacyIds.add(id);
+  if(legacyIds.size)save('legacyIds',[...legacyIds]);
   const present=o=>Object.keys(o.srs2||{}).length||Object.keys(o.exSeen||{}).length||o.mine?.length;
   const transfer=$('transfer');
-  const summary=()=>({deck:'tide1',srs2:srs,exSeen,mine,newDay,newLimit,mode,legacyOrder});
+  const summary=()=>({deck:'tide1',legacyIds:[...legacyIds],srs2:srs,exSeen,mine,newDay,newLimit,mode,legacyOrder});
   const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   const localKey='ieltsTide:v1:';
   const mergeProgress=(o,auto=false)=>{
@@ -2167,6 +2179,8 @@ input:focus,textarea:focus{outline-color:#10857f}
     }
     const result='추가 '+added+'장 · 일정 갱신 '+replaced+'장 · 예문 진도 반영 '+progress+'장 · 실수 추가 '+fixes+'장';
     const resultData={srs2:records,exSeen:seen,newDay:day,mine:mistakes,newLimit:limits,legacyOrder:order};
+    const sourceIds=old?Object.keys(o.srs2):Array.isArray(o.legacyIds)?o.legacyIds:[];
+    resultData.legacyIds=[...new Set([...legacyIds,...sourceIds.filter(id=>known.has(id)&&records[id])])];
     if(old&&!added&&!replaced&&!progress&&!fixes&&!Object.keys(o.srs2).some(id=>known.has(id))&&!o.mine?.length)throw Error('현재 단어장과 일치하는 기록이 없습니다.');
     if(old)resultData.migration={date:today,result,source:auto?'자동':'가져오기',count:Object.keys(o.srs2).length};
     if(!load('beforeMerge',null))resultData.beforeMerge=before;
@@ -2174,6 +2188,7 @@ input:focus,textarea:focus{outline-color:#10857f}
     try{for(const [k,v] of Object.entries(resultData))localStorage.setItem(localKey+k,JSON.stringify(v))}
     catch(e){for(const [k,v] of stash.reverse()){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch{}}throw Error('저장 공간이 부족하거나 브라우저 저장이 차단됐습니다.')}
     srs=records;exSeen=seen;newDay=day;mine=mistakes;newLimit=limits;legacyOrder=order;
+    legacyIds=new Set(resultData.legacyIds);
     if(!groups().includes(group))group='전체';
     showLimit();return result;
   };
