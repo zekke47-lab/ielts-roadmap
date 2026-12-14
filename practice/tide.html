@@ -1192,7 +1192,7 @@ input:focus,textarea:focus{outline-color:#10857f}
  }
 };
   const canon = s=>norm(String(s||'').trim()).replace(/\s*\/\s*/g,'/').replace(/[‑‐]/g,'-')
-    .replace(/\bi'm\b/g,'i am').replace(/\bi'd (?=(?:be|appreciate)\b)/g,'i would')
+    .replace(/\bi'm\b/g,'i am').replace(/\bi'd (?=(?:be|appreciate)\b)/g,'i would ')
     .replace(/\bdon't\b/g,'do not').replace(/\baren't\b/g,'are not').replace(/\bmould\b/g,'mold')
     .replace(/\bpractise\b/g,'practice').replace(/\b(enquire|enquiring)\b/g,m=>m.replace(/^e/,'i'))
     .replace(/\bminimise\b/g,'minimize').replace(/\brevitalizing\b/g,'revitalising');
