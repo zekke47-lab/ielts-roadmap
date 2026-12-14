@@ -556,7 +556,7 @@ input:focus,textarea:focus{outline-color:#10857f}
 .tray .tools{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:14px}
 #boxTitle{font-size:20px}
 .explain,#boxMsg{font-size:13px;color:var(--muted)}
-#boxMsg:empty{display:none}
+#boxMsg:empty,#manualCopy[hidden]{display:none!important}
 #entries{overflow:auto;min-height:65px;overscroll-behavior:contain}
 #entries label{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:7px;cursor:pointer;line-height:1.55;font-size:14px}
 #entries label:has(:checked){background:#edf9f7;border-color:#8acfc2}
