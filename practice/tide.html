@@ -568,13 +568,27 @@ input:focus,textarea:focus{outline-color:#10857f}
 .foot #addBtn,.foot #openBox{grid-column:auto;padding-inline:3px;background:#eaf5ff}
 .foot #openBox{background:#d7f7e8;color:#075b51}
 @media(max-width:740px){.foot .bar{grid-template-columns:repeat(4,minmax(0,1fr))}.foot .bar button{font-size:11px;padding-inline:1px;letter-spacing:-.045em}}
+#transfer,#rankPanel{padding:0;border:none;color:var(--ink);font:inherit;max-height:94dvh;width:min(680px,95vw);border-radius:18px}
+#transfer::backdrop,#rankPanel::backdrop{background:#0c2745a6}
+#transfer .tray,#rankPanel .tray{overflow:auto}
+#transfer .tray>*{flex:none}#transferState,#exampleState{padding:9px;background:#edf7f8;border-radius:8px;color:#0b5957;font-size:14px}
+#transfer a,#rankPanel a{color:#146098}#rankRows{overflow:auto;min-height:100px;overscroll-behavior:contain}
+#rankRows div{border-bottom:1px solid var(--line);padding:8px 3px;font-size:14px}
+#rankRows small{display:block;color:var(--muted)}
+#rankQuery{width:50%;min-width:95px;padding:6px}#rankSelect{background:white;border:1px solid var(--line);border-radius:7px;padding:7px}
+.rank{display:inline-block;border-radius:5px;font:600 11px/1.6 system-ui,sans-serif;padding:0 5px;vertical-align:1px}
+.rank1{background:#d7f6eb;color:#065348}.rank2{background:#dbeaff;color:#214f83}.rank3{background:#e7ecf1;color:#47566a}
+.deckNav{display:flex;align-items:center;gap:6px}.deckNav button{color:var(--accent);font-size:13px}
+@media(max-width:740px){.deckNav .back-link{display:none}.deckNav button{font-size:11px;padding:4px}.masthead .wrap{gap:3px}.masthead h1{gap:4px;font-size:13px}.masthead .wordmark-en{font-size:19px}.deckNav{gap:3px}}
+@media(max-width:385px){.masthead .brand-mark{display:none}}
+@media(min-width:741px) and (max-height:800px){.controls{padding:12px}.controls button{min-height:30px;padding-block:4px}.controls .filter-label,#writeBar{margin-top:7px}.controls #writeBar{padding-top:6px}}
 </style>
 </head>
 <body>
 <header class="masthead">
   <div class="wrap">
     <h1><span class="brand-mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#a3f2dc" stroke-width="2.5" stroke-linecap="round"><path d="M3 11Q8 4 13 10T23 9M3 18Q8 11 13 17T23 16"/></svg></span><span class="wordmark"><span class="wordmark-en">Tide</span> IELTS 청크</span></h1>
-    <a class="back-link" href="vocab.html">기존 단어장 ↗</a>
+    <nav class="deckNav"><button id="rankOpen">연어 등급</button><button id="progressBtn">이전 기록</button><a class="back-link" href="vocab.html">기존 단어장 ↗</a></nav>
   </div>
 </header>
 
@@ -634,7 +648,24 @@ input:focus,textarea:focus{outline-color:#10857f}
     <div id="footNote" role="status"></div>
   </aside>
 </main>
-<dialog id="inbox" aria-labelledby="boxTitle">
+<dialog id="transfer" aria-labelledby="transTitle">
+<div class="tray">
+<div class="tools"><strong id="transTitle">이전 학습 기록</strong><button id="transferClose">닫기</button></div>
+<div class="explain" id="transferState"></div><div id="exampleState"></div>
+<div class="tools"><button id="localImport">같은 브라우저 기록 병합</button><button id="backupCopy">병합 전 기록 복사</button></div>
+<div class="explain">같은 브라우저의 기존 단어장 기록을 처음 한 번 자동으로 합칩니다. 복습 횟수가 많은 일정과 더 진행된 예문을 유지하며, 미해결 오답은 최근 기록을 따릅니다. 기존 단어장은 변경하지 않습니다.</div>
+<div class="explain">다른 브라우저에서 공부하셨다면 그곳의 <a href="vocab.html" target="_blank" rel="noopener">기존 단어장</a>에서 ‘기록 내보내기’를 누른 뒤 아래에 붙여넣으세요. Tide 기록도 가져올 수 있습니다.</div>
+<textarea id="importText" rows="2" aria-label="가져올 기록" placeholder="내보낸 기록 붙여넣기" spellcheck="false"></textarea>
+<button id="pasteImport">붙여넣은 기록 병합</button>
+<div id="mergeFeedback" class="explain" role="status"></div>
+</div></dialog>
+<dialog id="rankPanel" aria-labelledby="rankTitle"><div class="tray">
+<div class="tools"><strong id="rankTitle">연어와 문장 틀</strong><button id="rankClose">닫기</button></div>
+<div class="explain">필수는 기존 독립 카드를 활용하고, 부족한 표현은 ‘쓰기 → 필수 연어’에서 따로 복습합니다. 권장은 관련 카드에서 연습하고, 놓친 표현은 ‘다시’로 집중 복습합니다. 참고는 정답을 볼 때만 읽으세요.</div>
+<div class="explain">여러 주제에서의 활용도, GT 편지와 말하기에서의 쓰임, 자주 틀리는 구조를 고려했습니다. 실제 시험 출제 횟수를 나타내는 등급은 아닙니다. <a href="https://www.pearsonpte.com/teachers/academic-collocation/" target="_blank" rel="noopener">Pearson 학술 연어</a> · <a href="https://ielts.org/cdn/Guides/ielts-writing-band-descriptors.pdf" target="_blank" rel="noopener">IELTS 쓰기 기준</a> · <a href="https://dictionary.cambridge.org/" target="_blank" rel="noopener">Cambridge 사전</a></div>
+<div class="tools"><input type="search" placeholder="영어·한국어 검색" id="rankQuery" aria-label="표현 검색"><select id="rankSelect" aria-label="등급 선택"><option value="">전체</option><option value="1">필수</option><option value="2">권장</option><option value="3">참고</option><option value="new">추가 학습</option></select><span id="rankCount"></span></div>
+<div id="rankRows"></div>
+</div></dialog><dialog id="inbox" aria-labelledby="boxTitle">
   <div class="tray">
     <div class="tools"><strong id="boxTitle">답안 검토함</strong><button id="closeBox">닫기</button></div>
     <div class="explain">쓰기에서 미등록·부분 일치 답안을 이 브라우저에만 모읍니다. 복사한 내용을 ChatGPT에 붙여넣으면 검토를 요청할 수 있습니다. 개인정보는 빼 주세요.</div>
@@ -848,6 +879,38 @@ input:focus,textarea:focus{outline-color:#10857f}
     }
   }
   data.words = [demo, ...original.filter(w=>w!==demo).flatMap((w,i)=>extras[i] ? [extras[i],w] : [w])].filter(Boolean);
+  const ratings={"v001":"22","v002":"2223","v003":"2222","v004":"322","v005":"222","v006":"2222","v007":"2222","v008":"222","v009":"222","v010":"222","v011":"12","v012":"2222","v013":"11","v014":"133","v015":"133","v016":"133","v017":"233","v018":"223","v019":"113","v020":"23","v021":"133","v022":"1","v023":"1","v024":"23","v025":"223","v026":"222","v027":"2222","v028":"222","v029":"2222","v030":"223","v031":"322","v032":"222","v033":"2222","v034":"222","v035":"222","v036":"2223","v037":"2","v038":"2","v039":"2","v040":"2","v041":"2","v042":"133","v043":"222","v044":"223","v045":"233","v046":"133","v047":"233","v048":"133","v049":"113","v050":"132","v051":"123","v052":"133","v053":"232","v054":"222","v055":"222","v056":"222","v057":"111","v058":"133","v059":"233","v060":"233","v061":"223","v062":"222","v063":"233","v064":"233","v065":"222","v066":"222","v067":"223","v068":"223","v069":"131","v070":"223"};
+  const boost=[["access","54","접근성 · ~을 공평하게 이용할 기회","All children deserve [equal access to] education.","Everyone should have [equal access to] healthcare.","the same access to","공공서비스를 누릴 기회가 공평한지 설명할 때 씁니다."],["impact","62","영향 · ~에 부정적인 영향을 미치다","Long working hours can [have a negative impact on] family life.","Lack of sleep may [have a negative impact on] concentration.","have a negative effect on;negatively affect;adversely affect","impact는 명사입니다. affect를 동사로 쓰면 on을 빼세요."],["risk","11","예방 · ~의 위험을 줄이다","Regular breaks can [reduce the risk of] injury.","Better ventilation may [reduce the risk of] mould growth.","lower the risk of;decrease the risk of","of 다음에는 명사나 동명사가 옵니다."],["balance","53","의견 · 두 가지 사이에서 균형을 잡다","Parents often struggle to [strike a balance between] work and family life.","Cities must [strike a balance between] growth and environmental protection.","find a balance between;achieve a balance between","between A and B에서 A와 B는 같은 문법 형태로 씁니다."],["responsibility","67","책임 · ~에 책임을 지다","Employers should [take responsibility for] staff training.","Students need to [take responsibility for] their own learning.","accept responsibility for;assume responsibility for;be responsible for","책임의 대상을 for 뒤에 둡니다."],["difficulty","44","어려움 · ~하는 데 어려움을 겪다","Some commuters [have difficulty] finding a seat during rush hour.","Many learners [have difficulty] understanding unfamiliar accents.","have trouble;have a hard time;have difficulty in","difficulty 다음의 동작은 -ing로 연결합니다."],["touch","18","관계 · ~와 연락을 유지하다","Video calls help me [keep in touch with] my friends overseas.","I use a group chat to [keep in touch with] my former colleagues.","stay in touch with;keep in contact with;stay in contact with","hear from은 연락을 받는 한 번의 일에도 쓸 수 있습니다."],["pressure","54","부담 · ~에 압박을 가하다","Rising rents can [put pressure on] low-income families.","Staff shortages often [put pressure on] hospital workers.","place pressure on;put a strain on","부담을 받는 대상을 on 뒤에 둡니다."],["refund","16","GT 편지 · 전액 환불을 요청하다","I am writing to [request a full refund] for the faulty laptop.","I would like to [request a full refund] for the cancelled course.","ask for a full refund;seek a full refund","동사 request 바로 뒤에 요청하는 대상을 씁니다."],["awareness","66","해결책 · ~에 대한 인식을 높이다","Schools can [raise awareness of] online privacy.","Public campaigns can [raise awareness of] the benefits of exercise.","increase awareness of;raise awareness about;build awareness of","원인이나 해결책을 제시한 뒤 구체적인 대상과 연결하세요."],["adjust","57","변화 · ~하는 데 익숙해지다","It took me a month to [get used to] working night shifts.","New staff need time to [get used to] using the booking system.","become accustomed to;adjust to;adapt to","적응하는 과정은 get used to, 이미 익숙한 상태는 be used to입니다."],["appreciate","19","GT 편지 · ~해 주시면 감사하겠습니다","[I would appreciate it if you could] send me a replacement.","[I would appreciate it if you could] confirm the new date.","I would be grateful if you could","appreciate 뒤의 it을 빠뜨리지 마세요."],["since","49","기간 · 특정 시점부터 여기서 일해 오고 있습니다","[I have been working here since] 2020.","[I have been working here since] last September.","I've been working here since;I have worked here since","since 뒤에는 시작 시점, for 뒤에는 기간을 붙입니다."]];
+  const rankText=['','필수','권장','참고'];
+  const rankMark=n=>'<span class="rank rank'+n+'">'+rankText[n]+'</span> ';
+  const inputLine=x=>({en:x.replace(/[\[\]]/g,''),blank:x.match(/\[(.*?)\]/)[1]});
+  data.groups.push('필수 연어');
+  for(const [key,num,ko,x,y,alts,pair] of boost){
+    const id='plus-'+key,src=data.words.find(w=>w.id==='v'+num.padStart(3,'0')),a=inputLine(x),b=inputLine(y),accept=alts.split(';');
+    const linked=({adjust:1,appreciate:1,since:1})[key];
+    const word=key==='since'?'have been + -ing + since':a.blank;
+    const extra=key==='since'?' + 시작 시점':key==='adjust'?' + -ing':'';
+    const summary=word+extra+' · '+ko.split(' · ').pop();
+    if(src&&linked===undefined)(src.moreLinks??=[]).push(summary);
+    data.words.push({id,group:'필수 연어',word,ko,example:a.en,blank:a.blank,examples:[{...b,ko,accept}],accept,pair,chunks:[summary],sourceId:src?.id});
+  }
+  for(const w of data.words){
+    if(!ratings[w.id]||!w.chunks)continue;
+    if(w.id==='v050')w.chunks[2]='not be very good at + -ing (그다지 잘하지 못하다)';
+    if(w.id==='v054')w.chunks[2]='be + not allowed in / on + 장소 (출입 금지)';
+    if(w.id==='v053')w.chunks[2]='save time (시간을 절약하다) / waste time + -ing (시간을 낭비하다)';
+    if(w.id==='v051')w.chunks[1]='help + 사람 + to 동사원형 (to는 생략 가능)';
+    if(w.id==='v034')w.chunks[0]='condensation on + 표면 (창문·거울 등에 맺힌 결로)';
+    w.levels=Object.fromEntries(w.chunks.map((t,i)=>[t,Number(ratings[w.id][i])||3]));
+    w.level=ratings[w.id].startsWith('1')?1:2;
+  }
+  const tier=c=>c.level||(['필수 연어','핵심 청크'].includes(c.group)?1:2);
+  const showLinks=c=>{
+    const lines=[...(c.chunks||[]).map(t=>[c.levels?.[t]||tier(c),t]),...(c.moreLinks||[]).map(t=>[1,t])];
+    if(!lines.length)return '';
+    return '<div class="box chunks"><div class="t">함께 쓰는 표현 · 학습 우선순위</div>'+lines.sort((a,b)=>a[0]-b[0]).map(([n,t])=>'<div class="answer-item">'+rankMark(n)+esc(t)+'</div>').join('')+'</div>';
+  };
+
   const variants = {
     'condensation forms':['In winter, condensation forms on the inside of our windows.','When the bathroom gets steamy, condensation forms on the tiles.'],
     'causes condensation':['Poor ventilation often causes condensation on cold walls.','The steam from the shower causes condensation on the mirror.'],
@@ -859,7 +922,13 @@ input:focus,textarea:focus{outline-color:#10857f}
   const retryCards = () => {
     const out = [], seen = new Set();
     for(const w of data.words){
-      if(w.mode==='say') continue;
+      if(w.mode==='say'){
+        for(const [i,dr] of w.drills.entries()){
+          const id=w.id+'::say-'+i;
+          if(active(id))out.push({...w,id,parent:w.id,kind:'retry',drills:[dr]});
+        }
+        continue;
+      }
       for(const e of exList(w)){
         const id=retryKey(w.id,e.blank);
         if(!active(id)||seen.has(id)) continue;
@@ -876,7 +945,7 @@ input:focus,textarea:focus{outline-color:#10857f}
   };
   const retryPlan = (c,g) => {
     const r=srs[c.id];
-    if(g!==1&&typing&&priority(c)&&verdict(c,typed)==='alt')return {...r,stage:2,cleared:today,last:today,due:addDays(1),ivl:1};
+    if(g!==1&&modeOf(c)==='write'&&typing&&priority(c)&&verdict(c,typed)==='alt')return {...r,stage:2,cleared:today,last:today,due:addDays(1),ivl:1};
     if(g===1) return {...r,stage:1,failDay:today,cleared:'',last:today,due:addDays(1),ivl:1,lapses:r.lapses+1};
     const stage=r.stage===1 && r.failDay===today ? 2 : g===2 ? 2 : Math.max(2,r.stage)+1;
     const ivl=stage===2?1:stage===3?3:7;
@@ -1260,7 +1329,7 @@ input:focus,textarea:focus{outline-color:#10857f}
     
     return 'unknown';
   };
-  const priority=c=>['핵심 청크','문법 틀'].includes(c.group);
+  const priority=c=>tier(c)===1;
   const targetStatus=c=>{
     if(!typing||!producing(c))return '';
     const result=verdict(c,typed), retry=c.kind==='retry', alt=result==='alt';
@@ -1286,6 +1355,7 @@ input:focus,textarea:focus{outline-color:#10857f}
   let newLimit = load('newLimit', 10);
   if (typeof newLimit !== 'object' || !newLimit) newLimit = { write: +newLimit || 10, say: +newLimit || 10 };
   const limitOf = (m) => newLimit[m] || 10;
+  let legacyOrder=load('legacyOrder',false);
   let exSeen = load('exSeen', {});           // id -> 지금까지 채점한 횟수 (볼 때마다 다음 예문으로 넘어감)
   let dir = load('dir2', 'ko'), typing = load('typing', true), group = load('group', '전체');
   let mode = load('mode', 'write');          // write: 뜻 보고 쓰기 / say: 한국어 문장 보고 청크 넣어 말하기 / ask: 영어 질문 듣고 알맞은 청크를 골라 대답하기
@@ -1343,8 +1413,17 @@ input:focus,textarea:focus{outline-color:#10857f}
   // 질문 카드는 그 질문의 청크를 말하기 카드에서 모두 한 번 이상 연습해야 열림 (모르는 청크를 고르라고 하지 않기 위해)
   const unlocked = (c) => c.kind !== 'ask' || c.targets.every((id) => !!rec(id));
   const inGroup = (c) => modeOf(c) === mode && (group === '전체' || c.group === group) && unlocked(c);
+  const orderedFresh=arr=>{
+    if(mode!=='write'||group!=='전체')return arr;
+    const extra=arr.filter(w=>w.group==='필수 연어'),regular=arr.filter(w=>w.group!=='필수 연어');
+    const count=data.words.filter(w=>w.group==='필수 연어'&&srs[w.id]).length;
+    const budget=Math.max(0,Math.floor(data.words.filter(w=>w.mode!=='say'&&w.group!=='필수 연어'&&srs[w.id]).length/3)-count);
+    regular.splice(0,0,...extra.splice(0,Math.min(1,budget)));
+    for(let i=3;extra.length;i+=4)regular.splice(i,0,extra.shift());
+    return regular;
+  };
   const build = () => {
-    const cards = allCards().filter(inGroup).filter(c=>c.kind!=='word'||mode!=='write'||exList(c).some(e=>!active(retryKey(c.id,e.blank))));
+    const cards = allCards().filter(inGroup).filter(c=>c.kind!=='word'||(mode==='say'?c.drills.some((d,i)=>!active(c.id+'::say-'+i)):exList(c).some(e=>!active(retryKey(c.id,e.blank)))));
     const learn = cards.filter(inLearning);
     const rev = cards.filter(isReview);
     const modeIds = new Set(allCards().filter((c) => modeOf(c) === mode).map((c) => c.id));
@@ -1353,7 +1432,7 @@ input:focus,textarea:focus{outline-color:#10857f}
     // 질문 카드는 날마다 순서를 섞어서, 같은 청크가 줄지어 나오지 않게 함 (어떤 청크를 쓸지 직접 골라야 하므로)
     const hsh = (t) => { let h = 2166136261; for (const ch of t) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
     const mix = (arr) => mode === 'ask' ? [...arr].sort((a, b) => hsh(a.id + today) - hsh(b.id + today)) : arr;
-    const fresh = [...cards.filter((c) => isNew(c) && c.kind === 'fix'), ...mix(cards.filter((c) => isNew(c) && c.kind !== 'fix')).slice(0, newLeft)];
+    const fresh = [...cards.filter((c) => isNew(c) && c.kind === 'fix'), ...orderedFresh(mix(cards.filter((c) => isNew(c) && c.kind !== 'fix'))).slice(0, newLeft)];
     $('sNew').textContent = fresh.length; $('sLearn').textContent = learn.length; $('sRev').textContent = rev.length;
     queue = [...learn.sort((a,b)=>rec(a.id).at-rec(b.id).at), ...mix(rev).sort((a,b)=>Number(b.kind==='retry')-Number(a.kind==='retry')), ...fresh];
     if(learn.length===1 && queue.length>1 && queue[0].id===lastMiss) queue.splice(1,0,queue.shift());
@@ -1361,9 +1440,10 @@ input:focus,textarea:focus{outline-color:#10857f}
   const next = () => { today=addDays(0); if(newDay.date!==today)newDay={date:today,ids:[]}; stopAll(); build(); cur = queue[0] || null; open = false; typed = ''; hinted = false; said = ''; heard = ''; recErr = ''; vad = null; qShown = false; asking = false; reviewing = false; myBuf = null; if (recUrl) { URL.revokeObjectURL(recUrl); recUrl = null; } show(); };
 
   // ---- 예문 돌려 보기: example(첫 예문) + examples(추가 예문, 최대 6개) ----
-  const exList = (c) => (c.kind === 'fix' || c.kind === 'ask') ? [] : modeOf(c) === 'say' ? (c.drills || []) : [{ en: c.example, blank: c.blank, ko: c.exampleKo }, ...(c.examples || [])];
+  const exList = (c) => (c.kind === 'fix' || c.kind === 'ask') ? [] : modeOf(c) === 'say' ? (c.drills || []) : [{ en: c.example, blank: c.blank, ko: c.exampleKo }, ...(legacyOrder&&c.id==='v034'?[c.examples[1],c.examples[0],...c.examples.slice(2)]:c.examples||[])];
   if (!groups().includes(group)) group = '전체';
-  const exIdx = (c) => { const n = exList(c).length; let i=n?(exSeen[c.id]||0)%n:0;
+  const exIdx = (c) => { const n = exList(c).length; let i=n?Math.max(0,(exSeen[c.id]||0)-(srs[c.id]?.repeatLegacy?1:0))%n:0;
+    if(modeOf(c)==='say'&&c.kind==='word')for(let j=0;j<n&&active(c.id+'::say-'+i);j++)i=(i+1)%n;
     if(modeOf(c)==='write'&&c.kind==='word') for(let j=0;j<n&&active(retryKey(c.id,exList(c)[i].blank));j++) i=(i+1)%n;
     return i; };
   const view = (c) => {
@@ -1478,7 +1558,7 @@ input:focus,textarea:focus{outline-color:#10857f}
     if (modeOf(cur) === 'ask') { showAsk(); return; }
     const c = view(cur), r = rec(c.id), list = exList(cur);
     const state = c.kind==='retry' ? '집중 복습 · '+r.stage+'/3' : isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
-    let h = `<div class="tag">${esc(c.group)} · ${state}${list.length > 1 ? ` · 예문 ${exIdx(cur) + 1}/${list.length}` : ''}</div>`;
+    let h = `<div class="tag">${c.kind==="fix"?"":rankMark(tier(c))}${esc(c.group)} · ${state}${list.length > 1 ? ` · 예문 ${exIdx(cur) + 1}/${list.length}` : ''}</div>`;
     let extra = '';
     if (c.kind === 'fix') {
       h += `<div class="wrong">${esc(c.wrong)}</div><div class="hint" style="margin-top:8px">이 문장을 바르게 고쳐 쓰세요${c.hint ? ' · 힌트: ' + esc(c.hint) : ''}</div>`;
@@ -1498,7 +1578,7 @@ input:focus,textarea:focus{outline-color:#10857f}
     }
     if (open && c.kind !== 'fix') {
       if(producing(c) && norm(c.word)!==norm(answerOf(c))) extra+='<div class="baseword">기본 표현 · '+esc(c.word)+'</div>';
-      if (c.chunks && c.chunks.length) extra += `<div class="box chunks"><div class="t">자주 같이 쓰는 덩어리</div>${c.chunks.map((t) => `<div class="answer-item">▸ ${esc(t)}</div>`).join('')}</div>`;
+      extra+=showLinks(c);
       const seenN = Math.min(list.length, (exSeen[cur.id] || 0) + 1), now = exIdx(cur);
       const before = list.slice(0, seenN).map((e, k) => ({ e, k })).filter((o) => o.k !== now);
       if (before.length) extra += `<div class="box seen"><div class="t">앞서 본 예문 (${seenN}/${list.length}개째)</div>${before.map((o) => `<div class="answer-item">● ${exampleHtml({ word: c.word, example: o.e.en, blank: o.e.blank }, false)}</div>`).join('')}</div>`;
@@ -1734,7 +1814,7 @@ input:focus,textarea:focus{outline-color:#10857f}
   const showSay = () => {
     const c = view(cur), r = rec(c.id), list = exList(cur), dr = c.drill;
     const state = isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
-    let h = `<div class="tag">${esc(c.group)} · 말하기 · ${state}${list.length > 1 ? ` · 문장 ${exIdx(cur) + 1}/${list.length}` : ''}</div>`;
+    let h = `<div class="tag">${c.kind==="fix"?"":rankMark(tier(c))}${esc(c.group)} · 말하기 · ${state}${list.length > 1 ? ` · 문장 ${exIdx(cur) + 1}/${list.length}` : ''}</div>`;
     let extra = '';
     h += `<div class="ko">${esc(dr.ko)}</div>`;
     if (!open) {
@@ -1753,7 +1833,7 @@ input:focus,textarea:focus{outline-color:#10857f}
       } else h += `<div class="small">이 브라우저는 받아쓰기를 지원하지 않습니다. 내 녹음과 모범 문장을 들어 보고 직접 비교하세요. (Chrome 권장)</div>`;
       if (recErr) h += `<div class="no">${esc(recErr)}</div>`;
       h += `<div class="w" style="font-size:19px;margin-top:14px">${esc(c.word)}</div><div class="ko" style="font-size:15px">${esc(c.ko)}</div>`;
-      if (c.chunks && c.chunks.length) extra += `<div class="box chunks"><div class="t">자주 같이 쓰는 덩어리</div>${c.chunks.map((t) => `<div class="answer-item">▸ ${esc(t)}</div>`).join('')}</div>`;
+      extra+=showLinks(c);
       const seenN = Math.min(list.length, (exSeen[cur.id] || 0) + 1), now = exIdx(cur);
       const before = list.slice(0, seenN).map((e, k) => ({ e, k })).filter((o) => o.k !== now);
       if (before.length) extra += `<div class="box seen"><div class="t">앞서 연습한 문장</div>${before.map((o) => `<div class="answer-item">● ${markChunk(o.e.en, c)}</div>`).join('')}</div>`;
@@ -1784,7 +1864,7 @@ input:focus,textarea:focus{outline-color:#10857f}
   const showAsk = () => {
     const c = cur, r = rec(c.id);
     const state = isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
-    let h = `<div class="tag">${esc(c.group)} · 질문 · ${state}</div>`, extra = '';
+    let h = `<div class="tag">${c.kind==="fix"?"":rankMark(tier(c))}${esc(c.group)} · 질문 · ${state}</div>`, extra = '';
     const targets = c.targets.map(byId).filter(Boolean);
     if (!open) {
       if (c.part === 2) h += cueHtml(c) + `<div class="hint">카드를 보고 'R'로 바로 말을 시작하세요. 줄마다 어떤 청크가 어울릴지 떠올려 보세요.</div>`;
@@ -1904,14 +1984,14 @@ input:focus,textarea:focus{outline-color:#10857f}
     if (!cur || !open) return;
     if(today!==addDays(0)){today=addDays(0);newDay={date:today,ids:[]};}
     if (isNew(cur) && cur.kind !== 'fix') { newDay.ids.push(cur.id); save('newDay', newDay); }
-    const now=Date.now(), list=exList(cur), idx=exIdx(cur);
+    const now=Date.now(), list=exList(cur), idx=exIdx(cur), repeat=!!srs[cur.id]?.repeatLegacy;
     lastMiss=null;
     const extraPractice=g>1&&typing&&mode==='write'&&producing(cur)&&cur.kind==='word'&&priority(cur)&&verdict(view(cur),typed)==='alt';
     if(cur.kind==='retry'){
       srs[cur.id]={...retryPlan(cur,g),at:now};
       if(g===1) lastMiss=cur.id;
-    } else if(g===1 && mode==='write' && producing(cur) && cur.kind==='word' && list.length>1){
-      const e=list[idx], id=retryKey(cur.id,e.blank);
+    } else if(g===1 && ((mode==='write' && producing(cur))||mode==='say') && cur.kind==='word' && list.length>1){
+      const e=list[idx], id=mode==='say'?cur.id+'::say-'+idx:retryKey(cur.id,e.blank);
       const old=srs[id], parent=srs[cur.id];
       srs[id]={stage:1,source:{...e,ko:e.ko||cur.ko,accept:view(cur).accept},reps:old?.reps||0,ivl:1,ease:2.5,lapses:(old?.lapses||0)+1,last:today,failDay:today,cleared:'',due:addDays(1),at:now};
       lastMiss=id;
@@ -1924,8 +2004,9 @@ input:focus,textarea:focus{outline-color:#10857f}
       const e=list[idx], id=retryKey(cur.id,e.blank), old=srs[id];
       srs[id]={stage:2,source:e,reps:old?.reps||0,ivl:1,ease:2.5,lapses:old?.lapses||0,last:today,cleared:today,due:addDays(1),at:now};
     }
+    if(repeat&&srs[cur.id])delete srs[cur.id].repeatLegacy;
     save('srs2', srs);   // at: 채점 시각 (기기 간 기록 합치기용)
-    if (cur.kind==='word' && (g!==1||(mode==='write'&&producing(cur)))) { exSeen[cur.id] = (exSeen[cur.id] || 0) + 1 + (idx-(exSeen[cur.id]||0)%list.length+list.length)%list.length; save('exSeen', exSeen); }
+    if (!repeat && cur.kind==='word' && (g!==1||mode==='say'||(mode==='write'&&producing(cur)))) { exSeen[cur.id] = (exSeen[cur.id] || 0) + 1 + (idx-(exSeen[cur.id]||0)%list.length+list.length)%list.length; save('exSeen', exSeen); }
     next();
   };
 
@@ -1950,7 +2031,7 @@ input:focus,textarea:focus{outline-color:#10857f}
   const closeSig = () => { $('sigPanel').hidden = true; show(); };
   $('sigBtn').onclick = openSig; $('sigClose').onclick = closeSig;
   document.addEventListener('keydown', (e) => {
-    if(inbox.open||e.target===$('openBox'))return;
+    if(inbox.open||$('transfer').open||$('rankPanel').open||e.target===$('openBox')||e.target?.closest?.('.deckNav'))return;
     if (!$('sigPanel').hidden) { if (e.key === 'Escape') { e.preventDefault(); closeSig(); } return; }
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
     if (e.ctrlKey || e.altKey || e.metaKey) return;
@@ -1992,7 +2073,7 @@ input:focus,textarea:focus{outline-color:#10857f}
     $('form').hidden = true; $('footNote').textContent = '내 실수 카드를 추가했습니다.'; next();
   };
   $('expBtn').onclick = async () => {
-    const text = JSON.stringify({ deck:'tide1', srs2: srs, mine, newDay, newLimit, exSeen, mode });
+    const text = JSON.stringify(summary());
     try { await navigator.clipboard.writeText(text); $('footNote').textContent = '기록을 복사했습니다. 다른 기기의 단어장에서 \'기록 가져오기\'에 붙여 넣으면 두 기기의 기록이 합쳐집니다.'; }
     catch (e) { prompt('아래 내용을 전부 복사하세요', text); }
   };
@@ -2005,25 +2086,88 @@ input:focus,textarea:focus{outline-color:#10857f}
     if ((a.last || '') !== (b.last || '')) return (a.last || '') > (b.last || '');
     return (a.due || '') > (b.due || '');
   };
-  $('impBtn').onclick = () => {
-    const text = prompt('다른 기기에서 내보낸 기록을 붙여 넣으세요. 이 기기의 기록과 합쳐서, 카드마다 더 많이 복습한 쪽을, 복습 횟수가 같으면 더 최근 쪽을 남깁니다.');
-    if (!text) return;
-    let o; try { o = JSON.parse(text); } catch (e) { alert('기록 형식이 맞지 않습니다.'); return; }
-    if(o?.deck!=='tide1'){alert('Tide 전용 기록만 가져올 수 있습니다.');return;}
-    const inSrs = o.srs2 || {};
-    let took = 0, added = 0;
-    for (const [id, r] of Object.entries(inSrs)) {
-      if (!srs[id]) { srs[id] = r; added++; }
-      else if (newer(r, srs[id])) { srs[id] = r; took++; }
-    }
-    const ids = new Set(mine.map((m) => m.id));
-    for (const m of (o.mine || [])) if (!ids.has(m.id)) mine.push(m);
-    for (const [id, n] of Object.entries(o.exSeen || {})) exSeen[id] = Math.max(exSeen[id] || 0, n || 0);
-    if (o.newDay && o.newDay.date === today) newDay = { date: today, ids: [...new Set([...(newDay.date === today ? newDay.ids : []), ...o.newDay.ids])] };
-    save('srs2', srs); save('mine', mine); save('exSeen', exSeen); save('newDay', newDay);
-    $('footNote').textContent = `기록을 합쳤습니다. 이 기기에 없던 카드 ${added}장, 다른 기기 쪽 기록이 더 앞선 카드 ${took}장을 반영했습니다.`;
-    next();
+  const catalog=data.words.flatMap(w=>(w.chunks||[]).map(t=>({t,id:w.id,word:w.word,l:w.levels?.[t]||tier(w),add:w.group==='필수 연어'})));
+  const listRanks=()=>{
+    const q=norm($('rankQuery').value),filter=$('rankSelect').value;
+    const result=catalog.filter(x=>(!filter||(filter==='new'?x.add:Number(filter)===x.l))&&norm(x.t+' '+x.word+' '+x.id).includes(q));
+    $('rankRows').innerHTML=result.map(x=>'<div>'+rankMark(x.l)+esc(x.t)+'<small>'+esc(x.id)+' · '+esc(x.word)+'</small></div>').join('')||'일치하는 표현이 없습니다.';
+    $('rankCount').textContent=result.length+'개';$('rankRows').scrollTop=0;
   };
+  $('rankQuery').oninput=listRanks;$('rankSelect').onchange=listRanks;
+  $('rankOpen').onclick=()=>{listRanks();$('rankPanel').showModal()};
+  $('rankClose').onclick=()=>$('rankPanel').close();
+  const legacyRead=k=>{try{return JSON.parse(localStorage.getItem('ieltsvocab:'+k))}catch{return null}};
+  const legacyData=()=>Object.fromEntries(['srs2','exSeen','newDay','newLimit','mine','mode'].map(k=>[k,legacyRead(k)]));
+  const present=o=>Object.keys(o.srs2||{}).length||Object.keys(o.exSeen||{}).length||o.mine?.length;
+  const transfer=$('transfer');
+  const summary=()=>({deck:'tide1',srs2:srs,exSeen,mine,newDay,newLimit,mode,legacyOrder});
+  const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+  const localKey='ieltsTide:v1:';
+  const mergeProgress=(o,auto=false)=>{
+    const old=!o?.deck;
+    if(!o||(!old&&o.deck!=='tide1')||!present(o)||!o.srs2||typeof o.srs2!=='object'||Array.isArray(o.srs2)||!Array.isArray(o.mine||[]))throw Error('기존 단어장 또는 Tide의 기록 내보내기 내용을 확인하세요.');
+    const records={...srs},seen={...exSeen},mistakes=[...mine],day={date:today,ids:[...newDay.ids]},limits={...newLimit};
+    const known=new Set([...data.words,...(data.questions||[]),...mine].map(c=>c.id));
+    const allowed=id=>known.has(id)||(!old&&id.includes('::')&&known.has(id.split('::')[0]));
+    let added=0,replaced=0,progress=0,order=legacyOrder,fixes=0;
+    const before=summary();
+    for(const m of o.mine||[]){
+      if(!/^m\d+$/.test(m?.id)||typeof m.wrong!=='string'||typeof m.right!=='string')throw Error('실수 카드 형식을 확인하세요.');
+      if(!known.has(m.id)){mistakes.push(m);known.add(m.id);fixes++}
+    }
+    for(const [id,x] of Object.entries(o.srs2)){
+      if(!allowed(id))continue;
+      if(!x||!Number.isFinite(x.reps)||!Number.isFinite(x.ivl)||!Number.isFinite(x.ease)||!/^\d{4}-\d\d-\d\d$/.test(x.due))throw Error('복습 날짜 또는 횟수 형식이 올바르지 않습니다.');
+      const b=records[id], fresher=b&&((x.last||'')>(b.last||'')||(x.last===b.last&&(x.at||0)>(b.at||0)));
+      const pending=r=>r&&r.failDay&&r.failDay===r.last&&r.cleared!==r.failDay;
+      const choose=!b||((pending(x)||pending(b)||id.includes('::'))?fresher:newer(x,b));
+      if(choose){records[id]={...x};if(b)replaced++;else added++}
+      if(old&&choose&&pending(x)&&(!b||x.at!==b.at))records[id].repeatLegacy=true;
+    }
+    for(const [id,n] of Object.entries(o.exSeen||{})){
+      if(!allowed(id)||!Number.isSafeInteger(n)||n<0)continue;
+      if(n>(seen[id]||0)||(!has(seen,id)&&n===0)){
+        seen[id]=n;progress++;
+        if(id==='v034')order=old||!!o.legacyOrder;
+      }
+    }
+    if(o.newDay?.date===today&&Array.isArray(o.newDay.ids))day.ids=[...new Set([...day.ids,...o.newDay.ids.filter(id=>typeof id==='string'&&allowed(id))])];
+    if(load('newLimit',null)===null)for(const k of ['write','say','ask']){
+      const n=typeof o.newLimit==='number'?o.newLimit:o.newLimit?.[k];if(Number.isInteger(n)&&n>=1&&n<=50)limits[k]=n;
+    }
+    const result='추가 '+added+'장 · 일정 갱신 '+replaced+'장 · 예문 진도 반영 '+progress+'장 · 실수 추가 '+fixes+'장';
+    const resultData={srs2:records,exSeen:seen,newDay:day,mine:mistakes,newLimit:limits,legacyOrder:order};
+    if(old&&!added&&!replaced&&!progress&&!fixes&&!Object.keys(o.srs2).some(id=>known.has(id))&&!o.mine?.length)throw Error('현재 단어장과 일치하는 기록이 없습니다.');
+    if(old)resultData.migration={date:today,result,source:auto?'자동':'가져오기',count:Object.keys(o.srs2).length};
+    if(!load('beforeMerge',null))resultData.beforeMerge=before;
+    const stash=Object.keys(resultData).map(k=>[localKey+k,localStorage.getItem(localKey+k)]);
+    try{for(const [k,v] of Object.entries(resultData))localStorage.setItem(localKey+k,JSON.stringify(v))}
+    catch(e){for(const [k,v] of stash.reverse()){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch{}}throw Error('저장 공간이 부족하거나 브라우저 저장이 차단됐습니다.')}
+    srs=records;exSeen=seen;newDay=day;mine=mistakes;newLimit=limits;legacyOrder=order;
+    if(!groups().includes(group))group='전체';
+    showLimit();return result;
+  };
+  const info=()=>{
+    const old=legacyData(),msg=load('migration',null);
+    $('transferState').textContent=msg?msg.date+' · '+msg.source+' 이전 완료 ('+msg.count+'장 확인) · '+msg.result:present(old)?'기존 기록을 찾았습니다. 아래에서 합칠 수 있습니다.':'이 브라우저에서 기존 기록을 찾지 못했습니다.';
+    $('localImport').disabled=!present(old);
+    $('backupCopy').hidden=!load('beforeMerge',null);
+    $('progressBtn').textContent=msg?'이전 완료':'이전 기록';
+    const sample=allCards().find(w=>w.id==='v034'),r=srs.v034;
+    $('exampleState').textContent=r&&sample?'결로 · '+(exSeen.v034||0)+'회 채점 · 다음 예문 '+(exIdx(sample)+1)+'/4 · '+(inLearning(sample)?'오늘 재도전':'예정일 '+r.due):'결로 · 이 브라우저에 아직 채점 기록이 없습니다.';
+  };
+  const importNow=(o,auto=false)=>{
+    try{const result=mergeProgress(o,auto);if(!auto){$('mergeFeedback').textContent=result;next()}}
+    catch(e){$('mergeFeedback').textContent=e.message;if(auto)$('footNote').textContent='이전 기록에서 저장 상태를 확인하세요.'}
+    info();
+  };
+  $('progressBtn').onclick=()=>{info();transfer.showModal()};
+  $('impBtn').onclick=$('progressBtn').onclick;
+  $('transferClose').onclick=()=>transfer.close();
+  $('localImport').onclick=()=>importNow(legacyData());
+  $('pasteImport').onclick=()=>{let o;try{o=JSON.parse($('importText').value)}catch{$('mergeFeedback').textContent='내보낸 기록 전체를 붙여넣으세요.';return}importNow(o);$('importText').value=''};
+  $('backupCopy').onclick=async()=>{const t=JSON.stringify(load('beforeMerge',null));try{await navigator.clipboard.writeText(t);$('mergeFeedback').textContent='최초 병합 전 Tide 기록을 복사했습니다.'}catch{prompt('병합 전 기록을 복사하세요.',t)}};
+  if(!load('migration',null)&&present(legacyData()))importNow(legacyData(),true);else info();
   next();
 })();
 </script>
