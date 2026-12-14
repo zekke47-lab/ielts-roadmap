@@ -549,6 +549,7 @@ input:focus,textarea:focus{outline-color:#10857f}
 #actions button.show:hover{background:#03534f}
 @media(min-width:741px){.wrap{width:min(100% - 56px,1160px)}.card:not(.answer-card){padding-inline:clamp(24px,4vw,64px)}.card:not(.answer-card) .ko{letter-spacing:-.045em}.card:not(.answer-card) .ex{font-size:clamp(22px,2.35vw,32px)}}
 @media(max-width:740px){.controls,.foot,.card,.stats{border-radius:11px}.verdict{font-size:12px}.wordmark-en{font-size:24px}}
+.verdict.hit,.verdict.variant{background:#d7f7e8;color:#07603d}.verdict.partial,.verdict.agreement{background:#ffefd7;color:#8e4407}.verdict.wrong{background:#ffe3df;color:#962816}.verdict.unknown,.verdict.empty{background:#eaf0f3;color:#3a5066}
 </style>
 </head>
 <body>
@@ -604,7 +605,7 @@ input:focus,textarea:focus{outline-color:#10857f}
       <label class="limit">하루 새 <span id="limitMode">쓰기</span> 카드 <input type="number" id="newLimit" min="1" max="50"> 개</label>
       <details class="sub">
         <summary>사용 방법</summary>
-        <div id="subText">여러 예문 중 놓친 표현은 다시(1)를 누르면 따로 복습합니다. 당일 재도전 → 다음 날 → 3일 뒤 순서입니다. 어렵게 맞히면 다음 날 다시 확인합니다. 오른쪽 참고 표현은 채점에서 제외하세요.</div>
+        <div id="subText">여러 예문 중 놓친 표현은 다시(1)를 누르면 따로 복습합니다. 당일 재도전 → 다음 날 → 3일 뒤 순서입니다. 어렵게 맞히면 다음 날 다시 확인합니다. 핵심 청크와 문법 틀에서 대체 정답을 쓰면 정답으로 인정하고 목표 표현만 내일 다시 냅니다. 미등록 답은 뜻과 문법을 직접 판단하세요.</div>
       </details>
     </div>
     <div class="bar">
@@ -834,31 +835,417 @@ input:focus,textarea:focus{outline-color:#10857f}
         const id=retryKey(w.id,e.blank);
         if(!active(id)||seen.has(id)) continue;
         seen.add(id);
-        const r=srs[id], base=r.source||e;
-        const candidates=[...(variants[norm(base.blank)]||[]),...exList(w).filter(t=>norm(t.blank)===norm(base.blank)&&t.en!==base.en).map(t=>t.en)];
+        const r=srs[id], saved=r.source||e;
+        const base=exList(w).find(t=>t.en===saved.en)||e;
+        const accepted=base.accept||(norm(base.blank)===norm(w.blank)?w.accept:[])||[];
+        const candidates=[...(variants[norm(base.blank)]||[]),...exList(w).filter(t=>norm(t.blank)===norm(base.blank)&&t.en!==base.en&&JSON.stringify(t.accept||w.accept)===JSON.stringify(accepted)).map(t=>t.en)];
         const example=r.stage===1||!candidates.length ? base.en : candidates[(r.stage-2)%candidates.length];
-        out.push({...w,id,parent:w.id,kind:'retry',example,blank:base.blank,ko:base.ko||w.ko,exampleKo:base.ko||w.ko,accept:base.accept||[],examples:[],cue:''});
+        out.push({...w,id,parent:w.id,kind:'retry',example,blank:base.blank,ko:base.ko||w.cue||w.ko,exampleKo:base.ko||w.cue||w.ko,accept:accepted,examples:[],cue:''});
       }
     }
     return out;
   };
   const retryPlan = (c,g) => {
     const r=srs[c.id];
+    if(g!==1&&typing&&priority(c)&&verdict(c,typed)==='alt')return {...r,stage:2,cleared:today,last:today,due:addDays(1),ivl:1};
     if(g===1) return {...r,stage:1,failDay:today,cleared:'',last:today,due:addDays(1),ivl:1,lapses:r.lapses+1};
     const stage=r.stage===1 && r.failDay===today ? 2 : g===2 ? 2 : Math.max(2,r.stage)+1;
     const ivl=stage===2?1:stage===3?3:7;
     return {...r,stage:stage>=4?0:stage,cleared:today,last:today,due:addDays(ivl),ivl,reps:r.reps+1};
   };
-  const targetStatus = c => {
-    const t=norm(typed), key=norm(c.word.split(' (')[0]), target=norm(answerOf(c));
-    if(!typing||!t||!producing(c)) return '';
-    const hit=t===target, alt=c.accept?.some(a=>norm(a)===t);
-    const part=!key.includes(' ')&&target.split(' ').includes(key)&&target!==key;
-    const prefix=part ? (t.split(' ').includes(key)?'단어 일치':'단어 불일치')+' · ':'';
-    const msg=hit?'목표 표현 일치':alt?'가능한 다른 표현': '목표 표현과 다름';
-    return '<div class="verdict">'+prefix+msg+(hinted?' · 힌트 사용':'')+'</div>';
+  // Explicit alternatives are scoped to the sentence when a blank has multiple uses.
+  const equivalents = {
+ "v034": {
+  "condensation forms": "condensation appears;condensation develops;condensation builds up;condensation collects",
+  "causes condensation": "leads to condensation;results in condensation;causes condensation to form",
+  "reduce condensation": "to reduce condensation;cut down on condensation;minimise condensation;minimize condensation"
+ },
+ "focus01": {
+  "play a key role in": "play an important role in;play a major role in;play a crucial role in;are instrumental in;play a vital part in;play a significant role in"
+ },
+ "v001": {
+  "reserve a table": "book a table;make a reservation",
+  "reserve a place": "book a place;reserve a spot;book a spot",
+  "Ten parking spaces are reserved for staff on early shifts.": "set aside for;allocated to",
+  "The front two rows are reserved for guests with mobility needs.": "set aside for;allocated to",
+  "This meeting room is reserved for training sessions on Mondays.": "set aside for;booked for",
+  "Several seats on the coach have been reserved for volunteers.": "set aside for;allocated to",
+  "Free parking is reserved for residents with a valid permit.": "available only to;restricted to;limited to"
+ },
+ "focus02": {
+  "have access to": "have the opportunity to use;have the means to use"
+ },
+ "v002": {
+  "well preserved": "well-preserved;well maintained",
+  "preserve natural resources": "conserve natural resources;protect natural resources",
+  "preserve the character": "maintain the character;protect the character",
+  "Volunteers are trained so that the collection is preserved for future generations.": "protected for future generations;safeguarded for future generations",
+  "These ancient woodlands must be preserved for future generations.": "protected for future generations;conserved for future generations",
+  "Photographs should be kept in a dry place to preserve their quality.": "maintain;protect",
+  "The town council has promised to preserve the old market building.": "protect;conserve"
+ },
+ "focus03": {
+  "make it difficult for young people to": "make it hard for young people to;make it harder for young people to",
+  "make it difficult for nurses to": "make it hard for nurses to;make it harder for nurses to",
+  "make it difficult for commuters to": "make it hard for commuters to;make it harder for commuters to"
+ },
+ "v003": {
+  "exclusively to": "only to;solely to",
+  "almost exclusively": "almost entirely;almost solely",
+  "The car park is used exclusively for delivery vehicles.": "solely for;only for",
+  "Tickets can be purchased exclusively through our official website.": "only through;solely through;only via;exclusively via",
+  "This room is reserved exclusively for staff.": "only for;solely for",
+  "Applications are accepted exclusively through the online form.": "only through;solely through;only via"
+ },
+ "focus04": {
+  "take travel time into account": "consider travel time;take travel time into consideration;take into account travel time;factor in travel time",
+  "take the cost into account": "consider the cost;take the cost into consideration;factor in the cost;take account of the cost",
+  "take local demand into account": "consider local demand;take local demand into consideration;factor in local demand"
+ },
+ "v004": {
+  "conflict resolution skills": "dispute resolution skills;conflict management skills",
+  "resolve the conflict": "settle the conflict;resolve the dispute;settle the dispute",
+  "resolve the dispute": "settle the dispute;resolve the conflict",
+  "All front-desk staff receive training in conflict resolution.": "resolving conflicts;dispute resolution",
+  "We offer a free conflict resolution service for tenants and landlords.": "dispute resolution;mediation",
+  "New volunteers attend a session on conflict resolution in their first week.": "resolving conflicts;dispute resolution",
+  "The workshop focuses on conflict resolution between neighbours.": "resolving conflicts;dispute resolution"
+ },
+ "focus05": {
+  "People who live near a park are more likely to exercise outdoors than those who live far away.": "have a greater tendency to;are more inclined to",
+  "Children who read at home are more likely to enjoy reading at school.": "are more inclined to;have a greater tendency to",
+  "Employees with flexible hours are more likely to stay with the company.": "are more inclined to;have a greater tendency to"
+ },
+ "v005": {
+  "provided that": "provided;providing;provided that;providing that;as long as;on condition that;so long as",
+  "providing that": "provided;providing;provided that;providing that;as long as;on condition that;so long as",
+  "as long as": "provided;providing;provided that;providing that;as long as;on condition that;so long as"
+ },
+ "focus06": {
+  "at the expense of": "at the cost of;to the detriment of"
+ },
+ "v006": {
+  "under exceptional circumstances": "in exceptional cases;in extraordinary circumstances",
+  "due to unforeseen circumstances": "owing to unforeseen circumstances;because of unforeseen circumstances;due to unexpected circumstances",
+  "under no circumstances": "on no account;at no time",
+  "circumstances beyond our control": "factors beyond our control;circumstances outside our control",
+  "In exceptional circumstances, the deadline may be extended by one week.": "in exceptional cases;under extraordinary circumstances",
+  "Refunds are given only in exceptional circumstances.": "in exceptional cases;in extraordinary circumstances"
+ },
+ "focus07": {
+  "arrange for a technician to": "send a technician to;have a technician;get a technician to",
+  "arrange for someone to": "send someone to;have someone;get someone to",
+  "arrange for a plumber to": "send a plumber to;have a plumber;get a plumber to"
+ },
+ "v007": {
+  "obtain permission": "get permission;secure permission;get approval",
+  "obtained from": "requested from;acquired from",
+  "obtain": "get;secure",
+  "obtain a copy": "get a copy;secure a copy",
+  "obtain written permission": "get written permission;obtain written consent",
+  "Staff must obtain approval from the Duty Manager before their shift begins.": "get approval from;receive approval from;obtain permission from",
+  "All visitors must obtain approval from security before entering the lab.": "get approval from;receive approval from;get permission from"
+ },
+ "focus08": {
+  "reimburse us for": "pay us back for;refund us;refund",
+  "Could you reimburse me for the cost of the repairs?": "pay me back for;refund me;refund",
+  "I would appreciate it if you could reimburse me for the taxi fare.": "pay me back for;refund;refund me"
+ },
+ "v008": {
+  "set aside some time": "make some time;set some time aside;spare some time",
+  "set aside time for": "make time for;allocate time for",
+  "set aside money for": "put money aside for;allocated money for;earmarked money for",
+  "set aside half an hour": "spare half an hour;set half an hour aside;allocate half an hour",
+  "set aside funds for": "allocated funds for;earmarked funds for",
+  "I try to set aside time every evening to study English.": "make time;set time aside;allocate time",
+  "Managers should set aside time each month to review progress.": "make time;allocate time"
+ },
+ "v009": {
+  "sincere thanks": "heartfelt thanks;sincere gratitude;deepest gratitude",
+  "sincere gratitude": "heartfelt thanks;sincere thanks",
+  "sincerely hope": "genuinely hope;really hope",
+  "sincere apology": "heartfelt apology;genuine apology",
+  "sincere": "genuine",
+  "Please accept my sincere apologies for the inconvenience.": "deepest apologies;sincerest apologies;heartfelt apologies",
+  "We offer our sincere apologies for the delay in replying.": "deepest apologies;sincerest apologies"
+ },
+ "v010": {
+  "notify you of": "inform you of;notify you about;let you know about",
+  "notified of": "informed of;notified about;informed about",
+  "notify us in writing": "inform us in writing;let us know in writing",
+  "Please notify us of any changes to your contact details.": "inform us of;let us know about;notify us about",
+  "Please notify us of any problems with the equipment.": "inform us of;notify us about;let us know about"
+ },
+ "v011": {
+  "prevent this from happening": "stop this from happening;keep this from happening;ensure this does not happen",
+  "prevented us from leaving": "stopped us from leaving;kept us from leaving;made it impossible for us to leave",
+  "prevents me from": "stops me from;keeps me from",
+  "prevent anyone from": "stop anyone from;keep anyone from",
+  "prevented her from": "stopped her from;kept her from",
+  "prevent mould from": "stop mould from;keep mould from;to prevent mould from",
+  "prevent you from": "stop you from;keep you from"
+ },
+ "v012": {
+  "confirm my booking": "confirm my reservation;send me confirmation of my booking",
+  "confirm that": "confirm;let you know that",
+  "confirm your attendance": "confirm that you will attend;confirm that you can attend",
+  "confirmed the reservation": "confirmed the booking",
+  "confirm the date": "verify the date;confirm the day",
+  "confirmation email": "booking confirmation email;confirmation e-mail;message confirming your booking",
+  "confirm whether": "confirm if;let me know whether;let me know if"
+ },
+ "v013": {
+  "dear sir or madam": "dear sir / madam;dear sir/madam"
+ },
+ "v014": {
+  "i am writing to complain about": "I am writing to express my dissatisfaction with;I am writing to lodge a complaint about"
+ },
+ "v015": {
+  "i am writing to enquire about": "I am writing to request information about;I am writing to find out about"
+ },
+ "v016": {
+  "i am writing to request": "I am writing to formally request;I would like to request"
+ },
+ "v017": {
+  "i am writing regarding": "I am writing about;I am writing in relation to;I am writing with reference to"
+ },
+ "v018": {
+  "it was great to hear from you": "It was wonderful to hear from you;It was so nice to hear from you"
+ },
+ "v019": {
+  "i would be grateful if you could": "I would be very grateful if you could;I would be most grateful if you could"
+ },
+ "v020": {
+  "please do not hesitate to contact me": "Please feel free to get in touch with me;Please do not hesitate to get in touch with me"
+ },
+ "v021": {
+  "i look forward to hearing from you": "I look forward to your response;I look forward to receiving your reply"
+ },
+ "v022": {
+  "yours faithfully": "Faithfully yours"
+ },
+ "v023": {
+  "yours sincerely": "Sincerely yours;Sincerely"
+ },
+ "v024": {
+  "best wishes": "Best;Warm wishes;Best regards"
+ },
+ "v025": {
+  "notified that": "informed that;told that",
+  "I am writing to notify you that I will be moving out of the flat on 30 June.": "inform you that;let you know that",
+  "We regret to notify you that the course has been cancelled.": "inform you that",
+  "I am writing to notify you that my contact number has changed.": "inform you that;let you know that"
+ },
+ "v026": {
+  "damp walls": "walls that are damp;moist walls",
+  "damp towels": "wet towels;moist towels",
+  "suffers from damp": "has a damp problem;has problems with damp",
+  "damp": "slightly wet;moist",
+  "There's a damp patch on the bedroom ceiling.": "damp spot;patch of damp;damp area",
+  "A large damp patch has appeared near the window.": "patch of damp;damp spot"
+ },
+ "v027": {
+  "black mould": "black mold",
+  "mould grows": "mould develops;mould spreads",
+  "remove the mould": "clean off the mould;get rid of the mould;clear the mould",
+  "mould": "mold"
+ },
+ "v028": {
+  "dripping tap": "dripping faucet;leaking tap;leaky faucet;leaky tap",
+  "leaking pipe": "leaky pipe;pipe that is leaking",
+  "Water is dripping from the ceiling in the hall.": "leaking;dripping down",
+  "The shower has been dripping for days.": "leaking;dripping water",
+  "I can hear water dripping through the ceiling.": "leaking;dripping down"
+ },
+ "v029": {
+  "drain is blocked": "drain is clogged;drain is backed up",
+  "blocked drain": "clogged drain;drain blockage",
+  "down the drain": "into the drain;down the sink",
+  "drains away": "drains;drains out;runs away",
+  "unblock the drain": "unclog the drain;clear the drain;clear the blockage in the drain",
+  "drain": "drainpipe;drain pipe"
+ },
+ "v030": {
+  "faulty socket": "defective socket;faulty power socket;faulty outlet;faulty electrical outlet",
+  "faulty": "defective;malfunctioning",
+  "faulty wiring": "defective wiring;faulty electrical wiring",
+  "faulty goods": "defective goods;faulty items;defective products",
+  "faulty part": "defective part;faulty component;defective component"
+ },
+ "v031": {
+  "loose socket": "loose outlet;loose electrical socket;loose power socket",
+  "spare socket": "spare outlet;free socket;spare power socket",
+  "The socket next to the bed is not working.": "power socket;electrical socket;outlet;power outlet;electrical outlet",
+  "Please plug the charger into the socket by the desk.": "power socket;electrical socket;outlet;power outlet;electrical outlet",
+  "The kitchen socket is not working.": "power socket;electrical socket;outlet;power outlet",
+  "Never plug too many devices into one socket.": "power socket;electrical outlet;outlet;power outlet"
+ },
+ "v032": {
+  "send a plumber": "send out a plumber;send a plumber over",
+  "call a plumber": "call in a plumber;contact a plumber;hire a plumber",
+  "arrange for a plumber": "ask a plumber;get a plumber",
+  "plumber": "plumbing professional",
+  "qualified plumber": "certified plumber;licensed plumber"
+ },
+ "v033": {
+  "sign the lease": "sign the rental agreement;sign the tenancy agreement;sign the lease agreement",
+  "lease ends": "lease expires;tenancy ends;rental agreement expires",
+  "renew the lease": "extend the lease;renew my lease;renew the tenancy agreement",
+  "terms of the lease": "lease terms;terms of the tenancy agreement;terms of the rental agreement",
+  "lease": "rental agreement;tenancy agreement;lease agreement"
+ },
+ "v035": {
+  "poor ventilation": "inadequate ventilation;insufficient ventilation;bad ventilation",
+  "ventilation": "air circulation;airflow",
+  "good ventilation": "adequate ventilation;proper ventilation;good air circulation",
+  "improve the ventilation": "improve ventilation;improve air circulation;increase ventilation",
+  "well ventilated": "well-ventilated;well aired",
+  "better ventilation": "improved ventilation;better air circulation"
+ },
+ "v036": {
+  "two-bedroom flat": "two-bedroom apartment;2-bedroom flat;2-bedroom apartment",
+  "flat to rent": "rental flat;apartment to rent;flat for rent;apartment for rent",
+  "My address is Flat 12B, Waterside Gardens.": "apartment;unit",
+  "I am moving out of the flat at the end of the month.": "apartment",
+  "The rent for the flat includes water and heating.": "apartment",
+  "Please send the letter to Flat 4, 27 Park Road.": "apartment;unit"
+ },
+ "v051": {
+  "help us improve": "help us to improve;assist us in improving",
+  "helps me relax": "helps me to relax;helps me unwind",
+  "helps students learn": "helps students to learn;assists students in learning",
+  "help me carry": "help me to carry",
+  "helps people save": "helps people to save;enables people to save",
+  "helps families avoid": "helps families to avoid;enables families to avoid"
+ },
+ "v052": {
+  "the more you practise, the better you get": "The more you practice, the better you get;The more you practise, the better you become",
+  "the more we meet, the happier we get": "The more often we meet, the happier we get;The more we meet, the happier we become",
+  "the earlier you leave, the easier it is": "The earlier you leave, the easier it will be;The sooner you leave, the easier it is",
+  "the more i read, the more i understand": "The more I read, the better I understand;The more I read, the more I comprehend",
+  "the older i get, the more i enjoy": "The older I become, the more I enjoy;The older I get, the more I like",
+  "the busier the road is, the longer the trip takes": "The busier the road, the longer the trip takes;The busier the road is, the longer the journey takes"
+ },
+ "v053": {
+  "spend more time doing": "spend extra time doing;devote more time to doing",
+  "spend about an hour cooking": "spend around an hour cooking;spend roughly an hour cooking;spend an hour or so cooking",
+  "spend too much time playing": "spend excessive amounts of time playing;spend far too much time playing",
+  "spent the whole weekend studying": "spent the entire weekend studying;spent all weekend studying",
+  "save time": "save some time;save valuable time",
+  "wasted a lot of time waiting": "wasted a great deal of time waiting;wasted lots of time waiting"
+ },
+ "v054": {
+  "allows us to focus on": "makes it possible for us to focus on;helps us focus on",
+  "allow parents to spend": "enable parents to spend;let parents spend",
+  "allows customers to book": "enables customers to book;lets customers book",
+  "allows people to work": "enables people to work;lets people work",
+  "are not allowed in": "are not permitted in;are prohibited in",
+  "are not allowed to park": "are not permitted to park;are prohibited from parking;must not park"
+ },
+ "v055": {
+  "recommend working out": "recommend exercising;recommend doing exercise",
+  "recommend booking": "suggest booking;advise booking",
+  "recommend drinking": "suggest drinking;advise drinking",
+  "recommend taking": "suggest taking;advise taking",
+  "recommend that you arrive": "recommend you arrive;suggest that you arrive;recommend that you should arrive",
+  "recommend a good restaurant": "suggest a good restaurant;recommend a nice restaurant"
+ },
+ "v056": {
+  "thank the nurse for taking": "express their gratitude to the nurse for taking;show their appreciation to the nurse for taking",
+  "thank you for helping": "Thanks for helping;Many thanks for helping",
+  "thank you for replying": "thank you for responding;thank you for getting back to me",
+  "thanked us for coming": "expressed her gratitude to us for coming;thanked us for attending",
+  "thank you for your help": "Thanks for your help;Many thanks for your help;Thank you for helping me",
+  "thanked the volunteers for giving up": "expressed our gratitude to the volunteers for giving up;thanked the volunteers for sacrificing"
+ },
+ "v061": {
+  "during my working hours": "during working hours;while I am at work;during work hours",
+  "during the film": "during the movie;while I was watching the film",
+  "during the exam": "during the examination;while you are taking the exam",
+  "while i'm driving": "while driving;as I drive;when I am driving",
+  "while we were having dinner": "during dinner;while we were eating dinner;as we were having dinner",
+  "during the holidays": "over the holidays;during the holiday season"
+ },
+ "v062": {
+  "has a strong effect on": "has a major impact on;has a strong impact on;greatly affects;has a significant effect on;has a big impact on",
+  "have a negative effect on": "negatively affect;have a negative impact on;adversely affect;be detrimental to",
+  "has a positive effect on": "has a positive impact on;improves;positively affects",
+  "had little effect on": "had little impact on;had very little effect on",
+  "have a refreshing effect on": "help refresh;refresh;have a revitalising effect on",
+  "affect how well": "influence how well"
+ },
+ "v065": {
+  "distract me": "make me lose focus",
+  "distract": "divert the attention of",
+  "distract you from": "divert your attention from;draw your attention away from",
+  "distracted by": "unable to concentrate because of",
+  "distraction": "source of distraction",
+  "distracts me": "makes me lose focus;breaks my concentration"
+ },
+ "v066": {
+  "research showing that": "studies that show that;research that shows that;studies which show that",
+  "research shows that": "studies show that;research has shown that;research indicates that",
+  "studies have shown that": "research has shown that;studies show that;research shows that",
+  "according to recent research": "according to recent studies",
+  "there is evidence that": "evidence suggests that;there is some evidence that",
+  "research suggests that": "studies suggest that;research indicates that;research has suggested that"
+ }
+};
+  const canon = s=>norm(String(s||'').trim()).replace(/\s*\/\s*/g,'/').replace(/[‑‐]/g,'-')
+    .replace(/\bi'm\b/g,'i am').replace(/\bi'd (?=(?:be|appreciate)\b)/g,'i would')
+    .replace(/\bdon't\b/g,'do not').replace(/\baren't\b/g,'are not').replace(/\bmould\b/g,'mold')
+    .replace(/\bpractise\b/g,'practice').replace(/\b(enquire|enquiring)\b/g,m=>m.replace(/^e/,'i'))
+    .replace(/\bminimise\b/g,'minimize').replace(/\brevitalizing\b/g,'revitalising');
+  const times = b=>{
+    const m=norm(b).match(/^(half|quarter|five|ten|twenty) (past|to) (\w+)$/);
+    if(!m)return [];
+    const nums='zero one two three four five six seven eight nine ten eleven twelve'.split(' ');
+    const mins={half:30,quarter:15,five:5,ten:10,twenty:20}[m[1]], to=m[2]==='to';
+    const hour=(nums.indexOf(m[3])-(to?1:0))||12, mm=to?60-mins:mins;
+    const spoken={5:'oh five',10:'ten',15:'fifteen',20:'twenty',30:'thirty',40:'forty',45:'forty-five',50:'fifty',55:'fifty-five'}[mm];
+    const clock=hour+':'+String(mm).padStart(2,'0');
+    return [clock,clock.padStart(5,'0'),nums[hour]+' '+spoken,nums[hour]+' '+spoken.replace('-',' '),...(mins===15?['a '+b]:[]),...(mins<30?[({5:"five",10:"ten",15:"fifteen",20:"twenty"})[mins]+' minutes '+m[2]+' '+m[3]]:[])];
   };
-
+  for(const w of data.words.filter(w=>w.mode!=='say')){
+    const initial=w.accept||[];
+    const expand=(en,b,a)=>{
+      const opts=equivalents[w.id]||{}, added=(opts[en]||opts[norm(b)]||'').split(';');
+      return [...new Set([...(a||[]),...added,...times(b)].filter(v=>v&&norm(v)!==norm(b)))];
+    };
+    w.accept=expand(w.example,w.blank,w.accept);
+    for(const e of w.examples||[]){
+      if(['v038','v039'].includes(w.id)) e.en=e.en.replace('at a quarter','at quarter');
+      e.accept=expand(e.en,e.blank,e.accept||(norm(e.blank)===norm(w.blank)?initial:[]));
+    }
+  }
+  const verdict=(c,input)=>{
+    const t=canon(input), target=canon(answerOf(c));
+    if(!t)return 'empty';
+    if(target==='condensation forms'&&['condensation appear','condensation form'].includes(t))return 'agreement';
+    if(times(target).length&&/^\d{1,2}:\d{2}$/.test(t)&&!times(target).includes(t))return 'wrong';
+    if(norm(input.trim())===norm(answerOf(c)))return 'hit';
+    if(t===target)return 'variant';
+    if(c.accept?.some(a=>canon(a)===t))return 'alt';
+    const words=t.split(' ');
+    if(target.split(' ').some(x=>words.includes(x)&&!['a','an','the','to','and','for','in','on','of','is','are','i','you','that','my','it','we','us','at','from','be','by','me','your','with'].includes(x)))return 'partial';
+    
+    return 'unknown';
+  };
+  const priority=c=>['핵심 청크','문법 틀'].includes(c.group);
+  const targetStatus=c=>{
+    if(!typing||!producing(c))return '';
+    const result=verdict(c,typed), retry=c.kind==='retry', alt=result==='alt';
+    const words=canon(typed).split(' '), key=canon(c.word.split(' (')[0]);
+    const matched=words.includes(key)&&canon(answerOf(c)).split(' ').includes(key);
+    const msg={hit:'정답 · 목표 표현 일치',variant:'정답 · 표기 변형',alt:'정답 · 대체 표현',agreement:'부분 일치 · 단어 일치, 청크 확인',partial:matched?'부분 일치 · 단어 일치, 청크 확인':'부분 일치 · 문맥 확인',wrong:'오답 · 시각이 다릅니다',unknown:'미등록 표현 · 직접 판단',empty:'미입력'}[result];
+    let note='';
+    if(alt&&priority(c)) note=retry?'목표 표현을 쓰면 집중 복습이 진행됩니다.':'알맞음·쉬움을 눌러도 목표 표현은 내일 따로 연습합니다.';
+    if(result==='partial'||result==='unknown')note='목록에 없는 답도 뜻과 문법이 맞으면 알맞음을 누르세요.';
+    if(canon(answerOf(c))==='condensation forms'&&canon(typed)==='condensation appear') note='수 일치 오류 · condensation은 단수 취급하므로 appears를 씁니다.';
+    if(result==='agreement'&&canon(typed)==='condensation form')note='수 일치 오류 · condensation은 단수 취급하므로 forms를 씁니다.';
+    return '<div class="verdict '+result+'">'+msg+(hinted?' · 힌트 사용':'')+'</div>'+
+    (typed.trim()?'<div class="typed">내 답 · '+esc(typed)+'</div>':'')+(note?'<div class="hint">'+note+'</div>':'');
+  };
   // ---- 저장된 상태 ----
   let srs = load('srs2', null);           // id -> { reps, ivl, ease, lapses, due, last, failDay, cleared }
   if (!srs) {                              // 이전 버전 기록은 '새 카드'로 다시 시작
@@ -914,6 +1301,7 @@ input:focus,textarea:focus{outline-color:#10857f}
   };
   const label = (c, g) => {
     if (g === 1) return '오늘 한 번 더';
+    if(c.kind==='word'&&typing&&mode==='write'&&producing(c)&&priority(c)&&verdict(c,typed)==='alt')return '목표 표현 내일';
     if(c.kind==='retry'){const p=retryPlan(c,g);return !p.stage?'집중 복습 완료':p.ivl===1?'내일':'3일 뒤';}
     const r = rec(c.id);
     if (r && r.failDay === today) return '내일';
@@ -1072,11 +1460,11 @@ input:focus,textarea:focus{outline-color:#10857f}
     } else {
       const ex = exampleHtml(c, !open);
       h += `<div class="ko">${esc(c.cue || c.ko)}</div>` + (ex ? `<div class="ex">${ex}</div>` : '');
-      if (!open && ex) h += `<div class="hint" style="margin-top:8px">빈칸 ${answerOf(c).trim().split(/\s+/).length}단어 · 같이 쓰는 말까지 통째로</div>`;
+      if (!open && ex) h += `<div class="hint" style="margin-top:8px">목표 표현 ${answerOf(c).trim().split(/\s+/).length}단어 · 다른 길이의 답도 가능</div>`;
       if (!open && hinted) h += `<div class="pair" style="font-family:monospace;font-size:15px">${esc(hintOf(answerOf(c)))}</div>`;
       if (open) {
-        h += `<hr><div class="w">${esc(answerOf(c))}</div>` + targetStatus(c) + (c.cue ? `<div class="ko">${esc(c.ko)}</div>` : '') + (typing ? diffHtml(typed, answerOf(c), c.accept) : '');
-        if (c.accept && c.accept.length) h += `<div class="syn">이것도 정답: ${c.accept.map(esc).join(' / ')}</div>`;
+        h += `<hr><div class="w">${esc(answerOf(c))}</div>` + targetStatus(c) + (c.cue ? `<div class="ko">${esc(c.ko)}</div>` : '');
+        if (c.accept && c.accept.length) h += `<div class="syn">대체 정답 · ${c.accept.map(esc).join(' / ')}</div>`;
       }
     }
     if (open && c.kind !== 'fix') {
@@ -1425,6 +1813,7 @@ input:focus,textarea:focus{outline-color:#10857f}
     if (isNew(cur) && cur.kind !== 'fix') { newDay.ids.push(cur.id); save('newDay', newDay); }
     const now=Date.now(), list=exList(cur), idx=exIdx(cur);
     lastMiss=null;
+    const extraPractice=g>1&&typing&&mode==='write'&&producing(cur)&&cur.kind==='word'&&priority(cur)&&verdict(view(cur),typed)==='alt';
     if(cur.kind==='retry'){
       srs[cur.id]={...retryPlan(cur,g),at:now};
       if(g===1) lastMiss=cur.id;
@@ -1437,7 +1826,12 @@ input:focus,textarea:focus{outline-color:#10857f}
     } else {
       srs[cur.id]={...schedule(cur,g),at:now};
       if(g===1) lastMiss=cur.id;
-    } save('srs2', srs);   // at: 채점 시각 (기기 간 기록 합치기용)
+    } 
+    if(extraPractice){
+      const e=list[idx], id=retryKey(cur.id,e.blank), old=srs[id];
+      srs[id]={stage:2,source:e,reps:old?.reps||0,ivl:1,ease:2.5,lapses:old?.lapses||0,last:today,cleared:today,due:addDays(1),at:now};
+    }
+    save('srs2', srs);   // at: 채점 시각 (기기 간 기록 합치기용)
     if (cur.kind==='word' && (g!==1||(mode==='write'&&producing(cur)))) { exSeen[cur.id] = (exSeen[cur.id] || 0) + 1 + (idx-(exSeen[cur.id]||0)%list.length+list.length)%list.length; save('exSeen', exSeen); }
     next();
   };
