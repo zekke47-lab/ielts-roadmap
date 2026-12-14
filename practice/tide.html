@@ -582,6 +582,18 @@ input:focus,textarea:focus{outline-color:#10857f}
 @media(max-width:740px){.deckNav .back-link{display:none}.deckNav button{font-size:11px;padding:4px}.masthead .wrap{gap:3px}.masthead h1{gap:4px;font-size:13px}.masthead .wordmark-en{font-size:19px}.deckNav{gap:3px}}
 @media(max-width:385px){.masthead .brand-mark{display:none}}
 @media(min-width:741px) and (max-height:800px){.controls{padding:12px}.controls button{min-height:30px;padding-block:4px}.controls .filter-label,#writeBar{margin-top:7px}.controls #writeBar{padding-top:6px}}
+#smallSettings{display:none}
+@media(max-width:740px) and (max-height:810px), (max-width:420px){
+  .controls .control-label{display:none}
+  .controls .modebar button{font-size:11px;line-height:1.25;padding:3px 1px}
+  #smallSettings{display:block;width:100%;background:#244661;color:#fff;margin-top:5px;padding:3px 6px;min-height:28px;font-size:12px}
+  .controls:not(.expanded) :is(#writeBar,#groupBar,#askBar){display:none!important}
+  .controls.expanded #groupBar{margin-top:6px}
+  .card:not(.answer-card){padding:12px}
+  .card:not(.answer-card) .ex{font-size:18px;line-height:1.35}
+  .card:not(.answer-card) .hint{font-size:12px}
+  .deckNav button{min-height:30px}
+}
 </style>
 </head>
 <body>
@@ -596,7 +608,7 @@ input:focus,textarea:focus{outline-color:#10857f}
   <section class="controls" aria-label="학습 설정">
     <div class="control-label" id="modeLabel">학습 모드</div>
     <div class="bar modebar" id="modeBar" role="group" aria-labelledby="modeLabel"></div>
-    <div class="control-label filter-label" id="groupLabel">카드 유형</div>
+    <button type="button" id="smallSettings" aria-expanded="false">카드 유형 · 설정</button><div class="control-label filter-label" id="groupLabel">카드 유형</div>
     <div class="bar" id="groupBar" role="group" aria-labelledby="groupLabel"></div>
     <div class="bar" id="writeBar" role="group" aria-label="쓰기 설정">
       <button id="dirBtn"></button>
@@ -1535,7 +1547,14 @@ input:focus,textarea:focus{outline-color:#10857f}
   new ResizeObserver(fitAnswer).observe(cardEl);
   document.fonts?.addEventListener('loadingdone', fitAnswer);
 
+  const compactSettings=(expanded)=>{
+    $('smallSettings').setAttribute('aria-expanded',expanded?'true':'false');
+    $('smallSettings').parentElement?.classList.toggle('expanded',expanded);
+    $('smallSettings').textContent=expanded?'설정 접기 ▴':group+' · 카드 유형 및 설정 ▾';
+  };
+  $('smallSettings').onclick=()=>compactSettings($('smallSettings').getAttribute('aria-expanded')!=='true');
   const show = () => {
+    if($('smallSettings').getAttribute?.('aria-expanded')!=='true')compactSettings(false);
     const cnt = (m) => allCards().filter((c) => c.kind!=='retry'&&modeOf(c) === m).length;
     $('modeBar').innerHTML = `<button data-m="write" aria-pressed="${mode === 'write'}" class="${mode === 'write' ? 'on' : ''}">쓰기 카드 (${cnt('write')})</button><button data-m="say" aria-pressed="${mode === 'say'}" class="${mode === 'say' ? 'on' : ''}">말하기 카드 (${cnt('say')})</button><button data-m="ask" aria-pressed="${mode === 'ask'}" class="${mode === 'ask' ? 'on' : ''}">질문 카드 (${allCards().filter((c) => c.kind === 'ask' && unlocked(c)).length}/${cnt('ask')})</button>`;
     $('modeBar').querySelectorAll('button').forEach((b) => { b.onclick = () => { if (mode === b.dataset.m) return; mode = b.dataset.m; save('mode', mode); showLimit(); group = '전체'; save('group', group); next(); }; });
@@ -1543,7 +1562,7 @@ input:focus,textarea:focus{outline-color:#10857f}
     $('writeBar').style.display = mode === 'write' ? '' : 'none';
     $('askBar').style.display = mode === 'ask' ? '' : 'none';
     $('groupBar').innerHTML = groups().map((g) => `<button data-g="${esc(g)}" aria-pressed="${g === group}" class="${g === group ? 'on' : ''}">${esc(g)}</button>`).join('');
-    $('groupBar').querySelectorAll('button').forEach((b) => { b.onclick = () => { group = b.dataset.g; save('group', group); next(); }; });
+    $('groupBar').querySelectorAll('button').forEach((b) => { b.onclick = () => { group = b.dataset.g; save('group', group); compactSettings(false); next(); }; });
     $('dirBtn').textContent = dir === 'ko' ? '뜻 → 영어 (쓰기용)' : '영어 → 뜻 (읽기용)';
     $('typeBtn').textContent = typing ? '직접 쓰기 켬' : '직접 쓰기 끔'; $('typeBtn').classList.toggle('on', typing); $('typeBtn').setAttribute('aria-pressed', typing);
 
@@ -2031,7 +2050,7 @@ input:focus,textarea:focus{outline-color:#10857f}
   const closeSig = () => { $('sigPanel').hidden = true; show(); };
   $('sigBtn').onclick = openSig; $('sigClose').onclick = closeSig;
   document.addEventListener('keydown', (e) => {
-    if(inbox.open||$('transfer').open||$('rankPanel').open||e.target===$('openBox')||e.target?.closest?.('.deckNav'))return;
+    if(e.target===$('smallSettings')||inbox.open||$('transfer').open||$('rankPanel').open||e.target===$('openBox')||e.target?.closest?.('.deckNav'))return;
     if (!$('sigPanel').hidden) { if (e.key === 'Escape') { e.preventDefault(); closeSig(); } return; }
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
     if (e.ctrlKey || e.altKey || e.metaKey) return;
@@ -2148,11 +2167,11 @@ input:focus,textarea:focus{outline-color:#10857f}
     showLimit();return result;
   };
   const info=()=>{
-    const old=legacyData(),msg=load('migration',null);
-    $('transferState').textContent=msg?msg.date+' · '+msg.source+' 이전 완료 ('+msg.count+'장 확인) · '+msg.result:present(old)?'기존 기록을 찾았습니다. 아래에서 합칠 수 있습니다.':'이 브라우저에서 기존 기록을 찾지 못했습니다.';
+    const old=legacyData(),msg=load('migration',null),imported=load('beforeMerge',null)&&Object.keys(srs).length;
+    $('transferState').textContent=msg?msg.date+' · '+msg.source+' 이전 완료 ('+msg.count+'장 확인) · '+msg.result:present(old)?'기존 기록을 찾았습니다. 아래에서 합칠 수 있습니다.':imported?'가져온 기록 포함 · 현재 Tide에 '+imported+'장 저장됨':'이 브라우저에서 기존 기록을 찾지 못했습니다.';
     $('localImport').disabled=!present(old);
     $('backupCopy').hidden=!load('beforeMerge',null);
-    $('progressBtn').textContent=msg?'이전 완료':'이전 기록';
+    $('progressBtn').textContent=msg?'이전 완료':imported?'학습 기록':'이전 기록';
     const sample=allCards().find(w=>w.id==='v034'),r=srs.v034;
     $('exampleState').textContent=r&&sample?'결로 · '+(exSeen.v034||0)+'회 채점 · 다음 예문 '+(exIdx(sample)+1)+'/4 · '+(inLearning(sample)?'오늘 재도전':'예정일 '+r.due):'결로 · 이 브라우저에 아직 채점 기록이 없습니다.';
   };
