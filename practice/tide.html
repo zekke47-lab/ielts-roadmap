@@ -924,6 +924,7 @@ input:focus,textarea:focus{outline-color:#10857f}
   };
 
   const variants = {
+    'preserved for future generations':['Historic buildings should be preserved for future generations.'],
     'condensation forms':['In winter, condensation forms on the inside of our windows.','When the bathroom gets steamy, condensation forms on the tiles.'],
     'causes condensation':['Poor ventilation often causes condensation on cold walls.','The steam from the shower causes condensation on the mirror.'],
     'reduce condensation':['A fan can help reduce condensation in the bathroom.','Better ventilation can reduce condensation on the windows.'],
@@ -948,9 +949,12 @@ input:focus,textarea:focus{outline-color:#10857f}
         const r=srs[id], saved=r.source||e;
         const base=exList(w).find(t=>t.en===saved.en)||e;
         const accepted=base.accept||(norm(base.blank)===norm(w.blank)?w.accept:[])||[];
-        const candidates=[...(variants[norm(base.blank)]||[]),...exList(w).filter(t=>norm(t.blank)===norm(base.blank)&&t.en!==base.en&&JSON.stringify(t.accept||w.accept)===JSON.stringify(accepted)).map(t=>t.en)];
-        const example=r.stage===1||!candidates.length ? base.en : candidates[(r.stage-2)%candidates.length];
-        out.push({...w,id,parent:w.id,kind:'retry',example,blank:base.blank,ko:base.ko||w.cue||w.ko,exampleKo:base.ko||w.cue||w.ko,accept:accepted,examples:[],cue:''});
+        const choices=exList(w).filter(t=>norm(t.blank)===norm(base.blank));
+        for(const en of variants[norm(base.blank)]||[])if(!choices.some(t=>t.en===en))choices.push({...base,en});
+        const offset=choices.findIndex(t=>t.en===base.en);
+        const picked=choices[(Math.max(0,offset)+(r.turn||r.stage))%choices.length]||base;
+        const example=picked.en;
+        out.push({...w,id,parent:w.id,kind:'retry',example,blank:picked.blank,ko:picked.ko||w.cue||w.ko,exampleKo:picked.ko||w.cue||w.ko,accept:picked.accept||(norm(w.blank)===norm(picked.blank)?w.accept:[])||[],examples:[],cue:''});
       }
     }
     return out;
@@ -1454,7 +1458,14 @@ input:focus,textarea:focus{outline-color:#10857f}
   // ---- 예문 돌려 보기: example(첫 예문) + examples(추가 예문, 최대 6개) ----
   const exList = (c) => (c.kind === 'fix' || c.kind === 'ask') ? [] : modeOf(c) === 'say' ? (c.drills || []) : [{ en: c.example, blank: c.blank, ko: c.exampleKo }, ...(legacyOrder&&c.id==='v034'?[c.examples[1],c.examples[0],...c.examples.slice(2)]:c.examples||[])];
   if (!groups().includes(group)) group = '전체';
-  const exIdx = (c) => { const n = exList(c).length; let i=n?Math.max(0,(exSeen[c.id]||0)-(srs[c.id]?.repeatLegacy?1:0))%n:0;
+  const replayPrevious=c=>{
+    if(!srs[c.id]?.repeatLegacy)return false;
+    const list=exList(c), n=list.length, at=(exSeen[c.id]||0)%n;
+    if(!n||modeOf(c)!=='write')return true;
+    const last=list[(at+n-1)%n];
+    return !last.blank||norm(last.blank)!==norm(list[at].blank);
+  };
+  const exIdx = (c) => { const n = exList(c).length; let i=n?Math.max(0,(exSeen[c.id]||0)-(replayPrevious(c)?1:0))%n:0;
     if(modeOf(c)==='say'&&c.kind==='word')for(let j=0;j<n&&active(c.id+'::say-'+i);j++)i=(i+1)%n;
     if(modeOf(c)==='write'&&c.kind==='word') for(let j=0;j<n&&active(retryKey(c.id,exList(c)[i].blank));j++) i=(i+1)%n;
     return i; };
@@ -1577,7 +1588,7 @@ input:focus,textarea:focus{outline-color:#10857f}
     if (modeOf(cur) === 'ask') { showAsk(); return; }
     const c = view(cur), r = rec(c.id), list = exList(cur);
     const state = c.kind==='retry' ? '집중 복습 · '+r.stage+'/3' : isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
-    let h = `<div class="tag">${c.kind==="fix"?"":rankMark(tier(c))}${esc(c.group)} · ${state}${list.length > 1 ? ` · 예문 ${exIdx(cur) + 1}/${list.length}` : ''}</div>`;
+    let h = `<div class="tag">${c.kind==="fix"?"":rankMark(tier(c))}${esc(c.group)} · ${state}${list.length > 1 ? ` · 예문 ${exIdx(cur) + 1}/${list.length}${exSeen[cur.id] ? ` · 누적 ${exSeen[cur.id]}회 채점` : ""}` : ''}</div>`;
     let extra = '';
     if (c.kind === 'fix') {
       h += `<div class="wrong">${esc(c.wrong)}</div><div class="hint" style="margin-top:8px">이 문장을 바르게 고쳐 쓰세요${c.hint ? ' · 힌트: ' + esc(c.hint) : ''}</div>`;
@@ -2003,11 +2014,11 @@ input:focus,textarea:focus{outline-color:#10857f}
     if (!cur || !open) return;
     if(today!==addDays(0)){today=addDays(0);newDay={date:today,ids:[]};}
     if (isNew(cur) && cur.kind !== 'fix') { newDay.ids.push(cur.id); save('newDay', newDay); }
-    const now=Date.now(), list=exList(cur), idx=exIdx(cur), repeat=!!srs[cur.id]?.repeatLegacy;
+    const now=Date.now(), list=exList(cur), idx=exIdx(cur), repeat=!!srs[cur.id]?.repeatLegacy, holdPosition=replayPrevious(cur);
     lastMiss=null;
     const extraPractice=g>1&&typing&&mode==='write'&&producing(cur)&&cur.kind==='word'&&priority(cur)&&verdict(view(cur),typed)==='alt';
     if(cur.kind==='retry'){
-      srs[cur.id]={...retryPlan(cur,g),at:now};
+      srs[cur.id]={...retryPlan(cur,g),turn:(srs[cur.id].turn||srs[cur.id].stage)+1,at:now};
       if(g===1) lastMiss=cur.id;
     } else if(g===1 && ((mode==='write' && producing(cur))||mode==='say') && cur.kind==='word' && list.length>1){
       const e=list[idx], id=mode==='say'?cur.id+'::say-'+idx:retryKey(cur.id,e.blank);
@@ -2025,7 +2036,7 @@ input:focus,textarea:focus{outline-color:#10857f}
     }
     if(repeat&&srs[cur.id])delete srs[cur.id].repeatLegacy;
     save('srs2', srs);   // at: 채점 시각 (기기 간 기록 합치기용)
-    if (!repeat && cur.kind==='word' && (g!==1||mode==='say'||(mode==='write'&&producing(cur)))) { exSeen[cur.id] = (exSeen[cur.id] || 0) + 1 + (idx-(exSeen[cur.id]||0)%list.length+list.length)%list.length; save('exSeen', exSeen); }
+    if (!holdPosition && cur.kind==='word' && (g!==1||mode==='say'||(mode==='write'&&producing(cur)))) { exSeen[cur.id] = (exSeen[cur.id] || 0) + 1 + (idx-(exSeen[cur.id]||0)%list.length+list.length)%list.length; save('exSeen', exSeen); }
     next();
   };
 
