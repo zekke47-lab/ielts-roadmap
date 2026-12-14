@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Tide · IELTS 청크 복습</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=Newsreader:wght@400;600&amp;display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --page: #eee6da;
+    --surface: #fdf9f1;
+    --ink: #29211a;
+    --muted: #615344;
+    --line: #dfd0bf;
+    --accent: #403128;
+    --accent-hover: #2f231c;
+    --accent-soft: #eee1ce;
+    --bronze: #846447;
+    --serif: "Newsreader", Georgia, serif;
+    --success: #405d45;
+    --danger: #8e3c34;
+    --warm: #7f532b;
+    --info: #3d5861;
+    --shadow: 0 16px 38px -18px rgb(66 48 32 / 29%), 0 2px 6px rgb(66 48 32 / 4%);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    background:
+      radial-gradient(ellipse at 8% 0%, rgb(255 251 241 / 92%), transparent 65%),
+      radial-gradient(ellipse at 97% 100%, rgb(131 85 48 / 13%), transparent 60%),
+      repeating-linear-gradient(128deg, transparent 0 8px, rgb(95 67 42 / 2.5%) 8px 9px),
+      var(--page);
+    color: var(--ink);
+    font: 400 15px/1.6 "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .wrap { width: min(100% - 64px, 1104px); margin-inline: auto; }
+
+  .masthead { flex-shrink: 0; background: rgb(250 246 237 / 78%); border-top: 2px solid #3e2d23; border-bottom: 1px solid var(--line); }
+  .masthead .wrap { min-height: 57px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+  h1 {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 0;
+    font-size: clamp(17px, 2.1vw, 22px);
+    font-weight: 700;
+    letter-spacing: -.045em;
+    line-height: 1.25;
+  }
+
+  .wordmark { display: flex; align-items: baseline; gap: .42em; white-space: nowrap; }
+  .wordmark-en { font: 600 clamp(27px, 3.3vw, 37px)/1 var(--serif); letter-spacing: -.065em; }
+
+  .brand-mark {
+    position: relative;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    background: var(--accent);
+    border: 1px solid #5a4334;
+    border-radius: 8px;
+  }
+
+  .brand-mark::before, .brand-mark::after { content: ""; position: absolute; border-radius: 3px; width: 14px; height: 17px; }
+  .brand-mark::before { top: 11px; left: 10px; border: 1.5px solid #ded0bb; transform: rotate(-11deg); }
+  .brand-mark::after { top: 9px; left: 15px; background: linear-gradient(#795d3d, #795d3d) center 6px / 7px 1.5px no-repeat, linear-gradient(#795d3d, #795d3d) center 10px / 7px 1.5px no-repeat, #fffdf8; transform: rotate(9deg); }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 33px;
+    padding: 4px 10px;
+    border: 1px solid #d9c9b5;
+    border-radius: 7px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .back-link:hover { background: var(--accent-soft); color: var(--accent); }
+
+  .study-layout {
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    grid-template-areas: "controls review" "tools review" ". review";
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: 10px 20px;
+    align-items: start;
+    min-height: 0;
+    max-height: 760px;
+    padding-block: clamp(10px, 2.6vh, 24px);
+  }
+
+  .controls { grid-area: controls; }
+  .foot { grid-area: tools; }
+  .review {
+    grid-area: review;
+    display: grid;
+    grid-template: "stats" auto "card" minmax(0, 1fr) "actions" auto / minmax(0, 1fr);
+    align-self: stretch;
+    min-width: 0;
+    min-height: 0;
+  }
+  .stats { grid-area: stats; }
+  .card { grid-area: card; }
+  #actions { grid-area: actions; }
+  .form { grid-area: card / card / actions / actions; }
+
+  .card, .form, .foot {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 12px;
+  }
+
+  .controls {
+    --panel-muted: #d6c3ae;
+    --panel-line: #695547;
+    --panel-text: #f9eee0;
+    padding: 17px;
+    border: 1px solid #4a392d;
+    border-radius: 12px;
+    background: linear-gradient(155deg, #463529, #30241e 79%);
+    box-shadow: var(--shadow);
+  }
+
+  .control-label { display: block; margin: 0 0 8px; color: var(--panel-muted); font-size: 12px; font-weight: 600; }
+  .filter-label { margin-top: 18px; }
+
+  .bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+  button, input, textarea { font: inherit; }
+  button, .back-link, input, textarea { -webkit-tap-highlight-color: transparent; }
+  button {
+    cursor: pointer;
+    min-height: 40px;
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s;
+  }
+
+  button:not(.g1, .g2, .g3, .g4):not(:disabled):hover { background: #f8f1e6; border-color: #c7ab85; color: var(--accent); }
+  button:disabled { cursor: default; color: #6e6254; background: #f2ede4; }
+  button.on { background: var(--accent-soft); color: var(--accent); border-color: #dcc8ac; }
+  :is(button, a, input, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .controls button { background: rgb(255 255 255 / 3%); border-color: var(--panel-line); color: var(--panel-text); }
+  .controls button.on, .controls button:not(:disabled):hover { background: #624b39; color: #fff6e8; border-color: #a78764; }
+  .controls button:focus-visible { outline-color: #ead5b5; }
+
+  .modebar { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  .modebar button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    padding-inline: 11px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .modebar button::after { content: ""; flex: 0 0 7px; height: 7px; border: 1px solid #b59e85; border-radius: 50%; }
+  .controls .modebar button.on,
+  .controls .modebar button.on:hover { color: #31251d; background: #ede0cc; border-color: #ede0cc; }
+  .modebar button.on::after { border-color: #6b4e32; background: #6b4e32; }
+  #groupBar button { min-height: 35px; border-radius: 6px; padding-inline: 9px; }
+  #writeBar { margin-top: 13px; padding-top: 13px; border-top: 1px solid var(--panel-line); }
+  #writeBar button { min-height: 36px; font-size: 12px; }
+  #askBar { margin-top: 13px; padding-top: 13px; border-top: 1px solid var(--panel-line); }
+  #askBar button { width: 100%; min-height: 36px; font-size: 12px; }
+  .form .sg { margin-top: 12px; padding-top: 9px; border-top: 1px solid var(--line); }
+  .form .sgc b { font: 600 17px/1.4 var(--serif); color: #784b25; }
+  .form .sgc span { margin-left: 6px; color: var(--muted); font-size: 12px; }
+  .form .sgq { margin-top: 6px; font: 400 15px/1.45 var(--serif); }
+  .form .sgq .pt { display: inline-block; min-width: 28px; margin-right: 6px; padding: 0 4px; border: 1px solid #e1cfb6; border-radius: 4px; background: #f2e7d6; color: #694926; font: 600 11px/1.6 "IBM Plex Sans KR", sans-serif; text-align: center; }
+  .form .sgs { margin: 1px 0 0 38px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+  .sub { color: var(--muted); font-size: 12px; line-height: 1.55; }
+  .sub summary { padding: 5px 0 5px 4px; cursor: pointer; font-weight: 600; }
+  .sub summary:hover { color: var(--accent); }
+  .sub summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .sub #subText {
+    position: absolute;
+    z-index: 4;
+    inset-inline: 0;
+    bottom: calc(100% + 6px);
+    max-height: 30dvh;
+    overflow: auto;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 9px;
+    padding-block: 6px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: #f8f2e7;
+  }
+  .stats > span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 38px;
+    padding: 2px clamp(11px, 2vw, 19px);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .stats > span + span { border-inline-start: 1px solid var(--line); }
+  .stats b { font: 600 29px/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.04em; }
+  .stats .n { color: var(--accent); } .stats .r { color: var(--warm); } .stats .v { color: var(--success); }
+
+  .card {
+    position: relative;
+    isolation: isolate;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: #b89a79 transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: safe center;
+    text-align: center;
+    min-height: 0;
+    padding: clamp(13px, 3vh, 29px) clamp(19px, 4vw, 39px);
+    background: linear-gradient(145deg, #fffcf5 15%, #f8efe1);
+    box-shadow: var(--shadow);
+  }
+
+  .card::before, .card::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+  .card > * { flex: 0 0 auto; }
+  .card:focus-visible { outline: 2px solid var(--bronze); outline-offset: 2px; }
+  .card::before { inset: 6px; border: 1px solid #eadcca; border-radius: 7px; }
+  .card::after { top: 0; inset-inline-start: 50%; width: 45px; height: 2px; transform: translateX(-50%); background: #b5906a; }
+
+  .card .tag {
+    max-width: 100%;
+    margin-bottom: 16px;
+    padding: 3px 9px;
+    border: 1px solid #e1cfb6;
+    border-radius: 5px;
+    background: #f2e7d6;
+    color: #694926;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .card .w, .card .ko, .card .model { max-width: 25em; margin: 0; letter-spacing: -.026em; }
+  .card .w, .card .ko { font-size: clamp(22px, 2.8vw, 32px); font-weight: 700; line-height: 1.42; }
+  .card .w, .card .model, .card .ex { font-family: var(--serif); letter-spacing: -.012em; }
+  .card .w { font-size: clamp(28px, 3.4vw, 40px); font-weight: 600; }
+  .card .model { font-size: clamp(23px, 2.9vw, 33px); font-weight: 600; line-height: 1.38; }
+  .card .w + .ko, .card .model + .ko { margin-top: 5px; color: var(--muted); font-size: 17px; font-weight: 500; }
+  .card .ex { max-width: 31em; margin-top: 19px; color: #423428; font-size: clamp(19px, 2.1vw, 25px); line-height: 1.56; }
+  .card .ex b, .card .model b, .card .box b { color: #784b25; }
+  .card .blank { display: inline-block; width: clamp(26px, 6vw, 52px); margin: 0 2px; border-bottom: 1.5px solid var(--bronze); border-radius: 4px 4px 0 0; background: rgb(214 182 143 / 24%); }
+  .card .wrong { color: var(--danger); font-size: clamp(18px, 2.7vw, 25px); font-weight: 600; line-height: 1.5; }
+
+  .card .syn, .card .pair, .card .hint, .card .small, .card .ok, .card .no { font-size: 13px; line-height: 1.65; }
+  .card .syn { margin-top: 8px; color: var(--info); }
+  .card .pair { margin-top: 8px; color: #704c2b; }
+  .card .hint { margin-top: 12px; color: var(--muted); }
+  .card .small { margin-top: 8px; color: var(--muted); }
+  .card .ok { margin-top: 5px; color: var(--success); }
+  .card .no { margin-top: 5px; color: var(--danger); }
+  .card .said { margin-top: 12px; color: var(--muted); }
+  .card .said b, .card .typed.ok { color: var(--success); }
+  .typed { margin-top: 9px; color: var(--muted); }
+  .typed .bad { color: var(--danger); text-decoration: line-through; }
+
+  .card hr { width: 100%; margin: 22px 0 17px; border: 0; border-top: 1px solid var(--line); }
+  .card .box { width: 100%; padding: 10px 14px; margin-top: 12px; border: 1px solid #e8dac5; border-radius: 12px; background: #fbf6ed; color: #42372b; text-align: left; font-size: 14px; line-height: 1.65; }
+  .card .box.seen { border-color: var(--line); background: #f7f2e9; }
+  .card .box .t { margin-bottom: 3px; color: var(--muted); font-size: 12px; font-weight: 700; }
+
+
+  .card.answer-card {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    padding: 15px clamp(13px, 2.4vw, 29px);
+    overflow: clip;
+    text-align: left;
+  }
+  .card.answer-card.is-paged { grid-template-rows: minmax(0, 1fr) auto; gap: 6px; }
+  .answer-viewport { min-width: 0; min-height: 0; overflow: clip; container-type: inline-size; }
+  .answer-sheet { display: grid; gap: 12px; align-content: start; min-width: 0; line-height: 1.45; }
+  .answer-main, .answer-extra { min-width: 0; }
+  .answer-card .tag { display: inline-block; margin: 0 0 6px; padding: 2px 6px; font-size: 11px; }
+  .answer-card .ko, .answer-card .w, .answer-card .model, .answer-card .wrong { max-width: none; font-size: clamp(16px, 2vw, 23px); line-height: 1.3; }
+  .answer-card .w, .answer-card .model { font-size: clamp(20px, 2.3vw, 28px); }
+  .answer-card .ex { max-width: none; margin-top: 6px; font-size: clamp(17px, 1.8vw, 22px); line-height: 1.32; }
+  .answer-card hr { margin: 7px 0 8px; }
+  .answer-card .hint, .answer-card .typed, .answer-card .said, .answer-card .pair,
+  .answer-card .syn, .answer-card .small, .answer-card .ok, .answer-card .no {
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .answer-card .box { margin-top: 0; padding: 6px 8px; border-radius: 7px; font-size: 13px; line-height: 1.42; }
+  .answer-card .box + .box { margin-top: 5px; }
+  .answer-card .box .t { margin-bottom: 2px; break-after: avoid-column; }
+  .answer-item { break-inside: avoid-column; }
+  .answer-card .w + .ko, .answer-card .model + .ko { font-size: 15px; }
+  .is-paged .answer-sheet { display: block; height: 100%; column-count: 1; column-gap: 18px; column-fill: auto; }
+  .is-paged .answer-extra { margin-top: 8px; }
+  .answer-pages {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 0;
+    color: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .answer-pages[hidden] { display: none; }
+  .answer-pages button { min-height: 28px; padding: 2px 10px; font-size: inherit; }
+
+  @container (min-width: 520px) {
+    .answer-sheet:has(.answer-extra) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: 18px; }
+    .answer-extra { border-left: 1px solid var(--line); padding-left: 14px; }
+    .is-paged .answer-sheet { column-count: 2; }
+    .is-paged .answer-extra { border-left: 0; padding-left: 0; }
+  }
+
+  @media (max-width: 740px) {
+    .card.answer-card { padding: 9px 11px; }
+    .answer-sheet { gap: 7px; }
+  }
+
+  @media (max-width: 740px) and (max-height: 675px) {
+    .study-layout:has(.answer-card) .control-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .study-layout:has(.answer-card) #groupBar { margin-top: 5px; }
+    .card.answer-card { padding-block: 7px; }
+    .answer-pages button { min-height: 25px; }
+  }
+
+  #actions:not(:empty) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 7px;
+    margin-top: 8px;
+  }
+  #actions > * { grid-column: 1 / -1; min-width: 0; }
+  #actions:has(> #hintBtn) > #showBtn { grid-column: 1; }
+  #actions > #hintBtn { grid-column: 2; }
+  #actions .row2, #actions .live { margin-top: 0; }
+  input, textarea { color: var(--ink); border: 1px solid #d6c9b7; background: var(--surface); border-radius: 8px; }
+  input[type=text], textarea { display: block; width: 100%; min-height: 42px; padding: 7px 12px; font-size: 16px; }
+  input::placeholder { color: #695d4f; }
+  #ans { box-shadow: 0 2px 7px rgb(69 53 35 / 5%); }
+  #ans:focus-visible { outline-color: #977352; outline-offset: 2px; }
+  textarea { resize: vertical; }
+
+  .show, .rec { width: 100%; min-height: 44px; padding: 7px 10px; color: #fffdf8; font-size: 14px; font-weight: 700; }
+  .show, .rec { background: var(--accent); border-color: var(--accent); box-shadow: inset 0 1px rgb(255 248 235 / 12%), 0 3px 6px rgb(59 42 28 / 12%); }
+  .show:not(:disabled):hover, .rec:not(:disabled):hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fffdf8; }
+  .rec.on { background: #8e3c34; border-color: #8e3c34; color: #fffdf8; }
+  .rec.on:not(:disabled):hover { background: #743029; border-color: #743029; color: #fffdf8; }
+
+  .grade, .row2 { display: grid; gap: 8px; }
+  .grade { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grade button { min-height: 51px; padding: 5px 3px; font-size: 14px; }
+  @media (max-width: 740px) and (max-height: 675px) {
+    .grade button { min-height: 44px; }
+  }
+  .grade small { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; }
+  .grade .g1 { color: #8c3932; background: #f6e6e0; border-color: #e9cfc5; }
+  .grade .g2 { color: #754b26; background: #f7eddb; border-color: #e9d7b7; }
+  .grade .g3 { color: #405d45; background: #e9eee3; border-color: #d4dfcd; }
+  .grade .g4 { color: #3f5860; background: #e7eeed; border-color: #d0dcda; }
+  .grade button:not(:disabled):hover { border-color: currentColor; box-shadow: 0 3px 10px rgb(69 53 35 / 10%); }
+
+  .row2 { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 8px; }
+  .row2 button { min-height: 44px; }
+
+  .live { margin-top: 12px; min-height: 22px; color: var(--info); }
+  .lvl { width: min(100%, 240px); height: 6px; margin-top: 12px; border-radius: 999px; overflow: hidden; background: var(--accent-soft); }
+  .lvl i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .lat { margin-top: 6px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .card .cue { max-width: 26em; margin: 0; font: 600 clamp(21px, 2.6vw, 29px)/1.4 var(--serif); letter-spacing: -.012em; }
+  .card ul.bul { margin: 10px 0 0; padding-left: 1.2em; text-align: left; font: 400 clamp(16px, 1.8vw, 20px)/1.5 var(--serif); }
+  .answer-card .cue { font-size: clamp(16px, 1.9vw, 21px); }
+  .answer-card ul.bul { margin-top: 4px; font-size: 14px; line-height: 1.35; }
+  .card .box button.jump { display: block; width: 100%; min-height: 0; margin-top: 3px; padding: 3px 7px; border-radius: 6px; text-align: left; font-size: 13px; font-weight: 500; }
+  .card .box .good { color: var(--success); } .card .box .slow { color: var(--warm); } .card .box .late { color: var(--danger); }
+  #actions .recg { color: var(--muted); font-size: 12px; line-height: 1.45; }
+  #actions .recg b { color: var(--accent); }
+  .grade button.pick { box-shadow: inset 0 0 0 2px currentColor; }
+  #actions .row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  #actions .row3 button { min-height: 44px; }
+
+  .foot {
+    position: relative;
+    display: grid;
+    gap: 7px;
+    padding: 9px 10px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .utility-top { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+  .limit { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+  #newLimit { width: 44px; min-height: 31px; padding: 2px 2px 2px 5px; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .foot .bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot button { min-height: 33px; padding: 4px 6px; font-size: 12px; }
+  .foot #addBtn { grid-column: 1 / -1; color: var(--accent); background: #f0e6d7; }
+  #footNote { color: var(--info); }
+  #footNote:empty { display: none; }
+
+  .form {
+    z-index: 2;
+    min-height: 0;
+    padding: 14px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    box-shadow: var(--shadow);
+  }
+  .form[hidden] { display: none; }
+  .review:has(.form:not([hidden])) > :is(.card, #actions) { visibility: hidden; }
+  .form b { font-size: 16px; }
+  .form .privacy { color: var(--muted); font-size: 12px; }
+  .form label { display: block; margin-top: 12px; color: var(--muted); font-size: 13px; font-weight: 600; }
+  .form input, .form textarea { margin-top: 5px; }
+  .form .bar { margin-top: 12px; }
+  #fSave { background: var(--accent); border-color: var(--accent); color: #fffdf8; }
+  #fSave:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fffdf8; }
+
+  @media (max-width: 740px) {
+    .wrap { width: min(100% - 24px, 540px); }
+    .study-layout {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "controls" "review" "tools";
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 7px;
+      padding-block: 8px;
+    }
+    .masthead .wrap { min-height: 47px; }
+    .brand-mark { width: 34px; height: 34px; flex-basis: 34px; }
+    h1 { gap: 8px; }
+    .controls { padding: 8px; }
+    .control-label { margin-bottom: 4px; }
+    .filter-label { margin-top: 5px; }
+    .modebar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .modebar button { min-height: 34px; justify-content: center; text-align: center; font-size: 12px; padding: 4px; }
+    .modebar button::after { display: none; }
+    #groupBar { gap: 4px; }
+    #groupBar button { min-height: 31px; padding: 4px 7px; font-size: 12px; }
+    #writeBar, #askBar { margin-top: 5px; padding-top: 5px; }
+    #askBar button { min-height: 31px; padding-block: 3px; }
+    #writeBar button { min-height: 31px; padding-block: 3px; }
+    .stats { padding-block: 4px; margin-bottom: 6px; }
+    .stats > span { min-height: 29px; gap: 4px; padding: 2px 7px; font-size: 11px; }
+    .stats b { font-size: 22px; }
+    .card { padding: 13px 16px; }
+    .card .tag { margin-bottom: 8px; }
+    .card .ko { font-size: clamp(19px, 4.9vw, 25px); }
+    .card .ex { margin-top: 9px; line-height: 1.4; }
+    .card .hint { margin-top: 7px; }
+    .foot { padding: 5px 7px 7px; gap: 4px; }
+    .foot .bar { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+    .foot #addBtn { grid-column: auto; }
+    .foot button { padding-inline: 3px; }
+  }
+
+  @media (max-width: 360px) {
+    .wrap { width: calc(100% - 16px); }
+    .stats > span { padding-inline: 5px; }
+    .grade button { font-size: 12px; }
+    .grade small { font-size: 11px; }
+  }
+
+  @media (max-height: 500px) {
+    body { height: auto; min-height: 100vh; min-height: 100dvh; }
+    .study-layout { max-height: none; }
+    .review { min-height: 325px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button { transition: none; }
+  }
+:root{--page:#e9f2f7;--surface:#fff;--ink:#102946;--line:#cbdce6;--accent:#066962;--accent-hover:#03534f;--accent-soft:#d9f5ed;--muted:#50677b;--bronze:#08776d;--success:#05715c;--warm:#a34823;--info:#255ca4;--shadow:0 10px 32px -20px #1d516e45}
+body{background:radial-gradient(ellipse at 94% 8%,#d1f3ed88,transparent 52%),radial-gradient(#7ca1b52b .85px,transparent 1px) 0 0/16px 16px,#ecf3f9}
+.masthead{background:#ffffffd9;border-top:0}
+.wordmark-en{font-family:system-ui;font-weight:800;letter-spacing:-.055em;color:#075e60}
+.brand-mark{background:linear-gradient(135deg,#15787b,#072d55);border-radius:13px;display:grid;place-items:center}
+.brand-mark:before,.brand-mark:after{display:none}
+.controls{--panel-muted:#abc7d7;--panel-text:#f2fbff;--panel-line:#486781;background:linear-gradient(145deg,#173d60,#0d243e);border-color:#163753;border-radius:18px}
+.controls button.on,.controls button:not(:disabled):hover,.controls .modebar button.on,.controls .modebar button.on:hover{background:#a3f2dc;color:#092f3b;border-color:#a3f2dc}
+.modebar button.on:after{background:#00675c;border-color:#00675c}
+.stats,.foot,.card{background:white;border-color:var(--line);border-radius:16px}
+.stats b{font-family:system-ui;font-weight:700}
+.card:before{border:none;inset:0;background:radial-gradient(ellipse at 100% 105%,#e8f8f5,transparent 49%)}
+.card:after{display:none}
+.card .tag,.card .blank{background:#daf4eb;color:#075f57;border-color:#9bd8c9}
+.card .blank{border-bottom:2px solid #09897d}
+.card .box,.card .box.seen{background:#f2f7fb;border-color:#d6e5ef;color:#233e58}
+.card .box.chunks{background:#ebfaf5;border-color:#c9ebe0}
+.card .ex,.card .model,.card .w,.card .box .t,.card .pair,.card .syn{color:#142f4a}
+.card .ex b,.card .model b,.card .box b,.baseword{color:#036961}
+.card .w{color:#095582}
+.verdict{display:inline-block;background:#e6f1ff;color:#214f83;padding:4px 9px;font-size:13px;border-radius:6px;font-weight:600;margin:6px 0}
+.baseword{font-size:14px;font-weight:600;margin-bottom:7px}
+input,textarea,.foot button,.back-link{border-color:var(--line);background:#fff}
+input:focus,textarea:focus{outline-color:#10857f}
+.grade .g3{background:#d3f6ec;color:#055b4d;border-color:#a8ded0}
+.grade .g4{background:#e2eeff;color:#134f90;border-color:#bfd8f5}
+#actions button.show,#actions button.rec:not(.on){background:#086e69;color:#fff;border-color:#086e69}
+#actions button.show:hover{background:#03534f}
+@media(min-width:741px){.wrap{width:min(100% - 56px,1160px)}.card:not(.answer-card){padding-inline:clamp(24px,4vw,64px)}.card:not(.answer-card) .ko{letter-spacing:-.045em}.card:not(.answer-card) .ex{font-size:clamp(22px,2.35vw,32px)}}
+@media(max-width:740px){.controls,.foot,.card,.stats{border-radius:11px}.verdict{font-size:12px}.wordmark-en{font-size:24px}}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <h1><span class="brand-mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#a3f2dc" stroke-width="2.5" stroke-linecap="round"><path d="M3 11Q8 4 13 10T23 9M3 18Q8 11 13 17T23 16"/></svg></span><span class="wordmark"><span class="wordmark-en">Tide</span> IELTS 청크</span></h1>
+    <a class="back-link" href="vocab.html">기존 단어장 ↗</a>
+  </div>
+</header>
+
+<main class="wrap study-layout">
+  <section class="controls" aria-label="학습 설정">
+    <div class="control-label" id="modeLabel">학습 모드</div>
+    <div class="bar modebar" id="modeBar" role="group" aria-labelledby="modeLabel"></div>
+    <div class="control-label filter-label" id="groupLabel">카드 유형</div>
+    <div class="bar" id="groupBar" role="group" aria-labelledby="groupLabel"></div>
+    <div class="bar" id="writeBar" role="group" aria-label="쓰기 설정">
+      <button id="dirBtn"></button>
+      <button id="typeBtn"></button>
+    </div>
+    <div class="bar" id="askBar" role="group" aria-label="질문 카드 도구">
+      <button id="sigBtn">질문 신호 모아 보기</button>
+    </div>
+  </section>
+
+  <section class="review" aria-label="카드 학습">
+    <div class="stats">
+      <span>새 카드 <b class="n" id="sNew">0</b></span>
+      <span>다시 볼 카드 <b class="r" id="sLearn">0</b></span>
+      <span>복습 <b class="v" id="sRev">0</b></span>
+    </div>
+    <div class="card" id="card" tabindex="0" aria-label="학습 카드"></div>
+    <div id="actions"></div>
+
+    <div class="form" id="form" hidden>
+      <b>내 실수 카드 추가</b> <span class="privacy">(이 브라우저에만 저장, 공개되지 않음)</span>
+      <label>내가 쓴 틀린 문장<textarea id="fWrong" rows="2"></textarea></label>
+      <label>고친 문장 (정답)<textarea id="fRight" rows="2"></textarea></label>
+      <label>힌트 (선택, 답을 다 알려 주지 않는 짧은 말)<input type="text" id="fHint"></label>
+      <div class="bar"><button id="fSave">추가</button><button id="fCancel">닫기</button></div>
+    </div>
+
+    <div class="form" id="sigPanel" hidden>
+      <b>질문 신호 모아 보기</b> <span class="privacy">질문에서 어떤 말이 들리면 어떤 청크를 꺼낼지 한눈에 봅니다. 시험 직전 훑어보기용.</span>
+      <div id="sigList"></div>
+      <div class="bar"><button id="sigClose">닫기 (Esc)</button></div>
+    </div>
+
+  </section>
+
+  <aside class="foot" aria-label="학습 기록 및 도움말">
+    <div class="utility-top">
+      <label class="limit">하루 새 <span id="limitMode">쓰기</span> 카드 <input type="number" id="newLimit" min="1" max="50"> 개</label>
+      <details class="sub">
+        <summary>사용 방법</summary>
+        <div id="subText">여러 예문 중 놓친 표현은 다시(1)를 누르면 따로 복습합니다. 당일 재도전 → 다음 날 → 3일 뒤 순서입니다. 어렵게 맞히면 다음 날 다시 확인합니다. 오른쪽 참고 표현은 채점에서 제외하세요.</div>
+      </details>
+    </div>
+    <div class="bar">
+      <button id="addBtn">내 실수 카드 추가</button>
+      <button id="expBtn">기록 내보내기</button>
+      <button id="impBtn">기록 가져오기</button>
+    </div>
+    <div id="footNote" role="status"></div>
+  </aside>
+</main>
+<script>
+(async () => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+  const load = (k, d) => { try { const v = localStorage.getItem('ieltsTide:v1:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const save = (k, v) => { try { localStorage.setItem('ieltsTide:v1:' + k, JSON.stringify(v)); } catch (e) {} };
+  const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
+  let today = ymd(new Date());
+  const norm = (s) => String(s || '').toLowerCase().replace(/[‘’]/g, "'").replace(/[.,!?;:]+$/g, '').replace(/\s+/g, ' ').trim();
+
+  let data;
+  try { data = await (await fetch('vocab.json', { cache: 'no-store' })).json(); } catch (e) { $('card').textContent = '단어장을 불러오지 못했습니다.'; return; }
+
+  const extras = [
+  {
+    "id": "focus01",
+    "group": "핵심 청크",
+    "word": "play a key role in",
+    "ko": "~에 핵심적인 역할을 하다",
+    "exampleKo": "역할 설명 · ~에 핵심적인 역할을 하다",
+    "example": "Parents play a key role in shaping children’s eating habits.",
+    "blank": "play a key role in",
+    "examples": [
+      {
+        "ko": "역할 설명 · ~에 핵심적인 역할을 하다",
+        "en": "Local clinics play a key role in preventing disease.",
+        "blank": "play a key role in"
+      },
+      {
+        "ko": "역할 설명 · ~에 핵심적인 역할을 하다",
+        "en": "Public libraries play a key role in supporting adult learners.",
+        "blank": "play a key role in"
+      }
+    ],
+    "pair": "in 뒤에는 명사나 동명사를 씁니다."
+  },
+  {
+    "id": "focus02",
+    "group": "핵심 청크",
+    "word": "have access to",
+    "ko": "~을 이용할 수 있다",
+    "exampleKo": "기회·격차 · ~을 이용할 수 있다",
+    "example": "Many rural residents do not have access to reliable public transport.",
+    "blank": "have access to",
+    "examples": [
+      {
+        "ko": "기회·격차 · ~을 이용할 수 있다",
+        "en": "All students should have access to a quiet place to study.",
+        "blank": "have access to"
+      },
+      {
+        "ko": "기회·격차 · ~을 이용할 수 있다",
+        "en": "Employees who work from home may not have access to the same equipment.",
+        "blank": "have access to"
+      }
+    ],
+    "pair": "to 뒤에 이용할 수 있는 자원이나 서비스를 붙입니다."
+  },
+  {
+    "id": "focus03",
+    "group": "핵심 청크",
+    "word": "make it difficult for A to do",
+    "ko": "A가 ~하기 어렵게 만들다",
+    "exampleKo": "문제 설명 · 젊은 사람들이 ~하기 어렵게 만들다",
+    "example": "High rents make it difficult for young people to save money.",
+    "blank": "make it difficult for young people to",
+    "examples": [
+      {
+        "ko": "문제 설명 · 간호사들이 ~하기 어렵게 만들다",
+        "en": "Long shifts make it difficult for nurses to get enough sleep.",
+        "blank": "make it difficult for nurses to"
+      },
+      {
+        "ko": "문제 설명 · 통근자들이 ~하기 어렵게 만들다",
+        "en": "Frequent delays make it difficult for commuters to arrive on time.",
+        "blank": "make it difficult for commuters to"
+      }
+    ],
+    "pair": "for 뒤에는 어려움을 겪는 사람, to 뒤에는 동사원형을 씁니다."
+  },
+  {
+    "id": "focus04",
+    "group": "핵심 청크",
+    "word": "take A into account",
+    "ko": "~을 고려하다",
+    "exampleKo": "의견·대안 · 이동 시간을 고려하다",
+    "example": "Employers should take travel time into account when planning shifts.",
+    "blank": "take travel time into account",
+    "examples": [
+      {
+        "ko": "의견·대안 · 비용을 고려하다",
+        "en": "Schools should take the cost into account when organising trips.",
+        "blank": "take the cost into account"
+      },
+      {
+        "ko": "의견·대안 · 지역 수요를 고려하다",
+        "en": "We need to take local demand into account when planning new bus routes.",
+        "blank": "take local demand into account"
+      }
+    ],
+    "pair": "목적어가 길면 take into account 뒤로 보낼 수도 있습니다."
+  },
+  {
+    "id": "focus05",
+    "group": "핵심 청크",
+    "word": "be more likely to",
+    "ko": "~할 가능성이 더 높다",
+    "exampleKo": "경향 비교 · ~할 가능성이 더 높다",
+    "example": "People who live near a park are more likely to exercise outdoors than those who live far away.",
+    "blank": "are more likely to",
+    "examples": [
+      {
+        "ko": "경향 비교 · ~할 가능성이 더 높다",
+        "en": "Children who read at home are more likely to enjoy reading at school.",
+        "blank": "are more likely to"
+      },
+      {
+        "ko": "경향 비교 · ~할 가능성이 더 높다",
+        "en": "Employees with flexible hours are more likely to stay with the company.",
+        "blank": "are more likely to"
+      }
+    ],
+    "pair": "확정하기 어려운 경향을 설명할 때 씁니다."
+  },
+  {
+    "id": "focus06",
+    "group": "핵심 청크",
+    "word": "at the expense of",
+    "ko": "~을 희생하면서",
+    "exampleKo": "장단점 비교 · ~을 희생하면서",
+    "example": "Higher productivity should not come at the expense of workers’ health.",
+    "blank": "at the expense of",
+    "examples": [
+      {
+        "ko": "장단점 비교 · ~을 희생하면서",
+        "en": "Some students focus on grades at the expense of sleep.",
+        "blank": "at the expense of"
+      },
+      {
+        "ko": "장단점 비교 · ~을 희생하면서",
+        "en": "Expanding roads at the expense of green space can make cities less attractive.",
+        "blank": "at the expense of"
+      }
+    ],
+    "pair": "한쪽의 이익 때문에 다른 쪽에 손해가 생기는 상황입니다."
+  },
+  {
+    "id": "focus07",
+    "group": "핵심 청크",
+    "word": "arrange for A to do",
+    "ko": "A가 ~하도록 조치하다",
+    "exampleKo": "GT 편지 · 수리 요청 · 기술자가 ~하도록 조치하다",
+    "example": "Could you arrange for a technician to inspect the heating system?",
+    "blank": "arrange for a technician to",
+    "examples": [
+      {
+        "ko": "GT 편지 · 수리 요청 · 누군가가 ~하도록 조치하다",
+        "en": "Please arrange for someone to collect the faulty laptop.",
+        "blank": "arrange for someone to"
+      },
+      {
+        "ko": "GT 편지 · 수리 요청 · 배관공이 ~하도록 조치하다",
+        "en": "Could you arrange for a plumber to repair the leak?",
+        "blank": "arrange for a plumber to"
+      }
+    ],
+    "pair": "직접 행동할 사람을 for 뒤에 넣습니다."
+  },
+  {
+    "id": "focus08",
+    "group": "핵심 청크",
+    "word": "reimburse someone for",
+    "ko": "누군가에게 ~에 쓴 비용을 돌려주다",
+    "exampleKo": "GT 편지 · 비용 청구 · 제가 쓴 비용을 돌려주다",
+    "example": "Could you reimburse me for the cost of the repairs?",
+    "blank": "reimburse me for",
+    "examples": [
+      {
+        "ko": "GT 편지 · 비용 청구 · 제가 쓴 비용을 돌려주다",
+        "en": "I would appreciate it if you could reimburse me for the taxi fare.",
+        "blank": "reimburse me for"
+      },
+      {
+        "ko": "GT 편지 · 비용 청구 · 저희가 쓴 비용을 돌려주다",
+        "en": "The airline agreed to reimburse us for our hotel expenses.",
+        "blank": "reimburse us for"
+      }
+    ],
+    "pair": "제품값 환불은 refund, 대신 지출한 비용의 보전은 reimburse가 적절합니다."
+  }
+];
+  data.groups.unshift('핵심 청크');
+  const original = data.words;
+  const demo = original.find(w=>w.id==='v034');
+  if (demo) {
+    const forms = demo.examples.find(e=>e.blank.toLowerCase()==='condensation forms');
+    if(forms) {
+      forms.accept = ['Condensation appears'];
+      demo.examples = [forms, ...demo.examples.filter(e=>e!==forms)];
+    }
+  }
+  data.words = [demo, ...original.filter(w=>w!==demo).flatMap((w,i)=>extras[i] ? [extras[i],w] : [w])].filter(Boolean);
+  const variants = {
+    'condensation forms':['In winter, condensation forms on the inside of our windows.','When the bathroom gets steamy, condensation forms on the tiles.'],
+    'causes condensation':['Poor ventilation often causes condensation on cold walls.','The steam from the shower causes condensation on the mirror.'],
+    'reduce condensation':['A fan can help reduce condensation in the bathroom.','Better ventilation can reduce condensation on the windows.'],
+    'condensation':['I noticed condensation on the bedroom window this morning.','There was condensation on the glass after my shower.']
+  };
+  const retryKey = (id,blank) => id+'::'+norm(blank);
+  const active = id => srs[id]?.stage > 0;
+  const retryCards = () => {
+    const out = [], seen = new Set();
+    for(const w of data.words){
+      if(w.mode==='say') continue;
+      for(const e of exList(w)){
+        const id=retryKey(w.id,e.blank);
+        if(!active(id)||seen.has(id)) continue;
+        seen.add(id);
+        const r=srs[id], base=r.source||e;
+        const candidates=[...(variants[norm(base.blank)]||[]),...exList(w).filter(t=>norm(t.blank)===norm(base.blank)&&t.en!==base.en).map(t=>t.en)];
+        const example=r.stage===1||!candidates.length ? base.en : candidates[(r.stage-2)%candidates.length];
+        out.push({...w,id,parent:w.id,kind:'retry',example,blank:base.blank,ko:base.ko||w.ko,exampleKo:base.ko||w.ko,accept:base.accept||[],examples:[],cue:''});
+      }
+    }
+    return out;
+  };
+  const retryPlan = (c,g) => {
+    const r=srs[c.id];
+    if(g===1) return {...r,stage:1,failDay:today,cleared:'',last:today,due:addDays(1),ivl:1,lapses:r.lapses+1};
+    const stage=r.stage===1 && r.failDay===today ? 2 : g===2 ? 2 : Math.max(2,r.stage)+1;
+    const ivl=stage===2?1:stage===3?3:7;
+    return {...r,stage:stage>=4?0:stage,cleared:today,last:today,due:addDays(ivl),ivl,reps:r.reps+1};
+  };
+  const targetStatus = c => {
+    const t=norm(typed), key=norm(c.word.split(' (')[0]), target=norm(answerOf(c));
+    if(!typing||!t||!producing(c)) return '';
+    const hit=t===target, alt=c.accept?.some(a=>norm(a)===t);
+    const part=!key.includes(' ')&&target.split(' ').includes(key)&&target!==key;
+    const prefix=part ? (t.split(' ').includes(key)?'단어 일치':'단어 불일치')+' · ':'';
+    const msg=hit?'목표 표현 일치':alt?'가능한 다른 표현': '목표 표현과 다름';
+    return '<div class="verdict">'+prefix+msg+(hinted?' · 힌트 사용':'')+'</div>';
+  };
+
+  // ---- 저장된 상태 ----
+  let srs = load('srs2', null);           // id -> { reps, ivl, ease, lapses, due, last, failDay, cleared }
+  if (!srs) {                              // 이전 버전 기록은 '새 카드'로 다시 시작
+    srs = {}; save('srs2', srs);
+  }
+  let mine = load('mine', []);             // 내 실수 카드 (브라우저에만)
+  let newDay = load('newDay', { date: today, ids: [] }); if (newDay.date !== today) newDay = { date: today, ids: [] };
+  // 하루 새 카드 수: 쓰기 카드와 말하기 카드를 따로 정함 (이전 버전의 숫자 하나는 둘 다에 적용)
+  let newLimit = load('newLimit', 10);
+  if (typeof newLimit !== 'object' || !newLimit) newLimit = { write: +newLimit || 10, say: +newLimit || 10 };
+  const limitOf = (m) => newLimit[m] || 10;
+  let exSeen = load('exSeen', {});           // id -> 지금까지 채점한 횟수 (볼 때마다 다음 예문으로 넘어감)
+  let dir = load('dir2', 'ko'), typing = load('typing', true), group = load('group', '전체');
+  let mode = load('mode', 'write');          // write: 뜻 보고 쓰기 / say: 한국어 문장 보고 청크 넣어 말하기 / ask: 영어 질문 듣고 알맞은 청크를 골라 대답하기
+  const modeOf = (c) => c.kind === 'ask' ? 'ask' : (c.mode === 'say' && c.kind !== 'fix') ? 'say' : 'write';
+  const SUB = {
+    write: document.getElementById('subText').innerHTML,
+    say: "한국어 문장을 보고, 청크를 넣어 영어로 소리 내어 말합니다. 'R'로 녹음을 시작하고 다시 'R'로 멈추면, 먼저 받아 적힌 내 대답을 확인·수정한 뒤 'Enter'로 모범 문장과 비교합니다. 같은 카드가 다시 나올 때마다 청크는 그대로, 나머지 단어만 바뀐 새 문장이 나옵니다. 녹음을 시작한 뒤 첫 소리까지 걸린 시간과 2초 넘게 멈춘 곳도 보여 줍니다.",
+    ask: "시험관 질문이 영어 소리로만 나옵니다. 어떤 청크를 쓸지는 알려 주지 않으니, 질문을 듣고 알맞은 청크를 직접 골라 대답하세요. 'R'을 누르면 질문이 나오고, 질문이 끝나는 순간 녹음과 시간 재기가 시작됩니다. 다시 'R'로 멈추면 받아 적힌 내 대답을 먼저 확인·수정하고, 'Enter'를 누르면 이 질문에 맞는 청크와 그 신호, 모범 답, 대답 시작까지 걸린 시간, 2초 넘게 멈춘 곳을 보여 줍니다. 'L'은 질문 다시 듣기, 'Q'는 질문 글자 보기입니다. Part 2는 실제 시험처럼 카드 글자가 보이고, 'R'로 바로 녹음을 시작합니다. 질문 카드는 그 질문에 쓰는 청크를 말하기 카드에서 모두 한 번 이상 연습해야 열립니다(모드 단추의 숫자는 열린 카드/전체 카드)."
+  };
+
+  const allCards = () => [
+    ...data.words.map((w) => ({ ...w, group: w.group || '단어', kind: 'word' })),
+    ...retryCards(),
+    ...mine.map((m) => ({ ...m, group: '내 실수', kind: 'fix' })),
+    ...(data.questions || []).map((q) => ({ ...q, group: 'Part ' + q.part, word: q.q, kind: 'ask' })),
+  ];
+  const groups = () => {
+    const has = new Set(allCards().filter((c) => modeOf(c) === mode).map((c) => c.group));
+    return ['전체', ...(data.groups || []), 'Part 1', 'Part 2', 'Part 3', '내 실수'].filter((g) => g === '전체' || has.has(g));
+  };
+
+
+  // ---- 상태 판정 ----
+  const rec = (id) => srs[id];
+  const isNew = (c) => !rec(c.id);
+  const inLearning = (c) => { const r = rec(c.id); return !!r && r.failDay === today && r.cleared !== today; };
+  const isReview = (c) => { const r = rec(c.id); return !!r && !inLearning(c) && r.due <= today; };
+
+  // ---- 다음 간격 계산 (Anki의 SM-2 방식을 단순화) ----
+  const schedule = (c, g) => {   // g: 1 다시, 2 어려움, 3 알맞음, 4 쉬움
+    const r = rec(c.id) || { reps: 0, ivl: 0, ease: 2.5, lapses: 0 };
+    if (g === 1) return { ...r, ease: Math.max(1.3, r.ease - 0.2), ivl: 1, lapses: r.lapses + (r.reps ? 1 : 0), due: addDays(1), last: today, failDay: today, cleared: '' };
+    if (r.failDay === today) return { ...r, cleared: today, due: addDays(1), last: today };   // 오늘 틀린 카드: 맞혀도 내일 다시
+    let ivl, ease = r.ease;
+    if (r.reps === 0) ivl = g === 4 ? 4 : 1;
+    else if (r.reps === 1 && g !== 4) ivl = g === 2 ? 2 : 3;
+    else if (g === 2) { ivl = Math.max(r.ivl + 1, Math.round(r.ivl * 1.2)); ease -= 0.15; }
+    else if (g === 3) ivl = Math.max(r.ivl + 1, Math.round(r.ivl * r.ease));
+    else { ivl = Math.max(r.ivl + 2, Math.round(Math.max(r.ivl, 1) * r.ease * 1.3)); ease += 0.15; }
+    ivl = Math.min(ivl, 365);
+    return { ...r, reps: r.reps + 1, ivl, ease: Math.max(1.3, ease), due: addDays(ivl), last: today };
+  };
+  const label = (c, g) => {
+    if (g === 1) return '오늘 한 번 더';
+    if(c.kind==='retry'){const p=retryPlan(c,g);return !p.stage?'집중 복습 완료':p.ivl===1?'내일':'3일 뒤';}
+    const r = rec(c.id);
+    if (r && r.failDay === today) return '내일';
+    const n = schedule(c, g).ivl;
+    return n === 1 ? '내일' : n < 30 ? `${n}일 뒤` : n < 365 ? `${Math.round(n / 30)}달 뒤` : '1년 뒤';
+  };
+
+  // ---- 오늘 묶음: 복습 → 새 카드 → 오늘 틀린 카드 ----
+  let lastMiss=null; let queue = [], cur = null, open = false, typed = '', hinted = false;
+  // 질문 카드는 그 질문의 청크를 말하기 카드에서 모두 한 번 이상 연습해야 열림 (모르는 청크를 고르라고 하지 않기 위해)
+  const unlocked = (c) => c.kind !== 'ask' || c.targets.every((id) => !!rec(id));
+  const inGroup = (c) => modeOf(c) === mode && (group === '전체' || c.group === group) && unlocked(c);
+  const build = () => {
+    const cards = allCards().filter(inGroup).filter(c=>c.kind!=='word'||mode!=='write'||exList(c).some(e=>!active(retryKey(c.id,e.blank))));
+    const learn = cards.filter(inLearning);
+    const rev = cards.filter(isReview);
+    const modeIds = new Set(allCards().filter((c) => modeOf(c) === mode).map((c) => c.id));
+    const newLeft = Math.max(0, limitOf(mode) - newDay.ids.filter((id) => modeIds.has(id)).length);   // 하루 새 카드 수는 모드마다 따로
+    // 내 실수 카드는 하루 새 카드 수에 넣지 않고 바로 나옴 (가장 먼저 고쳐야 할 것이므로)
+    // 질문 카드는 날마다 순서를 섞어서, 같은 청크가 줄지어 나오지 않게 함 (어떤 청크를 쓸지 직접 골라야 하므로)
+    const hsh = (t) => { let h = 2166136261; for (const ch of t) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
+    const mix = (arr) => mode === 'ask' ? [...arr].sort((a, b) => hsh(a.id + today) - hsh(b.id + today)) : arr;
+    const fresh = [...cards.filter((c) => isNew(c) && c.kind === 'fix'), ...mix(cards.filter((c) => isNew(c) && c.kind !== 'fix')).slice(0, newLeft)];
+    $('sNew').textContent = fresh.length; $('sLearn').textContent = learn.length; $('sRev').textContent = rev.length;
+    queue = [...learn.sort((a,b)=>rec(a.id).at-rec(b.id).at), ...mix(rev).sort((a,b)=>Number(b.kind==='retry')-Number(a.kind==='retry')), ...fresh];
+    if(learn.length===1 && queue.length>1 && queue[0].id===lastMiss) queue.splice(1,0,queue.shift());
+  };
+  const next = () => { today=addDays(0); if(newDay.date!==today)newDay={date:today,ids:[]}; stopAll(); build(); cur = queue[0] || null; open = false; typed = ''; hinted = false; said = ''; heard = ''; recErr = ''; vad = null; qShown = false; asking = false; reviewing = false; myBuf = null; if (recUrl) { URL.revokeObjectURL(recUrl); recUrl = null; } show(); };
+
+  // ---- 예문 돌려 보기: example(첫 예문) + examples(추가 예문, 최대 6개) ----
+  const exList = (c) => (c.kind === 'fix' || c.kind === 'ask') ? [] : modeOf(c) === 'say' ? (c.drills || []) : [{ en: c.example, blank: c.blank, ko: c.exampleKo }, ...(c.examples || [])];
+  if (!groups().includes(group)) group = '전체';
+  const exIdx = (c) => { const n = exList(c).length; let i=n?(exSeen[c.id]||0)%n:0;
+    if(modeOf(c)==='write'&&c.kind==='word') for(let j=0;j<n&&active(retryKey(c.id,exList(c)[i].blank));j++) i=(i+1)%n;
+    return i; };
+  const view = (c) => {
+    if (c.kind === 'fix' || c.kind === 'ask') return c;
+    if (modeOf(c) === 'say') return { ...c, drill: exList(c)[exIdx(c)] || { ko: c.ko, en: c.example } };
+    const e = exList(c)[exIdx(c)];
+    const sameBlank = norm(e.blank) === norm(c.blank);
+    return { ...c, example: e.en, blank: e.blank || c.blank, ko: e.ko || c.ko, cue: e.ko ? '' : c.cue, accept: e.accept || (sameBlank ? c.accept : []) };
+  };
+
+  // ---- 화면 ----
+  const findBlank = (c) => {
+    const target = (c.blank || c.word.split(' (')[0]).replace(/[,.]$/, '');
+    const at = c.example.toLowerCase().indexOf(target.toLowerCase());
+    return at < 0 ? null : [at, at + target.length];
+  };
+  const answerOf = (c) => {
+    if (c.kind === 'fix') return c.right;
+    const r = findBlank(c); return r ? c.example.slice(r[0], r[1]) : c.word;
+  };
+  const exampleHtml = (c, hide) => {
+    const r = findBlank(c);
+    if (!r) return hide ? '' : esc(c.example);
+    const mid = c.example.slice(r[0], r[1]);
+    return esc(c.example.slice(0, r[0])) + (hide ? mid.split(/\s+/).map(() => '<span class="blank">&nbsp;</span>').join(' ') : `<b>${esc(mid)}</b>`) + esc(c.example.slice(r[1]));
+  };
+  const producing = (c) => c.kind === 'retry' || c.kind === 'fix' || dir === 'ko';
+  // 첫 글자 힌트: 단어마다 첫 글자만 보여 줌 (예: I a_ w______ t_ c_______ a____)
+  const hintOf = (t) => t.split(/\s+/).map((w) => w.replace(/^([^A-Za-z]*[A-Za-z])([A-Za-z']*)/, (m, a, b) => a + '_'.repeat(b.length))).join(' ');
+  const diffHtml = (mineTxt, right, accept = []) => {
+    if (!mineTxt.trim()) return '<div class="typed">내 답: (비움)</div>';
+    if (norm(mineTxt) === norm(right)) return `<div class="typed ok">내 답: ${esc(mineTxt)} — 정확합니다</div>`;
+    if (accept.some((a) => norm(a) === norm(mineTxt))) return `<div class="typed ok">내 답: ${esc(mineTxt)} — 이 표현도 맞습니다</div>`;
+    const rightWords = norm(right).split(' ');
+    const words = mineTxt.trim().split(/\s+/).map((w) => rightWords.includes(norm(w)) ? esc(w) : `<span class="bad">${esc(w)}</span>`).join(' ');
+    return `<div class="typed">내 답: ${words}</div>`;
+  };
+
+
+  const cardEl = $('card');
+  let answerPage = 0;
+
+  const fitAnswer = () => {
+    const viewport = cardEl.querySelector('.answer-viewport');
+    if (!viewport || !viewport.clientWidth || !viewport.clientHeight) return;
+    const sheet = viewport.firstElementChild;
+    const pager = cardEl.querySelector('.answer-pages');
+    const focused = document.activeElement;
+    pager.hidden = true;
+    cardEl.classList.remove('is-paged');
+    sheet.style.transform = '';
+    const paged = sheet.scrollHeight > viewport.clientHeight + 1;
+    cardEl.classList.toggle('is-paged', paged);
+    pager.hidden = !paged;
+    if (!paged) { answerPage = 0; return; }
+
+    const columnStyle = getComputedStyle(sheet);
+    const gap = parseFloat(columnStyle.columnGap);
+    const pageWidth = viewport.clientWidth + gap;
+    const columnsPerPage = Number(columnStyle.columnCount);
+    const columnWidth = pageWidth / columnsPerPage;
+    const columns = Math.round((sheet.scrollWidth + gap) / columnWidth);
+    const pages = Math.max(1, Math.ceil(columns / columnsPerPage));
+    answerPage = Math.max(0, Math.min(answerPage, pages - 1));
+    sheet.style.transform = `translateX(${-answerPage * pageWidth}px)`;
+    pager.querySelector('output').textContent = `${answerPage + 1} / ${pages}`;
+    const previous = pager.firstElementChild, nextPage = pager.lastElementChild;
+    previous.disabled = answerPage === 0;
+    nextPage.disabled = answerPage === pages - 1;
+    if (focused === previous || focused === nextPage) {
+      const target = focused.disabled ? (focused === previous ? nextPage : previous) : focused;
+      if (!target.disabled) target.focus({ preventScroll: true });
+    }
+  };
+
+  const renderCard = (main, extra = null) => {
+    const revealed = extra !== null;
+    answerPage = 0;
+    cardEl.classList.toggle('answer-card', revealed);
+    cardEl.classList.remove('is-paged');
+    cardEl.innerHTML = revealed ? `<div class="answer-viewport"><div class="answer-sheet"><div class="answer-main">${main}</div>${extra ? `<div class="answer-extra">${extra}</div>` : ''}</div></div><div class="answer-pages" role="group" aria-label="정답 페이지" hidden><button type="button" aria-label="이전 페이지">← 이전</button><output aria-live="polite"></output><button type="button" aria-label="다음 페이지">다음 →</button></div>` : main;
+    cardEl.scrollTop = 0;
+    if (!revealed) return;
+    const pager = cardEl.querySelector('.answer-pages');
+    pager.firstElementChild.onclick = () => { answerPage--; fitAnswer(); };
+    pager.lastElementChild.onclick = () => { answerPage++; fitAnswer(); };
+    requestAnimationFrame(fitAnswer);
+  };
+  new ResizeObserver(fitAnswer).observe(cardEl);
+  document.fonts?.addEventListener('loadingdone', fitAnswer);
+
+  const show = () => {
+    const cnt = (m) => allCards().filter((c) => c.kind!=='retry'&&modeOf(c) === m).length;
+    $('modeBar').innerHTML = `<button data-m="write" aria-pressed="${mode === 'write'}" class="${mode === 'write' ? 'on' : ''}">쓰기 카드 (${cnt('write')})</button><button data-m="say" aria-pressed="${mode === 'say'}" class="${mode === 'say' ? 'on' : ''}">말하기 카드 (${cnt('say')})</button><button data-m="ask" aria-pressed="${mode === 'ask'}" class="${mode === 'ask' ? 'on' : ''}">질문 카드 (${allCards().filter((c) => c.kind === 'ask' && unlocked(c)).length}/${cnt('ask')})</button>`;
+    $('modeBar').querySelectorAll('button').forEach((b) => { b.onclick = () => { if (mode === b.dataset.m) return; mode = b.dataset.m; save('mode', mode); showLimit(); group = '전체'; save('group', group); next(); }; });
+    $('subText').innerHTML = SUB[mode];
+    $('writeBar').style.display = mode === 'write' ? '' : 'none';
+    $('askBar').style.display = mode === 'ask' ? '' : 'none';
+    $('groupBar').innerHTML = groups().map((g) => `<button data-g="${esc(g)}" aria-pressed="${g === group}" class="${g === group ? 'on' : ''}">${esc(g)}</button>`).join('');
+    $('groupBar').querySelectorAll('button').forEach((b) => { b.onclick = () => { group = b.dataset.g; save('group', group); next(); }; });
+    $('dirBtn').textContent = dir === 'ko' ? '뜻 → 영어 (쓰기용)' : '영어 → 뜻 (읽기용)';
+    $('typeBtn').textContent = typing ? '직접 쓰기 켬' : '직접 쓰기 끔'; $('typeBtn').classList.toggle('on', typing); $('typeBtn').setAttribute('aria-pressed', typing);
+
+    if (!cur) {
+      const later = allCards().filter(inGroup).filter((c) => rec(c.id) && rec(c.id).due > today).map((c) => rec(c.id).due).sort()[0];
+      const locked = mode === 'ask' ? allCards().filter((c) => c.kind === 'ask' && (group === '전체' || c.group === group) && !unlocked(c)).length : 0;
+      renderCard(`<div class="ko">오늘 할 카드를 모두 마쳤습니다.</div>` + (later ? `<div class="hint">다음 복습: ${later}</div>` : '')
+        + (locked ? `<div class="hint">아직 잠긴 질문 카드 ${locked}개 — 그 질문에 쓰는 청크를 말하기 카드에서 한 번 연습하면 열립니다.</div>` : ''));
+      $('actions').innerHTML = ''; return;
+    }
+    if (modeOf(cur) === 'say') { showSay(); return; }
+    if (modeOf(cur) === 'ask') { showAsk(); return; }
+    const c = view(cur), r = rec(c.id), list = exList(cur);
+    const state = c.kind==='retry' ? '집중 복습 · '+r.stage+'/3' : isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
+    let h = `<div class="tag">${esc(c.group)} · ${state}${list.length > 1 ? ` · 예문 ${exIdx(cur) + 1}/${list.length}` : ''}</div>`;
+    let extra = '';
+    if (c.kind === 'fix') {
+      h += `<div class="wrong">${esc(c.wrong)}</div><div class="hint" style="margin-top:8px">이 문장을 바르게 고쳐 쓰세요${c.hint ? ' · 힌트: ' + esc(c.hint) : ''}</div>`;
+      if (open) h += `<hr><div class="w" style="font-size:19px">${esc(c.right)}</div>` + (typing ? diffHtml(typed, c.right) : '');
+    } else if (!producing(c)) {
+      h += `<div class="w">${esc(c.word)}</div><div class="ex">${exampleHtml(c, false)}</div>`;
+      if (open) h += `<hr><div class="ko">${esc(c.ko)}</div>`;
+    } else {
+      const ex = exampleHtml(c, !open);
+      h += `<div class="ko">${esc(c.cue || c.ko)}</div>` + (ex ? `<div class="ex">${ex}</div>` : '');
+      if (!open && ex) h += `<div class="hint" style="margin-top:8px">빈칸 ${answerOf(c).trim().split(/\s+/).length}단어 · 같이 쓰는 말까지 통째로</div>`;
+      if (!open && hinted) h += `<div class="pair" style="font-family:monospace;font-size:15px">${esc(hintOf(answerOf(c)))}</div>`;
+      if (open) {
+        h += `<hr><div class="w">${esc(answerOf(c))}</div>` + targetStatus(c) + (c.cue ? `<div class="ko">${esc(c.ko)}</div>` : '') + (typing ? diffHtml(typed, answerOf(c), c.accept) : '');
+        if (c.accept && c.accept.length) h += `<div class="syn">이것도 정답: ${c.accept.map(esc).join(' / ')}</div>`;
+      }
+    }
+    if (open && c.kind !== 'fix') {
+      if(producing(c) && norm(c.word)!==norm(answerOf(c))) extra+='<div class="baseword">기본 표현 · '+esc(c.word)+'</div>';
+      if (c.chunks && c.chunks.length) extra += `<div class="box chunks"><div class="t">자주 같이 쓰는 덩어리</div>${c.chunks.map((t) => `<div class="answer-item">▸ ${esc(t)}</div>`).join('')}</div>`;
+      const seenN = Math.min(list.length, (exSeen[cur.id] || 0) + 1), now = exIdx(cur);
+      const before = list.slice(0, seenN).map((e, k) => ({ e, k })).filter((o) => o.k !== now);
+      if (before.length) extra += `<div class="box seen"><div class="t">앞서 본 예문 (${seenN}/${list.length}개째)</div>${before.map((o) => `<div class="answer-item">● ${exampleHtml({ word: c.word, example: o.e.en, blank: o.e.blank }, false)}</div>`).join('')}</div>`;
+    }
+    if (open) {
+      if (c.syn) extra += `<div class="syn">같은 뜻(알아보기용): ${esc(c.syn)}</div>`;
+      if (c.pair) extra += `<div class="pair">${esc(c.pair)}</div>`;
+    }
+    renderCard(h, open ? extra : null);
+
+    if (!open) {
+      const box = typing && producing(c) ? `<input type="text" id="ans" placeholder="${c.kind === 'fix' ? '고친 문장을 쓰세요' : '빈칸에 들어갈 영어를 쓰세요'}" autocomplete="off" autocapitalize="off" spellcheck="false">` : '';
+      const hintBtn = producing(c) && !hinted ? `<button id="hintBtn">첫 글자 힌트 보기</button>` : '';
+      $('actions').innerHTML = box + `<button class="show" id="showBtn">정답 보기 (${box ? 'Enter' : '스페이스'})</button>` + hintBtn;
+      $('showBtn').onclick = reveal;
+      if ($('hintBtn')) $('hintBtn').onclick = () => { const v = $('ans') ? $('ans').value : ''; hinted = true; show(); if ($('ans')) $('ans').value = v; };
+      if (box) { const a = $('ans'); if (matchMedia('(pointer: fine) and (min-width: 741px)').matches) a.focus({ preventScroll: true }); a.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); reveal(); } }; }
+    } else {
+      const names = ['다시', '어려움', '알맞음', '쉬움'];
+      $('actions').innerHTML = `<div class="grade">${names.map((n, k) => `<button class="g${k + 1}" data-g="${k + 1}">${n} (${k + 1})<small>${label(c, k + 1)}</small></button>`).join('')}</div>`
+        + (c.kind === 'fix' ? `<div style="text-align:right;margin-top:8px"><button id="delBtn" style="font-size:12px;padding:4px 8px">이 카드 삭제</button></div>` : '');
+      $('actions').querySelectorAll('.grade button').forEach((b) => { b.onclick = () => grade(+b.dataset.g); });
+      if ($('delBtn')) $('delBtn').onclick = () => { if (confirm('이 내 실수 카드를 지울까요? 되돌릴 수 없습니다.')) { mine = mine.filter((m) => m.id !== c.id); delete srs[c.id]; save('mine', mine); save('srs2', srs); next(); } };
+    }
+  };
+  // ---- 말하기 카드 ----
+  let stream = null, recorder = null, chunksA = [], recUrl = null, recognizing = null, said = '', heard = '', recErr = '', recOn = false, raf = 0, actx = null, analyser = null;
+  // 질문 카드 상태: qShown 질문 글자 보기 / asking 질문 소리가 나오는 중
+  let qShown = false, asking = false;
+  // reviewing: 녹음을 멈춘 뒤 정답을 보기 전에 받아쓰기를 확인·수정하는 단계
+  let reviewing = false;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const escRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const chunkRx = (c) => new RegExp(c.check || escRe(c.blank), 'i');
+  const findChunk = (text, c) => { const m = chunkRx(c).exec(text || ''); return m ? [m.index, m.index + m[0].length] : null; };
+  const markChunk = (text, c) => markChunks(text, [c]);
+  // 여러 청크를 한꺼번에 굵게 (겹치는 구간은 합침)
+  const markChunks = (text, cs) => {
+    const rs = cs.map((c) => findChunk(text, c)).filter(Boolean).sort((x, y) => x[0] - y[0]);
+    const m = []; for (const r of rs) { if (m.length && r[0] <= m[m.length - 1][1]) m[m.length - 1][1] = Math.max(m[m.length - 1][1], r[1]); else m.push([...r]); }
+    let out = '', at = 0; for (const [x, y] of m) { out += esc(text.slice(at, x)) + `<b>${esc(text.slice(x, y))}</b>`; at = y; }
+    return out + esc(text.slice(at));
+  };
+  let utter = null;   // 크롬이 재생 중인 문장을 지워 끝 신호를 놓치지 않게 붙잡아 둠
+  const speak = (t, done) => {
+    let fired = false; const fin = () => { if (fired) return; fired = true; clearTimeout(guard); if (done) done(); };
+    // 끝 신호가 오지 않는 브라우저를 대비해, 문장 길이로 넉넉히 잡은 시간이 지나면 끝난 것으로 봄
+    const guard = done ? setTimeout(fin, 2500 + t.split(/\s+/).length * 550) : 0;
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = 0.95;
+      const v = speechSynthesis.getVoices().find((x) => /en-GB/i.test(x.lang)) || speechSynthesis.getVoices().find((x) => /^en/i.test(x.lang));
+      if (v) u.voice = v;
+      u.onend = fin; u.onerror = fin; utter = u;
+      speechSynthesis.speak(u);
+    } catch (e) { fin(); }
+  };
+
+  // ---- 내 녹음 재생: 전체 듣기, 그리고 멈춘 곳부터 듣기 ----
+  let player = null, myBuf = null, srcNode = null;
+  const stopPlay = () => { try { if (player) player.pause(); } catch (e) {} try { if (srcNode) srcNode.stop(); } catch (e) {} srcNode = null; };
+  const playMine = () => { if (!recUrl) return; const was = (player && !player.paused) || srcNode; stopPlay(); if (was) return; player = new Audio(recUrl); player.play(); };
+  // 녹음 파일은 중간으로 바로 건너뛰기가 잘 안 되므로, 소리를 풀어 둔 뒤 그 지점부터 재생
+  const playFrom = async (t) => {
+    if (!recUrl || !actx) return;
+    stopPlay();
+    try {
+      if (!myBuf) myBuf = await actx.decodeAudioData(await (await fetch(recUrl)).arrayBuffer());
+      if (actx.state === 'suspended') await actx.resume();
+      const n = actx.createBufferSource(); n.buffer = myBuf; n.connect(actx.destination);
+      n.onended = () => { if (srcNode === n) srcNode = null; };
+      n.start(0, Math.max(0, Math.min(t, myBuf.duration - 0.05))); srcNode = n;
+    } catch (e) { playMine(); }
+  };
+  const stopAll = () => {
+    stopPlay();
+    try { speechSynthesis.cancel(); } catch (e) {}
+    asking = false;
+    if (recOn) { recOn = false; cancelAnimationFrame(raf); try { recorder.onstop = null; recorder.stop(); } catch (e) {} try { recognizing && recognizing.abort(); } catch (e) {} }
+  };
+
+  // ---- 시간 재기: 마이크 소리 크기로 '첫 소리'와 '2초 넘게 멈춘 곳'을 찾음 ----
+  // 녹음 시작 0.25초 동안의 조용한 소리 크기를 재서, 그보다 충분히 큰 소리가 0.08초 넘게 이어지면 말소리로 봄
+  const PAUSE = 2;
+  let vad = null;   // { t0, cal: [], thr, first, voiced, runStart, silStart, pauses: [] }
+  const vadStep = (rms) => {
+    const t = (performance.now() - vad.t0) / 1000;
+    if (vad.thr === null) {
+      vad.cal.push(rms);
+      if (t < 0.25) return;
+      const q = [...vad.cal].sort((a, b) => a - b)[Math.floor(vad.cal.length / 2)] || 0;
+      vad.thr = Math.min(0.05, Math.max(0.012, q * 4));
+    }
+    if (rms > vad.thr) {
+      if (vad.runStart === null) vad.runStart = t;
+      if (!vad.voiced && t - vad.runStart >= 0.08) {
+        vad.voiced = true;
+        if (vad.first === null) vad.first = vad.runStart;
+        else if (vad.silStart !== null && vad.runStart - vad.silStart >= PAUSE) vad.pauses.push({ at: vad.silStart, len: vad.runStart - vad.silStart });
+        vad.silStart = null;
+      }
+    } else {
+      vad.runStart = null;
+      if (vad.voiced) { vad.voiced = false; vad.silStart = t; }
+    }
+  };
+  const latText = () => {
+    if (!vad) return '';
+    if (vad.first !== null) return `대답 시작: ${vad.first.toFixed(1)}초`;
+    return `대답 시작까지 ${((performance.now() - vad.t0) / 1000).toFixed(1)}초…`;
+  };
+  const meter = () => {
+    const d = new Float32Array(analyser.fftSize);
+    const step = () => {
+      if (!recOn) return;
+      analyser.getFloatTimeDomainData(d);
+      let p = 0, sq = 0; for (const x of d) { p = Math.max(p, Math.abs(x)); sq += x * x; }
+      if (vad) vadStep(Math.sqrt(sq / d.length));
+      const el = document.getElementById('lvlI'); if (el) el.style.width = Math.min(100, p * 140) + '%';
+      const lt = document.getElementById('lat'); if (lt) lt.textContent = latText();
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  };
+  // 정답 화면의 '말하기 시간' 상자
+  const timingHtml = (startLabel) => {
+    if (!vad) return '';
+    let h = `<div class="box time"><div class="t">말하기 시간</div>`;
+    if (vad.first === null) h += `<div class="answer-item">● 말소리가 잡히지 않아 시간을 재지 못했습니다.</div>`;
+    else {
+      const f = vad.first, cls = f <= 2 ? 'good' : f <= 4 ? 'slow' : 'late';
+      const word = f <= 2 ? '바로 시작했습니다' : f <= 4 ? '조금 머뭇거렸습니다' : '시작이 늦었습니다 (시험에서는 2초 안에 말을 꺼내는 게 좋습니다)';
+      h += `<div class="answer-item">● ${startLabel}: <span class="${cls}">${f.toFixed(1)}초 — ${word}</span></div>`;
+      h += `<div class="answer-item">● ${PAUSE}초 넘게 멈춘 곳: ${vad.pauses.length ? vad.pauses.length + '번 (누르면 멈추기 바로 앞부터 재생)' : '없음'}</div>`;
+      h += vad.pauses.map((p) => `<button class="jump" data-at="${p.at.toFixed(2)}">▸ ${p.at.toFixed(1)}초 지점에서 ${p.len.toFixed(1)}초 멈춤</button>`).join('');
+    }
+    return h + `</div>`;
+  };
+  const bindJumps = () => { cardEl.querySelectorAll('button.jump').forEach((b) => { b.onclick = () => playFrom(Math.max(0, +b.dataset.at - 0.8)); }); };
+
+  // ---- 채점 추천: 잰 시간을 보고 추천만 하고, 누르는 건 사용자가 정함 ----
+  // 멈춘 이유(청크·문법에서 막힘인지, 할 말을 생각하느라인지)는 시간만으로 구분할 수 없으므로 자동으로 채점하지 않음
+  const GNAMES = ['다시', '어려움', '알맞음', '쉬움'];
+  const recommend = () => {
+    if (!vad || vad.first === null) return null;
+    const f = vad.first, n = vad.pauses.length;
+    if (f > 4 || n) return { g: 2, why: [f > 4 ? `대답 시작 ${f.toFixed(1)}초` : '', n ? `${PAUSE}초 넘게 멈춘 곳 ${n}번` : ''].filter(Boolean).join(', ') + '. 청크나 청크 바로 뒤의 문법 모양에서 막혔다면 어려움, 할 말(내용)을 생각하느라 멈췄다면 알맞음을 누르세요.' };
+    if (f > 2) return { g: 3, why: `대답 시작 ${f.toFixed(1)}초로 조금 머뭇거렸으니 쉬움보다는 알맞음이 맞습니다.` };
+    return { g: 3, why: `대답 시작 ${f.toFixed(1)}초, 멈춤 없음. 아주 쉽게 나왔다면 쉬움을 눌러도 됩니다.` };
+  };
+  const gradeHtml = (c) => {
+    const r = recommend();
+    return (r ? `<div class="recg">추천: <b>${GNAMES[r.g - 1]}</b> — ${esc(r.why)}</div>` : '')
+      + `<div class="grade">${GNAMES.map((n, k) => `<button class="g${k + 1}${r && r.g === k + 1 ? ' pick' : ''}" data-g="${k + 1}">${n} (${k + 1})<small>${label(c, k + 1)}</small></button>`).join('')}</div>`;
+  };
+  // ---- 녹음: 마이크 준비(누른 순간에 해야 권한 창이 뜸) → 녹음 시작 ----
+  const ensureMic = async () => {
+    if (!stream) {
+      try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: false } }); }
+      catch (e) { recErr = '마이크를 쓸 수 없습니다. 주소창 왼쪽 자물쇠 아이콘에서 마이크를 허용해 주세요.'; return false; }
+      try { actx = new (window.AudioContext || window.webkitAudioContext)(); analyser = actx.createAnalyser(); analyser.fftSize = 1024; actx.createMediaStreamSource(stream).connect(analyser); } catch (e) { analyser = null; }
+    }
+    if (actx && actx.state === 'suspended') await actx.resume();
+    return true;
+  };
+  const beginRec = (redraw) => {
+    said = ''; heard = ''; recErr = ''; chunksA = []; myBuf = null; reviewing = false;
+    if (recUrl) { URL.revokeObjectURL(recUrl); recUrl = null; }
+    let recDone, srDone;
+    const pRec = new Promise((r) => { recDone = r; }), pSr = new Promise((r) => { srDone = r; });
+    recorder = new MediaRecorder(stream);
+    recorder.ondataavailable = (e) => { if (e.data.size) chunksA.push(e.data); };
+    recorder.onstop = () => { recUrl = URL.createObjectURL(new Blob(chunksA, { type: recorder.mimeType })); recDone(); };
+    recorder.start();
+    vad = analyser ? { t0: performance.now(), cal: [], thr: null, first: null, voiced: false, runStart: null, silStart: null, pauses: [] } : null;
+    recognizing = null;
+    if (SR) {
+      try {
+        const sr = new SR(); sr.lang = 'en-US'; sr.continuous = true; sr.interimResults = true;
+        let fin = '';
+        sr.onresult = (e) => {
+          let inter = '';
+          for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t + ' '; else inter += t; }
+          said = fin.trim(); heard = (fin + inter).trim();
+          const el = document.getElementById('live'); if (el) el.textContent = heard;
+        };
+        sr.onerror = (e) => { if (e.error === 'not-allowed') recErr = '받아쓰기 권한이 막혀 있습니다.'; };
+        sr.onend = () => srDone();
+        sr.start(); recognizing = sr;
+      } catch (e) { srDone(); }
+    } else srDone();
+    recOn = true; redraw(); if (analyser) meter();
+    recorder.__wait = Promise.all([pRec, Promise.race([pSr, new Promise((r) => setTimeout(r, 2500))])]);
+  };
+  const startSay = async () => {
+    if (!cur || open || recOn) return;
+    reviewing = false;
+    if (!(await ensureMic())) { showSay(); return; }
+    beginRec(showSay);
+  };
+  // 질문 카드: 질문 소리가 끝나는 순간 녹음과 시간 재기를 시작 (Part 2는 카드 글자를 보고 바로 시작)
+  const startAsk = async () => {
+    if (!cur || open || recOn || asking) return;
+    reviewing = false;
+    if (!(await ensureMic())) { showAsk(); return; }
+    const card = cur;
+    if (cur.part === 2) { beginRec(showAsk); return; }
+    asking = true; showAsk();
+    speak(cur.q, () => { if (!asking || cur !== card) return; asking = false; beginRec(showAsk); });
+  };
+  const stopSay = async () => {
+    if (!recOn) return;
+    recOn = false; cancelAnimationFrame(raf);
+    const wait = recorder.__wait;
+    try { recorder.stop(); } catch (e) {}
+    try { recognizing && recognizing.stop(); } catch (e) {}
+    $('actions').innerHTML = '<div class="live">받아쓰기를 정리하는 중…</div>';
+    await wait;
+    if (!said && heard) said = heard;
+    reviewing = true; modeOf(cur) === 'ask' ? showAsk() : showSay();
+  };
+  // 받아쓰기 확인: 음성 인식이 잘못 받아 적은 곳을 고친 뒤 비교
+  const reviewNote = () => `<div class="live">${SR ? '받아 적힌 내 대답을 확인하세요. 잘못 받아 적은 곳은 아래 칸에서 고친 뒤 \'비교하기\'를 누르세요.' : '이 브라우저는 받아쓰기를 지원하지 않습니다. 내가 말한 문장을 직접 적거나, 비워 두고 비교해도 됩니다.'}</div>`;
+  const confirmReview = (redraw) => { const t = $('fixSaid'); if (t) said = t.value.trim(); reviewing = false; open = true; redraw(); };
+  const reviewActions = (redraw, restart) => {
+    $('actions').innerHTML = `<textarea id="fixSaid" rows="3" spellcheck="false" autocapitalize="off" aria-label="받아쓰기 확인·수정">${esc(said)}</textarea>`
+      + `<div class="row3"><button id="mineBtn"${recUrl ? '' : ' disabled'}>내 녹음 듣기</button><button id="reRec">다시 녹음</button><button class="show" id="okBtn">비교하기 (Enter)</button></div>`;
+    const t = $('fixSaid');
+    t.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); confirmReview(redraw); } };
+    if (matchMedia('(pointer: fine)').matches) { t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); }
+    $('mineBtn').onclick = playMine; $('reRec').onclick = restart; $('okBtn').onclick = () => confirmReview(redraw);
+  };
+  const showSay = () => {
+    const c = view(cur), r = rec(c.id), list = exList(cur), dr = c.drill;
+    const state = isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
+    let h = `<div class="tag">${esc(c.group)} · 말하기 · ${state}${list.length > 1 ? ` · 문장 ${exIdx(cur) + 1}/${list.length}` : ''}</div>`;
+    let extra = '';
+    h += `<div class="ko">${esc(dr.ko)}</div>`;
+    if (!open) {
+      h += `<div class="hint" style="margin-top:10px">${esc(c.sayCue || c.cue || '청크를 넣어 영어로 말해 보세요')}</div>`;
+      if (hinted) h += `<div class="pair" style="font-size:15px">청크: ${esc(c.word)}</div>`;
+      if (reviewing) h += reviewNote();
+      if (recOn) h += `<div class="lvl"><i id="lvlI"></i></div><div class="lat" id="lat">${latText()}</div><div class="live" id="live">${esc(heard) || (SR ? '듣는 중… 말해 보세요' : '녹음 중… (이 브라우저는 받아쓰기를 지원하지 않습니다)')}</div>`;
+      if (recErr) h += `<div class="no">${esc(recErr)}</div>`;
+    } else {
+      h += `<hr><div class="model">${markChunk(dr.en, c)}</div>`;
+      if (!recUrl && !said) h += `<div class="small">녹음하지 않고 정답을 봤습니다.</div>`;
+      else if (SR) {
+        const ok = findChunk(said, c);
+        h += said ? `<div class="said">내가 말한 것: ${markChunk(said, c)}</div>` : `<div class="said">내가 말한 것: (받아쓰기 없음)</div>`;
+        if (said) h += ok ? `<div class="ok">청크가 들어갔습니다.</div>` : `<div class="no">받아쓰기에서 청크가 보이지 않습니다. 음성 인식이 잘못 받아 적었을 수도 있으니 내 녹음을 들어 보고 판단하세요.</div>`;
+      } else h += `<div class="small">이 브라우저는 받아쓰기를 지원하지 않습니다. 내 녹음과 모범 문장을 들어 보고 직접 비교하세요. (Chrome 권장)</div>`;
+      if (recErr) h += `<div class="no">${esc(recErr)}</div>`;
+      h += `<div class="w" style="font-size:19px;margin-top:14px">${esc(c.word)}</div><div class="ko" style="font-size:15px">${esc(c.ko)}</div>`;
+      if (c.chunks && c.chunks.length) extra += `<div class="box chunks"><div class="t">자주 같이 쓰는 덩어리</div>${c.chunks.map((t) => `<div class="answer-item">▸ ${esc(t)}</div>`).join('')}</div>`;
+      const seenN = Math.min(list.length, (exSeen[cur.id] || 0) + 1), now = exIdx(cur);
+      const before = list.slice(0, seenN).map((e, k) => ({ e, k })).filter((o) => o.k !== now);
+      if (before.length) extra += `<div class="box seen"><div class="t">앞서 연습한 문장</div>${before.map((o) => `<div class="answer-item">● ${markChunk(o.e.en, c)}</div>`).join('')}</div>`;
+      if (c.pair) extra += `<div class="pair">${esc(c.pair)}</div>`;
+      extra = timingHtml('녹음 시작 후 첫 소리까지') + extra;
+    }
+    renderCard(h, open ? extra : null);
+    bindJumps();
+    if (!open && reviewing) reviewActions(showSay, startSay);
+    else if (!open) {
+      $('actions').innerHTML = `<button class="rec ${recOn ? 'on' : ''}" id="recBtn">${recOn ? '■ 말하기 끝 (R)' : '● 말하기 시작 (R)'}</button>`
+        + (recOn ? '' : `<div class="row2"><button id="hintBtn"${hinted ? ' disabled' : ''}>청크 힌트 (H)</button><button id="skipBtn">말하지 않고 정답 보기</button></div>`);
+      $('recBtn').onclick = () => recOn ? stopSay() : startSay();
+      if ($('hintBtn')) $('hintBtn').onclick = () => { hinted = true; showSay(); };
+      if ($('skipBtn')) $('skipBtn').onclick = () => { open = true; showSay(); };
+    } else {
+      $('actions').innerHTML = `<div class="row2"><button id="mineBtn"${recUrl ? '' : ' disabled'}>내 녹음 듣기 (스페이스)</button><button id="modelBtn">모범 문장 듣기 (L)</button></div>`
+        + gradeHtml(c);
+      $('mineBtn').onclick = playMine; $('modelBtn').onclick = () => speak(dr.en);
+      $('actions').querySelectorAll('.grade button').forEach((b) => { b.onclick = () => grade(+b.dataset.g); });
+    }
+  };
+
+  // ---- 질문 카드 ----
+  const sayCards = () => data.words.filter((w) => w.mode === 'say');
+  const byId = (id) => data.words.find((w) => w.id === id);
+  const cueHtml = (c) => `<div class="cue">${esc(c.q)}</div>` + (c.bullets ? `<div class="small" style="margin-top:6px">You should say:</div><ul class="bul">${c.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : '');
+  const showAsk = () => {
+    const c = cur, r = rec(c.id);
+    const state = isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
+    let h = `<div class="tag">${esc(c.group)} · 질문 · ${state}</div>`, extra = '';
+    const targets = c.targets.map(byId).filter(Boolean);
+    if (!open) {
+      if (c.part === 2) h += cueHtml(c) + `<div class="hint">카드를 보고 'R'로 바로 말을 시작하세요. 줄마다 어떤 청크가 어울릴지 떠올려 보세요.</div>`;
+      else if (qShown) h += cueHtml(c) + `<div class="hint">글자를 보지 않고 소리만 듣고 대답하는 게 목표입니다.</div>`;
+      else h += `<div class="ko">질문을 듣고 바로 영어로 대답하세요</div><div class="hint">질문은 소리로만 나옵니다. 어떤 청크를 쓸지는 직접 고르세요.</div>`;
+      if (asking) h += `<div class="live">질문이 나오는 중… 끝나면 바로 녹음이 시작됩니다.</div>`;
+      if (reviewing) h += reviewNote();
+      if (recOn) h += `<div class="lvl"><i id="lvlI"></i></div><div class="lat" id="lat">${latText()}</div><div class="live" id="live">${esc(heard) || (SR ? '듣는 중… 말해 보세요' : '녹음 중… (이 브라우저는 받아쓰기를 지원하지 않습니다)')}</div>`;
+      if (recErr) h += `<div class="no">${esc(recErr)}</div>`;
+    } else {
+      h += cueHtml(c) + `<div class="ko" style="font-size:15px;margin-top:4px">${esc(c.ko)}</div>`;
+      h += `<hr><div class="small">모범 답</div><div class="model">${markChunks(c.model, targets)}</div>`;
+      if (!recUrl && !said) h += `<div class="small">녹음하지 않고 정답을 봤습니다.</div>`;
+      else if (SR) {
+        if (!said) h += `<div class="said">내가 말한 것: (받아쓰기 없음)</div>`;
+        else {
+          const others = sayCards().filter((w) => !c.targets.includes(w.id) && findChunk(said, w));
+          h += `<div class="said">내가 말한 것: ${markChunks(said, [...targets, ...others])}</div>`;
+          const hit = targets.filter((w) => findChunk(said, w)), miss = targets.filter((w) => !findChunk(said, w));
+          if (hit.length) h += `<div class="ok">이 질문에 맞는 청크를 썼습니다: ${hit.map((w) => esc(w.word)).join(' / ')}</div>`;
+          if (miss.length) h += `<div class="no">받아쓰기에서 보이지 않는 청크: ${miss.map((w) => esc(w.word)).join(' / ')} — 음성 인식이 잘못 받아 적었을 수도 있으니 내 녹음을 들어 보고 판단하세요.</div>`;
+          if (others.length) h += `<div class="small">다른 청크도 썼습니다: ${others.map((w) => esc(w.word)).join(' / ')}</div>`;
+        }
+      } else h += `<div class="small">이 브라우저는 받아쓰기를 지원하지 않습니다. 내 녹음과 모범 답을 들어 보고 직접 비교하세요. (Chrome 권장)</div>`;
+      if (recErr) h += `<div class="no">${esc(recErr)}</div>`;
+      extra += timingHtml(c.part === 2 ? '녹음 시작 후 첫 소리까지' : '질문이 끝나고 대답 시작까지');
+      extra += `<div class="box"><div class="t">이 질문의 신호</div><div class="answer-item">${esc(c.signal)}</div></div>`;
+      extra += `<div class="box chunks"><div class="t">이 질문에 맞는 청크</div>${targets.map((w) => `<div class="answer-item">▸ <b>${esc(w.word)}</b> — ${esc(w.ko)}</div>`).join('')}</div>`;
+    }
+    renderCard(h, open ? extra : null);
+    bindJumps();
+    if (!open && reviewing) reviewActions(showAsk, startAsk);
+    else if (!open) {
+      const p2 = c.part === 2;
+      const recLabel = recOn ? '■ 말하기 끝 (R)' : p2 ? '● 대답 시작 (R)' : '● 질문 듣고 대답하기 (R)';
+      $('actions').innerHTML = `<button class="rec ${recOn ? 'on' : ''}" id="recBtn"${asking ? ' disabled' : ''}>${asking ? '질문 듣는 중…' : recLabel}</button>`
+        + (recOn || asking ? '' : p2 ? `<div class="row2"><button id="skipBtn" style="grid-column:1/-1">말하지 않고 정답 보기</button></div>`
+          : `<div class="row3"><button id="qListen">질문만 듣기 (L)</button><button id="qText"${qShown ? ' disabled' : ''}>질문 글자 보기 (Q)</button><button id="skipBtn">말하지 않고 정답 보기</button></div>`);
+      $('recBtn').onclick = () => recOn ? stopSay() : startAsk();
+      if ($('qListen')) $('qListen').onclick = () => speak(c.q);
+      if ($('qText')) $('qText').onclick = () => { qShown = true; showAsk(); };
+      if ($('skipBtn')) $('skipBtn').onclick = () => { open = true; showAsk(); };
+    } else {
+      $('actions').innerHTML = `<div class="row2"><button id="mineBtn"${recUrl ? '' : ' disabled'}>내 녹음 듣기 (스페이스)</button><button id="modelBtn">모범 답 듣기 (L)</button></div>`
+        + gradeHtml(c);
+      $('mineBtn').onclick = playMine; $('modelBtn').onclick = () => speak(c.model);
+      $('actions').querySelectorAll('.grade button').forEach((b) => { b.onclick = () => grade(+b.dataset.g); });
+    }
+  };
+
+  const reveal = () => { if (!cur || open) return; typed = $('ans') ? $('ans').value : ''; open = true; show(); };
+  const grade = (g) => {
+    if (!cur || !open) return;
+    if(today!==addDays(0)){today=addDays(0);newDay={date:today,ids:[]};}
+    if (isNew(cur) && cur.kind !== 'fix') { newDay.ids.push(cur.id); save('newDay', newDay); }
+    const now=Date.now(), list=exList(cur), idx=exIdx(cur);
+    lastMiss=null;
+    if(cur.kind==='retry'){
+      srs[cur.id]={...retryPlan(cur,g),at:now};
+      if(g===1) lastMiss=cur.id;
+    } else if(g===1 && mode==='write' && producing(cur) && cur.kind==='word' && list.length>1){
+      const e=list[idx], id=retryKey(cur.id,e.blank);
+      const old=srs[id], parent=srs[cur.id];
+      srs[id]={stage:1,source:{...e,ko:e.ko||cur.ko,accept:view(cur).accept},reps:old?.reps||0,ivl:1,ease:2.5,lapses:(old?.lapses||0)+1,last:today,failDay:today,cleared:'',due:addDays(1),at:now};
+      lastMiss=id;
+      srs[cur.id]={reps:0,ivl:1,ease:2.5,lapses:0,...parent,last:today,due:addDays(Math.max(1,parent?.ivl||1)),at:now};
+    } else {
+      srs[cur.id]={...schedule(cur,g),at:now};
+      if(g===1) lastMiss=cur.id;
+    } save('srs2', srs);   // at: 채점 시각 (기기 간 기록 합치기용)
+    if (cur.kind==='word' && (g!==1||(mode==='write'&&producing(cur)))) { exSeen[cur.id] = (exSeen[cur.id] || 0) + 1 + (idx-(exSeen[cur.id]||0)%list.length+list.length)%list.length; save('exSeen', exSeen); }
+    next();
+  };
+
+  // ---- 버튼·단축키 ----
+  $('dirBtn').onclick = () => { dir = dir === 'ko' ? 'en' : 'ko'; save('dir2', dir); open = false; show(); };
+  $('typeBtn').onclick = () => { typing = !typing; save('typing', typing); open = false; show(); };
+  const showLimit = () => { $('newLimit').value = limitOf(mode); $('limitMode').textContent = mode === 'say' ? '말하기' : mode === 'ask' ? '질문' : '쓰기'; };
+  showLimit();
+  $('newLimit').onchange = () => { newLimit = { ...newLimit, [mode]: Math.max(1, Math.min(50, +$('newLimit').value || 10)) }; save('newLimit', newLimit); next(); };
+  // ---- 질문 신호 모아 보기: 청크마다 그 청크를 꺼내게 하는 질문과 신호 ----
+  const openSig = () => {
+    stopAll();
+    const qs = data.questions || [];
+    $('sigList').innerHTML = data.words.filter((w) => w.mode === 'say').map((w) => {
+      const mine = qs.filter((q) => q.targets.includes(w.id));
+      if (!mine.length) return '';
+      return `<div class="sg"><div class="sgc"><b>${esc(w.word)}</b><span>${esc(w.ko)}</span></div>`
+        + mine.map((q) => `<div class="sgq"><span class="pt">P${q.part}</span>${esc(q.q)}<div class="sgs">${esc(q.signal)}</div></div>`).join('') + `</div>`;
+    }).join('');
+    $('sigPanel').hidden = false; $('sigPanel').scrollTop = 0; $('sigClose').focus({ preventScroll: true });
+  };
+  const closeSig = () => { $('sigPanel').hidden = true; show(); };
+  $('sigBtn').onclick = openSig; $('sigClose').onclick = closeSig;
+  document.addEventListener('keydown', (e) => {
+    if (!$('sigPanel').hidden) { if (e.key === 'Escape') { e.preventDefault(); closeSig(); } return; }
+    if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    if ((e.key === ' ' || e.key === 'Enter') && document.activeElement.matches('.back-link, summary, .answer-pages button')) return;
+    if (cur && reviewing && !open && modeOf(cur) !== 'write') {
+      if (e.key === 'Enter') { e.preventDefault(); confirmReview(modeOf(cur) === 'ask' ? showAsk : showSay); }
+      return;
+    }
+    if (cur && modeOf(cur) === 'ask') {
+      if (e.code === 'KeyR') { e.preventDefault(); if (!asking) (recOn ? stopSay() : startAsk()); return; }
+      if (!open && !recOn && !asking && e.code === 'KeyL' && cur.part !== 2) { e.preventDefault(); speak(cur.q); return; }
+      if (!open && !recOn && e.code === 'KeyQ' && cur.part !== 2) { e.preventDefault(); qShown = true; showAsk(); return; }
+      if (open && e.code === 'Space') { e.preventDefault(); playMine(); return; }
+      if (open && e.code === 'KeyL') { e.preventDefault(); speak(cur.model); return; }
+      if (open && ['1', '2', '3', '4'].includes(e.key)) { e.preventDefault(); grade(+e.key); }
+      if (e.code === 'Space') e.preventDefault();
+      return;
+    }
+    if (cur && modeOf(cur) === 'say') {
+      if (e.code === 'KeyR') { e.preventDefault(); recOn ? stopSay() : startSay(); return; }
+      if (!open && e.code === 'KeyH' && !recOn) { e.preventDefault(); hinted = true; showSay(); return; }
+      if (open && e.code === 'Space') { e.preventDefault(); playMine(); return; }
+      if (open && e.code === 'KeyL') { e.preventDefault(); speak(view(cur).drill.en); return; }
+      if (open && ['1', '2', '3', '4'].includes(e.key)) { e.preventDefault(); grade(+e.key); }
+      if (e.code === 'Space') e.preventDefault();
+      return;
+    }
+    if (!open && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); reveal(); }
+    if (open && ['1', '2', '3', '4'].includes(e.key)) { e.preventDefault(); grade(+e.key); }   // 숫자가 다음 카드 입력칸에 남지 않게
+  });
+  document.addEventListener('keyup', (e) => { if (e.code === 'Space' && cur && modeOf(cur) !== 'write' && !document.activeElement.matches('.answer-pages button')) e.preventDefault(); }, true);
+  $('addBtn').onclick = () => { $('form').hidden = false; $('fWrong').focus(); };
+  $('fCancel').onclick = () => { $('form').hidden = true; };
+  $('fSave').onclick = () => {
+    const wrong = $('fWrong').value.trim(), right = $('fRight').value.trim();
+    if (!wrong || !right) { alert('틀린 문장과 고친 문장을 모두 써 주세요.'); return; }
+    mine.push({ id: 'm' + Date.now(), wrong, right, hint: $('fHint').value.trim(), added: today });
+    save('mine', mine); $('fWrong').value = $('fRight').value = $('fHint').value = '';
+    $('form').hidden = true; $('footNote').textContent = '내 실수 카드를 추가했습니다.'; next();
+  };
+  $('expBtn').onclick = async () => {
+    const text = JSON.stringify({ deck:'tide1', srs2: srs, mine, newDay, newLimit, exSeen, mode });
+    try { await navigator.clipboard.writeText(text); $('footNote').textContent = '기록을 복사했습니다. 다른 기기의 단어장에서 \'기록 가져오기\'에 붙여 넣으면 두 기기의 기록이 합쳐집니다.'; }
+    catch (e) { prompt('아래 내용을 전부 복사하세요', text); }
+  };
+  // ---- 기록 가져오기: 덮어쓰지 않고 카드마다 더 최근에 공부한 쪽으로 합침 ----
+  // 복습 횟수(reps)가 많은 쪽을 먼저 남김: 한 기기가 이미 아는 카드를 다른 기기가 새 카드로 처음 본 경우, 날짜만 보면 학습 이력이 날아가므로
+  const newer = (a, b) => {   // a를 남겨야 하면 true
+    if (!b) return true; if (!a) return false;
+    if ((a.reps || 0) !== (b.reps || 0)) return (a.reps || 0) > (b.reps || 0);
+    if (a.at && b.at && a.at !== b.at) return a.at > b.at;
+    if ((a.last || '') !== (b.last || '')) return (a.last || '') > (b.last || '');
+    return (a.due || '') > (b.due || '');
+  };
+  $('impBtn').onclick = () => {
+    const text = prompt('다른 기기에서 내보낸 기록을 붙여 넣으세요. 이 기기의 기록과 합쳐서, 카드마다 더 많이 복습한 쪽을, 복습 횟수가 같으면 더 최근 쪽을 남깁니다.');
+    if (!text) return;
+    let o; try { o = JSON.parse(text); } catch (e) { alert('기록 형식이 맞지 않습니다.'); return; }
+    if(o?.deck!=='tide1'){alert('Tide 전용 기록만 가져올 수 있습니다.');return;}
+    const inSrs = o.srs2 || {};
+    let took = 0, added = 0;
+    for (const [id, r] of Object.entries(inSrs)) {
+      if (!srs[id]) { srs[id] = r; added++; }
+      else if (newer(r, srs[id])) { srs[id] = r; took++; }
+    }
+    const ids = new Set(mine.map((m) => m.id));
+    for (const m of (o.mine || [])) if (!ids.has(m.id)) mine.push(m);
+    for (const [id, n] of Object.entries(o.exSeen || {})) exSeen[id] = Math.max(exSeen[id] || 0, n || 0);
+    if (o.newDay && o.newDay.date === today) newDay = { date: today, ids: [...new Set([...(newDay.date === today ? newDay.ids : []), ...o.newDay.ids])] };
+    save('srs2', srs); save('mine', mine); save('exSeen', exSeen); save('newDay', newDay);
+    $('footNote').textContent = `기록을 합쳤습니다. 이 기기에 없던 카드 ${added}장, 다른 기기 쪽 기록이 더 앞선 카드 ${took}장을 반영했습니다.`;
+    next();
+  };
+  next();
+})();
+</script>
+</body>
+</html>
