@@ -651,7 +651,6 @@
    "added": "2026-12-11",
    "cue": "격식 편지 목적 문장 · '불만(항의)'하려고 쓴다고 밝히기",
    "accept": [
-    "I am writing to make a complaint about",
     "I'm writing to complain about"
    ],
    "chunks": [
@@ -695,7 +694,6 @@
    "cue": "격식 편지 목적 문장 · '물어보려고(문의)' 쓴다고 밝히기",
    "accept": [
     "I am writing to inquire about",
-    "I am writing to ask about",
     "I'm writing to enquire about"
    ],
    "chunks": [
@@ -737,7 +735,6 @@
    "added": "2026-12-11",
    "cue": "격식 편지 목적 문장 · '해 달라고(요청)' 쓴다고 밝히기 (뒤에 명사)",
    "accept": [
-    "I am writing to ask for",
     "I'm writing to request"
    ],
    "chunks": [
@@ -780,8 +777,6 @@
    "added": "2026-12-11",
    "cue": "격식 편지 목적 문장 · 불만·문의·요청을 정하지 않고 '~건으로' 쓴다고 밝히기",
    "accept": [
-    "I am writing with regard to",
-    "I am writing concerning",
     "I'm writing regarding"
    ],
    "chunks": [
@@ -822,11 +817,7 @@
    "pair": "친구 편지는 Dear + 이름(first name)으로 시작",
    "added": "2026-12-11",
    "cue": "친구 편지 첫 문장 · 연락(편지) 받아서 반가웠다고 말하기",
-   "accept": [
-    "It was lovely to hear from you",
-    "It was nice to hear from you",
-    "It was good to hear from you"
-   ],
+   "accept": [],
    "chunks": [
     "hear from + 사람 (~에게서 연락을 받다)",
     "It was great to hear from you after such a long time.",
@@ -859,7 +850,6 @@
    "added": "2026-12-11",
    "cue": "격식 편지 · 상대에게 정중하게 무언가를 해 달라고 부탁하기 (뒤에 동사원형)",
    "accept": [
-    "I would appreciate it if you could",
     "I'd be grateful if you could"
    ],
    "chunks": [
@@ -900,9 +890,7 @@
    "pair": "hesitate to + 동사원형",
    "added": "2026-12-11",
    "cue": "격식 편지 마무리 · 더 궁금한 게 있으면 연락하라고 권하기",
-   "accept": [
-    "Please feel free to contact me"
-   ],
+   "accept": [],
    "chunks": [
     "do not hesitate to + 동사원형 (주저하지 말고 ~하세요)",
     "If you need any further information, ... (앞에 자주 붙는 말)"
@@ -937,7 +925,6 @@
    "added": "2026-12-11",
    "cue": "격식 편지 마지막 문장 · 답장을 기다린다고 말하기",
    "accept": [
-    "I look forward to your reply",
     "I am looking forward to hearing from you"
    ],
    "chunks": [
@@ -1019,11 +1006,7 @@
    "pair": "친구 편지에 Yours faithfully를 쓰면 어색함",
    "added": "2026-12-11",
    "cue": "친구 편지 끝인사",
-   "accept": [
-    "Take care",
-    "All the best",
-    "Love"
-   ],
+   "accept": [],
    "chunks": [
     "Dear + 이름, … Best wishes,",
     "Say hello to + 사람 + for me. (~에게 안부 전해 줘)"
@@ -1741,8 +1724,7 @@
    "added": "2026-12-12",
    "cue": "Part 1·3 · 의견을 말한 바로 다음 문장에서 '가장 큰 이유'를 꺼내기",
    "accept": [
-    "The main reason is",
-    "The biggest reason is that"
+    "The main reason is"
    ],
    "chunks": [
     "The main reason is that + 문장",
@@ -1869,10 +1851,7 @@
    "pair": "hard time 뒤에 to 동사원형이 아니라 -ing",
    "added": "2026-12-12",
    "cue": "Part 2 '어려웠던 점' 줄 · ~하느라 힘들었다고 말하기 (뒤에 -ing)",
-   "accept": [
-    "I had trouble understanding",
-    "I had difficulty understanding"
-   ],
+   "accept": [],
    "chunks": [
     "had a hard time + -ing (과거)",
     "have a hard time + -ing (지금·일반)",
@@ -2073,8 +2052,6 @@
    "added": "2026-12-12",
    "cue": "Part 2 시작 · 무엇을 말할지 첫 문장에서 밝히기",
    "accept": [
-    "I'm going to talk about",
-    "I'd like to tell you about",
     "I would like to talk about"
    ],
    "chunks": [
@@ -2464,10 +2441,7 @@
    "pair": "주어가 it·단수면 allows (it allow ✗)",
    "added": "2026-12-12",
    "cue": "라이팅 장점 문장 · 'A 덕분에 사람들이 ~할 수 있다' (to 동사원형)",
-   "accept": [
-    "enables us to focus on",
-    "lets us focus on"
-   ],
+   "accept": [],
    "chunks": [
     "allow + 사람 + to 동사원형 (~하게 해 주다)",
     "be allowed to + 동사원형 (~해도 된다)",
@@ -2512,9 +2486,7 @@
    "pair": "recommend 뒤 동작은 -ing (recommend work out ✗, recommend to work ✗)",
    "added": "2026-12-12",
    "cue": "'~하는 걸 추천한다' · 동작을 바로 붙일 때 동사 모양",
-   "accept": [
-    "suggest working out"
-   ],
+   "accept": [],
    "chunks": [
     "recommend + -ing",
     "recommend that + 사람 + 동사원형",
@@ -2729,10 +2701,7 @@
    "pair": "I 뒤에서는 barely sing (sings ✗) · barely 자체가 부정이라 not을 붙이지 않음",
    "added": "2026-12-12",
    "cue": "Part 1 · 요즘 거의 하지 않는 일을 말하기 (주어에 맞는 동사 모양)",
-   "accept": [
-    "I hardly sing",
-    "I rarely sing"
-   ],
+   "accept": [],
    "chunks": [
     "barely + 동사 (거의 ~ 않다)",
     "could barely + 동사원형 (겨우 ~할 수 있었다)",
