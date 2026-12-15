@@ -60,22 +60,28 @@
           "box": "<b>Sources</b><br>A&nbsp;&nbsp;a university website<br>B&nbsp;&nbsp;a local newspaper<br>C&nbsp;&nbsp;a government report<br>D&nbsp;&nbsp;a radio interview<br>E&nbsp;&nbsp;a library book<br>F&nbsp;&nbsp;a local business",
           "options": [
             {
-              "key": "A"
+              "key": "A",
+              "text": "a university website"
             },
             {
-              "key": "B"
+              "key": "B",
+              "text": "a local newspaper"
             },
             {
-              "key": "C"
+              "key": "C",
+              "text": "a government report"
             },
             {
-              "key": "D"
+              "key": "D",
+              "text": "a radio interview"
             },
             {
-              "key": "E"
+              "key": "E",
+              "text": "a library book"
             },
             {
-              "key": "F"
+              "key": "F",
+              "text": "a local business"
             }
           ],
           "items": [

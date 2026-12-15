@@ -436,6 +436,14 @@
 
   // ---------- 채점 ----------
   const norm = (s) => String(s || '').toLowerCase().replace(/[’']/g, "'").replace(/[.,;:!?]+$/g, '').replace(/\s+/g, ' ').trim();
+  // 보기 글자(A·B·C…)에 보기 내용을 붙여 보여 줍니다. 객관식은 보기 목록에서, 매칭은 options의 text에서 찾습니다.
+  function optText(q, val) {
+    if (!val) return '';
+    if (q.g.type === 'choice') { const o = (q.options || q.g.options || [])[val.charCodeAt(0) - 65]; return o ? `${val} (${o})` : val; }
+    if (q.g.type === 'match') { const o = (q.g.options || []).find((x) => (x.key || '') === val); return o && o.text ? `${val} (${o.text})` : val; }
+    return val;
+  }
+  const ansText = (q) => (q.g.type === 'choice' || q.g.type === 'match') ? optText(q, [].concat(q.answer)[0]) : [].concat(q.answer).join(' / ');
   function isRight(q, v) {
     const accepted = Array.isArray(q.answer) ? q.answer : [q.answer];
     return accepted.some((a) => norm(a) === norm(v));
@@ -482,14 +490,14 @@
       <p class="rnote">AI가 만든 연습 문제라 공식 밴드로 바꾸지 않습니다. 공식 모의고사 점수와 따로 기록하세요.</p>
       <button class="btn" id="copyRes">결과 복사 (AI에게 붙여 넣기)</button> <button class="btn ghost" id="backHome">목록으로</button> <span class="rnote" id="copyState"></span>
       <table><tr><th>번호</th><th>내 답</th><th>정답</th><th>근거</th><th>판정</th></tr>
-      ${rows.map(({ q, v, r, lim }) => `<tr><td>${q.n}</td><td>${esc(v) || '<i>빈칸</i>'}${lim}</td><td>${esc([].concat(q.answer).join(' / '))}</td><td>${esc(q.evidence || '')}</td><td class="${r ? 'ok' : 'ng'}">${r ? '맞음' : '틀림'}</td></tr>`).join('')}</table>
+      ${rows.map(({ q, v, r, lim }) => `<tr><td>${q.n}</td><td>${esc(optText(q, v)) || '<i>빈칸</i>'}${lim}</td><td>${esc(ansText(q))}</td><td>${esc(q.evidence || '')}</td><td class="${r ? 'ok' : 'ng'}">${r ? '맞음' : '틀림'}</td></tr>`).join('')}</table>
       ${T.transcript ? `<h3>대본</h3><div class="passage">${T.transcript}</div>` : ''}`;
     $('copyRes').onclick = () => copy(copyText); $('backHome').onclick = goHome;
   }
   function buildCopy(rows, ok, total, elapsed) {
     const flagged = Object.keys(flags).filter((k) => flags[k]).join(', ');
     return `[IELTS 연습 기록 — AI가 만든 연습 문제, 공식 아님]\n시험: ${SKILL_KO[T.skill]} · ${T.title} (${T.id})\n점수: ${ok}/${total} · 걸린 시간 ${elapsed == null ? "기록 없음" : "약 " + elapsed + "분"} / 제한 ${T.timeLimitMin}분\n다시 볼 문제로 표시: ${flagged || '없음'}\n일시정지: ${pauseCount}회${pauseCount ? ' (실제 시험보다 유리한 조건)' : ''}\n` +
-      rows.map(({ q, v, r, lim }) => `${q.n}. 내 답: ${v || '(빈칸)'}${lim} / 정답: ${[].concat(q.answer).join(' / ')} / 근거: ${q.evidence || '-'} / ${r ? '맞음' : '틀림'}${q.skill ? ' / 노리는 약점: ' + q.skill : ''}`).join('\n') +
+      rows.map(({ q, v, r, lim }) => `${q.n}. 내 답: ${optText(q, v) || '(빈칸)'}${lim} / 정답: ${ansText(q)} / 근거: ${q.evidence || '-'} / ${r ? '맞음' : '틀림'}${q.skill ? ' / 노리는 약점: ' + q.skill : ''}`).join('\n') +
       (notes.length ? `\n메모: ` + notes.map((n) => `"${n.quote}" → ${n.body}`).join(' / ') : '');
   }
   function promptText(html) {

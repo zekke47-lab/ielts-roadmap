@@ -70,6 +70,7 @@ practice/
 ```
 
 - `type`: `gap`(빈칸, `maxWords`로 단어 수 제한 표시), `tfng`, `ynng`, `choice`(보기 A·B·C… 자동 부여, 문제마다 `options`를 따로 줄 수도 있음), `match`(드롭다운).
+- `match`의 `options`에는 `{ "key": "A", "text": "보기 내용" }`처럼 `text`를 넣는다. 결과 화면과 결과 복사에 '내 답 / 정답'이 보기 내용과 함께 나온다(객관식은 보기 목록에서 자동으로 붙음).
 - `answer`는 정답이 여러 형태면 배열로 모두 적는다 (예: `"3 shifts"`, `"three shifts"`). 대소문자·끝 마침표는 무시하고 채점한다.
 - 리스닝: 최상위에 `"audio": "audio/l-001.mp3"`, `"checkMin": 2`, `"transcript": "대본 HTML"`(제출 후에만 보임). 파트에는 `passage` 없이 `groups`만 둔다. 음원 안에 파트별 문제 읽을 시간을 넣는다.
 - 라이팅: 파트마다 `prompt`(문제 HTML)를 두고, 전체 시험에서는 `minWords`도 지정합니다. `groups`는 사용하지 않습니다.
