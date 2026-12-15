@@ -3329,6 +3329,285 @@
      "en": "It depends on how much it costs."
     }
    ]
+  },
+  {
+   "id": "v071",
+   "group": "단어",
+   "word": "sponsor",
+   "blank": "sponsor",
+   "ko": "(돈을 대서) 후원하다",
+   "example": "A local bank agreed to sponsor the football tournament.",
+   "exampleKo": "후원하다",
+   "syn": "fund, pay for",
+   "pair": "리스닝에서 Budget·Funding·cost 문제의 정답 자리로 자주 나옴 — '누가 돈을 내나'로 연결",
+   "added": "2026-12-15",
+   "cue": "리스닝 Part 3 · 예산·비용 문제에서 '누가 돈을 대 주는지' 알아듣기",
+   "chunks": [
+    "agree to sponsor + 대상 (~를 후원하기로 하다)",
+    "be sponsored by + 회사 (~의 후원을 받다)",
+    "a sponsor (후원자)"
+   ],
+   "examples": [
+    {
+     "en": "The concert was sponsored by a mobile phone company.",
+     "blank": "sponsored",
+     "ko": "후원을 받은"
+    },
+    {
+     "en": "We're looking for a company to sponsor our charity run.",
+     "blank": "sponsor",
+     "ko": "후원하다"
+    },
+    {
+     "en": "The study is sponsored by the city council.",
+     "blank": "sponsored",
+     "ko": "후원을 받는"
+    },
+    {
+     "en": "Several local shops have offered to sponsor the event.",
+     "blank": "sponsor",
+     "ko": "후원하다"
+    }
+   ]
+  },
+  {
+   "id": "v072",
+   "group": "단어",
+   "word": "notice",
+   "blank": "noticed",
+   "ko": "(우연히) 보다·발견하다, 눈에 띄다",
+   "example": "I noticed an advert for the course in the local paper.",
+   "exampleKo": "(우연히) 봤다",
+   "syn": "spot, come across",
+   "pair": "'알아차리다'만 떠올리면 '어디서 봤다' 출처 문장을 놓침 · noticed this/that은 [노티스트디스]처럼 붙어 들림",
+   "added": "2026-12-15",
+   "cue": "리스닝 · 자료를 어디서 봤는지(출처) 말하는 문장 알아듣기",
+   "chunks": [
+    "notice + 물건 + in/on + 장소 (~에서 ~을 보다)",
+    "notice that + 문장 (~라는 걸 알아차리다)"
+   ],
+   "examples": [
+    {
+     "en": "Did you notice the sign on the door?",
+     "blank": "notice",
+     "ko": "봤다, 눈에 띄었다"
+    },
+    {
+     "en": "She noticed a mistake in the report.",
+     "blank": "noticed",
+     "ko": "발견했다"
+    },
+    {
+     "en": "I noticed that the shop was closed.",
+     "blank": "noticed that",
+     "ko": "~라는 걸 알아차렸다"
+    },
+    {
+     "en": "I first noticed the article on the department website.",
+     "blank": "noticed",
+     "ko": "처음 봤다"
+    }
+   ]
+  },
+  {
+   "id": "v073",
+   "group": "단어",
+   "word": "subjects (연구)",
+   "blank": "subjects",
+   "ko": "(실험·조사의) 참가자, 대상자",
+   "example": "All subjects completed the questionnaire on a computer.",
+   "exampleKo": "참가자들",
+   "syn": "participants",
+   "pair": "subject = 과목·주제만 떠올리기 쉬움 · 연구 이야기에서는 '사람'",
+   "added": "2026-12-15",
+   "cue": "리스닝 Part 3·4 · 연구 이야기에서 '참가자'를 가리키는 말",
+   "chunks": [
+    "research subjects (연구 참가자)",
+    "subjects were asked to + 동사 (참가자들은 ~하도록 요청받았다)"
+   ],
+   "examples": [
+    {
+     "en": "The subjects were asked to rate their sleep each morning.",
+     "blank": "subjects",
+     "ko": "참가자들"
+    },
+    {
+     "en": "Half of the subjects were over sixty.",
+     "blank": "subjects",
+     "ko": "참가자들"
+    },
+    {
+     "en": "We recruited forty subjects from the local area.",
+     "blank": "subjects",
+     "ko": "참가자들"
+    },
+    {
+     "en": "Each of the research subjects received a small payment.",
+     "blank": "research subjects",
+     "ko": "연구 참가자"
+    }
+   ]
+  },
+  {
+   "id": "v074",
+   "group": "단어",
+   "word": "give feedback (on)",
+   "blank": "give you feedback on",
+   "ko": "~에 대해 의견·조언을 주다",
+   "example": "My supervisor will give you feedback on your first draft.",
+   "exampleKo": "~에 대해 의견을 주다",
+   "syn": "give advice, comment on",
+   "pair": "feedback은 셀 수 없음 (a feedback ✗, feedbacks ✗) · 리스닝에서 advice·comments로 바꿔 나옴",
+   "added": "2026-12-15",
+   "cue": "리스닝 Part 3 · 교수·튜터에게 보여 주는 이유(=조언 받기) 알아듣기",
+   "chunks": [
+    "give (someone) feedback on + 대상",
+    "get feedback from + 사람",
+    "useful / detailed feedback"
+   ],
+   "accept": [
+    "give you feedback about"
+   ],
+   "examples": [
+    {
+     "en": "Can you give me feedback on my presentation?",
+     "blank": "give me feedback on",
+     "ko": "~에 대해 의견을 주다"
+    },
+    {
+     "en": "I got some useful feedback from my tutor.",
+     "blank": "got some useful feedback from",
+     "ko": "~에게서 유용한 의견을 받았다"
+    },
+    {
+     "en": "The teacher gave us detailed feedback on our essays.",
+     "blank": "gave us detailed feedback on",
+     "ko": "~에 대해 자세한 의견을 줬다"
+    },
+    {
+     "en": "We'd like to get feedback from customers.",
+     "blank": "get feedback from",
+     "ko": "~에게서 의견을 받다"
+    }
+   ]
+  },
+  {
+   "id": "v075",
+   "group": "단어",
+   "word": "faculty",
+   "blank": "faculty",
+   "ko": "(대학의) 교수진",
+   "example": "Several faculty members attended the student conference.",
+   "exampleKo": "교수진",
+   "syn": "teaching staff, professors",
+   "pair": "영국식에서는 '단과대학(Faculty of Science)'의 뜻도 있음",
+   "added": "2026-12-15",
+   "cue": "리스닝 Part 3·4 · 대학 이야기에서 '교수들'을 가리키는 말",
+   "chunks": [
+    "faculty members (교수진 개개인)",
+    "the faculty of + 학문 (~ 단과대학)"
+   ],
+   "examples": [
+    {
+     "en": "The faculty voted to change the exam rules.",
+     "blank": "faculty",
+     "ko": "교수진"
+    },
+    {
+     "en": "She joined the faculty of medicine last year.",
+     "blank": "faculty of medicine",
+     "ko": "의과대학"
+    },
+    {
+     "en": "Two faculty members will judge the competition.",
+     "blank": "faculty members",
+     "ko": "교수들"
+    },
+    {
+     "en": "The new library is open to students and faculty.",
+     "blank": "faculty",
+     "ko": "교수진"
+    }
+   ]
+  },
+  {
+   "id": "v076",
+   "group": "단어",
+   "word": "remain anonymous",
+   "blank": "remain anonymous",
+   "ko": "익명으로 남다(이름을 밝히지 않다)",
+   "example": "Participants can remain anonymous if they prefer.",
+   "exampleKo": "익명으로 남다",
+   "syn": "stay anonymous",
+   "pair": "명사는 anonymity(익명성) · protect someone's anonymity",
+   "added": "2026-12-15",
+   "cue": "리스닝 Part 3 · 설문·연구에서 이름을 밝히지 않게 하는 이유 알아듣기",
+   "chunks": [
+    "remain / stay anonymous (익명으로 남다)",
+    "an anonymous survey (익명 설문)",
+    "protect someone's anonymity (~의 익명성을 지켜 주다)"
+   ],
+   "examples": [
+    {
+     "en": "The donor wished to remain anonymous.",
+     "blank": "remain anonymous",
+     "ko": "익명으로 남다"
+    },
+    {
+     "en": "All answers in this anonymous survey are confidential.",
+     "blank": "anonymous survey",
+     "ko": "익명 설문"
+    },
+    {
+     "en": "We changed the names to protect their anonymity.",
+     "blank": "protect their anonymity",
+     "ko": "그들의 익명성을 지켜 주다"
+    },
+    {
+     "en": "Staff can stay anonymous when they report a problem.",
+     "blank": "stay anonymous",
+     "ko": "익명으로 남다"
+    }
+   ]
+  },
+  {
+   "id": "v077",
+   "group": "단어",
+   "word": "call around",
+   "blank": "called around",
+   "ko": "(정보·도움을 얻으려고) 여기저기 전화하다",
+   "example": "I called around to find a garage that could fix it today.",
+   "exampleKo": "여기저기 전화했다",
+   "syn": "phone around",
+   "pair": "call around는 '여러 곳에' 전화 · call back(다시 전화하다)과 구분",
+   "added": "2026-12-15",
+   "cue": "리스닝 · 여러 곳에 연락해서 알아봤다는 말 알아듣기",
+   "chunks": [
+    "call around (to + 동사) (~하려고 여기저기 전화하다)",
+    "call around + 장소들 (~에 돌아가며 전화하다)"
+   ],
+   "examples": [
+    {
+     "en": "We called around a few hotels, but they were all full.",
+     "blank": "called around",
+     "ko": "돌아가며 전화했다"
+    },
+    {
+     "en": "It's worth calling around for a better price.",
+     "blank": "calling around",
+     "ko": "여기저기 전화해 보는 것"
+    },
+    {
+     "en": "She called around to see if anyone had found her bag.",
+     "blank": "called around",
+     "ko": "여기저기 전화했다"
+    },
+    {
+     "en": "I'll call around and let you know what I find.",
+     "blank": "call around",
+     "ko": "여기저기 전화해 보다"
+    }
+   ]
   }
  ],
  "questions": [
