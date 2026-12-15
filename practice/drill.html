@@ -143,13 +143,14 @@ header{gap:4px;margin-bottom:4px}h1{font-size:16px}
 <div class="row"><button id="export">내보내기</button><button id="import">가져오기</button><input hidden id="json" type="file" accept=".json"></div>
 <p id="info"></p><button class="primary close">닫기</button></dialog>
 <dialog id="keys"><h2>단축키</h2><p>V　음소거 / 해제　　음량 슬라이더에서 ← → 조절
-Space　재생 / 일시정지 (선택 구간은 처음부터 다시 재생)
+Space　흰색 시작선에서 재생 / 일시정지
+파형을 클릭하면 시작선이 옮겨집니다. 빨간 선은 현재 재생 위치입니다.
 R　구간 처음부터　　L　반복
 ← →　0.5초 이동　　Shift와 함께 누르면 5초
 ↑ ↓　이전 / 다음 문장
 [ ]　0.1배씩 조절　　\　기본 배속 ↔ 마지막 배속
 + −　확대 / 축소　　0　전체 보기
-M　선택 구간 저장 및 연습 목록 추가 (미선택 시 앞뒤 3초)
+M　구간 저장 · 연습 목록 추가 · 받아쓰기 켜기 (미선택 시 앞뒤 3초)
 M 구간은 단어별 시간이 있으면 그 시간을 따릅니다. 없으면 원문 문장 끝까지 보여 드리며, 추정한 누락은 등급 추천에서 제외합니다.
 1 다시 / 2 어려움 / 3 알맞음 / 4 쉬움
 5　연습 목록에 넣기 / 빼기
@@ -331,7 +332,11 @@ function render(){
 function stop(){
  ++token;playing=waiting=false;clearTimeout(timer);clearTimeout(alarm);a.pause();$('play').textContent='▸ 재생'
 }
-function bounds(){return sel||cur||{s:startAt,e:endAt}}
+let cue=null;
+function bounds(){
+ if(sel||cur)return sel||cur;
+ return {s:cue!==null&&cue>=startAt&&cue<endAt?cue:startAt,e:endAt}
+}
 function start(reset=false){
  if(!waiting)manualView=false;
  if(!duration)return say('음원을 먼저 열어 주세요.');
@@ -355,10 +360,10 @@ function check(){
  alarm=setTimeout(check,clamp(left*1000-10,4,40))
 }
 a.onended=check;a.ontimeupdate=()=>{clock();if(playing)check()};
-function toggle(){if(playing)stop();else start(Boolean(sel||cur))}
-function choose(r,play=false,keepView=false){expanded=null;manualView=false;stop();cur=r;sel=null;a.currentTime=r.s;if(keepView){render();if(play)start(true);manualView=true;return}layout();if(play&&$('auto').checked)focusRow(r);else if(project(r.s)<sc.scrollLeft||project(r.s)>sc.scrollLeft+width())center(r.s);render();if(play)start(true)}
+function toggle(){if(playing)stop();else start(true)}
+function choose(r,play=false,keepView=false){expanded=null;manualView=false;stop();cue=null;cur=r;sel=null;a.currentTime=r.s;if(keepView){render();if(play)start(true);manualView=true;return}layout();if(play&&$('auto').checked)focusRow(r);else if(project(r.s)<sc.scrollLeft||project(r.s)>sc.scrollLeft+width())center(r.s);render();if(play)start(true)}
 function jump(t){
- if(!duration)return;let was=playing;stop();cur=sel=null;a.currentTime=clamp(t,startAt,endAt);render();if(was&&t<duration)start()
+ if(!duration)return;let was=playing;stop();cur=sel=null;cue=clamp(t,startAt,endAt);a.currentTime=cue;render();if(was&&t<duration)start()
 }
 
 // Link a marked interval to the original transcript, never to another inferred excerpt.
@@ -466,7 +471,7 @@ function scriptView(reference){
 function mark(){
  if(!duration)return say('음원을 먼저 열어 주세요.');
  let t=a.currentTime,r=normalize([sel||{s:Math.max(0,t-3),e:Math.min(duration,t+3)}],duration)[0];
- r.marked=true;r.included=true;r.srs=newReview();rows.push(r);rows.sort((x,y)=>x.s-y.s);save();choose(r)
+ dict=true;r.marked=true;r.included=true;r.srs=newReview();rows.push(r);rows.sort((x,y)=>x.s-y.s);save();choose(r)
 }
 function adjust(){
  if(!cur)return;let s=$('start').valueAsNumber,e=$('end').valueAsNumber;
@@ -569,7 +574,7 @@ function draw(){
  let w=width(),h=cv.clientHeight,k=devicePixelRatio,off=offset(),bar=h-38,mid=bar/2;
  if(!w)return;
  if(cv.width!==Math.round(w*k)||cv.height!==Math.round(h*k)){cv.width=Math.round(w*k);cv.height=Math.round(h*k)}
- ctx.setTransform(k,0,0,k,0,0);ctx.clearRect(0,0,w,h);if(!duration)return;
+ ctx.setTransform(k,0,0,k,0,0);ctx.clearRect(0,0,w,h);if(!duration){cueLine.hidden=line.hidden=true;return}
  ctx.font='11px monospace';
  if(peaks){
  if(!cache||cache.off!==off||cache.data!==peaks||cache.h!==h)cache={data:peaks,off,h,paths:envelope(w,mid,mid-5,off)};
@@ -602,8 +607,16 @@ function draw(){
  }
  ctx.textAlign='left';cursor()
 }
-function cursor(){line.style.transform='translateX('+(project(a.currentTime)-offset())+'px)'}
-let line=document.createElement('div');line.id='line';line.style.cssText='position:absolute;top:0;bottom:38px;left:0;width:2px;background:#282015;box-shadow:0 0 0 1px #fffc;pointer-events:none';$('scope').append(line);
+function cursor(){
+ const anchor=project(bounds().s)-offset(),pos=project(a.currentTime)-offset();
+ cueLine.style.transform='translateX('+anchor+'px)';
+ line.style.transform='translateX('+pos+'px)';
+ line.hidden=!duration||Math.abs(pos-anchor)<1;
+ cueLine.hidden=!duration
+}
+let line=document.createElement('div');line.id='line';line.style.cssText='position:absolute;top:0;bottom:38px;left:0;width:2px;background:#d42b2b;box-shadow:0 0 0 1px #fff9;pointer-events:none';
+let cueLine=line.cloneNode(false);cueLine.id='cueLine';cueLine.style.background='#fff';cueLine.style.boxShadow='0 0 0 1px #34392acc';
+line.hidden=cueLine.hidden=true;$('scope').append(cueLine,line);
 function clock(){
  $('clock').textContent=fmt(a.currentTime);
  if(playing&&!drag&&!manualView){let x=project(a.currentTime)-offset();if(x<0||x>width())center(a.currentTime)}
@@ -635,7 +648,7 @@ cv.onpointermove=e=>{
  let {r,side}=drag.hit;cur=r;sel=null;
  r[side]=side==='s'?clamp(t,0,Math.max(0,r.e-.1)):clamp(t,Math.min(duration,r.s+.1),duration);times()
  }else{
- let u=round(drag.x);cur=null;sel={s:Math.min(t,u),e:Math.max(t,u)}
+ let u=round(drag.x);cue=null;cur=null;sel={s:Math.min(t,u),e:Math.max(t,u)}
  }
  draw()
 };
@@ -742,7 +755,7 @@ function rate(v){
  a.preservesPitch=true;a.playbackRate=speed;if(playing&&!waiting)track(cur,speed,false);$('rate').textContent=speed.toFixed(2)+'×';if(playing)check()}
 function reset(){
  manualView=false;subpixel=0;
- stop();source=transcriptCache=null;version++;drag=null;rows=[];cur=sel=peaks=rms=cache=null;silences=[];folds=[];startAt=endAt=0;duration=0;scale=1;key='';filter=false;$('progress').textContent='';
+ stop();cue=null;source=transcriptCache=null;version++;drag=null;rows=[];cur=sel=peaks=rms=cache=null;silences=[];folds=[];startAt=endAt=0;duration=0;scale=1;key='';filter=false;$('progress').textContent='';
  a.removeAttribute('src');a.load();if(url)URL.revokeObjectURL(url);url='';
  $('empty').hidden=false;$('name').textContent='음원을 여는 중입니다…';$('total').textContent='';$('warn').textContent='';zoom(1);render();return version
 }
@@ -832,7 +845,7 @@ $('json').onchange=async e=>{
  let data=JSON.parse(await f.text());if(data.key!==key)throw Error('같은 파일이나 세트를 먼저 열어 주세요.');
  let next=normalize(data.segments,duration);
  if(!confirm('현재 기록을 가져온 문장 '+next.length+'개로 교체하시겠습니까?'))return;
- stop();transcriptCache=data.transcriptCache||transcriptCache;cur=sel=null;rows=next;linkEmpty();filter=false;layout();save();if(rows.length)choose(rows[0]);else render();$('options').close()
+ stop();cue=null;transcriptCache=data.transcriptCache||transcriptCache;cur=sel=null;rows=next;linkEmpty();filter=false;layout();save();if(rows.length)choose(rows[0]);else render();$('options').close()
  }catch(err){$('info').textContent=err instanceof SyntaxError?'JSON 형식을 확인해 주세요.':err.message}
 };
 $('start').onchange=$('end').onchange=adjust;
