@@ -91,9 +91,7 @@ header{gap:4px;margin-bottom:4px}h1{font-size:16px}
 @media(max-width:850px){footer .optional{display:none}#review button{font-size:11px}#reviewText{font-size:11px}#member{font-size:11px}#current{font-size:13px}}
 @media(max-width:600px){header{flex-wrap:wrap;gap:3px}header button{padding:5px}footer{font-size:clamp(9px,2.1vw,11px)}#review button{font-size:10px}#review .row{gap:2px}}
 .scriptHead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px;margin-top:3px}
-#reference{margin:0;font-size:11px}#rangeBtn{padding:1px 5px;font-size:11px}
-#rangeDialog select{max-width:100%;width:100%}#rangeDialog .row>label{flex:1;min-width:0}
-#rangeText{background:#f4f3e9;border-radius:8px;padding:12px;max-height:35vh;overflow:auto;overflow-wrap:anywhere}
+#reference{margin:0;font-size:11px}
 </style></head><body>
 <main>
 <header><div class="grow"><small>IELTS　/　LISTENING</small><h1>구간 연습</h1></div>
@@ -123,7 +121,7 @@ header{gap:4px;margin-bottom:4px}h1{font-size:16px}
 <div class="row"><label>시작(초) <input id="start" type="number" min="0" step=".1"></label><label>끝(초) <input id="end" type="number" min="0" step=".1"></label></div>
 <div id="writing"><label for="answer">내 받아쓰기</label><textarea id="answer" rows="2" lang="en" autocomplete="off" spellcheck="false"></textarea>
 <div class="row"><button id="compare" class="primary">비교</button><span class="sub">Ctrl + Enter</span></div></div>
-<div id="scriptBox"><div class="scriptHead"><label id="reference" for="script">대본</label><button id="rangeBtn" hidden>범위 조정</button></div><textarea id="script" rows="2" lang="en"></textarea></div>
+<div id="scriptBox"><div class="scriptHead"><label id="reference" for="script">대본</label></div><textarea id="script" rows="2" lang="en"></textarea></div>
 <div id="feedback" hidden></div>
 <label for="note">메모</label><textarea id="note" rows="1" placeholder="어떤 소리가 안 들렸는지 적어 주세요."></textarea>
 <details id="history"><summary>받아쓰기 기록</summary><div id="attempts"></div></details>
@@ -134,9 +132,6 @@ header{gap:4px;margin-bottom:4px}h1{font-size:16px}
 <div id="toast" role="status" hidden></div>
 <dialog id="replaceDialog"><form method="dialog"><h2>자동 문장 나누기</h2><p>새 구간을 저장하면 기존 문장과 학습 기록이 삭제됩니다. 같은 음원의 단어 기록이 있으면 무료로 다시 나눕니다.</p><div class="row"><button value="cancel" autofocus>취소</button><button value="replace" class="primary">기존 문장 지우고 새로 나누기</button></div></form></dialog>
 <dialog id="pending">음원과 단어 기록을 확인하고 있습니다. 잠시 기다려 주세요.</dialog>
-<dialog id="rangeDialog"><h2>채점할 대본 범위</h2>
-<div class="row"><label>시작 단어<select id="fromWord"></select></label><label>끝 단어<select id="toWord"></select></label></div>
-<p id="rangeText"></p><div class="row"><button class="close">취소</button><button class="primary" id="applyRange">범위 적용</button></div></dialog>
 <dialog id="options"><h2>설정</h2>
 <label><input type="checkbox" id="auto" checked> 문장 고르면 자동 확대</label>
 <label><input type="checkbox" id="compact" checked> 대화 부분만 보기 (세트 전용)</label>
@@ -154,7 +149,7 @@ R　구간 처음부터　　L　반복
 [ ]　배속 조절　　\　기본 배속
 + −　확대 / 축소　　0　전체 보기
 M　선택 구간 저장 (선택하지 않으면 앞뒤 3초)
-원문이 있으면 해당 부분만 자동 채점합니다. 비교 후 ‘범위 조정’으로 시작과 끝을 바꿀 수 있습니다.
+M 구간에서는 비교할 때마다 원문에서 받아쓴 부분을 찾아 채점합니다.
 1 다시 / 2 어려움 / 3 알맞음 / 4 쉬움
 5　연습 목록에 넣기 / 빼기
 A　자동 문장 나누기 (첫 전송은 유료입니다)
@@ -184,7 +179,7 @@ function say(s){clearTimeout(toastTimer);$('toast').textContent=s;$('toast').hid
 function press(id,v){$(id).setAttribute('aria-pressed',String(v))}
 function save(){
  if(!key||!duration)return;
- try{localStorage.setItem(key,JSON.stringify({schema:3,key,title,segments:rows,transcriptCache}));$('warn').textContent='';return true}
+ try{localStorage.setItem(key,JSON.stringify({schema:4,key,title,segments:rows,transcriptCache}));$('warn').textContent='';return true}
  catch{$('warn').textContent='저장하지 못했습니다. 설정에서 JSON으로 내보내 주세요.'}
 }
 function normalize(data,d){
@@ -192,7 +187,7 @@ function normalize(data,d){
  return data.map(r=>{
  if(!Number.isFinite(r.s)||!Number.isFinite(r.e)||r.s<0||r.s>=d||r.e<=r.s||r.e>d+.5)throw Error('음원과 문장 시간을 확인해 주세요.');
  let history=(r.history??[]).map(h=>({...h,date:String(h.date),answer:String(h.answer),errors:String(h.errors??''),text:String(h.text??r.text)}));
- return {marked:!!r.marked,manual:!!r.manual,mode:String(r.mode||''),range:Array.isArray(r.range)?r.range:null,s:r.s,e:Math.min(r.e,d),text:String(r.text??''),note:String(r.note??''),...migrate(r),draft:String(r.draft??''),history};
+ return {marked:!!r.marked,manual:!!r.manual,s:r.s,e:Math.min(r.e,d),text:String(r.text??''),note:String(r.note??''),...migrate(r),draft:String(r.draft??''),history};
  }).sort((x,y)=>x.s-y.s)
 }
 const day=today;
@@ -286,7 +281,7 @@ function list(){
  let b=document.createElement('button');b.className='item'+(r===cur?' active':'');
  b.innerHTML='<i class="dot"></i><span class="time"></span><span class="grow cut"></span><span class="sub"></span>';
  b.style.setProperty('--color',paint(r));b.children[1].textContent=fmt(r.s);
- b.children[2].textContent=dict?'문장 '+(rows.indexOf(r)+1):r.text||'대본 없음';let done=r.included&&due(r)>=addDays(30);entry.classList.toggle('finished',done);
+ let part=r.marked&&contextFor(r);b.children[2].textContent=part?'M 구간 · '+fmt(r.e):dict?'문장 '+(rows.indexOf(r)+1):r.text||'대본 없음';let done=r.included&&due(r)>=addDays(30);entry.classList.toggle('finished',done);
  b.lastChild.textContent=done?'거의 끝남':gradeName(r);b.children[0].title=gradeName(r);
  b.title='대본을 펼치거나 접습니다';
  let panel=document.createElement('div');panel.className='preview';
@@ -294,7 +289,7 @@ function list(){
  go.className='primary';go.textContent='▸ 이동·재생';
  function show(open){
  b.setAttribute('aria-expanded',String(open));panel.hidden=!open;
- p.textContent=open?r.text||'등록된 대본이 없습니다.':'';
+ p.textContent=open?(part?part.text:r.text||'등록된 대본이 없습니다.') :'';
  }
  show(expanded===r);
  b.onclick=()=>{
@@ -322,13 +317,13 @@ function historyView(){
 }
 function times(){let r=cur||sel;if(r){$('start').value=+r.s.toFixed(3);$('end').value=+r.e.toFixed(3)}}
 function render(){
- $('current').textContent=cur?'문장 '+pad(rows.indexOf(cur)+1):sel?'선택 구간':'현재 문장';
+ $('current').textContent=cur?(cur.marked?'M 구간 ':'문장 ')+pad(rows.indexOf(cur)+1):sel?'선택 구간':'현재 문장';
  $('hint').hidden=!!cur;$('hint').textContent=sel?fmt(sel.s)+' ~ '+fmt(sel.e)+'　 M을 눌러 문장으로 저장하세요.':'파형에서 연습할 부분을 드래그한 뒤 ‘문장 저장’을 눌러 주세요.';
  for(let id of ['editor','member','del'])$(id).hidden=!cur;
  $('writing').hidden=!dict;$('scriptBox').hidden=dict;$('feedback').hidden=true;$('history').open=false;
  press('dict',dict);press('filter',filter);
  $('script').value=dict?'':cur?.text||'';$('note').value=cur?.note||'';$('answer').value=cur?.draft||'';
- if(cur)times();rangeLabel();reviewUI()
+ if(cur)times();scriptView();reviewUI()
  historyView();list();draw();clock()
 }
 function stop(){
@@ -397,29 +392,31 @@ function timedText(r){
  return list.filter(w=>w&&(!w.type||w.type==='word')&&Number.isFinite(w.start)&&Number.isFinite(w.end)&&
  (w.start+w.end)/2>=r.s&&(w.start+w.end)/2<=r.e).map(w=>String(w.text).trim()).join(' ').replace(/\s+([.,!?;:’'])/g,'$1').trim()
 }
-function setRange(r,c,i,j,mode){
- r.range=[i,j];r.text=excerpt(c,i,j);r.mode=mode
-}
-function linkMark(r){
- if(!r.marked&&r.text.trim())return;
- let c=contextFor(r),exact=timedText(r);
- if(!c&&!exact){if(r.marked){r.text='';r.mode='';r.range=null}return}
- r.marked=true;
- if(exact){r.text=exact;r.mode='timed';r.range=null}
- else setRange(r,c,c.first,c.last,'estimate')
-}
 function linkEmpty(){
- for(let r of rows)if(!r.text.trim()&&!r.manual)linkMark(r)
+ for(let r of rows){
+ if(!r.marked&&r.text.trim())continue;
+ if(contextFor(r)){
+ r.marked=true;
+ if(!r.manual)r.text=''
+ }
+ }
+}
+function linked(r){return !!r?.marked&&!!contextFor(r)}
+function compareSource(r,answer){
+ const c=r.marked?contextFor(r):null;
+ if(!c)return r.text||timedText(r);
+ const [i,j]=locate(c,answer);
+ return excerpt(c,i,j)
 }
 // Semi-global edit distance: outside words are free. Time resolves repeated phrases.
 function locate(c,answer){
  let x=c.list.map(t=>words(t[0])[0].toLowerCase()),y=words(answer).map(w=>w.toLowerCase()),n=x.length,m=y.length;
- let fallback=[c.first,c.last];
+ let fallback=[0,n-1];
  if(!m||m*n>2000000)return fallback;
  let cost=new Float64Array(m+1),start=new Int32Array(m+1),hits=new Int32Array(m+1);
  for(let k=0;k<=m;k++)cost[k]=k;
  let best=Infinity,result=fallback,matched=0;
- const penalty=d=>Math.min(.85,.065*Math.abs(d));
+ const penalty=d=>Math.min(.22,.008*Math.abs(d));
  for(let i=0;i<n;i++){
  let prior=penalty(i-c.first),left=i,count=0;
  cost[0]=penalty(i+1-c.first);start[0]=i+1;
@@ -435,51 +432,24 @@ function locate(c,answer){
  if(score<best&&i>=start[m]){best=score;result=[start[m],i];matched=hits[m]}
  }
  if(!matched||matched<Math.ceil(m*.3))return fallback;
- if(result[1]<c.first-2||result[0]>c.last+2)return fallback;
+
  return result
 }
-function rangeLabel(){
- $('rangeBtn').hidden=!cur?.marked||!cur.text||!contextFor(cur);
- $('reference').textContent=cur?.mode==='timed'?'대본 · 단어 시간':cur?.mode==='estimate'?'대본 · 구간 추정':cur?.mode==='matched'?'대본 · 부분 일치':cur?.mode==='fixed'?'대본 · 범위 지정':'대본'
+function scriptView(reference){
+ let part=linked(cur);
+ $('scriptBox').hidden=reference===undefined&&(dict||part);
+ $('script').readOnly=part;
+ $('reference').textContent=part?'원문에서 찾은 부분':'대본';
+ $('script').value=reference??(dict||part?'':cur?.text||'')
 }
-$('rangeBtn').onclick=()=>{
- let c=contextFor(cur);if(!c)return;
- let [i,j]=cur.range||[c.first,c.last];
- for(let id of ['fromWord','toWord']){
- let el=$(id);el.replaceChildren();
- c.list.forEach((w,k)=>el.add(new Option((k+1)+' · '+w[0],k)));
- el.selectedIndex=clamp(id==='fromWord'?i:j,0,c.list.length-1)
- }
- function previewRange(){
- let s=$('fromWord').selectedIndex,e=$('toWord').selectedIndex;
- $('applyRange').disabled=e<s;
- $('rangeText').textContent=e<s?'끝 단어를 다시 선택해 주세요.':excerpt(c,s,e)
- }
- $('fromWord').onchange=$('toWord').onchange=previewRange;previewRange();
- $('applyRange').onclick=()=>{
- setRange(cur,c,$('fromWord').selectedIndex,$('toWord').selectedIndex,'fixed');
- $('script').value=cur.text;$('rangeDialog').close();rangeLabel();
- if(!$('feedback').hidden){
- let h=cur.history.at(-1),t=attempt(cur);
- if(h&&h.date===today()){
- let errors=showDiff(diff(cur.text,h.answer));
- if(!t.graded){h.text=cur.text;h.errors=errors.join(', ')||'없음';
- if(h.first&&t.first){t.first.rec=recommend(errors.length,t.first.count,t.first.rates);h.first.rec=t.first.rec}}
- }
- }
- save();list();reviewUI()
- };
- $('rangeDialog').showModal()
-};
-
 function mark(){
  if(!duration)return say('음원을 먼저 열어 주세요.');
  let t=a.currentTime,r=normalize([sel||{s:Math.max(0,t-3),e:Math.min(duration,t+3)}],duration)[0];
- r.marked=true;linkMark(r);rows.push(r);rows.sort((x,y)=>x.s-y.s);save();choose(r)
+ r.marked=true;rows.push(r);rows.sort((x,y)=>x.s-y.s);save();choose(r)
 }
 function adjust(){
  if(!cur)return;let s=$('start').valueAsNumber,e=$('end').valueAsNumber;
- if(s>=0&&s<e&&e<=duration+.001){stop();cur.s=s;cur.e=Math.min(e,duration);if(cur.marked&&!cur.manual)linkMark(cur);rows.sort((x,y)=>x.s-y.s);save();choose(cur)}
+ if(s>=0&&s<e&&e<=duration+.001){stop();cur.s=s;cur.e=Math.min(e,duration);rows.sort((x,y)=>x.s-y.s);save();choose(cur)}
  else{times();say('시작과 끝 시간을 확인해 주세요.')}
 }
 
@@ -638,7 +608,7 @@ cv.onpointerup=cv.onpointercancel=e=>{
  let t=timeAt(d.x),r=onBar(e)&&(rows.filter((r,i)=>{let [l,h]=cell(r,i);return d.x>=l&&d.x<h}).sort((a,b)=>(a.e-a.s)-(b.e-b.s))[0]||d.hit?.r);
  if(r)choose(r,true);else{jump(t);if(d.was)start()}return
  }
- if(d.hit){if(cur.marked&&!cur.manual)linkMark(cur);rows.sort((x,y)=>x.s-y.s);save();choose(cur)}
+ if(d.hit){rows.sort((x,y)=>x.s-y.s);save();choose(cur)}
  else if(sel.e>sel.s){a.currentTime=sel.s;render();start(true)}else jump(sel.s)
 };
 function words(s){return s.replace(/['’‘]/g,'').match(/[\p{L}\p{M}\p{N}]+/gu)||[]}
@@ -669,30 +639,26 @@ function showDiff(result){
 }
 function compare(){
  if(!cur||!dict)return say('문장을 선택하고 받아쓰기를 켜 주세요.');
- if(!cur.text.trim()&&!cur.manual)linkMark(cur);
- if(!words(cur.text).length)return say('이 구간에 원본 대본이 없습니다. T로 입력하거나 A로 자동 나누기를 실행해 주세요.');
+ 
  if(!$('feedback').hidden)return say('이미 비교했습니다. 다시 작성하면 새 기록으로 저장됩니다.');
  cur.draft=$('answer').value;
- if(cur.mode==='estimate'&&!cur.manual&&words(cur.draft).length){
- let c=contextFor(cur);
- if(c){let [i,j]=locate(c,cur.draft);setRange(cur,c,i,j,'matched')}
- }
- rangeLabel();
- let result;try{result=diff(cur.text,cur.draft)}catch(e){return say(e.message)}
+ let ref=compareSource(cur,cur.draft);
+ if(!words(ref).length)return say('원본 대본이 없습니다. T로 입력하거나 A로 자동 나누기를 실행해 주세요.');
+ let result;try{result=diff(ref,cur.draft)}catch(e){return say(e.message)}
  let errors=showDiff(result);
  stop();
- $('scriptBox').hidden=false;$('script').value=cur.text;
+ scriptView(ref);
  let t=attempt(cur),first=!t.first;
  if(first)t.first={count:t.count,rates:[...t.rates],rec:recommend(errors.length,t.count,t.rates)};
  else if(t.graded&&again(cur))t.retried=true;
- cur.history.push({date:today(),answer:cur.draft,text:cur.text,errors:errors.join(', ')||'없음',first:first?{...t.first}:null});
+ cur.history.push({date:today(),answer:cur.draft,text:ref,errors:errors.join(', ')||'없음',first:first?{...t.first}:null});
  cur.draft='';save();list();reviewUI();$('answer').blur();$('compare').blur()
 }
 async function copy(){
  if(!rows.length)return say('저장한 문장이 없습니다.');
  let s='[구간 연습 기록] '+title+' · '+today()+'\n'+rows.map((r,i)=>{
- let h=r.history.at(-1),first=r.history.find(x=>x.date===h?.date&&x.first),f=first?.first;
- return (i+1)+'. '+fmt(r.s)+'~'+fmt(r.e)+' · 등급: '+gradeName(r)+' · 첫 받아쓰기 재생 횟수: '+(f?f.count+'회':'미기록')+' · 배속: '+(f?.rates.map(v=>v+'×').join('/')||'미기록')+' · 다음 복습일: '+(r.included?due(r):'없음')+(first?'\n   첫 받아쓰기: '+first.answer+' ('+first.errors+')':'')+'\n   대본: '+r.text+'\n   내 받아쓰기: '+(r.draft||h?.answer||'')+' (틀린 단어: '+(r.draft||!h||r.text!==h.text?'미비교':h.errors)+')\n   메모: '+r.note
+ let h=r.history.at(-1),ref=linked(r)?h?.text||'원문 자동 대조':r.text,first=r.history.find(x=>x.date===h?.date&&x.first),f=first?.first;
+ return (i+1)+'. '+fmt(r.s)+'~'+fmt(r.e)+' · 등급: '+gradeName(r)+' · 첫 받아쓰기 재생 횟수: '+(f?f.count+'회':'미기록')+' · 배속: '+(f?.rates.map(v=>v+'×').join('/')||'미기록')+' · 다음 복습일: '+(r.included?due(r):'없음')+(first?'\n   첫 받아쓰기: '+first.answer+' ('+first.errors+')':'')+'\n   대본: '+ref+'\n   내 받아쓰기: '+(r.draft||h?.answer||'')+' (틀린 단어: '+(r.draft||!h||ref!==h.text?'미비교':h.errors)+')\n   메모: '+r.note
  }).join('\n');
  try{await navigator.clipboard.writeText(s);say('전체 기록을 복사했습니다.')}
  catch{$('records').value=s;$('manual').showModal();$('records').select()}
@@ -738,7 +704,7 @@ async function load(blob,k,name,initial,id){
  rows=normalize(prior?prior.segments:initial,d);transcriptCache=prior?.transcriptCache||null;linkEmpty();
  duration=d;key=k;title=name;if(rms)findSilence();$('name').textContent=name;$('name').title=name;$('total').textContent='/ '+fmt(d);$('empty').hidden=true;
  $('compact').disabled=k.startsWith('drill:file:');layout();zoom(1);if(rows.length)choose(rows[0]);else render();
- if(prior&&prior.schema!==3)save();
+ if(prior&&prior.schema!==4)save();
  await decoded
 }
 // MP3 Layer III side information supplies a quick gain envelope while PCM decodes.
@@ -801,7 +767,7 @@ for(let i=0;i<=30;i++)$('gap').add(new Option((i/10).toFixed(1)+'초',i/10));
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('export').onclick=()=>{
  if(!duration)return $('info').textContent='음원을 먼저 열어 주세요.';
- let b=new Blob([JSON.stringify({schema:3,key,title,segments:rows,transcriptCache},null,2)],{type:'application/json'}),link=document.createElement('a');
+ let b=new Blob([JSON.stringify({schema:4,key,title,segments:rows,transcriptCache},null,2)],{type:'application/json'}),link=document.createElement('a');
  link.href=URL.createObjectURL(b);link.download='drill-'+today()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000)
 };
 $('import').onclick=()=>{if(duration)$('json').click();else $('info').textContent='음원을 먼저 열어 주세요.'};
@@ -902,7 +868,7 @@ $('split').onclick=autoSplit;
 $('member').onclick=toggleMember;
 for(let i=1;i<=4;i++){let b=$('g'+i);b.style.setProperty('--ink',colors[i]);b.onclick=()=>grade(i)}
 
-$('script').oninput=e=>{if(cur){cur.manual=true;cur.mode='';cur.text=e.target.value;rangeLabel();$('feedback').hidden=true;save();list()}};
+$('script').oninput=e=>{if(cur){cur.manual=true;cur.text=e.target.value;$('feedback').hidden=true;save();list()}};
 $('note').oninput=e=>{if(cur){cur.note=e.target.value;save()}};
 $('answer').oninput=e=>{if(cur){cur.draft=e.target.value;$('feedback').hidden=$('scriptBox').hidden=true;save()}};
 function move(n){
@@ -911,7 +877,7 @@ function move(n){
  else i=clamp(i+n,0,v.length-1);
  choose(v[i],true)
 }
-function focusField(id){if(!cur)return say('문장을 먼저 저장하거나 선택해 주세요.');if(id==='script'&&dict){dict=false;render()}$(id).focus()}
+function focusField(id){if(!cur)return say('문장을 먼저 저장하거나 선택해 주세요.');if(id==='script'&&linked(cur))return say('M 구간은 받아쓰기를 비교할 때 원문을 자동으로 찾습니다.');if(id==='script'&&dict){dict=false;render()}$(id).focus()}
 let buttons={
  openFile:()=>$('file').click(),settings:()=>{keyInfo();$('info').textContent='';$('options').showModal()},help:()=>$('keys').showModal(),
  play:toggle,again:()=>start(true),loop:()=>{loop=!loop;press('loop',loop);$('loop').textContent=loop?'반복 켜짐':'반복 꺼짐';if(waiting&&!loop)stop()},
