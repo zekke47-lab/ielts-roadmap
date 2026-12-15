@@ -143,7 +143,7 @@ header{gap:4px;margin-bottom:4px}h1{font-size:16px}
 <div class="row"><button id="export">내보내기</button><button id="import">가져오기</button><input hidden id="json" type="file" accept=".json"></div>
 <p id="info"></p><button class="primary close">닫기</button></dialog>
 <dialog id="keys"><h2>단축키</h2><p>V　음소거 / 해제　　음량 슬라이더에서 ← → 조절
-Space　재생 / 일시정지
+Space　재생 / 일시정지 (선택 구간은 처음부터 다시 재생)
 R　구간 처음부터　　L　반복
 ← →　0.5초 이동　　Shift와 함께 누르면 5초
 ↑ ↓　이전 / 다음 문장
@@ -354,7 +354,7 @@ function check(){
  alarm=setTimeout(check,clamp(left*1000-10,4,40))
 }
 a.onended=check;a.ontimeupdate=()=>{clock();if(playing)check()};
-function toggle(){if(playing)stop();else start()}
+function toggle(){if(playing)stop();else start(Boolean(sel||cur))}
 function choose(r,play=false){expanded=null;manualView=false;stop();cur=r;sel=null;a.currentTime=r.s;layout();if(play&&$('auto').checked)focusRow(r);else if(project(r.s)<sc.scrollLeft||project(r.s)>sc.scrollLeft+width())center(r.s);render();if(play)start(true)}
 function jump(t){
  if(!duration)return;let was=playing;stop();cur=sel=null;a.currentTime=clamp(t,startAt,endAt);render();if(was&&t<duration)start()
@@ -550,6 +550,20 @@ function cell(r,i){
  let e=next&&next.s>=r.e&&next.s-r.e<1?(r.e+next.s)/2:r.e;
  return [project(r.s)-project(s)<4?project(s):project(r.s),project(e)-project(r.e)<4?project(e):project(r.e)]
 }
+// Use the same front-to-back order for paint and pointer targets.
+function stripLayers(){
+ const off=offset(),end=off+width(),layers=[];
+ rows.forEach((r,i)=>{
+ const [left,right]=cell(r,i);
+ if(right<off-8||left>end+8)return;
+ const rank=(r.included?(r.grade?8:4):0)+(r.marked?2:0)+(r===cur?1:0);
+ layers.push({r,left,right,rank})
+ });
+ return layers.sort((a,b)=>a.rank-b.rank||(b.right-b.left)-(a.right-a.left))
+}
+function stripHit(x){
+ return stripLayers().reverse().find(c=>x>=c.left&&x<c.right)?.r
+}
 function draw(){
  let w=width(),h=cv.clientHeight,k=devicePixelRatio,off=offset(),bar=h-38,mid=bar/2;
  if(!w)return;
@@ -567,15 +581,17 @@ function draw(){
  let x=f.x-off;if(x> w||x+20<0)continue;
  ctx.fillStyle='#e3e1d6';ctx.fillRect(x,0,20,bar);ctx.fillStyle='#52594b';ctx.save();ctx.translate(x+10,mid);ctx.rotate(-Math.PI/2);ctx.textAlign='center';ctx.fillText('··· '+Math.round(f.e-f.s)+'초',0,4);ctx.restore()
  }
- for(let [i,r] of rows.entries()){
- let [x,z]=cell(r,i).map(q=>Math.round(q-off));
+ for(let {r,left,right} of stripLayers()){
+ let x=Math.round(left-off),z=Math.round(right-off);
  if(z<0||x>w)continue;
  ctx.fillStyle=paint(r);ctx.fillRect(x,bar,Math.max(1,z-x-1),14);
- if(r===cur){
+ }
+ if(cur){
+ let r=cur,x=Math.round(project(r.s)-off),z=Math.round(project(r.e)-off);
  ctx.fillStyle='rgba(62,75,50,.12)';ctx.fillRect(project(r.s)-off,0,project(r.e)-project(r.s),bar);
  ctx.fillStyle='#3e4b32';ctx.fillRect(x,bar+12,z-x-1,2);
  for(let q of [x,z-1])ctx.fillRect(q,bar,1,14)
- }}
+ }
  if(sel){let x=project(sel.s)-off,z=project(sel.e)-off;ctx.fillStyle='#536b9a42';ctx.fillRect(x,0,z-x,bar);ctx.fillStyle='#536b9a';ctx.fillRect(x,0,2,bar);ctx.fillRect(z-2,0,2,bar)}
  let n=clamp(Math.floor(w/115),6,8);
  ctx.fillStyle='#676a5b';ctx.font=(w<405?'9':'11')+'px monospace';
@@ -601,8 +617,8 @@ function onBar(e){return e.offsetY>=cv.clientHeight-38&&e.offsetY<cv.clientHeigh
 function edge(e){
  if(!onBar(e))return;
  let x=pos(e),best=7,hit;
- for(let r of [...rows,cur])if(r)for(let side of ['s','e']){
- let d=Math.abs(x-cell(r,rows.indexOf(r))[side==='s'?0:1]);if(d<=best){best=d;hit={r,side}}}
+ for(let {r,left,right} of stripLayers())for(let side of ['s','e']){
+ let d=Math.abs(x-(side==='s'?left:right));if(d<=best){best=d;hit={r,side}}}
  return hit
 }
 cv.onpointerdown=e=>{
@@ -625,7 +641,7 @@ cv.onpointermove=e=>{
 cv.onpointerup=cv.onpointercancel=e=>{
  if(!drag)return;let d=drag;drag=null;
  if(!d.moved){
- let t=timeAt(d.x),r=onBar(e)&&(rows.filter((r,i)=>{let [l,h]=cell(r,i);return d.x>=l&&d.x<h}).sort((a,b)=>(a.e-a.s)-(b.e-b.s))[0]||d.hit?.r);
+ let t=timeAt(d.x),r=onBar(e)&&(stripHit(d.x)||d.hit?.r);
  if(r)choose(r,true);else{jump(t);if(d.was)start()}return
  }
  if(d.hit){rows.sort((x,y)=>x.s-y.s);save();choose(cur)}
