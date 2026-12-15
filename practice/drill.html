@@ -155,7 +155,8 @@ M 구간은 단어별 시간이 있으면 그 시간을 따릅니다. 없으면 
 1 다시 / 2 어려움 / 3 알맞음 / 4 쉬움
 5　연습 목록에 넣기 / 빼기
 A　자동 문장 나누기 (첫 전송은 유료입니다)
-첫 비교 뒤 강조된 추천을 확인하고 숫자로 확정하세요.
+받아쓰기 없이도 등급을 직접 선택할 수 있습니다.
+등급을 매기면 연습 목록에 자동으로 추가됩니다.
 ‘다시’는 오늘 한 번 더 풀고 내일 복습합니다.
 마우스 휠　포인터 위치에서 확대 / 축소
 T　대본　　N　메모　　Delete　문장 삭제
@@ -247,24 +248,34 @@ function toggleMember(){
  if(cur.included&&!cur.srs)cur.srs=newReview();
  save();reviewUI();list();draw()
 }
+function canGrade(r,t){
+ return !t.graded||!t.first||again(r)
+}
+function proposedGrade(r,t,g){
+ if(g===1&&t.beforeGrade?.failDay===today())return t.beforeGrade;
+ return schedule({srs:t.beforeGrade||r.srs},g)
+}
 function reviewUI(){
  $('review').hidden=!cur;if(!cur)return;
- let t=attempt(cur),f=t.first,can=cur.included&&f&&(!t.graded||again(cur)&&t.retried);
+ let t=attempt(cur),f=t.first,can=canGrade(cur,t);
  $('member').textContent=cur.included?'5 목록 빼기':'5 목록 넣기';press('member',cur.included);
  $('reviewText').textContent=gradeName(cur)+(cur.included?' · '+due(cur):'')+(again(cur)&&cur.included?' · 오늘 다시':'')+
  (f?' · 첫 '+f.count+'회 · '+(f.rates.map(n=>n+'×').join('/')||'재생 없음')+(t.graded?'':' · 추천 '+grades[f.rec]):dict?' · 재생 '+t.count+'회':'');
  for(let i=1;i<=4;i++){
  let b=$('g'+i);b.disabled=!can;
  b.classList.toggle('suggest',!!f&&!t.graded&&f.rec===i);
- b.title=i===1?'오늘 다시, 내일 복습':schedule(cur,i).due+' 복습'
+ b.title=i===1?'오늘 다시, 내일 복습':proposedGrade(cur,t,i).due+' 복습'
  }
 }
 function grade(g){
- if(!cur||!cur.included)return say('5 키로 연습 목록에 먼저 넣어 주세요.');
+ if(!cur)return say('문장을 먼저 선택해 주세요.');
  let t=attempt(cur);
- if(!t.first)return say('오늘의 첫 받아쓰기를 비교해 주세요.');
- if(t.graded&&!(again(cur)&&t.retried))return say('오늘의 등급은 이미 확정됐습니다.');
- cur.srs=schedule(cur,g);cur.grade=g;cur.retryAt=g===1?Date.now():0;t.graded=true;t.retried=false;
+ if(!canGrade(cur,t))return say('오늘의 등급은 이미 확정됐습니다.');
+ cur.included=true;
+ if(!t.beforeGrade)t.beforeGrade={...(cur.srs||newReview())};
+ cur.srs=proposedGrade(cur,t,g);
+ if(g===1)t.beforeGrade={...cur.srs};
+ cur.grade=g;cur.retryAt=g===1?Date.now():0;t.graded=true;t.retried=false;
  let h=cur.history.find(h=>h.date===today()&&h.first);if(h){h.grade=g;h.due=due(cur)}
  save();reviewUI();list();draw();
  say(grades[g]+' · '+(g===1?'오늘 목록 맨 뒤 · ':'')+'다음 복습 '+due(cur));
