@@ -92,6 +92,7 @@ header{gap:4px;margin-bottom:4px}h1{font-size:16px}
 @media(max-width:600px){header{flex-wrap:wrap;gap:3px}header button{padding:5px}footer{font-size:clamp(9px,2.1vw,11px)}#review button{font-size:10px}#review .row{gap:2px}}
 .scriptHead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px;margin-top:3px}
 #reference{margin:0;font-size:11px}
+.tailNote{font-size:13px;color:#5d4777;background:#f0eaf7;border-left:3px solid #9477b5;padding:2px 6px;margin:2px 0;overflow-wrap:anywhere}
 </style></head><body>
 <main>
 <header><div class="grow"><small>IELTS　/　LISTENING</small><h1>구간 연습</h1></div>
@@ -149,7 +150,7 @@ R　구간 처음부터　　L　반복
 [ ]　배속 조절　　\　기본 배속
 + −　확대 / 축소　　0　전체 보기
 M　선택 구간 저장 (선택하지 않으면 앞뒤 3초)
-M 구간에서는 비교할 때마다 원문에서 받아쓴 부분을 찾아 채점합니다.
+M 구간은 단어별 시간이 있으면 그 시간을 따릅니다. 없으면 원문 문장 끝까지 보여 드리며, 추정한 누락은 등급 추천에서 제외합니다.
 1 다시 / 2 어려움 / 3 알맞음 / 4 쉬움
 5　연습 목록에 넣기 / 빼기
 A　자동 문장 나누기 (첫 전송은 유료입니다)
@@ -313,7 +314,7 @@ function list(){
 function historyView(){
  let box=$('attempts');box.replaceChildren();$('history').hidden=dict||!cur?.history.length;
  if(!cur||dict)return;
- for(let h of [...cur.history].reverse()){let p=document.createElement('p');p.textContent=h.date+' · '+(h.answer||'(공란)')+' / '+h.errors;box.append(p)}
+ for(let h of [...cur.history].reverse()){let p=document.createElement('p');p.textContent=h.date+' · '+(h.answer||'(공란)')+' / '+h.errors+(h.tail?' · 누락 추정: '+h.tail:'');box.append(p)}
 }
 function times(){let r=cur||sel;if(r){$('start').value=+r.s.toFixed(3);$('end').value=+r.e.toFixed(3)}}
 function render(){
@@ -365,12 +366,12 @@ function tokens(text){
 }
 function contextFor(r){
  const source=rows.filter(p=>p!==r&&!p.marked&&p.text.trim()&&Math.min(r.e,p.e)-Math.max(r.s,p.s)>.025);
- let text='',times=[];
+ let text='',times=[],ends=new Set();
  for(const p of source){
  let list=tokens(p.text);if(!list.length)continue;
  let span=(p.e-p.s)/list.length;
  for(let i=0;i<list.length;i++)times.push(p.s+span*(i+.5));
- text+=(text?' ':'')+p.text.trim()
+ ends.add(times.length-1);text+=(text?' ':'')+p.text.trim()
  }
  if(!times.length)return null;
  let first=times.findIndex(t=>t>=r.s),last=times.findLastIndex(t=>t<=r.e);
@@ -380,7 +381,7 @@ function contextFor(r){
  if(first>0&&Math.abs(times[first-1]-mid)<Math.abs(times[first]-mid))first--;
  last=first
  }
- return {text,first,last,list:tokens(text)}
+ return {text,first,last,ends,list:tokens(text)}
 }
 function excerpt(c,i,j){
  let end=c.list[j+1]?.index??c.text.length;
@@ -402,11 +403,30 @@ function linkEmpty(){
  }
 }
 function linked(r){return !!r?.marked&&!!contextFor(r)}
+function sentenceEnd(c,j){
+ const list=c.list;
+ for(let k=j;k<list.length;k++){
+ if(c.ends.has(k))return k;
+ let sep=c.text.slice(list[k].index+list[k][0].length,list[k+1]?.index);
+ if(/[!?。！？]/.test(sep))return k;
+ if(!sep.includes('.'))continue;
+ if(/^(Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc)$/i.test(list[k][0]))continue;
+ if(k+1<list.length&&sep==='.'&&(/^\d+$/.test(list[k][0])&&/^\d+$/.test(list[k+1][0])||list[k][0].length===1))continue;
+ if(list[k][0].length===1&&k&&c.text[list[k].index-1]==='.')continue;
+ return k
+ }
+ return j
+}
 function compareSource(r,answer){
- const c=r.marked?contextFor(r):null;
- if(!c)return r.text||timedText(r);
- const [i,j]=locate(c,answer);
- return excerpt(c,i,j)
+ const plain=(text,mode)=>({ref:text,base:text,tail:'',mode});
+ if(!r.marked)return plain(r.text,'normal');
+ const timed=timedText(r);
+ if(words(timed).length)return plain(timed,'timed');
+ const c=contextFor(r);
+ if(!c)return plain(r.text,'normal');
+ const [i,j]=locate(c,answer),end=sentenceEnd(c,j);
+ const base=excerpt(c,i,j),ref=excerpt(c,i,end);
+ return {ref,base,tail:ref.slice(base.length).trim(),mode:'sentence'}
 }
 // Semi-global edit distance: outside words are free. Time resolves repeated phrases.
 function locate(c,answer){
@@ -630,11 +650,15 @@ function diff(ref,answer){
  else added.push(y[j++])
  }flush();return out
 }
-function showDiff(result){
+function showDiff(result,tail){
  let box=$('feedback');box.hidden=false;box.innerHTML='<div class="sub"><span class="miss">빠짐</span> <span class="wrong">틀림 → 정답</span> <span class="extra">추가</span></div>';
  let errors=[];
  for(let [kind,val] of result){let span=document.createElement('span');span.className=kind;span.textContent=val;box.append(span,' ');if(kind)errors.push(({wrong:'틀림 ',miss:'빠짐 ',extra:'추가 '})[kind]+val)}
- if(!errors.length)box.append(' · 모두 맞았습니다.');
+ if(tail){
+ let note=document.createElement('div');note.className='tailNote';
+ note.textContent='누락 추정 · '+tail+'　(등급 추천 제외)';box.prepend(note)
+ }else if(!errors.length)box.append(' · 모두 맞았습니다.');
+ box.scrollTop=0;
  return errors
 }
 function compare(){
@@ -642,23 +666,25 @@ function compare(){
  
  if(!$('feedback').hidden)return say('이미 비교했습니다. 다시 작성하면 새 기록으로 저장됩니다.');
  cur.draft=$('answer').value;
- let ref=compareSource(cur,cur.draft);
+ let {ref,base,tail,mode}=compareSource(cur,cur.draft);
  if(!words(ref).length)return say('원본 대본이 없습니다. T로 입력하거나 A로 자동 나누기를 실행해 주세요.');
- let result;try{result=diff(ref,cur.draft)}catch(e){return say(e.message)}
- let errors=showDiff(result);
+ let result;try{result=diff(base,cur.draft)}catch(e){return say(e.message)}
+ let errors=showDiff(result,tail);
  stop();
  scriptView(ref);
+ if(mode==='timed')$('reference').textContent='대본 · 단어 시간 기준';
+ if(mode==='sentence')$('reference').textContent='원문 · 문장 끝까지';
  let t=attempt(cur),first=!t.first;
  if(first)t.first={count:t.count,rates:[...t.rates],rec:recommend(errors.length,t.count,t.rates)};
  else if(t.graded&&again(cur))t.retried=true;
- cur.history.push({date:today(),answer:cur.draft,text:ref,errors:errors.join(', ')||'없음',first:first?{...t.first}:null});
+ cur.history.push({date:today(),answer:cur.draft,text:ref,tail,mode,errors:errors.join(', ')||'없음',first:first?{...t.first}:null});
  cur.draft='';save();list();reviewUI();$('answer').blur();$('compare').blur()
 }
 async function copy(){
  if(!rows.length)return say('저장한 문장이 없습니다.');
  let s='[구간 연습 기록] '+title+' · '+today()+'\n'+rows.map((r,i)=>{
  let h=r.history.at(-1),ref=linked(r)?h?.text||'원문 자동 대조':r.text,first=r.history.find(x=>x.date===h?.date&&x.first),f=first?.first;
- return (i+1)+'. '+fmt(r.s)+'~'+fmt(r.e)+' · 등급: '+gradeName(r)+' · 첫 받아쓰기 재생 횟수: '+(f?f.count+'회':'미기록')+' · 배속: '+(f?.rates.map(v=>v+'×').join('/')||'미기록')+' · 다음 복습일: '+(r.included?due(r):'없음')+(first?'\n   첫 받아쓰기: '+first.answer+' ('+first.errors+')':'')+'\n   대본: '+ref+'\n   내 받아쓰기: '+(r.draft||h?.answer||'')+' (틀린 단어: '+(r.draft||!h||ref!==h.text?'미비교':h.errors)+')\n   메모: '+r.note
+ return (i+1)+'. '+fmt(r.s)+'~'+fmt(r.e)+' · 등급: '+gradeName(r)+' · 첫 받아쓰기 재생 횟수: '+(f?f.count+'회':'미기록')+' · 배속: '+(f?.rates.map(v=>v+'×').join('/')||'미기록')+' · 다음 복습일: '+(r.included?due(r):'없음')+(first?'\n   첫 받아쓰기: '+first.answer+' ('+first.errors+')':'')+'\n   대본: '+ref+'\n   내 받아쓰기: '+(r.draft||h?.answer||'')+' (틀린 단어: '+(r.draft||!h||ref!==h.text?'미비교':h.errors)+')'+(h?.tail?'\n   누락 추정(추천 제외): '+h.tail:'')+'\n   메모: '+r.note
  }).join('\n');
  try{await navigator.clipboard.writeText(s);say('전체 기록을 복사했습니다.')}
  catch{$('records').value=s;$('manual').showModal();$('records').select()}
