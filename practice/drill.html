@@ -82,10 +82,18 @@ header{gap:4px;margin-bottom:4px}h1{font-size:16px}
 #editor input{width:67px}#items .sub{display:inline}
 }
 @media(max-height:660px){canvas{height:90px}#feedback{max-height:54px}#editor label{margin-top:2px}}
+#review{margin:5px 0 0}#reviewText{display:block;font-size:12px;color:#525940;margin-bottom:3px}
+#review .row{flex-wrap:nowrap;gap:4px}#review button{flex:1;padding:4px 0;font-size:12px;color:var(--ink)}
+#review button:disabled{opacity:.54;cursor:default}#review button.suggest{border:2px solid var(--ink);background:#f5f2da;font-weight:800}
+.entry.finished{opacity:.56}.finished .sub{display:inline!important}#eleven{width:100%;margin:4px 0}
+#options{max-height:90dvh;overflow:auto}#options p{margin:8px 0}
+#options label{font-size:13px}#review:not([hidden])+#hint[hidden]+#editor textarea{height:clamp(48px,8vh,95px)}
+@media(max-width:850px){footer .optional{display:none}#review button{font-size:11px}#reviewText{font-size:11px}#member{font-size:11px}#current{font-size:13px}}
+@media(max-width:600px){header{flex-wrap:wrap;gap:3px}header button{padding:5px}footer{font-size:clamp(9px,2.1vw,11px)}#review button{font-size:10px}#review .row{gap:2px}}
 </style></head><body>
 <main>
 <header><div class="grow"><small>IELTS　/　LISTENING</small><h1>구간 연습</h1></div>
-<button id="openFile">파일 고르기</button><button id="copy">기록 복사</button><button id="settings">설정</button><button id="help" aria-label="단축키 안내">?</button></header>
+<button id="openFile">파일 고르기</button><button id="split" title="자동 문장 나누기 (A)">자동 나누기</button><button id="copy">기록 복사</button><button id="settings">설정</button><button id="help" aria-label="단축키 안내">?</button></header>
 <input hidden type="file" id="file" accept=".mp3,.wav,.m4a"><audio id="audio" preload="auto"></audio>
 <div id="warn" role="alert"></div><div class="sub" id="progress"></div>
 <section>
@@ -93,7 +101,7 @@ header{gap:4px;margin-bottom:4px}h1{font-size:16px}
 <button id="slow" aria-label="배속 내리기">−</button><button id="rate" title="기본 배속으로 돌아갑니다">1.00×</button><button id="fast" aria-label="배속 올리기">＋</button>
 <button id="loop" aria-pressed="false">반복 꺼짐</button></div>
 <div id="scope"><canvas id="wave" title="휠로 확대·축소하고 문장 줄의 칸을 눌러 재생하세요." aria-label="파형을 드래그해 구간을 선택하세요"></canvas>
-<div id="empty"><b>여기에 음원을 끌어다 놓으세요</b><span class="sub">MP3 · WAV · M4A　|　내 파일은 브라우저에서만 열립니다.</span></div></div>
+<div id="empty"><b>여기에 음원을 끌어다 놓으세요</b><span class="sub">MP3 · WAV · M4A　|　자동 나누기 전송에 동의할 때만 음원을 보냅니다.</span></div></div>
 <div id="scroll"><div id="track"></div></div>
 <div class="row" id="transport"><button class="primary" id="play">▸ 재생</button><button id="again" title="구간 처음부터 재생합니다">↺ 처음</button>
 <span id="clock">00:00.0</span><span id="total" class="sub optional"></span>
@@ -103,8 +111,9 @@ header{gap:4px;margin-bottom:4px}h1{font-size:16px}
 <button class="primary" id="mark">문장 저장</button></div></section>
 <div class="grid"><section>
 <div class="row"><h2 id="current" class="grow">현재 문장</h2>
-<select hidden id="status" aria-label="문장 상태"><option>안 들림</option><option>복습</option><option>해결</option><option>미표시</option></select>
+<button hidden id="member">5 목록 넣기</button>
 <button id="dict" aria-pressed="false">받아쓰기</button><button hidden id="del">삭제</button></div>
+<div id="review" hidden><span id="reviewText"></span><div class="row"><button id="g1">1 다시</button><button id="g2">2 어려움</button><button id="g3">3 알맞음</button><button id="g4">4 쉬움</button></div></div>
 <div id="hint">파형에서 연습할 부분을 드래그한 뒤 ‘문장 저장’을 눌러 주세요.</div>
 <div id="editor" hidden>
 <div class="row"><label>시작(초) <input id="start" type="number" min="0" step=".1"></label><label>끝(초) <input id="end" type="number" min="0" step=".1"></label></div>
@@ -117,13 +126,17 @@ header{gap:4px;margin-bottom:4px}h1{font-size:16px}
 </div></section>
 <aside><div class="row"><h2 class="grow" id="count">문장 목록</h2><button id="filter" aria-pressed="false">오늘 복습</button></div><div id="items"></div></aside></div>
 </main>
-<footer>Space 재생　 R 처음　 L 반복　 M 저장　 D 받아쓰기　 4 미표시<span class="optional">　 ↑ ↓ 문장　 [ ] 배속　 F 복습</span>　 ? 도움말</footer>
+<footer>1 다시　2 어려움　3 알맞음　4 쉬움　5 목록±　A 자동 나누기<span class="optional">　Space 재생　D 받아쓰기　F 복습</span>　? 도움말</footer>
 <div id="toast" role="status" hidden></div>
+<dialog id="replaceDialog"><form method="dialog"><h2>자동 문장 나누기</h2><p>새 구간을 저장하면 기존 문장과 학습 기록이 삭제됩니다. 같은 음원의 단어 기록이 있으면 무료로 다시 나눕니다.</p><div class="row"><button value="cancel" autofocus>취소</button><button value="replace" class="primary">기존 문장 지우고 새로 나누기</button></div></form></dialog>
+<dialog id="pending">음원과 단어 기록을 확인하고 있습니다. 잠시 기다려 주세요.</dialog>
 <dialog id="options"><h2>설정</h2>
 <label><input type="checkbox" id="auto" checked> 문장 고르면 자동 확대</label>
 <label><input type="checkbox" id="compact" checked> 대화 부분만 보기 (세트 전용)</label>
 <label>반복 사이 쉬는 시간 <select id="gap"></select></label>
-<p>JSON에는 문장과 학습 기록만 저장됩니다. 다른 기기에서는 같은 음원이나 세트를 먼저 열어 주세요.</p>
+<label for="eleven">ElevenLabs API 키</label><input type="password" autocomplete="off" id="eleven"><button id="saveKey">키 저장</button>
+<p class="sub">이 브라우저에 키를 저장합니다. 비워서 저장하면 발음 녹음기의 키를 사용합니다. 자동 나누기는 Scribe v2를 사용합니다.</p>
+<p>JSON에는 문장, 학습 기록과 인식한 단어 목록이 저장됩니다. 다른 기기에서는 같은 음원이나 세트를 먼저 열어 주세요.</p>
 <div class="row"><button id="export">내보내기</button><button id="import">가져오기</button><input hidden id="json" type="file" accept=".json"></div>
 <p id="info"></p><button class="primary close">닫기</button></dialog>
 <dialog id="keys"><h2>단축키</h2><p>V　음소거 / 해제　　음량 슬라이더에서 ← → 조절
@@ -134,7 +147,11 @@ R　구간 처음부터　　L　반복
 [ ]　배속 조절　　\　기본 배속
 + −　확대 / 축소　　0　전체 보기
 M　선택 구간 저장 (선택하지 않으면 앞뒤 3초)
-1 / 2 / 3 / 4　안 들림 / 복습 / 해결 / 미표시
+1 다시 / 2 어려움 / 3 알맞음 / 4 쉬움
+5　연습 목록에 넣기 / 빼기
+A　자동 문장 나누기 (첫 전송은 유료입니다)
+첫 비교 뒤 강조된 추천을 확인하고 숫자로 확정하세요.
+‘다시’는 오늘 한 번 더 풀고 내일 복습합니다.
 마우스 휠　포인터 위치에서 확대 / 축소
 T　대본　　N　메모　　Delete　문장 삭제
 D　받아쓰기　　Ctrl + Enter　비교
@@ -149,7 +166,7 @@ Tab으로 버튼을 선택하고 Enter로 실행하세요.</p><button class="pri
 <script>
 'use strict';
 const $=id=>document.getElementById(id), a=$('audio'), cv=$('wave'), ctx=cv.getContext('2d'), sc=$('scroll');
-const colors=['#bd4c42','#ce7821','#438057','#c9c3b3'], states=['안 들림','복습','해결','미표시'];
+const colors=['#736e53','#bd4c42','#ce7821','#438057','#396cb0'], grades=['미평가','다시','어려움','알맞음','쉬움'];
 let rows=[],cur=null,sel=null,duration=0,key='',title='',url='',version=0,peaks=null,scale=1,drag=null;
 let speed=1,loop=false,dict=false,filter=false,playing=false,waiting=false,timer,alarm,toastTimer,token=0;
 const clamp=(x,l,h)=>Math.min(h,Math.max(l,x)),pad=x=>String(x).padStart(2,'0');
@@ -159,18 +176,98 @@ function say(s){clearTimeout(toastTimer);$('toast').textContent=s;$('toast').hid
 function press(id,v){$(id).setAttribute('aria-pressed',String(v))}
 function save(){
  if(!key||!duration)return;
- try{localStorage.setItem(key,JSON.stringify({schema:2,key,title,segments:rows}));$('warn').textContent=''}
+ try{localStorage.setItem(key,JSON.stringify({schema:3,key,title,segments:rows,transcriptCache}));$('warn').textContent='';return true}
  catch{$('warn').textContent='저장하지 못했습니다. 설정에서 JSON으로 내보내 주세요.'}
 }
-function normalize(data,d,legacy=false){
+function normalize(data,d){
  if(!Array.isArray(data))throw Error('문장 목록을 확인해 주세요.');
  return data.map(r=>{
  if(!Number.isFinite(r.s)||!Number.isFinite(r.e)||r.s<0||r.s>=d||r.e<=r.s||r.e>d+.5)throw Error('음원과 문장 시간을 확인해 주세요.');
- let history=(r.history??[]).map(h=>({date:String(h.date),answer:String(h.answer),errors:String(h.errors??''),text:String(h.text??r.text)}));
- return {s:r.s,e:Math.min(r.e,d),text:String(r.text??''),note:String(r.note??''),status:legacy&&Number(r.status)===0&&!history.length?3:states[r.status]?Number(r.status):3,draft:String(r.draft??''),history};
+ let history=(r.history??[]).map(h=>({...h,date:String(h.date),answer:String(h.answer),errors:String(h.errors??''),text:String(h.text??r.text)}));
+ return {s:r.s,e:Math.min(r.e,d),text:String(r.text??''),note:String(r.note??''),...migrate(r),draft:String(r.draft??''),history};
  }).sort((x,y)=>x.s-y.s)
 }
-function visible(){return rows.filter(r=>!filter||(r.status<2&&r.history.at(-1)?.date!==today()))}
+const day=today;
+function addDays(n){
+ const d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-')
+}
+function schedule(c,g){
+    const today=day();   // g: 1 다시, 2 어려움, 3 알맞음, 4 쉬움
+    const r = c.srs || { reps: 0, ivl: 0, ease: 2.5, lapses: 0 };
+    if (g === 1) return { ...r, ease: Math.max(1.3, r.ease - 0.2), ivl: 1, lapses: r.lapses + (r.reps ? 1 : 0), due: addDays(1), last: today, failDay: today, cleared: '' };
+    if (r.failDay === today) return { ...r, cleared: today, due: addDays(1), last: today };   // 오늘 틀린 카드: 맞혀도 내일 다시
+    let ivl, ease = r.ease;
+    if (r.reps === 0) ivl = g === 4 ? 4 : 1;
+    else if (r.reps === 1 && g !== 4) ivl = g === 2 ? 2 : 3;
+    else if (g === 2) { ivl = Math.max(r.ivl + 1, Math.round(r.ivl * 1.2)); ease -= 0.15; }
+    else if (g === 3) ivl = Math.max(r.ivl + 1, Math.round(r.ivl * r.ease));
+    else { ivl = Math.max(r.ivl + 2, Math.round(Math.max(r.ivl, 1) * r.ease * 1.3)); ease += 0.15; }
+    ivl = Math.min(ivl, 365);
+    return { ...r, reps: r.reps + 1, ivl, ease: Math.max(1.3, ease), due: addDays(ivl), last: today };
+  };
+  
+function migrate(r){
+ if(typeof r.included==='boolean')return {included:r.included,grade:r.grade>=1&&r.grade<=4?+r.grade:0,srs:r.srs||null,session:r.session||null,retryAt:r.retryAt||0};
+ let i=Number(r.status),included=[0,1,2].includes(i),days=[0,1,7][i];
+ return {included,grade:0,srs:included?{reps:i===2?2:i,ivl:days,ease:2.5,lapses:0,due:addDays(days)}:null,session:null,retryAt:0}
+}
+const again=r=>r.srs?.failDay===today()&&r.srs.cleared!==today();
+const due=r=>r.srs?.due||today();
+const gradeName=r=>!r.included?'빠짐':grades[r.grade]||'미평가';
+const paint=r=>!r.included?'#c9c3b3':colors[r.grade];
+function visible(){
+ if(!filter)return rows;
+ return rows.filter(r=>r.included&&(due(r)<=today()||again(r))).sort((a,b)=>(again(a)?a.retryAt:0)-(again(b)?b.retryAt:0))
+}
+function attempt(r){
+ if(r.session?.date!==today())r.session={date:today(),count:0,rates:[],first:null,graded:false};
+ return r.session
+}
+function track(r,rate,begin){
+ if(!dict||!r)return;
+ let t=attempt(r);if(t.first)return;
+ if(begin)t.count++;
+ if(!t.rates.includes(rate))t.rates.push(rate);else if(!begin)return;
+ save();reviewUI()
+}
+function recommend(wrong,n,rates){
+ if(wrong)return 1;
+ if(!n||n>=5||!rates.length||rates.some(v=>v!==1))return 2;
+ return n===1?4:3
+}
+function toggleMember(){
+ if(!cur)return say('문장을 먼저 선택해 주세요.');
+ cur.included=!cur.included;
+ if(cur.included&&!cur.srs)cur.srs={reps:0,ivl:0,ease:2.5,lapses:0,due:today()};
+ save();reviewUI();list();draw()
+}
+function reviewUI(){
+ $('review').hidden=!cur;if(!cur)return;
+ let t=attempt(cur),f=t.first,can=cur.included&&f&&(!t.graded||again(cur)&&t.retried);
+ $('member').textContent=cur.included?'5 목록 빼기':'5 목록 넣기';press('member',cur.included);
+ $('reviewText').textContent=gradeName(cur)+(cur.included?' · '+due(cur):'')+(again(cur)&&cur.included?' · 오늘 다시':'')+
+ (f?' · 첫 '+f.count+'회 · '+(f.rates.map(n=>n+'×').join('/')||'재생 없음')+(t.graded?'':' · 추천 '+grades[f.rec]):dict?' · 재생 '+t.count+'회':'');
+ for(let i=1;i<=4;i++){
+ let b=$('g'+i);b.disabled=!can;
+ b.classList.toggle('suggest',!!f&&!t.graded&&f.rec===i);
+ b.title=i===1?'오늘 다시, 내일 복습':schedule(cur,i).due+' 복습'
+ }
+}
+function grade(g){
+ if(!cur||!cur.included)return say('5 키로 연습 목록에 먼저 넣어 주세요.');
+ let t=attempt(cur);
+ if(!t.first)return say('오늘의 첫 받아쓰기를 비교해 주세요.');
+ if(t.graded&&!(again(cur)&&t.retried))return say('오늘의 등급은 이미 확정됐습니다.');
+ cur.srs=schedule(cur,g);cur.grade=g;cur.retryAt=g===1?Date.now():0;t.graded=true;t.retried=false;
+ let h=cur.history.find(h=>h.date===today()&&h.first);if(h){h.grade=g;h.due=due(cur)}
+ save();reviewUI();list();draw();
+ say(grades[g]+' · '+(g===1?'오늘 목록 맨 뒤 · ':'')+'다음 복습 '+due(cur));
+ if(filter){
+ let v=visible();if(v.length&&v[0]!==cur)choose(v[0]);
+ else if(!v.length)say('오늘 복습을 마쳤습니다. 다음 복습 '+due(cur))
+ }
+}
+
 let expanded=null;
 function list(){
  let v=visible(),box=$('items'),old=box.scrollTop;box.replaceChildren();$('count').textContent='문장 목록 · '+v.length;
@@ -180,8 +277,9 @@ function list(){
  let entry=document.createElement('div');entry.className='entry';
  let b=document.createElement('button');b.className='item'+(r===cur?' active':'');
  b.innerHTML='<i class="dot"></i><span class="time"></span><span class="grow cut"></span><span class="sub"></span>';
- b.style.setProperty('--color',colors[r.status]);b.children[1].textContent=fmt(r.s);
- b.children[2].textContent=dict?'문장 '+(rows.indexOf(r)+1):r.text||'대본 없음';b.lastChild.textContent=states[r.status];
+ b.style.setProperty('--color',paint(r));b.children[1].textContent=fmt(r.s);
+ b.children[2].textContent=dict?'문장 '+(rows.indexOf(r)+1):r.text||'대본 없음';let done=r.included&&due(r)>=addDays(30);entry.classList.toggle('finished',done);
+ b.lastChild.textContent=done?'거의 끝남':gradeName(r);b.children[0].title=gradeName(r);
  b.title='대본을 펼치거나 접습니다';
  let panel=document.createElement('div');panel.className='preview';
  let p=document.createElement('p'),go=document.createElement('button');
@@ -218,11 +316,11 @@ function times(){let r=cur||sel;if(r){$('start').value=+r.s.toFixed(3);$('end').
 function render(){
  $('current').textContent=cur?'문장 '+pad(rows.indexOf(cur)+1):sel?'선택 구간':'현재 문장';
  $('hint').hidden=!!cur;$('hint').textContent=sel?fmt(sel.s)+' ~ '+fmt(sel.e)+'　 M을 눌러 문장으로 저장하세요.':'파형에서 연습할 부분을 드래그한 뒤 ‘문장 저장’을 눌러 주세요.';
- for(let id of ['editor','status','del'])$(id).hidden=!cur;
+ for(let id of ['editor','member','del'])$(id).hidden=!cur;
  $('writing').hidden=!dict;$('scriptBox').hidden=dict;$('feedback').hidden=true;$('history').open=false;
  press('dict',dict);press('filter',filter);
  $('script').value=dict?'':cur?.text||'';$('note').value=cur?.note||'';$('answer').value=cur?.draft||'';
- if(cur){$('status').selectedIndex=cur.status;$('status').style.color=cur.status===3?"#676a5b":colors[cur.status];times()}
+ if(cur)times();reviewUI()
  historyView();list();draw();clock()
 }
 function stop(){
@@ -235,7 +333,8 @@ function start(reset=false){
  stop();let r=bounds(),id=token;
  if(reset||a.currentTime<r.s||a.currentTime>=r.e-.005)a.currentTime=r.s;
  playing=true;$('play').textContent='Ⅱ 정지';
- a.play().then(()=>{if(id===token)check()}).catch(()=>{if(id===token){stop();say('재생할 수 없습니다. 음원 형식을 확인해 주세요.')}})
+ let candidate=dict?cur:null,initialRate=speed;
+ a.play().then(()=>{if(id===token){if(candidate===cur)track(cur,initialRate,true);if(speed!==initialRate)track(cur,speed,false);check()}}).catch(()=>{if(id===token){stop();say('재생할 수 없습니다. 음원 형식을 확인해 주세요.')}})
 }
 function check(){
  clearTimeout(alarm);if(!playing||waiting)return;
@@ -261,7 +360,6 @@ function mark(){
  let t=a.currentTime,r=normalize([sel||{s:Math.max(0,t-3),e:Math.min(duration,t+3)}],duration)[0];
  rows.push(r);rows.sort((x,y)=>x.s-y.s);save();choose(r)
 }
-function statusChange(i){if(cur){cur.status=i;save();$('status').selectedIndex=i;$('status').style.color=i===3?"#676a5b":colors[i];list();draw()}}
 function adjust(){
  if(!cur)return;let s=$('start').valueAsNumber,e=$('end').valueAsNumber;
  if(s>=0&&s<e&&e<=duration+.001){stop();cur.s=s;cur.e=Math.min(e,duration);rows.sort((x,y)=>x.s-y.s);save();choose(cur)}
@@ -365,7 +463,7 @@ function draw(){
  for(let [i,r] of rows.entries()){
  let [x,z]=cell(r,i).map(q=>Math.round(q-off));
  if(z<0||x>w)continue;
- ctx.fillStyle=colors[r.status];ctx.fillRect(x,bar,Math.max(1,z-x-1),14);
+ ctx.fillStyle=paint(r);ctx.fillRect(x,bar,Math.max(1,z-x-1),14);
  if(r===cur){
  ctx.fillStyle='rgba(62,75,50,.12)';ctx.fillRect(project(r.s)-off,0,project(r.e)-project(r.s),bar);
  ctx.fillStyle='#3e4b32';ctx.fillRect(x,bar+12,z-x-1,2);
@@ -455,14 +553,19 @@ function compare(){
  let errors=[];
  for(let [kind,val] of result){let span=document.createElement('span');span.className=kind;span.textContent=val;box.append(span,' ');if(kind)errors.push(({wrong:'틀림 ',miss:'빠짐 ',extra:'추가 '})[kind]+val)}
  if(!errors.length)box.append(' · 모두 맞았습니다.');
+ stop();
  $('scriptBox').hidden=false;$('script').value=cur.text;
- cur.history.push({date:today(),answer:cur.draft,text:cur.text,errors:errors.join(', ')||'없음'});cur.draft='';save();list()
+ let t=attempt(cur),first=!t.first;
+ if(first)t.first={count:t.count,rates:[...t.rates],rec:recommend(errors.length,t.count,t.rates)};
+ else if(t.graded&&again(cur))t.retried=true;
+ cur.history.push({date:today(),answer:cur.draft,text:cur.text,errors:errors.join(', ')||'없음',first:first?{...t.first}:null});
+ cur.draft='';save();list();reviewUI();$('answer').blur();$('compare').blur()
 }
 async function copy(){
  if(!rows.length)return say('저장한 문장이 없습니다.');
  let s='[구간 연습 기록] '+title+' · '+today()+'\n'+rows.map((r,i)=>{
- let h=r.history.at(-1);
- return (i+1)+'. '+fmt(r.s)+'~'+fmt(r.e)+' · 상태: '+states[r.status]+'\n   대본: '+r.text+'\n   내 받아쓰기: '+(r.draft||h?.answer||'')+' (틀린 단어: '+(r.draft||!h||r.text!==h.text?'미비교':h.errors)+')\n   메모: '+r.note
+ let h=r.history.at(-1),first=r.history.find(x=>x.date===h?.date&&x.first),f=first?.first;
+ return (i+1)+'. '+fmt(r.s)+'~'+fmt(r.e)+' · 등급: '+gradeName(r)+' · 첫 받아쓰기 재생 횟수: '+(f?f.count+'회':'미기록')+' · 배속: '+(f?.rates.map(v=>v+'×').join('/')||'미기록')+' · 다음 복습일: '+(r.included?due(r):'없음')+(first?'\n   첫 받아쓰기: '+first.answer+' ('+first.errors+')':'')+'\n   대본: '+r.text+'\n   내 받아쓰기: '+(r.draft||h?.answer||'')+' (틀린 단어: '+(r.draft||!h||r.text!==h.text?'미비교':h.errors)+')\n   메모: '+r.note
  }).join('\n');
  try{await navigator.clipboard.writeText(s);say('전체 기록을 복사했습니다.')}
  catch{$('records').value=s;$('manual').showModal();$('records').select()}
@@ -488,16 +591,16 @@ $('mute').onclick=toggleMute;
 $('volume').oninput=e=>{volume=e.target.valueAsNumber;muted=false;applySound()};
 $('volume').onpointerup=e=>e.target.blur();
 restoreSound();
-function rate(v){speed=clamp(Math.round(v*20)/20,.5,1.5);a.preservesPitch=true;a.playbackRate=speed;$('rate').textContent=speed.toFixed(2)+'×';if(playing)check()}
+function rate(v){speed=clamp(Math.round(v*20)/20,.5,1.5);a.preservesPitch=true;a.playbackRate=speed;if(playing&&!waiting)track(cur,speed,false);$('rate').textContent=speed.toFixed(2)+'×';if(playing)check()}
 function reset(){
  manualView=false;subpixel=0;
- stop();version++;drag=null;rows=[];cur=sel=peaks=rms=cache=null;silences=[];folds=[];startAt=endAt=0;duration=0;scale=1;key='';filter=false;$('progress').textContent='';
+ stop();source=transcriptCache=null;version++;drag=null;rows=[];cur=sel=peaks=rms=cache=null;silences=[];folds=[];startAt=endAt=0;duration=0;scale=1;key='';filter=false;$('progress').textContent='';
  a.removeAttribute('src');a.load();if(url)URL.revokeObjectURL(url);url='';
  $('empty').hidden=false;$('name').textContent='음원을 여는 중입니다…';$('total').textContent='';$('warn').textContent='';zoom(1);render();return version
 }
 async function load(blob,k,name,initial,id){
  if(id!==version)return;
- url=URL.createObjectURL(blob);a.src=url;rate(speed);
+ source=blob;url=URL.createObjectURL(blob);a.src=url;rate(speed);
  let decoded=waveform(blob,id);
  await new Promise((ok,fail)=>{a.onloadedmetadata=ok;a.onerror=()=>fail(Error('이 브라우저에서 재생할 수 없는 음원입니다.'))});
  if(id!==version)return;
@@ -505,10 +608,10 @@ async function load(blob,k,name,initial,id){
  let saved;
  try{saved=localStorage.getItem(k)}catch{$('warn').textContent='브라우저 저장소를 사용할 수 없습니다.'}
  let prior=saved?JSON.parse(saved):null;
- rows=normalize(prior?prior.segments:initial,d,!!prior&&prior.schema!==2);
+ rows=normalize(prior?prior.segments:initial,d);transcriptCache=prior?.transcriptCache||null;
  duration=d;key=k;title=name;if(rms)findSilence();$('name').textContent=name;$('name').title=name;$('total').textContent='/ '+fmt(d);$('empty').hidden=true;
  $('compact').disabled=k.startsWith('drill:file:');layout();zoom(1);if(rows.length)choose(rows[0]);else render();
- if(prior&&prior.schema!==2)save();
+ if(prior&&prior.schema!==3)save();
  await decoded
 }
 // MP3 Layer III side information supplies a quick gain envelope while PCM decodes.
@@ -571,7 +674,7 @@ for(let i=0;i<=30;i++)$('gap').add(new Option((i/10).toFixed(1)+'초',i/10));
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('export').onclick=()=>{
  if(!duration)return $('info').textContent='음원을 먼저 열어 주세요.';
- let b=new Blob([JSON.stringify({schema:2,key,title,segments:rows},null,2)],{type:'application/json'}),link=document.createElement('a');
+ let b=new Blob([JSON.stringify({schema:3,key,title,segments:rows,transcriptCache},null,2)],{type:'application/json'}),link=document.createElement('a');
  link.href=URL.createObjectURL(b);link.download='drill-'+today()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000)
 };
 $('import').onclick=()=>{if(duration)$('json').click();else $('info').textContent='음원을 먼저 열어 주세요.'};
@@ -579,13 +682,99 @@ $('json').onchange=async e=>{
  let f=e.target.files[0];e.target.value='';if(!f)return;
  try{
  let data=JSON.parse(await f.text());if(data.key!==key)throw Error('같은 파일이나 세트를 먼저 열어 주세요.');
- let next=normalize(data.segments,duration,data.schema!==2);
+ let next=normalize(data.segments,duration);
  if(!confirm('현재 기록을 가져온 문장 '+next.length+'개로 교체하시겠습니까?'))return;
- stop();cur=sel=null;rows=next;filter=false;layout();save();if(rows.length)choose(rows[0]);else render();$('options').close()
+ stop();transcriptCache=data.transcriptCache||transcriptCache;cur=sel=null;rows=next;filter=false;layout();save();if(rows.length)choose(rows[0]);else render();$('options').close()
  }catch(err){$('info').textContent=err instanceof SyntaxError?'JSON 형식을 확인해 주세요.':err.message}
 };
 $('start').onchange=$('end').onchange=adjust;
-$('status').onchange=e=>statusChange(e.target.selectedIndex);
+
+let source=null,transcriptCache=null,busy=false;
+function apiKey(){
+ try{return localStorage.getItem('elevenKey')||localStorage.getItem('xi_key')||''}catch{return ''}
+}
+$('saveKey').onclick=()=>{
+ const value=$('eleven').value.trim();
+ try{
+ if(value)localStorage.setItem('elevenKey',value);else localStorage.removeItem('elevenKey');
+ $('eleven').value='';keyInfo();$('info').textContent=value?'이 브라우저에 키를 저장했습니다.':'구간 연습용 키를 지웠습니다.'
+ }catch{$('info').textContent='브라우저 저장소에 접근할 수 없습니다.'}
+};
+function keyInfo(){$('eleven').placeholder=apiKey()?'저장된 키 사용 중':'API 키를 입력해 주세요'}
+function splitWords(words,d){
+ if(!Array.isArray(words))throw Error('단어 기록을 읽을 수 없습니다.');
+ let groups=[],part=null,space='',prev=null;
+ function finish(){if(part){groups.push(part);part=null}}
+ for(let w of words){
+ if(w.type==='spacing'||/^\s+$/.test(w.text)){space=' ';continue}
+ if(w.type&&w.type!=='word')continue;
+ if(!Number.isFinite(w.start)||!Number.isFinite(w.end)||w.end<w.start||!w.text?.trim())continue;
+ let text=w.text.trim();
+ if(prev&&(prev.speaker_id!==w.speaker_id||w.start-prev.end>.8+1e-7))finish();
+ if(!part)part={s:Math.max(0,w.start),e:w.end,text};
+ else{part.text+=(/^[.,!?;:’']/.test(text)?'':space||' ')+text;part.e=Math.max(part.e,w.end)}
+ if(/[.!?]["'’”)\]]*$/.test(text))finish();
+ prev=w;space=''
+ }
+ finish();let out=[];
+ for(let p of groups){
+ let last=out.at(-1);
+ if(p.e-p.s<1&&last){last.text+=' '+p.text;last.e=p.e}
+ else out.push({...p})
+ }
+ if(!out.length)throw Error('인식된 영어 단어가 없습니다.');
+ return normalize(out.map(p=>({text:p.text,s:Math.max(0,p.s-.1),e:Math.min(d,p.e+.1)})),d)
+}
+async function fingerprint(blob){
+ let hash=await crypto.subtle.digest('SHA-256',await blob.arrayBuffer());
+ return Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')
+}
+function askReplace(){
+ return new Promise(resolve=>{
+ let dialog=$('replaceDialog');dialog.returnValue='cancel';
+ dialog.onclose=()=>resolve(dialog.returnValue==='replace');dialog.showModal()
+ })
+}
+async function autoSplit(){
+ if(busy)return;
+ if(!source||!duration)return say('음원을 먼저 열어 주세요.');
+ const id=version,file=source;
+ busy=true;$('split').disabled=true;
+ try{
+ if(rows.length&&!await askReplace())return;
+ if(id!==version)return;
+ stop();$('pending').showModal();
+ let hash=await fingerprint(file);
+ if(id!==version)return;
+ let raw=transcriptCache?.hash===hash?transcriptCache:null;
+ if(!raw){
+ const secret=apiKey();
+ if(!secret){$('pending').close();buttons.settings();$('info').textContent='자동 문장 나누기에 사용할 키를 저장해 주세요.';$('eleven').focus();return}
+ if(!confirm('음원이 일레븐랩스로 전송되고 길이만큼 크레딧이 듭니다.\n'+title+' · '+fmt(duration)+'\nScribe v1 지원이 종료되어 Scribe v2를 사용합니다. 전체 음원을 전송하시겠습니까?'))return;
+ const form=new FormData();
+ form.append('file',file,file.name||'audio.'+({'audio/wav':'wav','audio/mp4':'m4a','audio/x-m4a':'m4a'}[file.type]||'mp3'));
+ for(let [k,v] of Object.entries({model_id:'scribe_v2',timestamps_granularity:'word',diarize:'true',language_code:'en'}))form.append(k,v);
+ let res=await fetch('https://api.elevenlabs.io/v1/speech-to-text',{method:'POST',headers:{'xi-api-key':secret},body:form,redirect:'error'});
+ if(!res.ok)throw Error('음성 인식 요청에 실패했습니다 ('+res.status+'). 키와 크레딧을 확인해 주세요.');
+ let data=await res.json();raw={hash,words:data.words}
+ }
+ if(version!==id)return;
+ let next=splitWords(raw.words,duration);
+ let old=rows;transcriptCache=raw;rows=next;
+ if(!save()){
+ rows=old;throw Error('저장 공간이 부족해 기존 문장을 유지했습니다. JSON으로 내보내 주세요.')
+ }
+ filter=false;scale=1;choose(rows[0]);zoom(1);
+ say('문장 '+next.length+'개를 나눴습니다. 5 키로 연습 목록에 넣어 주세요.')
+ }catch(e){say(e instanceof TypeError?'자동 나누기에 실패했습니다. 연결과 음원 형식을 확인해 주세요.':e.message)}
+ finally{busy=false;$('split').disabled=false;$('pending').close()}
+}
+$('pending').oncancel=e=>e.preventDefault();
+$('split').onclick=autoSplit;
+
+$('member').onclick=toggleMember;
+for(let i=1;i<=4;i++){let b=$('g'+i);b.style.setProperty('--ink',colors[i]);b.onclick=()=>grade(i)}
+
 $('script').oninput=e=>{if(cur){cur.text=e.target.value;$('feedback').hidden=true;save();list()}};
 $('note').oninput=e=>{if(cur){cur.note=e.target.value;save()}};
 $('answer').oninput=e=>{if(cur){cur.draft=e.target.value;$('feedback').hidden=$('scriptBox').hidden=true;save()}};
@@ -597,7 +786,7 @@ function move(n){
 }
 function focusField(id){if(!cur)return say('문장을 먼저 저장하거나 선택해 주세요.');if(id==='script'&&dict){dict=false;render()}$(id).focus()}
 let buttons={
- openFile:()=>$('file').click(),settings:()=>{$('info').textContent='';$('options').showModal()},help:()=>$('keys').showModal(),
+ openFile:()=>$('file').click(),settings:()=>{keyInfo();$('info').textContent='';$('options').showModal()},help:()=>$('keys').showModal(),
  play:toggle,again:()=>start(true),loop:()=>{loop=!loop;press('loop',loop);$('loop').textContent=loop?'반복 켜짐':'반복 꺼짐';if(waiting&&!loop)stop()},
  slow:()=>rate(speed-.05),fast:()=>rate(speed+.05),rate:()=>rate(1),
  in:()=>zoom(scale*2),out:()=>zoom(scale/2),fit:()=>{manualView=false;zoom(1)},mark,copy,compare,
@@ -618,11 +807,15 @@ document.addEventListener('keydown',e=>{
  if(e.key==='?')fn=buttons.help;
  if(code==='ArrowLeft'||code==='ArrowRight')fn=()=>{jump(a.currentTime+(code==='ArrowLeft'?-1:1)*(e.shiftKey?5:.5));center(a.currentTime)};
  if(code==='ArrowUp'||code==='ArrowDown')fn=()=>move(code==='ArrowUp'?-1:1);
- if(/^Digit[1234]$/.test(code))fn=()=>statusChange(Number(code.at(-1))-1);
+ if(/^Digit[1234]$/.test(code))fn=()=>grade(Number(code.at(-1)));
+ if(code==='Digit5')fn=toggleMember;
+ if(code==='KeyA')fn=autoSplit;
  if(code==='KeyT'||code==='KeyN')fn=()=>focusField(code==='KeyT'?'script':'note');
  if(fn){e.preventDefault();if(!e.repeat||/Arrow|Bracket|Minus|Equal/.test(code))fn()}
 });
-window.addEventListener('focus',()=>{if(filter)list()});
+let calendarDay=today();
+function syncDate(){if(calendarDay!==today()){calendarDay=today();reviewUI();list()}}
+window.addEventListener('focus',syncDate);setInterval(syncDate,30000);
 for(let id of ['auto','compact']){
  try{$(id).checked=localStorage.getItem('drill-ui:'+id)!=='off'}catch{}
  $(id).onchange=()=>{try{localStorage.setItem('drill-ui:'+id,$(id).checked?'on':'off')}catch{}
