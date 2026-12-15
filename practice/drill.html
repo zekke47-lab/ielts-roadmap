@@ -40,6 +40,48 @@ dialog{width:min(92vw,470px);color:inherit}dialog::backdrop{background:#28281966
 #level{font-size:12px;font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
 @media(max-width:690px){#total{display:none}#sound{gap:1px}#mute{padding:3px}}
 @media(max-width:565px){#sound{order:2;margin-left:auto}#transport{row-gap:4px}}
+body{height:100dvh;display:flex;flex-direction:column}
+main{width:100%;flex:1;min-height:0;display:flex;flex-direction:column;margin:0 auto;padding:clamp(8px,1.6vh,18px) 2% 9px}
+footer{position:static;flex:none;padding:5px}
+header{margin-bottom:8px}header small{display:none}
+main>section{padding:10px 14px}#scope{margin-top:7px}
+canvas{height:clamp(108px,calc(35dvh - 121px),240px)}
+.grid{flex:1;min-height:0;margin-top:9px;gap:10px;grid-template-columns:minmax(0,1fr) minmax(210px,36%);grid-template-rows:minmax(0,1fr)}
+.grid>section,aside{min-height:0;min-width:0;padding:12px;display:flex;flex-direction:column}
+#editor,#items{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#items{position:relative;flex:1;max-height:none;margin-top:5px}
+.entry{border-bottom:1px solid #eee9de}
+.item{border:0;gap:6px;padding:8px 5px}
+.item:after{content:'⌄';color:#656e56}
+.item[aria-expanded=true]:after{content:'⌃'}
+.item[aria-expanded=true]{background:#f0eee4}
+.preview{padding:7px 8px 10px;background:#faf8f1;overflow-wrap:anywhere;font-size:14px;line-height:1.5}
+.preview button{display:block;margin:7px 0 0 auto;padding:4px 9px}
+#editor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px}
+#editor>.row,#feedback,#editor>label,#note,#history,#writing:has(+[hidden]),#writing[hidden]+#scriptBox{grid-column:1/-1}
+#editor textarea{resize:none;min-height:0;margin:2px 0 4px}
+#script,#answer{height:clamp(68px,12vh,140px)}
+#note{height:clamp(45px,7vh,92px)}
+#feedback{max-height:12vh;overflow:auto;line-height:1.5;font-size:14px}
+#writing .row{margin-bottom:4px}
+@media(max-width:920px),(max-height:740px){
+main{padding:7px 8px}section,aside,main>section,.grid>section{padding:8px}
+.grid{gap:7px;margin-top:7px}h2{font-size:14px}
+#editor label{margin-top:4px}#editor textarea{font-size:14px;padding:5px 7px}
+#script,#answer{height:clamp(57px,10vh,85px)}#note{height:44px}
+button,select{padding:5px 7px;font-size:12px}#editor input{width:72px}
+#items .time{font-size:11px}.item{font-size:12px;gap:4px}
+#feedback{max-height:10vh}#writing .sub{font-size:10px}
+}
+@media(max-width:700px){footer .optional,.item .sub{display:none}.grid{grid-template-columns:minmax(0,1fr) 38%}}
+@media(max-width:559px){
+.grid{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) minmax(110px,32%)}
+canvas{height:clamp(84px,14dvh,130px)}#scope{margin-top:4px}
+#transport{gap:3px}#sound{order:0}#clock{font-size:11px}
+header{gap:4px;margin-bottom:4px}h1{font-size:16px}
+#editor input{width:67px}#items .sub{display:inline}
+}
+@media(max-height:660px){canvas{height:90px}#feedback{max-height:54px}#editor label{margin-top:2px}}
 </style></head><body>
 <main>
 <header><div class="grow"><small>IELTS　/　LISTENING</small><h1>구간 연습</h1></div>
@@ -99,6 +141,7 @@ D　받아쓰기　　Ctrl + Enter　비교
 C　기록 복사　　F　오늘 복습　　?　도움말
 Esc　입력 종료 / 창 닫기
 
+목록에서 대본을 펼친 뒤 ‘이동·재생’을 누르세요.
 문장 줄의 칸 양 끝을 끌거나 시작·끝 시간을 수정하세요.
 파형을 클릭하면 구간 선택이 풀립니다.
 Tab으로 버튼을 선택하고 Enter로 실행하세요.</p><button class="primary close">닫기</button></dialog>
@@ -128,17 +171,43 @@ function normalize(data,d,legacy=false){
  }).sort((x,y)=>x.s-y.s)
 }
 function visible(){return rows.filter(r=>!filter||(r.status<2&&r.history.at(-1)?.date!==today()))}
+let expanded=null;
 function list(){
- let v=visible(),box=$('items');box.replaceChildren();$('count').textContent='문장 목록 · '+v.length;
+ let v=visible(),box=$('items'),old=box.scrollTop;box.replaceChildren();$('count').textContent='문장 목록 · '+v.length;
+ if(!v.includes(expanded))expanded=null;
  if(!v.length)box.textContent=filter?'오늘 복습할 문장이 없습니다.':'저장한 문장이 여기에 표시됩니다.';
  for(let r of v){
+ let entry=document.createElement('div');entry.className='entry';
  let b=document.createElement('button');b.className='item'+(r===cur?' active':'');
  b.innerHTML='<i class="dot"></i><span class="time"></span><span class="grow cut"></span><span class="sub"></span>';
  b.style.setProperty('--color',colors[r.status]);b.children[1].textContent=fmt(r.s);
  b.children[2].textContent=dict?'문장 '+(rows.indexOf(r)+1):r.text||'대본 없음';b.lastChild.textContent=states[r.status];
- b.onclick=()=>choose(r,true);box.append(b);
- if(r===cur)box.scrollTop=Math.max(0,b.offsetTop-box.offsetTop-box.clientHeight/2);
+ b.title='대본을 펼치거나 접습니다';
+ let panel=document.createElement('div');panel.className='preview';
+ let p=document.createElement('p'),go=document.createElement('button');
+ go.className='primary';go.textContent='▸ 이동·재생';
+ function show(open){
+ b.setAttribute('aria-expanded',String(open));panel.hidden=!open;
+ p.textContent=open?r.text||'등록된 대본이 없습니다.':'';
  }
+ show(expanded===r);
+ b.onclick=()=>{
+ let open=expanded!==r;
+ expanded=open?r:null;
+ for(let other of box.children)if(other!==entry)other.closePanel();
+ show(open);
+ if(open){
+ let bottom=entry.offsetTop+entry.offsetHeight;
+ if(bottom>box.scrollTop+box.clientHeight)box.scrollTop=bottom-box.clientHeight;
+ if(entry.offsetTop<box.scrollTop)box.scrollTop=entry.offsetTop
+ }
+ };
+ entry.closePanel=()=>show(false);
+ go.onclick=()=>choose(r,true);panel.append(p,go);entry.append(b,panel);box.append(entry)
+ }
+ box.scrollTop=old;
+ let active=box.querySelector('.active');
+ if(active&&!expanded&&(active.offsetTop<old||active.offsetTop+active.offsetHeight>old+box.clientHeight))box.scrollTop=active.offsetTop-box.clientHeight/2
 }
 function historyView(){
  let box=$('attempts');box.replaceChildren();$('history').hidden=dict||!cur?.history.length;
@@ -161,6 +230,7 @@ function stop(){
 }
 function bounds(){return sel||cur||{s:startAt,e:endAt}}
 function start(reset=false){
+ if(!waiting)manualView=false;
  if(!duration)return say('음원을 먼저 열어 주세요.');
  stop();let r=bounds(),id=token;
  if(reset||a.currentTime<r.s||a.currentTime>=r.e-.005)a.currentTime=r.s;
@@ -182,7 +252,7 @@ function check(){
 }
 a.onended=check;a.ontimeupdate=()=>{clock();if(playing)check()};
 function toggle(){if(playing)stop();else start()}
-function choose(r,play=false){stop();cur=r;sel=null;a.currentTime=r.s;layout();if(play&&$('auto').checked)focusRow(r);else if(project(r.s)<sc.scrollLeft||project(r.s)>sc.scrollLeft+width())center(r.s);render();if(play)start(true)}
+function choose(r,play=false){expanded=null;manualView=false;stop();cur=r;sel=null;a.currentTime=r.s;layout();if(play&&$('auto').checked)focusRow(r);else if(project(r.s)<sc.scrollLeft||project(r.s)>sc.scrollLeft+width())center(r.s);render();if(play)start(true)}
 function jump(t){
  if(!duration)return;let was=playing;stop();cur=sel=null;a.currentTime=clamp(t,startAt,endAt);render();if(was&&t<duration)start()
 }
@@ -224,13 +294,19 @@ function layout(){
  let delta=0;for(let f of folds){f.x=(f.s-startAt)*unit+delta;delta+=20-(f.e-f.s)*unit}
  $('track').style.width=Math.max(width(),project(endAt))+'px';cache=null
 }
-function center(t){sc.scrollLeft=project(t)-width()*.35;draw()}
+function center(t){scrollToX(project(t)-width()*.35);draw()}
+let manualView=false,subpixel=0,scrollTarget=0;
+function offset(){return sc.scrollLeft+(sc.scrollLeft===scrollTarget?subpixel:0)}
+function scrollToX(x){
+ let goal=clamp(x,0,Math.max(0,project(endAt)-width()));
+ sc.scrollLeft=goal;scrollTarget=sc.scrollLeft;subpixel=goal-scrollTarget
+}
 function zoom(n,anchor){
  if(!duration){$('track').style.width='100%';draw();return}
- let x=anchor??project(a.currentTime)-sc.scrollLeft;
+ let x=anchor??project(a.currentTime)-offset();
  if(x<0||x>width())x=width()/2;
- let t=timeAt(x);scale=clamp(n,1,Math.max(1,(endAt-startAt)*300/width()));layout();
- sc.scrollLeft=project(t)-x;draw()
+ let t=timeAt(offset()+x);scale=clamp(n,1,Math.max(1,(endAt-startAt)*300/width()));layout();
+ scrollToX(project(t)-x);draw()
 }
 function focusRow(r){
  scale=1;layout();
@@ -238,7 +314,7 @@ function focusRow(r){
  let span=hi-lo,whole=endAt-startAt,inside=0;
  for(let f of folds){whole-=f.e-f.s;let part=Math.max(0,Math.min(hi,f.e)-Math.max(lo,f.s));span-=part;inside+=20*part/(f.e-f.s)}
  scale=Math.max(1,((width()-inside)*whole/Math.max(.001,span)+20*folds.length)/width());
- layout();sc.scrollLeft=project(lo);draw()
+ layout();scrollToX(project(lo));draw()
 }
 function findSilence(){
  silences=[];let first=-1;
@@ -270,7 +346,7 @@ function cell(r,i){
  return [project(r.s)-project(s)<4?project(s):project(r.s),project(e)-project(r.e)<4?project(e):project(r.e)]
 }
 function draw(){
- let w=width(),h=cv.clientHeight,k=devicePixelRatio,off=sc.scrollLeft,bar=h-38,mid=bar/2;
+ let w=width(),h=cv.clientHeight,k=devicePixelRatio,off=offset(),bar=h-38,mid=bar/2;
  if(!w)return;
  if(cv.width!==Math.round(w*k)||cv.height!==Math.round(h*k)){cv.width=Math.round(w*k);cv.height=Math.round(h*k)}
  ctx.setTransform(k,0,0,k,0,0);ctx.clearRect(0,0,w,h);if(!duration)return;
@@ -304,18 +380,18 @@ function draw(){
  }
  ctx.textAlign='left';cursor()
 }
-function cursor(){line.style.transform='translateX('+(project(a.currentTime)-sc.scrollLeft)+'px)'}
+function cursor(){line.style.transform='translateX('+(project(a.currentTime)-offset())+'px)'}
 let line=document.createElement('div');line.id='line';line.style.cssText='position:absolute;top:0;bottom:38px;left:0;width:2px;background:#282015;box-shadow:0 0 0 1px #fffc;pointer-events:none';$('scope').append(line);
 function clock(){
  $('clock').textContent=fmt(a.currentTime);
- if(playing&&!drag){let x=project(a.currentTime)-sc.scrollLeft;if(x<0||x>width())center(a.currentTime)}
+ if(playing&&!drag&&!manualView){let x=project(a.currentTime)-offset();if(x<0||x>width())center(a.currentTime)}
  draw()
 }
 let lastX=-1;
 function frame(){if(playing&&Math.abs(project(a.currentTime)-lastX)>.25){lastX=project(a.currentTime);clock()}requestAnimationFrame(frame)}frame();
 sc.onscroll=draw;new ResizeObserver(()=>{layout();draw()}).observe(cv);
-cv.addEventListener('wheel',e=>{if(!duration||drag||!e.deltaY||e.ctrlKey||e.metaKey)return;e.preventDefault();zoom(scale*(e.deltaY<0?1.35:1/1.35),e.offsetX)},{passive:false});
-function pos(e){return e.clientX-cv.getBoundingClientRect().left+sc.scrollLeft}
+cv.addEventListener('wheel',e=>{if(!duration||drag||!e.deltaY||e.ctrlKey||e.metaKey)return;e.preventDefault();manualView=true;let rect=cv.getBoundingClientRect();zoom(scale*(e.deltaY<0?1.35:1/1.35),(e.clientX-rect.left)*width()/rect.width)},{passive:false});
+function pos(e){return e.clientX-cv.getBoundingClientRect().left+offset()}
 function onBar(e){return e.offsetY>=cv.clientHeight-38&&e.offsetY<cv.clientHeight-24}
 function edge(e){
  if(!onBar(e))return;
@@ -414,6 +490,7 @@ $('volume').onpointerup=e=>e.target.blur();
 restoreSound();
 function rate(v){speed=clamp(Math.round(v*20)/20,.5,1.5);a.preservesPitch=true;a.playbackRate=speed;$('rate').textContent=speed.toFixed(2)+'×';if(playing)check()}
 function reset(){
+ manualView=false;subpixel=0;
  stop();version++;drag=null;rows=[];cur=sel=peaks=rms=cache=null;silences=[];folds=[];startAt=endAt=0;duration=0;scale=1;key='';filter=false;$('progress').textContent='';
  a.removeAttribute('src');a.load();if(url)URL.revokeObjectURL(url);url='';
  $('empty').hidden=false;$('name').textContent='음원을 여는 중입니다…';$('total').textContent='';$('warn').textContent='';zoom(1);render();return version
@@ -523,9 +600,9 @@ let buttons={
  openFile:()=>$('file').click(),settings:()=>{$('info').textContent='';$('options').showModal()},help:()=>$('keys').showModal(),
  play:toggle,again:()=>start(true),loop:()=>{loop=!loop;press('loop',loop);$('loop').textContent=loop?'반복 켜짐':'반복 꺼짐';if(waiting&&!loop)stop()},
  slow:()=>rate(speed-.05),fast:()=>rate(speed+.05),rate:()=>rate(1),
- in:()=>zoom(scale*2),out:()=>zoom(scale/2),fit:()=>zoom(1),mark,copy,compare,
+ in:()=>zoom(scale*2),out:()=>zoom(scale/2),fit:()=>{manualView=false;zoom(1)},mark,copy,compare,
  del:()=>{if(cur&&confirm('현재 문장과 받아쓰기 기록을 삭제하시겠습니까?')){stop();rows.splice(rows.indexOf(cur),1);cur=null;layout();save();render()}},
- dict:()=>{dict=!dict;render();if(dict&&cur)$('answer').focus()},
+ dict:()=>{expanded=null;dict=!dict;render();if(dict&&cur)$('answer').focus()},
  filter:()=>{filter=!filter;let v=visible();if(filter&&!v.includes(cur)){if(v.length)return choose(v[0]);stop();cur=sel=null}render()}
 };
 for(let [id,fn] of Object.entries(buttons))$(id).onclick=fn;
