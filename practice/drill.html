@@ -101,7 +101,7 @@ header{gap:4px;margin-bottom:4px}h1{font-size:16px}
 <div id="warn" role="alert"></div><div class="sub" id="progress"></div>
 <section>
 <div class="tools"><b class="grow cut" id="name">음원을 열어 주세요</b>
-<button id="slow" aria-label="배속 내리기">−</button><button id="rate" title="기본 배속으로 돌아갑니다">1.00×</button><button id="fast" aria-label="배속 올리기">＋</button>
+<button id="slow" aria-label="배속 내리기">−</button><button id="rate" title="기본 배속과 마지막 배속을 전환합니다">1.00×</button><button id="fast" aria-label="배속 올리기">＋</button>
 <button id="loop" aria-pressed="false">반복 꺼짐</button></div>
 <div id="scope"><canvas id="wave" title="휠로 확대·축소하고 문장 줄의 칸을 눌러 재생하세요." aria-label="파형을 드래그해 구간을 선택하세요"></canvas>
 <div id="empty"><b>여기에 음원을 끌어다 놓으세요</b><span class="sub">MP3 · WAV · M4A　|　자동 나누기 전송에 동의할 때만 음원을 보냅니다.</span></div></div>
@@ -147,7 +147,7 @@ Space　재생 / 일시정지 (선택 구간은 처음부터 다시 재생)
 R　구간 처음부터　　L　반복
 ← →　0.5초 이동　　Shift와 함께 누르면 5초
 ↑ ↓　이전 / 다음 문장
-[ ]　배속 조절　　\　기본 배속
+[ ]　0.1배씩 조절　　\　기본 배속 ↔ 마지막 배속
 + −　확대 / 축소　　0　전체 보기
 M　선택 구간 저장 (선택하지 않으면 앞뒤 3초)
 M 구간은 단어별 시간이 있으면 그 시간을 따릅니다. 없으면 원문 문장 끝까지 보여 드리며, 추정한 누락은 등급 추천에서 제외합니다.
@@ -726,7 +726,19 @@ $('mute').onclick=toggleMute;
 $('volume').oninput=e=>{volume=e.target.valueAsNumber;muted=false;applySound()};
 $('volume').onpointerup=e=>e.target.blur();
 restoreSound();
-function rate(v){speed=clamp(Math.round(v*20)/20,.5,1.5);a.preservesPitch=true;a.playbackRate=speed;if(playing&&!waiting)track(cur,speed,false);$('rate').textContent=speed.toFixed(2)+'×';if(playing)check()}
+let lastRate=1;
+try{
+ const saved=Number(localStorage.getItem('drill-ui:lastRate'));
+ if(saved>=.5&&saved<=1.5)lastRate=Math.round(saved*10)/10
+}catch{}
+function rate(v){
+ speed=clamp(Math.round(v*10)/10,.5,1.5);
+ if(speed!==1&&speed!==lastRate){
+ lastRate=speed;
+ try{localStorage.setItem('drill-ui:lastRate',String(speed))}catch{}
+ }
+ $('rate').title=speed!==1?'기본 배속으로 돌아갑니다':lastRate!==1?'마지막 배속 '+lastRate.toFixed(1)+'×로 전환합니다':'먼저 배속을 조절해 주세요.';
+ a.preservesPitch=true;a.playbackRate=speed;if(playing&&!waiting)track(cur,speed,false);$('rate').textContent=speed.toFixed(2)+'×';if(playing)check()}
 function reset(){
  manualView=false;subpixel=0;
  stop();source=transcriptCache=null;version++;drag=null;rows=[];cur=sel=peaks=rms=cache=null;silences=[];folds=[];startAt=endAt=0;duration=0;scale=1;key='';filter=false;$('progress').textContent='';
@@ -923,14 +935,14 @@ function focusField(id){if(!cur)return say('문장을 먼저 저장하거나 선
 let buttons={
  openFile:()=>$('file').click(),settings:()=>{keyInfo();$('info').textContent='';$('options').showModal()},help:()=>$('keys').showModal(),
  play:toggle,again:()=>start(true),loop:()=>{loop=!loop;press('loop',loop);$('loop').textContent=loop?'반복 켜짐':'반복 꺼짐';if(waiting&&!loop)stop()},
- slow:()=>rate(speed-.05),fast:()=>rate(speed+.05),rate:()=>rate(1),
+ slow:()=>rate(speed-.1),fast:()=>rate(speed+.1),rate:()=>speed===1&&lastRate===1?say('먼저 배속을 조절해 주세요.'):rate(speed===1?lastRate:1),
  in:()=>zoom(scale*2),out:()=>zoom(scale/2),fit:()=>{manualView=false;zoom(1)},mark,copy,compare,
  del:()=>{if(cur&&confirm('현재 문장과 받아쓰기 기록을 삭제하시겠습니까?')){stop();rows.splice(rows.indexOf(cur),1);cur=null;layout();save();render()}},
  dict:()=>{expanded=null;dict=!dict;render();if(dict&&cur)$('answer').focus()},
  filter:()=>{filter=!filter;let v=visible();if(filter&&!v.includes(cur)){if(v.length)return choose(v[0]);stop();cur=sel=null}render()}
 };
 for(let [id,fn] of Object.entries(buttons))$(id).onclick=fn;
-const shortcuts={Space:'play',KeyR:'again',KeyL:'loop',BracketLeft:'slow',BracketRight:'fast',Backslash:'rate',Equal:'in',NumpadAdd:'in',Minus:'out',NumpadSubtract:'out',Digit0:'fit',KeyM:'mark',KeyD:'dict',Delete:'del',KeyC:'copy',KeyF:'filter'};
+const shortcuts={Space:'play',KeyR:'again',KeyL:'loop',BracketLeft:'slow',BracketRight:'fast',Backslash:'rate',IntlBackslash:'rate',Equal:'in',NumpadAdd:'in',Minus:'out',NumpadSubtract:'out',Digit0:'fit',KeyM:'mark',KeyD:'dict',Delete:'del',KeyC:'copy',KeyF:'filter'};
 document.addEventListener('keydown',e=>{
  if(e.isComposing||e.keyCode===229||document.querySelector('dialog[open]'))return;
  let input=e.target.matches('input,textarea,select,[contenteditable]');
