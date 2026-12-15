@@ -90,6 +90,10 @@ header{gap:4px;margin-bottom:4px}h1{font-size:16px}
 #options label{font-size:13px}#review:not([hidden])+#hint[hidden]+#editor textarea{height:clamp(48px,8vh,95px)}
 @media(max-width:850px){footer .optional{display:none}#review button{font-size:11px}#reviewText{font-size:11px}#member{font-size:11px}#current{font-size:13px}}
 @media(max-width:600px){header{flex-wrap:wrap;gap:3px}header button{padding:5px}footer{font-size:clamp(9px,2.1vw,11px)}#review button{font-size:10px}#review .row{gap:2px}}
+.scriptHead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px;margin-top:3px}
+#reference{margin:0;font-size:11px}#rangeBtn{padding:1px 5px;font-size:11px}
+#rangeDialog select{max-width:100%;width:100%}#rangeDialog .row>label{flex:1;min-width:0}
+#rangeText{background:#f4f3e9;border-radius:8px;padding:12px;max-height:35vh;overflow:auto;overflow-wrap:anywhere}
 </style></head><body>
 <main>
 <header><div class="grow"><small>IELTS　/　LISTENING</small><h1>구간 연습</h1></div>
@@ -119,7 +123,7 @@ header{gap:4px;margin-bottom:4px}h1{font-size:16px}
 <div class="row"><label>시작(초) <input id="start" type="number" min="0" step=".1"></label><label>끝(초) <input id="end" type="number" min="0" step=".1"></label></div>
 <div id="writing"><label for="answer">내 받아쓰기</label><textarea id="answer" rows="2" lang="en" autocomplete="off" spellcheck="false"></textarea>
 <div class="row"><button id="compare" class="primary">비교</button><span class="sub">Ctrl + Enter</span></div></div>
-<div id="scriptBox"><label for="script">대본</label><textarea id="script" rows="2" lang="en"></textarea></div>
+<div id="scriptBox"><div class="scriptHead"><label id="reference" for="script">대본</label><button id="rangeBtn" hidden>범위 조정</button></div><textarea id="script" rows="2" lang="en"></textarea></div>
 <div id="feedback" hidden></div>
 <label for="note">메모</label><textarea id="note" rows="1" placeholder="어떤 소리가 안 들렸는지 적어 주세요."></textarea>
 <details id="history"><summary>받아쓰기 기록</summary><div id="attempts"></div></details>
@@ -130,6 +134,9 @@ header{gap:4px;margin-bottom:4px}h1{font-size:16px}
 <div id="toast" role="status" hidden></div>
 <dialog id="replaceDialog"><form method="dialog"><h2>자동 문장 나누기</h2><p>새 구간을 저장하면 기존 문장과 학습 기록이 삭제됩니다. 같은 음원의 단어 기록이 있으면 무료로 다시 나눕니다.</p><div class="row"><button value="cancel" autofocus>취소</button><button value="replace" class="primary">기존 문장 지우고 새로 나누기</button></div></form></dialog>
 <dialog id="pending">음원과 단어 기록을 확인하고 있습니다. 잠시 기다려 주세요.</dialog>
+<dialog id="rangeDialog"><h2>채점할 대본 범위</h2>
+<div class="row"><label>시작 단어<select id="fromWord"></select></label><label>끝 단어<select id="toWord"></select></label></div>
+<p id="rangeText"></p><div class="row"><button class="close">취소</button><button class="primary" id="applyRange">범위 적용</button></div></dialog>
 <dialog id="options"><h2>설정</h2>
 <label><input type="checkbox" id="auto" checked> 문장 고르면 자동 확대</label>
 <label><input type="checkbox" id="compact" checked> 대화 부분만 보기 (세트 전용)</label>
@@ -147,6 +154,7 @@ R　구간 처음부터　　L　반복
 [ ]　배속 조절　　\　기본 배속
 + −　확대 / 축소　　0　전체 보기
 M　선택 구간 저장 (선택하지 않으면 앞뒤 3초)
+원문이 있으면 해당 부분만 자동 채점합니다. 비교 후 ‘범위 조정’으로 시작과 끝을 바꿀 수 있습니다.
 1 다시 / 2 어려움 / 3 알맞음 / 4 쉬움
 5　연습 목록에 넣기 / 빼기
 A　자동 문장 나누기 (첫 전송은 유료입니다)
@@ -184,7 +192,7 @@ function normalize(data,d){
  return data.map(r=>{
  if(!Number.isFinite(r.s)||!Number.isFinite(r.e)||r.s<0||r.s>=d||r.e<=r.s||r.e>d+.5)throw Error('음원과 문장 시간을 확인해 주세요.');
  let history=(r.history??[]).map(h=>({...h,date:String(h.date),answer:String(h.answer),errors:String(h.errors??''),text:String(h.text??r.text)}));
- return {s:r.s,e:Math.min(r.e,d),text:String(r.text??''),note:String(r.note??''),...migrate(r),draft:String(r.draft??''),history};
+ return {marked:!!r.marked,manual:!!r.manual,mode:String(r.mode||''),range:Array.isArray(r.range)?r.range:null,s:r.s,e:Math.min(r.e,d),text:String(r.text??''),note:String(r.note??''),...migrate(r),draft:String(r.draft??''),history};
  }).sort((x,y)=>x.s-y.s)
 }
 const day=today;
@@ -320,7 +328,7 @@ function render(){
  $('writing').hidden=!dict;$('scriptBox').hidden=dict;$('feedback').hidden=true;$('history').open=false;
  press('dict',dict);press('filter',filter);
  $('script').value=dict?'':cur?.text||'';$('note').value=cur?.note||'';$('answer').value=cur?.draft||'';
- if(cur)times();reviewUI()
+ if(cur)times();rangeLabel();reviewUI()
  historyView();list();draw();clock()
 }
 function stop(){
@@ -355,14 +363,123 @@ function choose(r,play=false){expanded=null;manualView=false;stop();cur=r;sel=nu
 function jump(t){
  if(!duration)return;let was=playing;stop();cur=sel=null;a.currentTime=clamp(t,startAt,endAt);render();if(was&&t<duration)start()
 }
+
+// Link a marked interval to the original transcript, never to another inferred excerpt.
+function tokens(text){
+ return [...text.matchAll(/[\p{L}\p{M}\p{N}]+(?:['’‘][\p{L}\p{M}\p{N}]+)*/gu)]
+}
+function contextFor(r){
+ const source=rows.filter(p=>p!==r&&!p.marked&&p.text.trim()&&Math.min(r.e,p.e)-Math.max(r.s,p.s)>.025);
+ let text='',times=[];
+ for(const p of source){
+ let list=tokens(p.text);if(!list.length)continue;
+ let span=(p.e-p.s)/list.length;
+ for(let i=0;i<list.length;i++)times.push(p.s+span*(i+.5));
+ text+=(text?' ':'')+p.text.trim()
+ }
+ if(!times.length)return null;
+ let first=times.findIndex(t=>t>=r.s),last=times.findLastIndex(t=>t<=r.e);
+ if(first<0)first=times.length-1;
+ if(last<first){
+ let mid=(r.s+r.e)/2;
+ if(first>0&&Math.abs(times[first-1]-mid)<Math.abs(times[first]-mid))first--;
+ last=first
+ }
+ return {text,first,last,list:tokens(text)}
+}
+function excerpt(c,i,j){
+ let end=c.list[j+1]?.index??c.text.length;
+ return c.text.slice(i?c.list[i].index:0,end).trim()
+}
+function timedText(r){
+ let list=transcriptCache?.words;
+ if(!Array.isArray(list))return '';
+ return list.filter(w=>w&&(!w.type||w.type==='word')&&Number.isFinite(w.start)&&Number.isFinite(w.end)&&
+ (w.start+w.end)/2>=r.s&&(w.start+w.end)/2<=r.e).map(w=>String(w.text).trim()).join(' ').replace(/\s+([.,!?;:’'])/g,'$1').trim()
+}
+function setRange(r,c,i,j,mode){
+ r.range=[i,j];r.text=excerpt(c,i,j);r.mode=mode
+}
+function linkMark(r){
+ if(!r.marked&&r.text.trim())return;
+ let c=contextFor(r),exact=timedText(r);
+ if(!c&&!exact){if(r.marked){r.text='';r.mode='';r.range=null}return}
+ r.marked=true;
+ if(exact){r.text=exact;r.mode='timed';r.range=null}
+ else setRange(r,c,c.first,c.last,'estimate')
+}
+function linkEmpty(){
+ for(let r of rows)if(!r.text.trim()&&!r.manual)linkMark(r)
+}
+// Semi-global edit distance: outside words are free. Time resolves repeated phrases.
+function locate(c,answer){
+ let x=c.list.map(t=>words(t[0])[0].toLowerCase()),y=words(answer).map(w=>w.toLowerCase()),n=x.length,m=y.length;
+ let fallback=[c.first,c.last];
+ if(!m||m*n>2000000)return fallback;
+ let cost=new Float64Array(m+1),start=new Int32Array(m+1),hits=new Int32Array(m+1);
+ for(let k=0;k<=m;k++)cost[k]=k;
+ let best=Infinity,result=fallback,matched=0;
+ const penalty=d=>Math.min(.85,.065*Math.abs(d));
+ for(let i=0;i<n;i++){
+ let prior=penalty(i-c.first),left=i,count=0;
+ cost[0]=penalty(i+1-c.first);start[0]=i+1;
+ for(let k=1;k<=m;k++){
+ let old=cost[k],a=start[k],h=hits[k],same=x[i]===y[k-1];
+ let val=prior+(same?0:1),l=left,ok=count+Number(same);
+ if(old+1<val){val=old+1;l=a;ok=h}
+ if(cost[k-1]+1<val){val=cost[k-1]+1;l=start[k-1];ok=hits[k-1]}
+ cost[k]=val;start[k]=l;hits[k]=ok;
+ prior=old;left=a;count=h
+ }
+ let score=cost[m]+penalty(i-c.last);
+ if(score<best&&i>=start[m]){best=score;result=[start[m],i];matched=hits[m]}
+ }
+ if(!matched||matched<Math.ceil(m*.3))return fallback;
+ if(result[1]<c.first-2||result[0]>c.last+2)return fallback;
+ return result
+}
+function rangeLabel(){
+ $('rangeBtn').hidden=!cur?.marked||!cur.text||!contextFor(cur);
+ $('reference').textContent=cur?.mode==='timed'?'대본 · 단어 시간':cur?.mode==='estimate'?'대본 · 구간 추정':cur?.mode==='matched'?'대본 · 부분 일치':cur?.mode==='fixed'?'대본 · 범위 지정':'대본'
+}
+$('rangeBtn').onclick=()=>{
+ let c=contextFor(cur);if(!c)return;
+ let [i,j]=cur.range||[c.first,c.last];
+ for(let id of ['fromWord','toWord']){
+ let el=$(id);el.replaceChildren();
+ c.list.forEach((w,k)=>el.add(new Option((k+1)+' · '+w[0],k)));
+ el.selectedIndex=clamp(id==='fromWord'?i:j,0,c.list.length-1)
+ }
+ function previewRange(){
+ let s=$('fromWord').selectedIndex,e=$('toWord').selectedIndex;
+ $('applyRange').disabled=e<s;
+ $('rangeText').textContent=e<s?'끝 단어를 다시 선택해 주세요.':excerpt(c,s,e)
+ }
+ $('fromWord').onchange=$('toWord').onchange=previewRange;previewRange();
+ $('applyRange').onclick=()=>{
+ setRange(cur,c,$('fromWord').selectedIndex,$('toWord').selectedIndex,'fixed');
+ $('script').value=cur.text;$('rangeDialog').close();rangeLabel();
+ if(!$('feedback').hidden){
+ let h=cur.history.at(-1),t=attempt(cur);
+ if(h&&h.date===today()){
+ let errors=showDiff(diff(cur.text,h.answer));
+ if(!t.graded){h.text=cur.text;h.errors=errors.join(', ')||'없음';
+ if(h.first&&t.first){t.first.rec=recommend(errors.length,t.first.count,t.first.rates);h.first.rec=t.first.rec}}
+ }
+ }
+ save();list();reviewUI()
+ };
+ $('rangeDialog').showModal()
+};
+
 function mark(){
  if(!duration)return say('음원을 먼저 열어 주세요.');
  let t=a.currentTime,r=normalize([sel||{s:Math.max(0,t-3),e:Math.min(duration,t+3)}],duration)[0];
- rows.push(r);rows.sort((x,y)=>x.s-y.s);save();choose(r)
+ r.marked=true;linkMark(r);rows.push(r);rows.sort((x,y)=>x.s-y.s);save();choose(r)
 }
 function adjust(){
  if(!cur)return;let s=$('start').valueAsNumber,e=$('end').valueAsNumber;
- if(s>=0&&s<e&&e<=duration+.001){stop();cur.s=s;cur.e=Math.min(e,duration);rows.sort((x,y)=>x.s-y.s);save();choose(cur)}
+ if(s>=0&&s<e&&e<=duration+.001){stop();cur.s=s;cur.e=Math.min(e,duration);if(cur.marked&&!cur.manual)linkMark(cur);rows.sort((x,y)=>x.s-y.s);save();choose(cur)}
  else{times();say('시작과 끝 시간을 확인해 주세요.')}
 }
 
@@ -518,10 +635,10 @@ cv.onpointermove=e=>{
 cv.onpointerup=cv.onpointercancel=e=>{
  if(!drag)return;let d=drag;drag=null;
  if(!d.moved){
- let t=timeAt(d.x),r=onBar(e)&&(rows.find((r,i)=>{let [l,h]=cell(r,i);return d.x>=l&&d.x<h})||d.hit?.r);
+ let t=timeAt(d.x),r=onBar(e)&&(rows.filter((r,i)=>{let [l,h]=cell(r,i);return d.x>=l&&d.x<h}).sort((a,b)=>(a.e-a.s)-(b.e-b.s))[0]||d.hit?.r);
  if(r)choose(r,true);else{jump(t);if(d.was)start()}return
  }
- if(d.hit){rows.sort((x,y)=>x.s-y.s);save();choose(cur)}
+ if(d.hit){if(cur.marked&&!cur.manual)linkMark(cur);rows.sort((x,y)=>x.s-y.s);save();choose(cur)}
  else if(sel.e>sel.s){a.currentTime=sel.s;render();start(true)}else jump(sel.s)
 };
 function words(s){return s.replace(/['’‘]/g,'').match(/[\p{L}\p{M}\p{N}]+/gu)||[]}
@@ -543,16 +660,26 @@ function diff(ref,answer){
  else added.push(y[j++])
  }flush();return out
 }
-function compare(){
- if(!cur||!dict)return say('문장을 선택하고 받아쓰기를 켜 주세요.');
- if(!words(cur.text).length)return say('T를 눌러 대본을 먼저 적어 주세요.');
- if(!$('feedback').hidden)return say('이미 비교했습니다. 다시 작성하면 새 기록으로 저장됩니다.');
- cur.draft=$('answer').value;
- let result;try{result=diff(cur.text,cur.draft)}catch(e){return say(e.message)}
+function showDiff(result){
  let box=$('feedback');box.hidden=false;box.innerHTML='<div class="sub"><span class="miss">빠짐</span> <span class="wrong">틀림 → 정답</span> <span class="extra">추가</span></div>';
  let errors=[];
  for(let [kind,val] of result){let span=document.createElement('span');span.className=kind;span.textContent=val;box.append(span,' ');if(kind)errors.push(({wrong:'틀림 ',miss:'빠짐 ',extra:'추가 '})[kind]+val)}
  if(!errors.length)box.append(' · 모두 맞았습니다.');
+ return errors
+}
+function compare(){
+ if(!cur||!dict)return say('문장을 선택하고 받아쓰기를 켜 주세요.');
+ if(!cur.text.trim()&&!cur.manual)linkMark(cur);
+ if(!words(cur.text).length)return say('이 구간에 원본 대본이 없습니다. T로 입력하거나 A로 자동 나누기를 실행해 주세요.');
+ if(!$('feedback').hidden)return say('이미 비교했습니다. 다시 작성하면 새 기록으로 저장됩니다.');
+ cur.draft=$('answer').value;
+ if(cur.mode==='estimate'&&!cur.manual&&words(cur.draft).length){
+ let c=contextFor(cur);
+ if(c){let [i,j]=locate(c,cur.draft);setRange(cur,c,i,j,'matched')}
+ }
+ rangeLabel();
+ let result;try{result=diff(cur.text,cur.draft)}catch(e){return say(e.message)}
+ let errors=showDiff(result);
  stop();
  $('scriptBox').hidden=false;$('script').value=cur.text;
  let t=attempt(cur),first=!t.first;
@@ -608,7 +735,7 @@ async function load(blob,k,name,initial,id){
  let saved;
  try{saved=localStorage.getItem(k)}catch{$('warn').textContent='브라우저 저장소를 사용할 수 없습니다.'}
  let prior=saved?JSON.parse(saved):null;
- rows=normalize(prior?prior.segments:initial,d);transcriptCache=prior?.transcriptCache||null;
+ rows=normalize(prior?prior.segments:initial,d);transcriptCache=prior?.transcriptCache||null;linkEmpty();
  duration=d;key=k;title=name;if(rms)findSilence();$('name').textContent=name;$('name').title=name;$('total').textContent='/ '+fmt(d);$('empty').hidden=true;
  $('compact').disabled=k.startsWith('drill:file:');layout();zoom(1);if(rows.length)choose(rows[0]);else render();
  if(prior&&prior.schema!==3)save();
@@ -684,7 +811,7 @@ $('json').onchange=async e=>{
  let data=JSON.parse(await f.text());if(data.key!==key)throw Error('같은 파일이나 세트를 먼저 열어 주세요.');
  let next=normalize(data.segments,duration);
  if(!confirm('현재 기록을 가져온 문장 '+next.length+'개로 교체하시겠습니까?'))return;
- stop();transcriptCache=data.transcriptCache||transcriptCache;cur=sel=null;rows=next;filter=false;layout();save();if(rows.length)choose(rows[0]);else render();$('options').close()
+ stop();transcriptCache=data.transcriptCache||transcriptCache;cur=sel=null;rows=next;linkEmpty();filter=false;layout();save();if(rows.length)choose(rows[0]);else render();$('options').close()
  }catch(err){$('info').textContent=err instanceof SyntaxError?'JSON 형식을 확인해 주세요.':err.message}
 };
 $('start').onchange=$('end').onchange=adjust;
@@ -775,7 +902,7 @@ $('split').onclick=autoSplit;
 $('member').onclick=toggleMember;
 for(let i=1;i<=4;i++){let b=$('g'+i);b.style.setProperty('--ink',colors[i]);b.onclick=()=>grade(i)}
 
-$('script').oninput=e=>{if(cur){cur.text=e.target.value;$('feedback').hidden=true;save();list()}};
+$('script').oninput=e=>{if(cur){cur.manual=true;cur.mode='';cur.text=e.target.value;rangeLabel();$('feedback').hidden=true;save();list()}};
 $('note').oninput=e=>{if(cur){cur.note=e.target.value;save()}};
 $('answer').oninput=e=>{if(cur){cur.draft=e.target.value;$('feedback').hidden=$('scriptBox').hidden=true;save()}};
 function move(n){
