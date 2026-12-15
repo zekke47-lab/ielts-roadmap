@@ -439,7 +439,10 @@
     color: var(--muted);
     font-size: 12px;
   }
-  .utility-top { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+  .utility-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+  .utility-top .limit, .utility-top summary { white-space: nowrap; }
+  #dueModes { order: 3; }
+  .utility-top details.sub { order: 2; }
   .limit { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
   #newLimit { width: 44px; min-height: 31px; padding: 2px 2px 2px 5px; font-size: 16px; font-variant-numeric: tabular-nums; }
   .foot .bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -549,7 +552,7 @@ input:focus,textarea:focus{outline-color:#10857f}
 #actions button.show:hover{background:#03534f}
 @media(min-width:741px){.wrap{width:min(100% - 56px,1160px)}.card:not(.answer-card){padding-inline:clamp(24px,4vw,64px)}.card:not(.answer-card) .ko{letter-spacing:-.045em}.card:not(.answer-card) .ex{font-size:clamp(22px,2.35vw,32px)}}
 @media(max-width:740px){.controls,.foot,.card,.stats{border-radius:11px}.verdict{font-size:12px}.wordmark-en{font-size:24px}}
-.verdict.hit,.verdict.variant{background:#d7f7e8;color:#07603d}.verdict.partial,.verdict.agreement{background:#ffefd7;color:#8e4407}.verdict.wrong{background:#ffe3df;color:#962816}.verdict.unknown,.verdict.empty{background:#eaf0f3;color:#3a5066}
+.verdict.hit,.verdict.variant{background:#d7f7e8;color:#07603d}.verdict.partial,.verdict.agreement{background:#ffefd7;color:#8e4407}.verdict.wrong,.verdict.miss{background:#ffe3df;color:#962816}.verdict.unknown,.verdict.empty{background:#eaf0f3;color:#3a5066}
 #inbox{border:0;padding:0;border-radius:18px;color:var(--ink);width:min(640px,95vw);max-height:94dvh;box-shadow:0 22px 70px #061e3540;font:inherit}
 #inbox::backdrop{background:#031d35a6}
 .tray{display:flex;flex-direction:column;padding:clamp(13px,3vw,24px);gap:12px;max-height:92dvh}
@@ -579,7 +582,7 @@ input:focus,textarea:focus{outline-color:#10857f}
 .rank{display:inline-block;border-radius:5px;font:600 11px/1.6 system-ui,sans-serif;padding:0 5px;vertical-align:1px}
 .rank1{background:#d7f6eb;color:#065348}.rank2{background:#dbeaff;color:#214f83}.rank3{background:#e7ecf1;color:#47566a}
 .deckNav{display:flex;align-items:center;gap:6px}.deckNav button{color:var(--accent);font-size:13px}
-@media(max-width:740px){.deckNav .back-link{display:none}.deckNav button{font-size:11px;padding:4px}.masthead .wrap{gap:3px}.masthead h1{gap:4px;font-size:13px}.masthead .wordmark-en{font-size:19px}.deckNav{gap:3px}}
+@media(max-width:740px){.deckNav .back-link{min-height:30px;padding:4px;font-size:11px;gap:2px}.deckNav button{font-size:11px;padding:4px}.masthead .wrap{gap:3px}.masthead h1{gap:4px;font-size:13px}.masthead .wordmark-en{font-size:19px}.deckNav{gap:3px}}
 @media(max-width:385px){.masthead .brand-mark{display:none}}
 @media(min-width:741px) and (max-height:800px){.controls{padding:12px}.controls button{min-height:30px;padding-block:4px}.controls .filter-label,#writeBar{margin-top:7px}.controls #writeBar{padding-top:6px}}
 #smallSettings{display:none}
@@ -1342,10 +1345,10 @@ input:focus,textarea:focus{outline-color:#10857f}
     if(norm(input.trim())===norm(answerOf(c)))return 'hit';
     if(t===target)return 'variant';
     if(c.accept?.some(a=>canon(a)===t))return 'alt';
-    const words=t.split(' ');
-    if(target.split(' ').some(x=>words.includes(x)&&!['a','an','the','to','and','for','in','on','of','is','are','i','you','that','my','it','we','us','at','from','be','by','me','your','with'].includes(x)))return 'partial';
-    
-    return 'unknown';
+    const words=t.split(' '), stop=['a','an','the','to','and','for','in','on','of','is','are','i','you','that','my','it','we','us','at','from','be','by','me','your','with'];
+    const keys=target.split(' ').filter(x=>!stop.includes(x));
+    if(keys.some(x=>words.includes(x)))return 'partial';
+    return keys.length?'miss':'unknown';
   };
   const priority=c=>tier(c)===1;
   const targetStatus=c=>{
@@ -1353,10 +1356,11 @@ input:focus,textarea:focus{outline-color:#10857f}
     const result=verdict(c,typed), retry=c.kind==='retry', alt=result==='alt';
     const words=canon(typed).split(' '), key=canon(c.word.split(' (')[0]);
     const matched=words.includes(key)&&canon(answerOf(c)).split(' ').includes(key);
-    const msg={hit:'정답 · 목표 표현 일치',variant:'정답 · 표기 변형',alt:'정답 · 대체 표현',agreement:'부분 일치 · 단어 일치, 청크 확인',partial:matched?'부분 일치 · 단어 일치, 청크 확인':'부분 일치 · 문맥 확인',wrong:'오답 · 시각이 다릅니다',unknown:'미등록 표현 · 직접 판단',empty:'미입력'}[result];
+    const msg={hit:'정답 · 목표 표현 일치',variant:'정답 · 표기 변형',alt:'정답 · 대체 표현',agreement:'부분 일치 · 단어 일치, 청크 확인',partial:matched?'부분 일치 · 단어 일치, 청크 확인':'부분 일치 · 문맥 확인',wrong:'오답 · 시각이 다릅니다',miss:'오답 가능성 높음 · 목표 표현과 겹치는 단어 없음',unknown:'미등록 표현 · 직접 판단',empty:'미입력'}[result];
     let note='';
     if(alt&&priority(c)) note=retry?'목표 표현을 쓰면 집중 복습이 진행됩니다.':'알맞음·쉬움을 눌러도 목표 표현은 내일 따로 연습합니다.';
     if(result==='partial'||result==='unknown')note='목록에 없는 답도 뜻과 문법이 맞으면 알맞음을 누르세요.';
+    if(result==='miss')note='뜻이 같은 다른 표현을 쓴 게 확실할 때만 알맞음을 누르고, 아니면 다시(1)를 누르세요.';
     if(canon(answerOf(c))==='condensation forms'&&canon(typed)==='condensation appear') note='수 일치 오류 · condensation은 단수 취급하므로 appears를 씁니다.';
     if(result==='agreement'&&canon(typed)==='condensation form')note='수 일치 오류 · condensation은 단수 취급하므로 forms를 씁니다.';
     return '<div class="verdict '+result+'">'+msg+(hinted?' · 힌트 사용':'')+'</div>'+
@@ -1415,7 +1419,7 @@ input:focus,textarea:focus{outline-color:#10857f}
     else if (r.reps === 1 && g !== 4) ivl = g === 2 ? 2 : 3;
     else if (g === 2) { ivl = Math.max(r.ivl + 1, Math.round(r.ivl * 1.2)); ease -= 0.15; }
     else if (g === 3) ivl = Math.max(r.ivl + 1, Math.round(r.ivl * r.ease));
-    else { ivl = Math.max(r.ivl + 2, Math.round(Math.max(r.ivl, 1) * r.ease * 1.3)); ease += 0.15; }
+    else { const good = r.reps === 1 ? 3 : Math.max(r.ivl + 1, Math.round(r.ivl * r.ease)); ivl = Math.max(r.ivl + 2, good + 1, Math.round(Math.max(r.ivl, 1) * r.ease * 1.3)); ease += 0.15; }
     ivl = Math.min(ivl, 365);
     return { ...r, reps: r.reps + 1, ivl, ease: Math.max(1.3, ease), due: addDays(ivl), last: today };
   };
@@ -1591,7 +1595,10 @@ input:focus,textarea:focus{outline-color:#10857f}
       const locked = !reviewOnly && mode === 'ask' ? allCards().filter((c) => c.kind === 'ask' && (group === '전체' || c.group === group) && !unlocked(c)).length : 0;
       renderCard(`<div class="ko">${reviewOnly&&!legacyIds.size?'이전 단어장 기록이 필요합니다.':'이 선택 범위에 남은 복습이 없습니다.'}</div>` + (later ? `<div class="hint">다음 복습: ${later}</div>` : '')
         + (locked ? `<div class="hint">아직 잠긴 질문 카드 ${locked}개 — 그 질문에 쓰는 청크를 말하기 카드에서 한 번 연습하면 열립니다.</div>` : ''));
-      $('actions').innerHTML = ''; return;
+      $('actions').innerHTML = reviewOnly ? `<div class="hint" style="text-align:center;margin:6px 0">'이전 단어장 복습만'이 켜져 있어서 새 카드는 나오지 않습니다.</div><div class="bar" style="justify-content:center"><button id="emptyNew">새 카드도 보기</button>${legacyIds.size?'':'<button id="emptyImport">기록 가져오기</button>'}</div>` : '';
+      if ($('emptyNew')) $('emptyNew').onclick = () => { reviewOnly = false; save('reviewOnly', false); showLimit(); next(); };
+      if ($('emptyImport')) $('emptyImport').onclick = () => $('progressBtn').click();
+      return;
     }
     if (modeOf(cur) === 'say') { showSay(); return; }
     if (modeOf(cur) === 'ask') { showAsk(); return; }
