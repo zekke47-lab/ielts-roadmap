@@ -106,24 +106,74 @@ aside{border:0;border-top:1px solid var(--line);padding:4px 0 0}.grid>section{pa
 #transport{justify-content:space-between}#sound{display:flex;order:9}#editor input{width:65px}
 footer{font-size:10px}#review .row{justify-content:space-between}
 }
-/* Separate editing surfaces without changing the workspace height. */
-#transport{border-bottom-color:#686970}
-.grid>aside{border-color:#616269}
-#editor label:not(.row label){font-size:13px;font-weight:650;color:var(--accent);margin-bottom:4px}
-#editor textarea{background:#202125;border:1px solid #53555d;border-radius:8px;padding:5px 10px}
-#editor #note{background:#1b1c20;border-color:#494b53}
-#editor textarea:focus,#editor #note:focus{border-color:var(--accent);background:#262526}
-#editor>label[for=note]{margin-top:9px}
+/* Three surfaces on a recessed graphite background */
+:root{--bg:#0e0f11;--gap:clamp(12px,1.6vh,20px);--pad:clamp(16px,1.65vw,30px);--radius:21px}
+header{padding:clamp(10px,1.8vh,22px) 0}
+main>section,.grid>section,.grid>aside{
+ border:0;border-radius:var(--radius);padding:var(--pad);
+ background:linear-gradient(145deg,#212226,#1a1b1f 78%);
+ box-shadow:inset 0 1px 0 #ffffff0c,0 6px 18px #0002}
+main>section{flex:none;padding-block:clamp(14px,2vh,25px);background:radial-gradient(ellipse at 4% 0%,#43392b66,transparent 55%),linear-gradient(120deg,#202125,#191a1d)}
+.eyebrow{color:var(--accent)}
+#scope{margin-top:8px}
+canvas{height:clamp(117px,19vh,240px)}
+#transport{border:0;padding:5px 0 0}
+#mark,.rateGroup,#filter,#member{border:0;background:#ffffff0c;border-radius:10px}
+#mark{padding:9px 15px;color:#f0d9ae;background:#e6cfa51a;font-weight:600}
+#mark:hover,#filter[aria-pressed=true]{background:var(--accent);color:#211b14}
+.grid{gap:var(--gap);margin:var(--gap) 0 5px}
+.grid>section,.grid>aside{padding-block:clamp(12px,1.8vh,22px)}
+.grid>aside{background:#1a1b1e}
+.grid>section>.row,.grid>aside>.row{margin-bottom:5px}
+#editor{column-gap:12px}
+#editor>.row{margin:2px 0 9px}
+#editor input[type=number]{background:#ffffff0a;border-radius:6px;padding:3px 6px}
+#editor label:not(.row label){font-size:13px;font-weight:650;color:var(--accent);margin-bottom:5px}
+#editor textarea{background:#121316;border:0;border-radius:11px;padding:8px 12px;box-shadow:inset 0 2px 5px #0002}
+#editor #note{background:#151619}
+#editor textarea:focus,#editor #note:focus{box-shadow:inset 0 0 0 1px var(--accent);background:#191918}
+#editor>label[for=note]{margin-top:10px}
 #feedback:empty{display:none}
-#review{border-top:1px solid #494b52}
-.entry{border-color:#494b52}
-.item.active{box-shadow:inset 3px 0 var(--accent)}
-.preview{border-left:3px solid var(--accent);cursor:pointer;background:#242428}
+#review{border:0;padding-top:7px}
+#review button{flex:1;border-radius:9px;background:color-mix(in srgb,var(--ink) 8%,#17181b)}
+#review button:hover,#review button.suggest{background:color-mix(in srgb,var(--ink) 22%,#17181b);color:var(--ink)}
+#items{touch-action:manipulation;padding-right:3px}
+.listHint{font-size:12px;color:#bfc0c6;margin:0}
+.entry{border:0;background:#222327;border-radius:11px;margin-bottom:5px}
+.item{border-radius:11px;padding-block:clamp(9px,1.32vh,16px)}
+.item.active{background:linear-gradient(100deg,#483d2e,#373027);color:#fff2db;box-shadow:none}
+.item.active .time,.item.active .sub{color:var(--accent)}
+.preview{cursor:pointer;background:#292a2f;border-radius:0 0 11px 11px}
 .preview p{margin:0}
-#items{touch-action:manipulation}
-.listHint{font-size:12px;color:#bfc0c6;margin:4px 0 0}
-@media(max-height:820px),(max-width:900px){#editor textarea{padding:4px 8px}#editor>label[for=note]{margin-top:4px}#items{margin-top:4px}}
-@media(max-width:560px){.listHint{display:none}}
+.item[aria-expanded=true]{border-radius:11px 11px 0 0}
+kbd{border:0;background:#26272b}
+@media(max-height:820px),(max-width:970px){
+ :root{--gap:10px;--pad:13px;--radius:16px}
+ header{padding:8px 0}
+ main>section,.grid>aside,.grid>section{padding-block:11px}
+ canvas{height:clamp(96px,17vh,145px)}
+ #transport{padding-top:1px}
+ #mark{padding:6px 9px}
+ #editor textarea{padding:5px 9px}
+ #editor>label[for=note]{margin-top:5px}
+ #editor>.row{margin:1px 0 5px}
+ #items{margin-top:5px}
+ #review{padding-top:4px}
+}
+@media(max-width:970px){
+ :root{--pad:9px;--gap:8px}
+ #mark{padding:5px}#transport{gap:3px}
+ #review button{padding:4px 1px;white-space:nowrap}
+ .item{padding:9px 6px}
+ .listHint{display:none}
+ #editor>.row{gap:6px}
+ #editor input[type=number]{width:65px}
+}
+@media(max-height:700px),(max-width:560px){
+ main>section,.grid>aside,.grid>section{padding-block:7px}
+ canvas{height:95px}
+ .grid>section>.row,.grid>aside>.row{margin-bottom:0}
+}
 </style></head><body>
 <main>
 <header><div class="grow brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 11v2 M6 7v10 M10 2v20 M14 6v12 M18 9v6 M22 11v2"/></svg><h1>구간 연습</h1><small>LISTENING</small></div>
