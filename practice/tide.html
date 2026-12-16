@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Tide · IELTS 청크 복습</title>
 <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23006c57%22%2F%3E%3Cg%20fill%3D%22white%22%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%2219%22%20height%3D%2218%22%20rx%3D%223%22%20transform%3D%22rotate(-12%2013%2015)%22%2F%3E%3Cg%20transform%3D%22rotate(5%2019%2018)%22%20stroke%3D%22%23006c57%22%3E%3Crect%20x%3D%229%22%20y%3D%228%22%20width%3D%2220%22%20height%3D%2220%22%20rx%3D%223%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M12%2021l3.5-9%203.5%209m-6-3h5m7-3v6m0-3a2.4%202.4%200%201%200%200%20.1M13%2024h12%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root {
     color-scheme: light;
@@ -42,7 +41,7 @@
       repeating-linear-gradient(128deg, transparent 0 8px, rgb(95 67 42 / 2.5%) 8px 9px),
       var(--page);
     color: var(--ink);
-    font: 400 15px/1.6 "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    font: 400 15px/1.6 "Pretendard Variable",Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
@@ -198,9 +197,9 @@
   .form .sgc b { font: 600 17px/1.4 var(--serif); color: #784b25; }
   .form .sgc span { margin-left: 6px; color: var(--muted); font-size: 12px; }
   .form .sgq { margin-top: 6px; font: 400 15px/1.45 var(--serif); }
-  .form .sgq .pt { display: inline-block; min-width: 28px; margin-right: 6px; padding: 0 4px; border: 1px solid #e1cfb6; border-radius: 4px; background: #f2e7d6; color: #694926; font: 600 11px/1.6 "IBM Plex Sans KR", sans-serif; text-align: center; }
+  .form .sgq .pt { display: inline-block; min-width: 28px; margin-right: 6px; padding: 0 4px; border: 1px solid #e1cfb6; border-radius: 4px; background: #f2e7d6; color: #694926; font: 600 11px/1.6 "Pretendard Variable",Pretendard, sans-serif; text-align: center; }
   .form .sgs { margin: 1px 0 0 38px; color: var(--muted); font-size: 12px; line-height: 1.5; }
-  .form .hl { display: inline-block; margin-left: 8px; padding: 0 6px; border-radius: 4px; font: 600 11px/1.7 "IBM Plex Sans KR", sans-serif; }
+  .form .hl { display: inline-block; margin-left: 8px; padding: 0 6px; border-radius: 4px; font: 600 11px/1.7 "Pretendard Variable",Pretendard, sans-serif; }
   .form .hl.h0 { background: #dcefe0; color: #1f6b34; } .form .hl.h1 { background: #f6ead0; color: #87600f; } .form .hl.h2 { background: #f6dcd8; color: #9b2f22; } .form .hl.hn { background: #ece7df; color: #7a6d5e; }
   .card .box.qhint { margin-top: 10px; }
 
@@ -536,7 +535,7 @@ body{background:radial-gradient(ellipse at 94% 8%,#d1f3ed88,transparent 52%),rad
 .controls button.on,.controls button:not(:disabled):hover,.controls .modebar button.on,.controls .modebar button.on:hover{background:#a3f2dc;color:#092f3b;border-color:#a3f2dc}
 .modebar button.on:after{background:#00675c;border-color:#00675c}
 .stats,.foot,.card{background:white;border-color:var(--line);border-radius:16px}
-.stats b{font-family:system-ui;font-weight:700}
+.stats b{font-family:var(--serif);font-weight:650}
 .card:before{border:none;inset:0;background:radial-gradient(ellipse at 100% 105%,#e8f8f5,transparent 49%)}
 .card:after{display:none}
 .card .tag,.card .blank{background:#daf4eb;color:#075f57;border-color:#9bd8c9}
@@ -609,7 +608,7 @@ input:focus,textarea:focus{outline-color:#10857f}
  color-scheme:dark;--page:#0e1012;--surface:#191c1f;--ink:#f0f3f4;--muted:#a5aeb5;
  --line:#303539;--accent:#87e5c8;--accent-hover:#a2efd7;--accent-soft:#1d3732;
  --bronze:var(--accent);--success:var(--accent);--danger:#ffa499;--warm:#edc08c;--info:#a0c6f6;
- --serif:Inter,"IBM Plex Sans KR",system-ui,sans-serif;
+ --serif:"Pretendard Variable",Pretendard,system-ui,sans-serif;
  --shadow:inset 0 1px #ffffff05,0 1px 2px #0003;
  --raised:#23272b;--field:#121517;--red:#392423;--amber:#372e23;--blue:#212f40;
  accent-color:var(--accent);scrollbar-color:#424a4e transparent;
@@ -617,7 +616,7 @@ input:focus,textarea:focus{outline-color:#10857f}
 body{background:var(--page);font-family:var(--serif);letter-spacing:-.015em}
 .masthead{background:var(--page);border-color:#25292c}
 .masthead h1,.wordmark{color:var(--muted)}
-.wordmark-en{font-family:Inter,system-ui,sans-serif;color:var(--ink);font-weight:700;letter-spacing:-.05em}
+.wordmark-en{font-family:var(--serif);color:var(--ink);font-weight:700;letter-spacing:-.05em}
 .brand-mark{background:transparent;border:0;box-shadow:none;border-radius:0}
 .brand-mark svg{stroke:var(--accent)}
 .controls,.foot,.stats,.card,.form,#inbox,#transfer,#rankPanel{
@@ -671,6 +670,12 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
 }
 .controls button.on:hover,.controls .modebar button.on:not(:disabled):hover{background:#25443d;color:var(--accent)}
 #footNote{color:var(--muted)}
+
+.masthead .wordmark{align-items:center;gap:.6em;font-weight:500;letter-spacing:-.02em}
+@media(min-width:741px){.masthead .wordmark{font-size:16px}.masthead .wordmark-en{font-size:31px}}
+.card:not(.answer-card) .ko,.card .ko{letter-spacing:-.026em;font-weight:600;line-height:1.46}
+.controls button,.deckNav button,.foot button,.control-label,.stats span,.back-link{letter-spacing:-.012em}
+.foot button,.control-label,.stats span{font-weight:550}
 </style>
 </head>
 <body>
