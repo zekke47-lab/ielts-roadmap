@@ -1883,17 +1883,33 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     recognizing = null;
     if (SR) {
       try {
-        const sr = new SR(); sr.lang = 'en-US'; sr.continuous = true; sr.interimResults = true;
-        let fin = '';
-        sr.onresult = (e) => {
-          let inter = '';
-          for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t + ' '; else inter += t; }
-          said = fin.trim(); heard = (fin + inter).trim();
-          const el = document.getElementById('live'); if (el) el.textContent = heard;
+        // 브라우저 받아쓰기는 말을 잠깐 멈추거나 일정 시간이 지나면 스스로 꺼진다.
+        // 녹음 중(recOn)이면 새로 켜서 이어 받고, 앞 회차에서 받은 글은 prev에 쌓아 둔다.
+        let prev = '', fails = 0;
+        const run = () => {
+          const sr = new SR(); sr.lang = 'en-US'; sr.continuous = true; sr.interimResults = true;
+          let sFin = '', sInter = '', blocked = false;
+          sr.onresult = (e) => {
+            // 이번 회차의 결과 전체를 처음부터 다시 모은다(누적 방식 차이로 글이 빠지거나 겹치지 않게)
+            sFin = ''; sInter = '';
+            for (let i = 0; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) sFin += t + ' '; else sInter += t + ' '; }
+            fails = 0;
+            said = (prev + sFin).trim(); heard = (prev + sFin + sInter).trim();
+            const el = document.getElementById('live'); if (el) el.textContent = heard;
+          };
+          sr.onerror = (e) => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { blocked = true; recErr = '받아쓰기 권한이 막혀 있습니다.'; } };
+          sr.onend = () => {
+            // 확정 안 된 채 끝난 꼬리 말도 버리지 않고 붙인다
+            prev = (prev + sFin + sInter).replace(/\s+/g, ' ');
+            said = prev.trim(); heard = said;
+            if (recOn && !blocked && recognizing === sr && fails < 5) {
+              fails++;
+              setTimeout(() => { if (!recOn || recognizing !== sr) { srDone(); return; } try { run(); } catch (err) { srDone(); } }, 150);
+            } else srDone();
+          };
+          recognizing = sr; sr.start();
         };
-        sr.onerror = (e) => { if (e.error === 'not-allowed') recErr = '받아쓰기 권한이 막혀 있습니다.'; };
-        sr.onend = () => srDone();
-        sr.start(); recognizing = sr;
+        run();
       } catch (e) { srDone(); }
     } else srDone();
     recOn = true; redraw(); if (analyser) meter();
@@ -1923,7 +1939,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     try { recognizing && recognizing.stop(); } catch (e) {}
     $('actions').innerHTML = '<div class="live">받아쓰기를 정리하는 중…</div>';
     await wait;
-    if (!said && heard) said = heard;
+    if (heard.length > said.length) said = heard;
     reviewing = true; modeOf(cur) === 'ask' ? showAsk() : showSay();
   };
   // 받아쓰기 확인: 음성 인식이 잘못 받아 적은 곳을 고친 뒤 비교
