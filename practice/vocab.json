@@ -5,7 +5,8 @@
   "스피킹 틀",
   "문법 틀",
   "편지 시작말",
-  "편지 끝말"
+  "편지 끝말",
+  "리스닝 신호"
  ],
  "words": [
   {
@@ -3618,6 +3619,306 @@
      "en": "I couldn't call you because there was poor reception in the mountains.",
      "blank": "poor reception",
      "ko": "수신 상태가 나쁨"
+    }
+   ]
+  },
+  {
+   "id": "v079",
+   "group": "리스닝 신호",
+   "word": "미루기·취소 신호",
+   "blank": "I'll leave that till",
+   "ko": "앞에 말한 계획을 미루거나 취소함 — 먼저 들린 보기가 오답이 되는 신호",
+   "example": "I was going to email the participants today, but I'll leave that till Friday.",
+   "exampleKo": "(미루기) 그건 ~까지 미뤄 둘게요",
+   "cue": "리스닝 Part 1·3 · 먼저 나온 보기를 뒤집는 말 알아듣기",
+   "pair": "이 신호 앞에서 들린 보기는 대개 오답(방해 보기). 신호 뒤 문장에서 정답을 찾는다.",
+   "added": "2026-12-16",
+   "chunks": [
+    "I'll leave that till + 때 (그건 ~까지 미룰게요)",
+    "put it off / hold off on (미루다 / 보류하다)",
+    "I was going to ~, but (~하려 했지만 → 계획 바뀜)",
+    "call off / scrap (취소하다)"
+   ],
+   "examples": [
+    {
+     "en": "We could book the room now, but let's put it off until we know the numbers.",
+     "blank": "put it off",
+     "ko": "(미루기) 그걸 미루다"
+    },
+    {
+     "en": "Have you contacted the museum yet? Not yet. I'll do it after the meeting.",
+     "blank": "Not yet",
+     "ko": "(아직 안 함) 아직이요"
+    },
+    {
+     "en": "I was going to take the train, but in the end I drove.",
+     "blank": "I was going to",
+     "ko": "(계획이 바뀜) ~하려고 했었다"
+    },
+    {
+     "en": "Let's hold off on ordering the equipment until next month.",
+     "blank": "hold off on",
+     "ko": "(미루기) ~을 보류하다"
+    },
+    {
+     "en": "Let's scrap the second survey. There isn't enough time.",
+     "blank": "scrap",
+     "ko": "(취소) 없애다, 그만두다"
+    },
+    {
+     "en": "The field trip has been called off because of the weather.",
+     "blank": "called off",
+     "ko": "(취소) 취소되다"
+    }
+   ]
+  },
+  {
+   "id": "v080",
+   "group": "리스닝 신호",
+   "word": "순서·먼저 신호",
+   "blank": "Before anything else",
+   "ko": "무엇을 먼저·다음에 하는지 알려 줌 — '다음에 할 일' 문제의 정답 자리",
+   "example": "Before anything else, I'd better get Doctor Lee to look it over.",
+   "exampleKo": "(순서) 무엇보다 먼저",
+   "cue": "리스닝 Part 1·3 · What will ~ do next / first 문제",
+   "pair": "Before anything else·First of all 바로 뒤가 '다음에 할 일'의 정답인 경우가 많다.",
+   "added": "2026-12-16",
+   "chunks": [
+    "before anything else / first of all (무엇보다 먼저 / 우선)",
+    "the first thing we need to do is (가장 먼저 할 일은)",
+    "before that / after that (그 전에 / 그다음에)",
+    "once we've done ~ (~을 끝내고 나면)"
+   ],
+   "examples": [
+    {
+     "en": "First of all, you need to register at reception.",
+     "blank": "First of all",
+     "ko": "(순서) 우선 첫째로"
+    },
+    {
+     "en": "The first thing we need to do is choose a topic.",
+     "blank": "The first thing we need to do is",
+     "ko": "(순서) 우리가 가장 먼저 할 일은"
+    },
+    {
+     "en": "Before that, could you check the dates with the tutor?",
+     "blank": "Before that",
+     "ko": "(순서) 그 전에"
+    },
+    {
+     "en": "Once we've done the interviews, we can start writing the report.",
+     "blank": "Once we've done",
+     "ko": "(순서) ~을 끝내고 나면"
+    },
+    {
+     "en": "After that, we'll have lunch in the main hall.",
+     "blank": "After that",
+     "ko": "(순서) 그다음에"
+    },
+    {
+     "en": "Finally, don't forget to hand in your forms.",
+     "blank": "Finally",
+     "ko": "(순서) 마지막으로"
+    }
+   ]
+  },
+  {
+   "id": "v081",
+   "group": "리스닝 신호",
+   "word": "결정 신호",
+   "blank": "I'd better",
+   "ko": "여러 선택지 중 무엇으로 정했는지 알려 줌 — 고민 끝의 최종 답",
+   "example": "I'd better get Doctor Lee to look it over.",
+   "exampleKo": "(결정) ~하는 게 좋겠다",
+   "cue": "리스닝 Part 1·3 · 여러 보기를 비교하다 마지막에 고르는 말",
+   "pair": "비교하는 동안 나온 보기들은 후보일 뿐이다. 결정 신호가 붙은 쪽이 정답이다.",
+   "added": "2026-12-16",
+   "chunks": [
+    "I'd better + 동사원형 (~하는 게 좋겠다 → 곧 할 일)",
+    "I'll go with / let's go for (~으로 할게요 / ~으로 하자)",
+    "we've decided to (~하기로 했다)",
+    "in the end / that's settled (결국 / 그건 정해졌다)"
+   ],
+   "examples": [
+    {
+     "en": "I think I'll go with the cheaper option.",
+     "blank": "I'll go with",
+     "ko": "(선택) ~으로 할게요"
+    },
+    {
+     "en": "We've decided to focus on young drivers.",
+     "blank": "We've decided to",
+     "ko": "(결정) ~하기로 했다"
+    },
+    {
+     "en": "Let's go for the Saturday session, then.",
+     "blank": "Let's go for",
+     "ko": "(선택) ~으로 하자"
+    },
+    {
+     "en": "So that's settled. We'll meet in the library.",
+     "blank": "that's settled",
+     "ko": "(확정) 그건 정해졌다"
+    },
+    {
+     "en": "In the end, we chose the smaller hall.",
+     "blank": "In the end",
+     "ko": "(최종) 결국"
+    },
+    {
+     "en": "Right, I'll sort that out this afternoon.",
+     "blank": "I'll sort that out",
+     "ko": "(맡음) 그건 제가 처리할게요"
+    }
+   ]
+  },
+  {
+   "id": "v082",
+   "group": "리스닝 신호",
+   "word": "실제로는(반전) 신호",
+   "blank": "It's just that",
+   "ko": "앞말과 다른 진짜 이유·실제 상황이 나옴 — 의견·이유 문제의 정답 자리",
+   "example": "It's not the time that worries me. It's just that drivers chat to hundreds of passengers a day.",
+   "exampleKo": "(진짜 이유) 다만 ~라서 그래요",
+   "cue": "리스닝 Part 3 · 의견·이유를 묻는 문제",
+   "pair": "신호 앞은 겉으로 한 말, 신호 뒤가 진짜 이유·의견인 경우가 많다.",
+   "added": "2026-12-16",
+   "chunks": [
+    "it's just that (다만 ~라서 그래요)",
+    "actually / the thing is (사실은 / 문제는)",
+    "to be honest (솔직히)",
+    "it turned out / in practice (알고 보니 / 실제로는)"
+   ],
+   "examples": [
+    {
+     "en": "The questionnaire looks fine. Actually, there's one problem with question five.",
+     "blank": "Actually",
+     "ko": "(반전) 사실은"
+    },
+    {
+     "en": "The thing is, most people won't answer that many questions.",
+     "blank": "The thing is",
+     "ko": "(진짜 문제) 문제는"
+    },
+    {
+     "en": "To be honest, I didn't find the lecture very useful.",
+     "blank": "To be honest",
+     "ko": "(본심) 솔직히"
+    },
+    {
+     "en": "The idea sounds good, but in practice it's hard to organise.",
+     "blank": "in practice",
+     "ko": "(현실) 실제로는"
+    },
+    {
+     "en": "I thought the course would be expensive, but it turned out to be quite cheap.",
+     "blank": "it turned out",
+     "ko": "(결과 반전) 알고 보니"
+    },
+    {
+     "en": "The bus is cheaper. Mind you, it takes twice as long.",
+     "blank": "Mind you",
+     "ko": "(덧붙여 뒤집기) 하긴, 그래도"
+    }
+   ]
+  },
+  {
+   "id": "v083",
+   "group": "리스닝 신호",
+   "word": "정정 신호",
+   "blank": "Sorry, I mean",
+   "ko": "방금 말한 숫자·날짜·장소를 고쳐 말함 — 고친 뒤의 말이 정답",
+   "example": "We meet on Tuesday. Sorry, I mean Thursday.",
+   "exampleKo": "(정정) 아, 제 말은",
+   "cue": "리스닝 Part 1 · 숫자·날짜·이름을 받아 적는 문제",
+   "pair": "정정 신호 앞의 숫자·날짜는 함정이다. 고친 뒤의 값을 적는다.",
+   "added": "2026-12-16",
+   "chunks": [
+    "sorry, I mean (아, 제 말은)",
+    "no, wait / hang on (아니, 잠깐만요)",
+    "or rather (아니 더 정확히는)",
+    "I meant ~ / originally (~라는 뜻이었어요 / 원래는)"
+   ],
+   "examples": [
+    {
+     "en": "It's on the second floor. No, wait, it's the third.",
+     "blank": "No, wait",
+     "ko": "(정정) 아니, 잠깐만요"
+    },
+    {
+     "en": "There were about fifty, or rather fifty-five, students.",
+     "blank": "or rather",
+     "ko": "(정정) 아니 더 정확히는"
+    },
+    {
+     "en": "The fee is thirty pounds. Oh, hang on, it went up to thirty-five last month.",
+     "blank": "hang on",
+     "ko": "(정정) 잠깐만요"
+    },
+    {
+     "en": "Did I say Monday? I meant Wednesday.",
+     "blank": "I meant",
+     "ko": "(정정) ~라는 뜻이었어요"
+    },
+    {
+     "en": "Let me correct that: the deadline is the fifteenth, not the thirteenth.",
+     "blank": "Let me correct that",
+     "ko": "(정정) 그걸 바로잡을게요"
+    },
+    {
+     "en": "That was the plan originally, but the date has changed.",
+     "blank": "originally",
+     "ko": "(원래 계획) 원래는"
+    }
+   ]
+  },
+  {
+   "id": "v084",
+   "group": "리스닝 신호",
+   "word": "반대 의견 신호",
+   "blank": "I'm not so sure about that",
+   "ko": "상대 말에 동의하지 않음 — 누가 무엇을 반대하는지 묻는 문제의 근거",
+   "example": "I'm not so sure about that. Interviews take a lot of time.",
+   "exampleKo": "(반대) 그건 잘 모르겠어요",
+   "cue": "리스닝 Part 3 · 두 사람 의견이 갈리는 문제",
+   "pair": "앞사람이 말한 보기는 반대 신호 뒤에서 탈락한다. 반대하는 사람이 내놓는 이유를 듣는다.",
+   "added": "2026-12-16",
+   "chunks": [
+    "I'm not so sure about that (그건 잘 모르겠어요)",
+    "I see your point, but / that's true, but (무슨 말인지 알지만 / 맞는 말이지만)",
+    "I'm not convinced (확신이 안 서요)",
+    "maybe, but (그럴 수도 있지만)"
+   ],
+   "examples": [
+    {
+     "en": "I see your point, but the survey is still too long.",
+     "blank": "I see your point, but",
+     "ko": "(일부 인정 후 반대) 무슨 말인지 알지만"
+    },
+    {
+     "en": "That's true, but we also need to think about the cost.",
+     "blank": "That's true, but",
+     "ko": "(인정 후 반대) 맞는 말이지만"
+    },
+    {
+     "en": "I'm not convinced that online classes are better.",
+     "blank": "I'm not convinced",
+     "ko": "(반대) 확신이 안 서요"
+    },
+    {
+     "en": "Do you really think so? Most students I know prefer printed books.",
+     "blank": "Do you really think so",
+     "ko": "(의심) 정말 그렇게 생각해요?"
+    },
+    {
+     "en": "Maybe, but I don't think the tutor would agree.",
+     "blank": "Maybe, but",
+     "ko": "(약한 반대) 그럴 수도 있지만"
+    },
+    {
+     "en": "Hmm, I'm not sure that would work in a small group.",
+     "blank": "I'm not sure that would work",
+     "ko": "(반대) 그게 될지 모르겠어요"
     }
    ]
   }
