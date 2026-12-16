@@ -208,7 +208,7 @@ kbd{border:0;background:#26272b}
 <label for="note">메모</label><textarea id="note" rows="3" placeholder="어떤 소리가 안 들렸는지 적어 주세요."></textarea>
 <details id="history"><summary>받아쓰기 기록</summary><div id="attempts"></div></details>
 </div></section>
-<aside><div class="row"><h2 class="grow" id="count">문장 목록</h2><button id="filter" aria-pressed="false">오늘 복습</button></div><div class="listHint">좌클릭은 대본 펼치기와 이동, Shift + 좌클릭은 이동과 재생입니다.</div><div id="items"></div></aside></div>
+<aside><div class="row"><h2 class="grow" id="count">문장 목록</h2><button id="filter" aria-pressed="false">오늘 복습</button></div><div class="listHint">문장을 클릭한 뒤 Space를 눌러 재생하세요.</div><div id="items"></div></aside></div>
 </main>
 <footer><span><kbd>Space</kbd>재생</span><span><kbd>M</kbd>구간 저장</span><span><kbd>D</kbd>받아쓰기</span><span><kbd>F</kbd>오늘 복습</span><span><kbd>1–4</kbd>등급</span><span><kbd>5</kbd>목록 ±</span><span><kbd>A</kbd>자동 나누기</span><span class="optional"><kbd>[ ]</kbd>배속</span><span class="optional"><kbd>?</kbd>도움말</span></footer>
 <div id="toast" role="status" hidden></div>
@@ -247,7 +247,7 @@ D　받아쓰기　　Ctrl + Enter　비교
 C　기록 복사　　F　오늘 복습　　?　도움말
 Esc　입력 종료 / 창 닫기
 
-문장을 좌클릭하면 대본을 펼치고 구간 시작점으로 이동합니다. 문장이나 펼친 대본을 Shift + 좌클릭하면 대본을 접지 않고 해당 구간을 재생합니다. 목록에서 Shift + Enter로도 재생할 수 있습니다.
+문장을 좌클릭하면 대본을 펼치고 구간 시작점으로 이동합니다. Space를 누르면 해당 구간이 재생됩니다.
 문장 줄의 칸 양 끝을 끌거나 시작·끝 시간을 수정하세요.
 파형을 클릭하면 구간 선택이 풀립니다.
 Tab으로 버튼을 선택하고 Enter로 실행하세요.</p><button class="primary close">닫기</button></dialog>
@@ -381,7 +381,7 @@ function list(){
  b.style.setProperty('--color',paint(r));b.children[1].textContent=fmt(r.s);
  let part=r.marked&&contextFor(r);b.children[2].textContent=part?'M 구간 · '+fmt(r.e):dict?'문장 '+(rows.indexOf(r)+1):r.text||'대본 없음';let done=r.included&&due(r)>=addDays(30);entry.classList.toggle('finished',done);
  b.lastChild.textContent=done?'거의 끝남':gradeName(r);b.children[0].title=gradeName(r);
- b.title='좌클릭하면 대본을 펼치고 시작점으로 이동합니다. Shift + 좌클릭 또는 Shift + Enter로 재생합니다.';
+ b.title='좌클릭하면 대본을 펼치고 시작점으로 이동합니다. Space를 눌러 재생하세요.';
  let panel=document.createElement('div');panel.className='preview';
  let p=document.createElement('p');
  function show(open){
@@ -399,19 +399,7 @@ function list(){
  if(bottom>box.scrollTop+box.clientHeight)box.scrollTop=bottom-box.clientHeight;
  if(top<box.scrollTop)box.scrollTop=top;
  }
- function playEntry(){
- if(entry.isConnected)choose(r,true,false,true);
- }
- entry.onmousedown=e=>{if(e.shiftKey&&e.button===0)e.preventDefault()};
- b.onclick=e=>{
- if(e.shiftKey&&e.button===0)playEntry();
- else openPreview()
- };
- b.onkeydown=e=>{
- if(e.shiftKey&&e.key==='Enter'){e.preventDefault();e.stopPropagation();if(!e.repeat)playEntry()}
- };
- panel.onclick=e=>{if(e.shiftKey&&e.button===0)playEntry()};
- panel.title='Shift + 좌클릭하면 이 구간을 재생합니다.';
+ b.onclick=openPreview;
  panel.append(p);entry.append(b,panel);box.append(entry)
  }
  box.scrollTop=old;
