@@ -772,7 +772,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
 </div></dialog><dialog id="inbox" aria-labelledby="boxTitle">
   <div class="tray">
     <div class="tools"><strong id="boxTitle">답안 검토함</strong><button id="closeBox">닫기</button></div>
-    <div class="explain">쓰기에서 미등록·부분 일치 답안과, 말하기·질문에서 받아쓰기를 확인하고 '비교하기'를 누른 답을 이 브라우저에만 모읍니다. 검토를 요청한 답은 '검토 요청함'으로 표시되고, 다음에 열 때 자동으로 선택되지 않습니다. 복사한 내용을 IELTS 프로젝트 대화(Claude)에 붙여넣으면 검토를 요청할 수 있습니다. 철자만 틀린 답은 모으지 않습니다. 개인정보는 빼 주세요.</div>
+    <div class="explain">쓰기에서 미등록·부분 일치 답안과, 말하기·질문에서 받아쓰기를 확인하고 '비교하기'를 누른 답을 이 브라우저에만 모읍니다. 검토를 요청한 답은 '검토 요청함'으로 표시되고, 다음에 열 때 자동으로 선택되지 않습니다. 검토가 끝나면 Claude가 저장소에 검토 완료 목록을 올리고, 그 답은 페이지를 열 때 자동으로 지워집니다. 복사한 내용을 IELTS 프로젝트 대화(Claude)에 붙여넣으면 검토를 요청할 수 있습니다. 철자만 틀린 답은 모으지 않습니다. 개인정보는 빼 주세요.</div>
     <div class="tools"><label><input type="checkbox" id="allItems"> 전체 선택</label><label><input type="checkbox" id="collectOn"> 자동 수집</label></div>
     <div id="entries"></div>
     <div id="boxMsg" role="status"></div>
@@ -1400,7 +1400,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     const msg={hit:'정답 · 목표 표현 일치',variant:'정답 · 표기 변형',alt:'정답 · 대체 표현',agreement:'부분 일치 · 단어 일치, 청크 확인',partial:matched?'부분 일치 · 단어 일치, 청크 확인':'부분 일치 · 문맥 확인',wrong:'오답 · 시각이 다릅니다',typo:'철자 실수 · '+typoPairs(c,typed),miss:'오답 가능성 높음 · 목표 표현과 겹치는 단어 없음',unknown:'미등록 표현 · 직접 판단',empty:'미입력'}[result];
     let note='';
     if(alt&&priority(c)) note=retry?'목표 표현을 쓰면 집중 복습이 진행됩니다.':'알맞음·쉬움을 눌러도 목표 표현은 내일 따로 연습합니다.';
-    if(result==='partial'||result==='unknown')note='목록에 없는 답도 뜻과 문법이 맞으면 알맞음을 누르세요.';
+    if(['partial','unknown','agreement'].includes(result))note='부분 일치는 어려움(2)을 누르세요. 내 답도 맞는 표현인지는 검토함에서 따로 확인합니다.';
     if(result==='typo')note='시험에서는 철자가 틀리면 오답입니다. 다시(1)를 누르세요.';
     if(result==='miss')note='뜻이 같은 다른 표현을 쓴 게 확실할 때만 알맞음을 누르고, 아니면 다시(1)를 누르세요.';
     if(canon(answerOf(c))==='condensation forms'&&canon(typed)==='condensation appear') note='수 일치 오류 · condensation은 단수 취급하므로 appears를 씁니다.';
@@ -1695,7 +1695,10 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
       if (box) { const a = $('ans'); if (matchMedia('(pointer: fine) and (min-width: 741px)').matches) a.focus({ preventScroll: true }); a.onkeydown = (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); reveal(); } }; }
     } else {
       const names = ['다시', '어려움', '알맞음', '쉬움'];
-      $('actions').innerHTML = `<div class="grade">${names.map((n, k) => `<button class="g${k + 1}" data-g="${k + 1}">${n} (${k + 1})<small>${label(c, k + 1)}</small></button>`).join('')}</div>`
+      // 쓰기 카드 추천: 부분 일치는 어려움, 철자 실수는 다시
+      const wv = typing && producing(c) && typed.trim() ? verdict(c, typed) : '';
+      const wr = ['partial', 'unknown', 'agreement'].includes(wv) ? { g: 2, why: '부분 일치' } : wv === 'typo' ? { g: 1, why: '철자 실수' } : null;
+      $('actions').innerHTML = (wr ? `<div class="recg">추천: <b>${names[wr.g - 1]}</b> — ${wr.why}</div>` : '') + `<div class="grade">${names.map((n, k) => `<button class="g${k + 1}${wr && wr.g === k + 1 ? ' pick' : ''}" data-g="${k + 1}">${n} (${k + 1})<small>${label(c, k + 1)}</small></button>`).join('')}</div>`
         + (c.kind === 'fix' ? `<div style="text-align:right;margin-top:8px"><button id="delBtn" style="font-size:12px;padding:4px 8px">이 카드 삭제</button></div>` : '');
       $('actions').querySelectorAll('.grade button').forEach((b) => { b.onclick = () => grade(+b.dataset.g); });
       if ($('delBtn')) $('delBtn').onclick = () => { if (confirm('이 내 실수 카드를 지울까요? 되돌릴 수 없습니다.')) { mine = mine.filter((m) => m.id !== c.id); delete srs[c.id]; save('mine', mine); save('srs2', srs); next(); } };
@@ -2100,6 +2103,18 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     writeBox([{...entry,key,date:ymd(new Date()),count:(prior?.count||0)+1,answer},...arr.filter(x=>x.key!==key)]);
   };
   let lastSent=[];
+  // 검토 ID: 답 내용을 공개 저장소에 올리지 않도록 key를 짧은 해시로 바꿉니다.
+  const rid=k=>{let h=0x811c9dc5,g=5381;for(const ch of String(k)){const u=ch.codePointAt(0);h=Math.imul(h^u,16777619)>>>0;g=(Math.imul(g,33)+u)>>>0}return h.toString(16).padStart(8,'0')+g.toString(16).padStart(8,'0').slice(0,4)};
+  // 검토가 끝난 답: Claude가 검토 후 practice/reviewed.json에 검토 ID를 올리면, '검토 요청함'으로 표시된 같은 답을 지웁니다.
+  const pullReviewed=async()=>{
+    try{
+      const r=await fetch('reviewed.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return 0;
+      const done=(await r.json()).reviewed||{};
+      const arr=readBox(), keep=arr.filter(x=>!(x.sent&&done[rid(x.key)]));
+      if(keep.length<arr.length&&writeBox(keep))return arr.length-keep.length;
+    }catch(err){}
+    return 0;
+  };
   const syncBox=()=>{
     const n=selected.size;
     $('copyItems').disabled=$('removeItems').disabled=!n;
@@ -2120,6 +2135,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
   $('openBox').onclick=()=>{
     items=readBox();selected=new Set(items.filter(x=>!x.sent).map(x=>x.key));$('collectOn').checked=load('collectOn',true);
     drawBox();inbox.showModal();$('entries').scrollTop=0;
+    pullReviewed().then(n=>{if(!n||!inbox.open)return;items=readBox();selected=new Set([...selected].filter(k=>items.some(x=>x.key===k)));drawBox();$('boxMsg').textContent='검토가 끝난 '+n+'건을 자동으로 지웠습니다.'});
   };
   $('closeBox').onclick=()=>inbox.close();
   $('collectOn').onchange=()=>{save('collectOn',$('collectOn').checked);$('collectOn').checked=load('collectOn',true)};
@@ -2135,7 +2151,8 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     '판정 기준은 유형(그룹)에 따라 다릅니다. ① 단어: 문맥에 맞는 동의어도 정답. ② 필수 연어·핵심 청크·리스닝 신호·스피킹 틀·문법 틀·편지 시작말·편지 끝말: 목표 덩어리를 외우는 카드이므로, 목표 표현의 단어가 모두 그대로 있고 형태만 바뀐 답(단수·복수, 시제, 축약, a/the, 미국·영국 철자, 강조 부사 하나 끼움)만 정답. 뜻이 비슷한 다른 단어나 다른 표현으로 바꾼 답은 문법이 맞아도 수정 필요.',
     '각 항목별로 정답·수정 필요·판단 보류와 이유를 한국어로 짧게 설명하고, 필요한 교정과 선택 추천을 구분해 주세요.',
     '마지막에 대체 정답으로 추가할 답만 카드 ID별로 JSON 배열로 정리해 주세요: [{"카드":"...","예문":"원문","추가":"..."}]',
-    ...rows.map((x,i)=>JSON.stringify({번호:i+1,방식:x.mode==='say'?'말하기':x.mode==='ask'?'질문':'쓰기',카드:x.id,유형:x.group,...(x.chunk?{목표청크:x.chunk}:{}),뜻:x.cue,문제:x.question,내답:x.answer,목표표현:x.goal,원문:x.original,횟수:x.count}))
+    '검토를 마치면 ielts-roadmap 저장소의 practice/reviewed.json "reviewed"에 아래 모든 항목의 검토ID를 오늘 날짜와 함께 추가해("검토ID":"YYYY-MM-DD") 올려 주세요. 그러면 Tide 검토함에서 자동으로 지워집니다. 답 내용은 저장소에 올리지 마세요.',
+    ...rows.map((x,i)=>JSON.stringify({번호:i+1,방식:x.mode==='say'?'말하기':x.mode==='ask'?'질문':'쓰기',검토ID:rid(x.key),카드:x.id,유형:x.group,...(x.chunk?{목표청크:x.chunk}:{}),뜻:x.cue,문제:x.question,내답:x.answer,목표표현:x.goal,원문:x.original,횟수:x.count}))
   ].join('\n');
   $('copyItems').onclick=async()=>{
     const rows=items.filter(x=>selected.has(x.key));if(!rows.length)return;
@@ -2156,7 +2173,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     const keys=new Set(lastSent);
     if(keys.size&&writeBox(readBox().filter(x=>!keys.has(x.key)))){items=readBox();keys.forEach(k=>selected.delete(k));lastSent=[];drawBox();$('boxMsg').textContent=keys.size+'건을 지웠습니다. 복습 기록은 그대로입니다.'}
   };
-  badge();
+  badge();pullReviewed();
 
   const reveal = () => { if (!cur || open) return; typed = $('ans') ? $('ans').value : ''; if(mode==='write')collect(view(cur),typed); open = true; show(); };
   const grade = (g) => {
