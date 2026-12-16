@@ -1,6 +1,13 @@
 {
   "tests": [
     {
+      "id": "wr-004",
+      "skill": "writing",
+      "file": "wr-004.json",
+      "title": "라이팅 복습 — Task 1 편지 (요구 사항과 요청)",
+      "note": "12/16 복습용 · 편지 1편 · 150단어 · 20분"
+    },
+    {
       "id": "l-001",
       "skill": "listening",
       "file": "l-001.json",

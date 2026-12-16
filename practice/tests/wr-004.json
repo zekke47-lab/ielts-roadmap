@@ -1,0 +1,24 @@
+{
+  "id": "wr-004",
+  "skill": "writing",
+  "module": "GT",
+  "title": "라이팅 복습 — Task 1 편지 (요구 사항과 요청)",
+  "source": "AI-made practice (Claude, 2026-12-16). Not official IELTS material.",
+  "timeLimitMin": 20,
+  "review": {
+    "label": "Task 1 요구 사항과 편지 요청",
+    "next": "제출 후 '결과 복사'를 눌러 IELTS 프로젝트 대화에 붙여 넣으세요."
+  },
+  "parts": [
+    {
+      "title": "Task 1 편지",
+      "prompt": "<h2>Task 1</h2><p>You should spend about 20 minutes on this task.</p><div style=\"border:1px solid currentColor;padding:10px 12px;margin:10px 0\" lang=\"en\"><p>You booked and paid for a six-week cooking course at your local community centre. When you arrived for the first class, you found out that the course had been cancelled, but nobody had told you.</p><p>Write a letter to the manager of the centre, Ms Clarke. In your letter</p><ul><li>give details of the course you booked</li><li>explain what happened when you arrived and how this affected you</li><li>say what you would like the centre to do</li></ul></div><p lang=\"en\">Write at least 150 words.</p><p lang=\"en\">You do NOT need to write any addresses.</p><p lang=\"en\">Begin your letter as follows:</p><p lang=\"en\"><i>Dear ................,</i></p><p>먼저 메모 칸에 세 요구를 한국어로 한 줄씩 적은 뒤 편지를 쓰세요.</p>",
+      "planningLabel": "요구 사항 메모 (한국어)",
+      "minWords": 150,
+      "reviewChecks": [
+        "세 요구(강좌 정보 / 도착했을 때 일과 영향 / 센터가 할 일)에 각각 답했는지 편지 문장을 하나씩 짚어 확인합니다.",
+        "센터가 할 일을 구체적인 행동으로 요청했는지, 이름을 아는 수신자에 맞는 시작 인사와 맺음말을 썼는지, 의미를 방해하는 오류가 없는지 확인합니다."
+      ]
+    }
+  ]
+}
