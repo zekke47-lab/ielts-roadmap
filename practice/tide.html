@@ -1509,7 +1509,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     const mix = (arr) => mode === 'ask' ? [...arr].sort((a, b) => hsh(a.id + today) - hsh(b.id + today)) : arr;
     const fresh = reviewOnly ? [] : [...cards.filter((c) => isNew(c) && c.kind === 'fix'), ...orderedFresh(mix(cards.filter((c) => isNew(c) && c.kind !== 'fix'))).slice(0, newLeft)];
     $('sNew').textContent = fresh.length; $('sLearn').textContent = learn.length; $('sRev').textContent = rev.length;
-    queue = [...learn.sort((a,b)=>rec(a.id).at-rec(b.id).at), ...mix(rev).sort((a,b)=>Number(b.kind==='retry')-Number(a.kind==='retry')), ...fresh];
+    queue = [...learn.sort((a,b)=>rec(a.id).at-rec(b.id).at), ...mix(rev).sort((a,b)=>Number(!!rec(b.id)?.boost)-Number(!!rec(a.id)?.boost)||Number(b.kind==='retry')-Number(a.kind==='retry')), ...fresh];
     if(learn.length===1 && queue.length>1 && queue[0].id===lastMiss) queue.splice(1,0,queue.shift());
   };
   const next = () => { today=addDays(0); if(newDay.date!==today)newDay={date:today,ids:[]}; stopAll(); build(); cur = queue[0] || null; run = null;
@@ -2005,7 +2005,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     if (!week || !cur || !open) return;
     const ts = cur.targets.map(byId).filter(Boolean), noAns = !recUrl && !said && !qRetry;
     const lv = (noAns || skipped) ? 3 : hintLevel() === 2 ? 2 : hintLevel();
-    week.log.push({ id: cur.id, chunks: ts.map((w) => w.word), lv: qRetry && !skipped ? 2 : lv });
+    week.log.push({ id: cur.id, chunks: ts.map((w) => w.word), ids: ts.map((w) => w.id), lv: qRetry && !skipped ? 2 : lv });
     week.ids.shift(); next();
   };
   const weekSummary = () => {
@@ -2015,8 +2015,18 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     renderCard(`<div class="ko">최근 7일 청크 점검이 끝났습니다</div><div class="hint">질문 ${week.log.length}개 · 청크마다 가장 많이 막힌 결과를 보여 줍니다.</div>`
       + `<table class="wk" style="margin-top:12px;width:100%"><tr><th>청크</th><th>질문 수</th><th>가장 약했던 결과</th></tr>${rows}</table>`
       + `<div class="hint" style="margin-top:10px">'청크 보고 나옴'이나 '정답 봄'인 청크는 다음 주 말하기 카드에서 문장 수를 늘려 다시 연습하세요.</div>`);
-    $('actions').innerHTML = `<div class="row2"><button class="show" id="weekEnd" style="grid-column:1/-1">점검 닫기</button></div>`;
+    // 약한 청크(청크 보고 나옴·정답 봄)의 말하기 카드를 내일 말하기 복습 맨 앞으로 올림
+    const weak = {}; week.log.forEach((x) => { if (x.lv >= 2) (x.ids || []).forEach((id, k) => { weak[id] = x.chunks[k]; }); });
+    const weakIds = Object.keys(weak);
+    $('actions').innerHTML = (weakIds.length ? `<div class="recg">약한 청크 ${weakIds.length}개: ${esc(Object.values(weak).join(' / '))}</div><div class="row2"><button id="weekBoost" style="grid-column:1/-1">약한 청크를 내일 말하기 카드 맨 앞에 올리기</button></div>` : '')
+      + `<div class="row2"><button class="show" id="weekEnd" style="grid-column:1/-1">점검 닫기</button></div>`;
     $('weekEnd').onclick = () => { week = null; showWeekBtn(); next(); };
+    if ($('weekBoost')) $('weekBoost').onclick = () => {
+      const tmr = addDays(1);
+      weakIds.forEach((id) => { const r = srs[id]; if (!r) return; srs[id] = { ...r, due: r.due && r.due < tmr ? r.due : tmr, ivl: Math.min(r.ivl || 1, 1), boost: true, at: Date.now() }; });
+      save('srs2', srs);
+      $('weekBoost').disabled = true; $('weekBoost').textContent = `${weakIds.length}개 청크를 올렸습니다. 내일 말하기 카드에서 가장 먼저 나옵니다.`;
+    };
   };
   const showWeekBtn = () => { const b = $('weekBtn'); if (!b) return; const n = weekCards().length; b.textContent = week ? '점검 끝내기' : `최근 7일 청크 점검 (${n})`; b.classList.toggle('on', !!week); b.setAttribute('aria-pressed', !!week); };
   // 맞는 청크가 받아쓰기에 안 보이면(또는 말하지 않고 정답을 봤으면) 한 번만 다시 대답할 수 있음
@@ -2233,6 +2243,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
       srs[id]={stage:2,source:e,reps:old?.reps||0,ivl:1,ease:2.5,lapses:old?.lapses||0,last:today,cleared:today,due:addDays(1),at:now};
     }
     if(repeat&&srs[cur.id])delete srs[cur.id].repeatLegacy;
+    if(srs[cur.id]?.boost)delete srs[cur.id].boost;   // 점검에서 올린 카드는 한 번 채점하면 원래 순서로
     if(askLog&&srs[cur.id])srs[cur.id].hints=[...prevHints,askLog].slice(-10);   // 질문 카드: 최근 10번의 힌트 단계 기록
     save('srs2', srs);   // at: 채점 시각 (기기 간 기록 합치기용)
     if (!holdPosition && cur.kind==='word' && (g!==1||mode==='say'||(mode==='write'&&producing(cur)))) { exSeen[cur.id] = (exSeen[cur.id] || 0) + 1 + (idx-(exSeen[cur.id]||0)%list.length+list.length)%list.length; save('exSeen', exSeen); }
