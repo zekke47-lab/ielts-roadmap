@@ -106,6 +106,24 @@ aside{border:0;border-top:1px solid var(--line);padding:4px 0 0}.grid>section{pa
 #transport{justify-content:space-between}#sound{display:flex;order:9}#editor input{width:65px}
 footer{font-size:10px}#review .row{justify-content:space-between}
 }
+/* Separate editing surfaces without changing the workspace height. */
+#transport{border-bottom-color:#686970}
+.grid>aside{border-color:#616269}
+#editor label:not(.row label){font-size:13px;font-weight:650;color:var(--accent);margin-bottom:4px}
+#editor textarea{background:#202125;border:1px solid #53555d;border-radius:8px;padding:5px 10px}
+#editor #note{background:#1b1c20;border-color:#494b53}
+#editor textarea:focus,#editor #note:focus{border-color:var(--accent);background:#262526}
+#editor>label[for=note]{margin-top:9px}
+#feedback:empty{display:none}
+#review{border-top:1px solid #494b52}
+.entry{border-color:#494b52}
+.item.active{box-shadow:inset 3px 0 var(--accent)}
+.preview{border-left:3px solid var(--accent);cursor:pointer;background:#242428}
+.preview p{margin:0}
+#items{touch-action:manipulation}
+.listHint{font-size:12px;color:#bfc0c6;margin:4px 0 0}
+@media(max-height:820px),(max-width:900px){#editor textarea{padding:4px 8px}#editor>label[for=note]{margin-top:4px}#items{margin-top:4px}}
+@media(max-width:560px){.listHint{display:none}}
 </style></head><body>
 <main>
 <header><div class="grow brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 11v2 M6 7v10 M10 2v20 M14 6v12 M18 9v6 M22 11v2"/></svg><h1>구간 연습</h1><small>LISTENING</small></div>
@@ -140,7 +158,7 @@ footer{font-size:10px}#review .row{justify-content:space-between}
 <label for="note">메모</label><textarea id="note" rows="1" placeholder="어떤 소리가 안 들렸는지 적어 주세요."></textarea>
 <details id="history"><summary>받아쓰기 기록</summary><div id="attempts"></div></details>
 </div></section>
-<aside><div class="row"><h2 class="grow" id="count">문장 목록</h2><button id="filter" aria-pressed="false">오늘 복습</button></div><div id="items"></div></aside></div>
+<aside><div class="row"><h2 class="grow" id="count">문장 목록</h2><button id="filter" aria-pressed="false">오늘 복습</button></div><div class="listHint">한 번 클릭하면 대본이 펼쳐지고, 두 번 클릭하면 재생됩니다.</div><div id="items"></div></aside></div>
 </main>
 <footer><span><kbd>Space</kbd>재생</span><span><kbd>M</kbd>구간 저장</span><span><kbd>D</kbd>받아쓰기</span><span><kbd>F</kbd>오늘 복습</span><span><kbd>1–4</kbd>등급</span><span><kbd>5</kbd>목록 ±</span><span><kbd>A</kbd>자동 나누기</span><span class="optional"><kbd>[ ]</kbd>배속</span><span class="optional"><kbd>?</kbd>도움말</span></footer>
 <div id="toast" role="status" hidden></div>
@@ -179,7 +197,7 @@ D　받아쓰기　　Ctrl + Enter　비교
 C　기록 복사　　F　오늘 복습　　?　도움말
 Esc　입력 종료 / 창 닫기
 
-목록에서 대본을 펼친 뒤 ‘이동·재생’을 누르세요.
+문장이나 펼친 대본을 더블클릭하면 이동해 재생합니다. 목록에서 Shift + Enter로도 재생할 수 있습니다.
 문장 줄의 칸 양 끝을 끌거나 시작·끝 시간을 수정하세요.
 파형을 클릭하면 구간 선택이 풀립니다.
 Tab으로 버튼을 선택하고 Enter로 실행하세요.</p><button class="primary close">닫기</button></dialog>
@@ -305,6 +323,7 @@ function list(){
  let v=visible(),box=$('items'),old=box.scrollTop;box.replaceChildren();$('count').textContent='문장 목록 · '+v.length;
  if(!v.includes(expanded))expanded=null;
  if(!v.length)box.textContent=filter?'오늘 복습할 문장이 없습니다.':'저장한 문장이 여기에 표시됩니다.';
+ let pending,lastEntry;
  for(let r of v){
  let entry=document.createElement('div');entry.className='entry';
  let b=document.createElement('button');b.className='item'+(r===cur?' active':'');
@@ -312,16 +331,15 @@ function list(){
  b.style.setProperty('--color',paint(r));b.children[1].textContent=fmt(r.s);
  let part=r.marked&&contextFor(r);b.children[2].textContent=part?'M 구간 · '+fmt(r.e):dict?'문장 '+(rows.indexOf(r)+1):r.text||'대본 없음';let done=r.included&&due(r)>=addDays(30);entry.classList.toggle('finished',done);
  b.lastChild.textContent=done?'거의 끝남':gradeName(r);b.children[0].title=gradeName(r);
- b.title='대본을 펼치거나 접습니다';
+ b.title='클릭으로 대본을 펼치거나 접습니다. 더블클릭 또는 Shift + Enter로 재생합니다.';
  let panel=document.createElement('div');panel.className='preview';
- let p=document.createElement('p'),go=document.createElement('button');
- go.className='primary';go.textContent='▸ 이동·재생';
+ let p=document.createElement('p');
  function show(open){
  b.setAttribute('aria-expanded',String(open));panel.hidden=!open;
  p.textContent=open?(part?part.text:r.text||'등록된 대본이 없습니다.') :'';
  }
  show(expanded===r);
- b.onclick=()=>{
+ function togglePreview(){
  let open=expanded!==r;
  expanded=open?r:null;
  for(let other of box.children)if(other!==entry)other.closePanel();
@@ -333,7 +351,26 @@ function list(){
  }
  };
  entry.closePanel=()=>show(false);
- go.onclick=()=>choose(r,true);panel.append(p,go);entry.append(b,panel);box.append(entry)
+ function playEntry(){
+ clearTimeout(pending);pending=null;
+ if(entry.isConnected)choose(r,true);
+ }
+ b.onclick=e=>{
+ if(e.detail===0){clearTimeout(pending);pending=null;togglePreview();return}
+ if((pending&&lastEntry===entry)||e.detail===2){playEntry();return}
+ clearTimeout(pending);lastEntry=entry;
+ pending=setTimeout(()=>{pending=null;if(entry.isConnected)togglePreview()},300)
+ };
+ b.onkeydown=e=>{
+ if(e.shiftKey&&e.key==='Enter'){e.preventDefault();e.stopPropagation();if(!e.repeat)playEntry()}
+ };
+ let lastTap=-Infinity;
+ panel.onclick=e=>{
+ if(e.timeStamp-lastTap<350||e.detail===2)playEntry();
+ lastTap=e.timeStamp
+ };
+ panel.title='더블클릭하면 이 구간을 재생합니다.';
+ panel.append(p);entry.append(b,panel);box.append(entry)
  }
  box.scrollTop=old;
  let active=box.querySelector('.active');
