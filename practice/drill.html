@@ -58,7 +58,7 @@ textarea:focus{border-color:var(--accent)}textarea::placeholder{color:#878f9d}
 #answer,#script{font-size:clamp(16px,1.45vw,23px);height:clamp(62px,9.5vh,106px)}
 #writing:has(+[hidden]) #answer{font-size:clamp(18px,1.85vw,30px);height:clamp(71px,11.8vh,140px)}
 #writing .row{margin-top:7px}#compare{padding:5px 24px}
-#note{height:39px;font-size:14px;border-bottom-color:var(--line)}
+#note{height:clamp(82px,12vh,156px);font-size:15px;line-height:1.45;resize:vertical;min-height:76px}
 #editor>label,#history{margin-top:6px}summary{cursor:pointer}
 #feedback{font-size:16px;line-height:1.8;overflow-wrap:anywhere;margin:6px 0;max-height:12vh;overflow:auto}
 .miss,.wrong,.extra{padding:1px 4px;border-radius:4px}.miss{color:#ffb2aa;background:#542e32}.wrong{color:#ffd18a;background:#503c25}.extra{color:#b7dcff;background:#244565}.tailNote{color:#e8d2ac;font-size:13px}
@@ -86,7 +86,7 @@ header{padding:10px 0 14px}#name{font-size:30px}.eyebrow{font-size:10px;margin-b
 .grid{margin-top:12px}#editor>.row{margin:2px 0}
 #answer,#script{font-size:16px;height:59px}#writing:has(+[hidden]) #answer{height:68px;font-size:19px}
 #feedback{margin:3px 0;font-size:14px;max-height:10vh;line-height:1.5}
-#review{padding-top:4px}#note{height:32px}footer{padding:5px 2% 9px}
+#review{padding-top:4px}#note{height:80px}footer{padding:5px 2% 9px}
 }
 @media(max-width:970px){
 main{padding:0 2%}.brand small,#level,#total,.item .sub,footer .optional{display:none}
@@ -143,7 +143,7 @@ canvas{height:clamp(117px,19vh,240px)}
 .item{border-radius:11px;padding-block:clamp(9px,1.32vh,16px)}
 .item.active{background:linear-gradient(100deg,#483d2e,#373027);color:#fff2db;box-shadow:none}
 .item.active .time,.item.active .sub{color:var(--accent)}
-.preview{cursor:pointer;background:#292a2f;border-radius:0 0 11px 11px}
+.preview{cursor:text;background:#292a2f;border-radius:0 0 11px 11px}
 .preview p{margin:0}
 .item[aria-expanded=true]{border-radius:11px 11px 0 0}
 kbd{border:0;background:#26272b}
@@ -205,10 +205,10 @@ kbd{border:0;background:#26272b}
 <div class="row"><button id="compare" class="primary">비교</button><span class="sub">Ctrl + Enter</span></div></div>
 <div id="scriptBox"><div class="scriptHead"><label id="reference" for="script">대본</label></div><textarea id="script" rows="2" lang="en"></textarea></div>
 <div id="feedback" hidden></div>
-<label for="note">메모</label><textarea id="note" rows="1" placeholder="어떤 소리가 안 들렸는지 적어 주세요."></textarea>
+<label for="note">메모</label><textarea id="note" rows="3" placeholder="어떤 소리가 안 들렸는지 적어 주세요."></textarea>
 <details id="history"><summary>받아쓰기 기록</summary><div id="attempts"></div></details>
 </div></section>
-<aside><div class="row"><h2 class="grow" id="count">문장 목록</h2><button id="filter" aria-pressed="false">오늘 복습</button></div><div class="listHint">한 번 클릭하면 대본이 펼쳐지고, 두 번 클릭하면 재생됩니다.</div><div id="items"></div></aside></div>
+<aside><div class="row"><h2 class="grow" id="count">문장 목록</h2><button id="filter" aria-pressed="false">오늘 복습</button></div><div class="listHint">클릭하면 대본이 펼쳐지고, Shift + 좌클릭하면 재생됩니다.</div><div id="items"></div></aside></div>
 </main>
 <footer><span><kbd>Space</kbd>재생</span><span><kbd>M</kbd>구간 저장</span><span><kbd>D</kbd>받아쓰기</span><span><kbd>F</kbd>오늘 복습</span><span><kbd>1–4</kbd>등급</span><span><kbd>5</kbd>목록 ±</span><span><kbd>A</kbd>자동 나누기</span><span class="optional"><kbd>[ ]</kbd>배속</span><span class="optional"><kbd>?</kbd>도움말</span></footer>
 <div id="toast" role="status" hidden></div>
@@ -247,7 +247,7 @@ D　받아쓰기　　Ctrl + Enter　비교
 C　기록 복사　　F　오늘 복습　　?　도움말
 Esc　입력 종료 / 창 닫기
 
-문장이나 펼친 대본을 더블클릭하면 이동해 재생합니다. 목록에서 Shift + Enter로도 재생할 수 있습니다.
+문장이나 펼친 대본을 Shift + 좌클릭하면 대본을 접지 않고 해당 구간을 재생합니다. 목록에서 Shift + Enter로도 재생할 수 있습니다.
 문장 줄의 칸 양 끝을 끌거나 시작·끝 시간을 수정하세요.
 파형을 클릭하면 구간 선택이 풀립니다.
 Tab으로 버튼을 선택하고 Enter로 실행하세요.</p><button class="primary close">닫기</button></dialog>
@@ -373,7 +373,7 @@ function list(){
  let v=visible(),box=$('items'),old=box.scrollTop;box.replaceChildren();$('count').textContent='문장 목록 · '+v.length;
  if(!v.includes(expanded))expanded=null;
  if(!v.length)box.textContent=filter?'오늘 복습할 문장이 없습니다.':'저장한 문장이 여기에 표시됩니다.';
- let pending,lastEntry;
+
  for(let r of v){
  let entry=document.createElement('div');entry.className='entry';
  let b=document.createElement('button');b.className='item'+(r===cur?' active':'');
@@ -381,7 +381,7 @@ function list(){
  b.style.setProperty('--color',paint(r));b.children[1].textContent=fmt(r.s);
  let part=r.marked&&contextFor(r);b.children[2].textContent=part?'M 구간 · '+fmt(r.e):dict?'문장 '+(rows.indexOf(r)+1):r.text||'대본 없음';let done=r.included&&due(r)>=addDays(30);entry.classList.toggle('finished',done);
  b.lastChild.textContent=done?'거의 끝남':gradeName(r);b.children[0].title=gradeName(r);
- b.title='클릭으로 대본을 펼치거나 접습니다. 더블클릭 또는 Shift + Enter로 재생합니다.';
+ b.title='클릭으로 대본을 펼치거나 접습니다. Shift + 좌클릭 또는 Shift + Enter로 재생합니다.';
  let panel=document.createElement('div');panel.className='preview';
  let p=document.createElement('p');
  function show(open){
@@ -402,24 +402,18 @@ function list(){
  };
  entry.closePanel=()=>show(false);
  function playEntry(){
- clearTimeout(pending);pending=null;
- if(entry.isConnected)choose(r,true);
+ if(entry.isConnected)choose(r,true,false,true);
  }
+ entry.onmousedown=e=>{if(e.shiftKey&&e.button===0)e.preventDefault()};
  b.onclick=e=>{
- if(e.detail===0){clearTimeout(pending);pending=null;togglePreview();return}
- if((pending&&lastEntry===entry)||e.detail===2){playEntry();return}
- clearTimeout(pending);lastEntry=entry;
- pending=setTimeout(()=>{pending=null;if(entry.isConnected)togglePreview()},300)
+ if(e.shiftKey&&e.button===0)playEntry();
+ else togglePreview()
  };
  b.onkeydown=e=>{
  if(e.shiftKey&&e.key==='Enter'){e.preventDefault();e.stopPropagation();if(!e.repeat)playEntry()}
  };
- let lastTap=-Infinity;
- panel.onclick=e=>{
- if(e.timeStamp-lastTap<350||e.detail===2)playEntry();
- lastTap=e.timeStamp
- };
- panel.title='더블클릭하면 이 구간을 재생합니다.';
+ panel.onclick=e=>{if(e.shiftKey&&e.button===0)playEntry()};
+ panel.title='Shift + 좌클릭하면 이 구간을 재생합니다.';
  panel.append(p);entry.append(b,panel);box.append(entry)
  }
  box.scrollTop=old;
@@ -474,7 +468,7 @@ function check(){
 }
 a.onended=check;a.ontimeupdate=()=>{clock();if(playing)check()};
 function toggle(){if(playing)stop();else start(true)}
-function choose(r,play=false,keepView=false){expanded=null;manualView=false;stop();cue=null;cur=r;sel=null;a.currentTime=r.s;if(keepView){render();if(play)start(true);manualView=true;return}layout();if(play&&$('auto').checked)focusRow(r);else if(project(r.s)<sc.scrollLeft||project(r.s)>sc.scrollLeft+width())center(r.s);render();if(play)start(true)}
+function choose(r,play=false,keepView=false,keepPreview=false){if(!keepPreview)expanded=null;manualView=false;stop();cue=null;cur=r;sel=null;a.currentTime=r.s;if(keepView){render();if(play)start(true);manualView=true;return}layout();if(play&&$('auto').checked)focusRow(r);else if(project(r.s)<sc.scrollLeft||project(r.s)>sc.scrollLeft+width())center(r.s);render();if(play)start(true)}
 function jump(t){
  if(!duration)return;let was=playing;stop();cur=sel=null;cue=clamp(t,startAt,endAt);a.currentTime=cue;render();if(was&&t<duration)start()
 }
