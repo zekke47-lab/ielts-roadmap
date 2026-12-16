@@ -1978,17 +1978,17 @@
   {
    "id": "v046",
    "group": "스피킹 틀",
-   "word": "~ has made it much easier to ~",
+   "word": "~ has made it + (much / far / a lot) + 비교급 + to ~",
    "blank": "has made it much easier to",
-   "ko": "~ 덕분에 …하기가 훨씬 쉬워졌어요 (변화 설명)",
+   "ko": "~ 덕분에 …하기가 훨씬 ~해졌어요 (변화 설명)",
    "example": "Online banking has made it much easier to pay bills.",
-   "pair": "made it easier to (it 빠뜨리지 않기) · 주어가 복수면 have made",
+   "pair": "강조부사는 much / far / a lot (very는 비교급 앞에 못 씀) · it 빠뜨리지 않기 · 주어가 복수면 have made",
    "added": "2026-12-12",
    "cue": "Part 3 · 기술·변화 덕분에 무엇이 쉬워졌는지 의견 첫 문장으로 말하기",
    "chunks": [
-    "A has made it much easier to + 동사원형",
-    "A has made it easier for + 사람 + to ~",
-    "A has made it harder / possible to ~"
+    "A has made it + much / far / a lot + 비교급 + to 동사원형",
+    "A has made it + 비교급 + for + 사람 + to ~",
+    "A has made it possible to ~"
    ],
    "examples": [
     {
@@ -1996,16 +1996,16 @@
      "blank": "has made it much easier to"
     },
     {
-     "en": "Smartphones have made it much easier to find information.",
-     "blank": "have made it much easier to"
+     "en": "Smartphones have made it far easier to find information.",
+     "blank": "have made it far easier to"
     },
     {
      "en": "Online shopping has made it much easier for older people to get what they need.",
      "blank": "has made it much easier for older people to"
     },
     {
-     "en": "The new bus route has made it much easier to get to the city centre.",
-     "blank": "has made it much easier to"
+     "en": "The new bus route has made it a lot quicker to get to the city centre.",
+     "blank": "has made it a lot quicker to"
     },
     {
      "en": "Social media has made it harder for young people to concentrate.",
@@ -2018,31 +2018,35 @@
    ],
    "mode": "say",
    "sayCue": "무엇 덕분에 어떤 일이 훨씬 쉬워졌는지 말하기",
-   "check": "(has|have|'s|'ve) made it (much |a lot )?easier",
+   "check": "(has|have|'s|'ve) made it ((much|far|a lot|way|even|a bit|a little) )?((more|less) [a-z]+|[a-z]+er)\\b",
    "drills": [
     {
      "ko": "스마트폰 덕분에 길 찾기가 훨씬 쉬워졌어요.",
      "en": "Smartphones have made it much easier to find directions."
     },
     {
-     "ko": "인터넷 덕분에 외국어 배우기가 훨씬 쉬워졌어요.",
-     "en": "The internet has made it much easier to learn foreign languages."
+     "ko": "인터넷 덕분에 외국어 배우기가 훨씬 저렴해졌어요.",
+     "en": "The internet has made it far cheaper to learn foreign languages."
     },
     {
-     "ko": "온라인 뱅킹 덕분에 돈 보내기가 훨씬 쉬워졌어요.",
-     "en": "Online banking has made it much easier to send money."
+     "ko": "온라인 뱅킹 덕분에 돈 보내기가 훨씬 빨라졌어요.",
+     "en": "Online banking has made it a lot faster to send money."
     },
     {
-     "ko": "새 지하철 노선 덕분에 출근하기가 훨씬 쉬워졌어요.",
-     "en": "The new subway line has made it much easier to get to work."
+     "ko": "새 지하철 노선 덕분에 출근하기가 훨씬 편해졌어요.",
+     "en": "The new subway line has made it much more convenient to get to work."
     },
     {
      "ko": "영상 통화 덕분에 해외에 있는 가족과 연락하기가 훨씬 쉬워졌어요.",
-     "en": "Video calls have made it much easier to keep in touch with family abroad."
+     "en": "Video calls have made it far easier to keep in touch with family abroad."
     },
     {
-     "ko": "배달 앱 덕분에 늦은 밤에 음식 주문하기가 훨씬 쉬워졌어요.",
-     "en": "Delivery apps have made it much easier to order food late at night."
+     "ko": "배달 앱 덕분에 늦은 밤에 음식 주문하기가 훨씬 간단해졌어요.",
+     "en": "Delivery apps have made it a lot simpler to order food late at night."
+    },
+    {
+     "ko": "재택근무 때문에 일과 생활을 나누기가 훨씬 어려워졌어요.",
+     "en": "Working from home has made it much harder to separate work and personal life."
     }
    ]
   },
