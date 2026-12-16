@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>구간 연습 · IELTS 리스닝</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23ffe1c0%22%2F%3E%3Cg%20fill%3D%22%23ce5000%22%3E%3Crect%20x%3D%223%22%20y%3D%2215%22%20width%3D%226%22%20height%3D%2211%22%20rx%3D%223%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%2215%22%20width%3D%226%22%20height%3D%2211%22%20rx%3D%223%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M5%2015a11%2011%200%200%201%2022%200%22%20stroke%3D%22%23ce5000%22%20stroke-width%3D%223.8%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M12%2018v5m4-9v13m4-9v5%22%20stroke%3D%22%23ce5000%22%20stroke-linecap%3D%22round%22%20stroke-width%3D%222.6%22%2F%3E%3C%2Fsvg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:wght@500;600&amp;display=swap">
 <style>
 @font-face{font-family:SUIT;src:url('https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@main/fonts/variable/woff2/SUIT-Variable.woff2') format('woff2');font-weight:100 900;font-display:swap}
@@ -177,6 +178,19 @@ kbd{border:0;background:#26272b}
 .markBadge{flex:none;color:var(--accent);background:#e6cfa514;border-radius:6px;padding:2px 6px;font:650 12px/1.35 Inter,system-ui,sans-serif}
 .item.active .markBadge{color:#211b14;background:var(--accent)}
 @media(max-width:970px){.markBadge{padding:2px 4px;font-size:11px}}
+
+/* Keep panel edges inside the existing layout. */
+:root{--radius:clamp(12px,1.15vw,17px)}
+main>section,.grid>section,.grid>aside{
+ box-shadow:inset 0 0 0 1px #ffffff17,inset 0 2px 0 #ffffff06,0 1px 2px #0003}
+#editor textarea,#editor #note:not(:focus){
+ box-shadow:inset 0 0 0 1px #ffffff12,inset 0 2px 3px #0002;border-radius:8px}
+.entry,.item{border-radius:8px}
+.item[aria-expanded=true]{border-radius:8px 8px 0 0}
+.preview{border-radius:0 0 8px 8px}
+.entry{box-shadow:inset 0 0 0 1px #ffffff09}
+.item.active{box-shadow:inset 0 0 0 1px #e6cfa53d,inset 3px 0 var(--accent)}
+#mark,.rateGroup,#member,#filter{border-radius:8px;box-shadow:inset 0 0 0 1px #ffffff10}
 </style></head><body>
 <main>
 <header><div class="grow brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 11v2 M6 7v10 M10 2v20 M14 6v12 M18 9v6 M22 11v2"/></svg><h1>구간 연습</h1><small>LISTENING</small></div>
