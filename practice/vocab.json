@@ -3577,6 +3577,46 @@
      "ko": "여기저기 전화해 보다"
     }
    ]
+  },
+  {
+   "id": "v078",
+   "group": "단어",
+   "word": "reception",
+   "blank": "at reception",
+   "ko": "(호텔·병원·회사의) 접수처, 안내 데스크",
+   "example": "Please leave your room key at reception when you check out.",
+   "exampleKo": "접수처에",
+   "syn": "front desk",
+   "pair": "receptionist(접수 직원) · receipt(영수증)와 구분 · at reception에는 보통 the를 붙이지 않음 · a wedding reception(결혼 피로연)",
+   "added": "2026-12-16",
+   "cue": "리스닝 Part 1 · GT 편지 · 어디서 등록하고 물건을 받는지 안내하는 말 알아듣기",
+   "chunks": [
+    "at / from reception (접수처에서 / 접수처에서 받아 가다)",
+    "the reception desk / reception area (안내 데스크 / 로비 대기 공간)",
+    "poor reception (휴대폰·TV 수신 상태가 나쁨)"
+   ],
+   "examples": [
+    {
+     "en": "Visitors must sign in at the reception desk.",
+     "blank": "reception desk",
+     "ko": "안내 데스크"
+    },
+    {
+     "en": "You can collect your parcel from reception after 2 p.m.",
+     "blank": "from reception",
+     "ko": "접수처에서"
+    },
+    {
+     "en": "Please wait in the reception area until your name is called.",
+     "blank": "reception area",
+     "ko": "로비 대기 공간"
+    },
+    {
+     "en": "I couldn't call you because there was poor reception in the mountains.",
+     "blank": "poor reception",
+     "ko": "수신 상태가 나쁨"
+    }
+   ]
   }
  ],
  "questions": [
