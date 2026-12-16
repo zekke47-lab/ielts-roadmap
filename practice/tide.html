@@ -447,6 +447,7 @@
   #dueModes { order: 3; }
   .utility-top details.sub { order: 2; }
   .limit { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+  #sayPer { min-height: 31px; font-size: 15px; }
   #newLimit { width: 44px; min-height: 31px; padding: 2px 2px 2px 5px; font-size: 16px; font-variant-numeric: tabular-nums; }
   .foot .bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .foot button { min-height: 33px; padding: 4px 6px; font-size: 12px; }
@@ -731,6 +732,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
       <label class="limit"><input id="legacyOnly" type="checkbox" checked> 이전 단어장 복습만</label>
       <div id="dueModes" style="font-size:13px;width:100%;text-align:center" aria-live="polite"></div>
       <label class="limit" id="limitRow" style="display:none">하루 새 <span id="limitMode">쓰기</span> 카드 <input type="number" id="newLimit" min="1" max="50"> 개</label>
+      <label class="limit" id="perRow" style="display:none">카드 한 번에 문장 <select id="sayPer"><option value="1">1</option><option value="3">3</option><option value="5">5</option></select> 개</label>
       <details class="sub">
         <summary>사용 방법</summary>
         <div id="subText">여러 예문 중 놓친 표현은 다시(1)를 누르면 따로 복습합니다. 당일 재도전 → 다음 날 → 3일 뒤 순서입니다. 어렵게 맞히면 다음 날 다시 확인합니다. 핵심 청크와 문법 틀에서 대체 정답을 쓰면 정답으로 인정하고 목표 표현만 내일 다시 냅니다. 미등록 답은 뜻과 문법을 직접 판단하세요.</div>
@@ -1427,7 +1429,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
   const modeOf = (c) => c.kind === 'ask' ? 'ask' : (c.mode === 'say' && c.kind !== 'fix') ? 'say' : 'write';
   const SUB = {
     write: document.getElementById('subText').innerHTML,
-    say: "한국어 문장을 보고, 청크를 넣어 영어로 소리 내어 말합니다. 'R'로 녹음을 시작하고 다시 'R'로 멈추면, 먼저 받아 적힌 내 대답을 확인·수정한 뒤 'Enter'로 모범 문장과 비교합니다. 같은 카드가 다시 나올 때마다 청크는 그대로, 나머지 단어만 바뀐 새 문장이 나옵니다. 녹음을 시작한 뒤 첫 소리까지 걸린 시간과 2초 넘게 멈춘 곳도 보여 줍니다.",
+    say: "카드 한 장이 나오면 그 청크의 문장을 설정한 개수(기본 3개)만큼 이어서 말합니다. 중간 문장은 비교한 뒤 'Enter'로 다음 문장, 막혔으면 '1'(그 문장만 내일 다시)을 누르고, 마지막 문장에서 카드 전체를 판정합니다. 한국어 문장을 보고, 청크를 넣어 영어로 소리 내어 말합니다. 'R'로 녹음을 시작하고 다시 'R'로 멈추면, 먼저 받아 적힌 내 대답을 확인·수정한 뒤 'Enter'로 모범 문장과 비교합니다. 같은 카드가 다시 나올 때마다 청크는 그대로, 나머지 단어만 바뀐 새 문장이 나옵니다. 녹음을 시작한 뒤 첫 소리까지 걸린 시간과 2초 넘게 멈춘 곳도 보여 줍니다.",
     ask: "시험관 질문이 영어 소리로만 나옵니다. 어떤 청크를 쓸지는 알려 주지 않으니, 질문을 듣고 알맞은 청크를 직접 골라 대답하세요. 'R'을 누르면 질문이 나오고, 질문이 끝나는 순간 녹음과 시간 재기가 시작됩니다. 다시 'R'로 멈추면 받아 적힌 내 대답을 먼저 확인·수정하고, 'Enter'를 누르면 이 질문에 맞는 청크와 그 신호, 모범 답, 대답 시작까지 걸린 시간, 2초 넘게 멈춘 곳을 보여 줍니다. 'L'은 질문 다시 듣기, 'Q'는 질문 글자 보기입니다. 막히면 'H'로 힌트를 한 단계씩 엽니다(1단계: 질문의 신호와 청크의 한국어 뜻 / 2단계: 청크 영어). 비교한 뒤 맞는 청크가 안 나왔으면 'A'로 청크를 넣어 한 번 더 대답할 수 있습니다. 어느 단계까지 봤는지는 기록에 남고, '질문 신호 모아 보기'에서 청크마다 최근 결과를 볼 수 있습니다. Part 2는 실제 시험처럼 카드 글자가 보이고, 'R'로 바로 녹음을 시작합니다. 질문 카드는 그 질문에 쓰는 청크를 말하기 카드에서 모두 한 번 이상 연습해야 열립니다(모드 단추의 숫자는 열린 카드/전체 카드)."
   };
 
@@ -1506,7 +1508,13 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     queue = [...learn.sort((a,b)=>rec(a.id).at-rec(b.id).at), ...mix(rev).sort((a,b)=>Number(b.kind==='retry')-Number(a.kind==='retry')), ...fresh];
     if(learn.length===1 && queue.length>1 && queue[0].id===lastMiss) queue.splice(1,0,queue.shift());
   };
-  const next = () => { today=addDays(0); if(newDay.date!==today)newDay={date:today,ids:[]}; stopAll(); build(); cur = queue[0] || null; open = false; typed = ''; hinted = false; said = ''; heard = ''; recErr = ''; vad = null; qShown = false; asking = false; qHint = 0; qRetry = false; skipped = false; reviewing = false; myBuf = null; if (recUrl) { URL.revokeObjectURL(recUrl); recUrl = null; } show(); };
+  const next = () => { today=addDays(0); if(newDay.date!==today)newDay={date:today,ids:[]}; stopAll(); build(); cur = queue[0] || null; run = null;
+    if (cur && modeOf(cur) === 'say' && cur.kind === 'word') {
+      const n = exList(cur).length, base = exIdx(cur), idxs = [];
+      for (let j = 0; j < n && idxs.length < Math.min(sayPer, n); j++) { const i = (base + j) % n; if (j === 0 || !active(cur.id + '::say-' + i)) idxs.push(i); }
+      run = { id: cur.id, idxs, k: 0, stuck: 0 };
+    }
+    open = false; typed = ''; hinted = false; said = ''; heard = ''; recErr = ''; vad = null; qShown = false; asking = false; qHint = 0; qRetry = false; skipped = false; reviewing = false; myBuf = null; if (recUrl) { URL.revokeObjectURL(recUrl); recUrl = null; } show(); };
 
   // ---- 예문 돌려 보기: example(첫 예문) + examples(추가 예문, 최대 6개) ----
   const exList = (c) => (c.kind === 'fix' || c.kind === 'ask') ? [] : modeOf(c) === 'say' ? (c.drills || []) : [{ en: c.example, blank: c.blank, ko: c.exampleKo }, ...(legacyOrder&&c.id==='v034'?[c.examples[1],c.examples[0],...c.examples.slice(2)]:c.examples||[])];
@@ -1518,7 +1526,10 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     const last=list[(at+n-1)%n];
     return !last.blank||norm(last.blank)!==norm(list[at].blank);
   };
-  const exIdx = (c) => { const n = exList(c).length; let i=n?Math.max(0,(exSeen[c.id]||0)-(replayPrevious(c)?1:0))%n:0;
+  // 말하기 카드 묶음: 카드 한 장이 나오면 문장 여러 개(sayPer)를 이어서 말함. 마지막 문장에서만 카드 판정
+  let sayPer = +load('sayPer', 3) || 3, run = null;
+  const runOn = (c) => run && c && run.id === c.id && modeOf(c) === 'say' && c.kind === 'word';
+  const exIdx = (c) => { if (runOn(c)) return run.idxs[run.k]; const n = exList(c).length; let i=n?Math.max(0,(exSeen[c.id]||0)-(replayPrevious(c)?1:0))%n:0;
     if(modeOf(c)==='say'&&c.kind==='word')for(let j=0;j<n&&active(c.id+'::say-'+i);j++)i=(i+1)%n;
     if(modeOf(c)==='write'&&c.kind==='word') for(let j=0;j<n&&active(retryKey(c.id,exList(c)[i].blank));j++) i=(i+1)%n;
     return i; };
@@ -1823,6 +1834,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
   };
   const gradeHtml = (c) => {
     let r = recommend();
+    if (runOn(c) && run.stuck && (!r || r.g > 2)) r = { g: 2, why: `이번 묶음 ${run.idxs.length}문장 중 막힌 문장이 ${run.stuck}개 있었습니다. 막힌 문장은 내일 따로 다시 나오고, 카드 전체는 어려움이 맞습니다.` };
     // 질문 카드: 힌트를 열었으면 추천 판정을 낮춤 (뜻을 봤으면 어려움, 청크를 봤거나 다시 대답했으면 다시)
     if (modeOf(c) === 'ask') {
       const lv = hintLevel(), noAns = !recUrl && !said && !qRetry;
@@ -1910,10 +1922,21 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     if (matchMedia('(pointer: fine)').matches) { t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); }
     $('mineBtn').onclick = playMine; $('reRec').onclick = restart; $('okBtn').onclick = () => confirmReview(redraw);
   };
+  const nextInRun = (stuck) => {
+    if (!runOn(cur) || !open || run.k >= run.idxs.length - 1) return;
+    if (stuck) {
+      const i = run.idxs[run.k], e = exList(cur)[i], id = cur.id + '::say-' + i, old = srs[id];
+      srs[id] = { stage: 1, source: { ...e, ko: e.ko || cur.ko, accept: view(cur).accept }, reps: old?.reps || 0, ivl: 1, ease: 2.5, lapses: (old?.lapses || 0) + 1, last: today, failDay: today, cleared: '', due: addDays(1), at: Date.now() };
+      save('srs2', srs); run.stuck++;
+    }
+    stopAll(); run.k++; open = false; hinted = false; said = ''; heard = ''; recErr = ''; vad = null; reviewing = false; myBuf = null;
+    if (recUrl) { URL.revokeObjectURL(recUrl); recUrl = null; }
+    showSay();
+  };
   const showSay = () => {
     const c = view(cur), r = rec(c.id), list = exList(cur), dr = c.drill;
     const state = isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
-    let h = `<div class="tag">${c.kind==="fix"?"":rankMark(tier(c))}${esc(c.group)} · 말하기 · ${state}${list.length > 1 ? ` · 문장 ${exIdx(cur) + 1}/${list.length}` : ''}</div>`;
+    let h = `<div class="tag">${c.kind==="fix"?"":rankMark(tier(c))}${esc(c.group)} · 말하기 · ${state}${list.length > 1 ? ` · 문장 ${exIdx(cur) + 1}/${list.length}` : ''}${runOn(cur) && run.idxs.length > 1 ? ` · 이번 묶음 ${run.k + 1}/${run.idxs.length}` : ''}</div>`;
     let extra = '';
     h += `<div class="ko">${esc(dr.ko)}</div>`;
     if (!open) {
@@ -1949,9 +1972,12 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
       if ($('hintBtn')) $('hintBtn').onclick = () => { hinted = true; showSay(); };
       if ($('skipBtn')) $('skipBtn').onclick = () => { open = true; showSay(); };
     } else {
+      const mid = runOn(cur) && run.k < run.idxs.length - 1;
       $('actions').innerHTML = `<div class="row2"><button id="mineBtn"${recUrl ? '' : ' disabled'}>내 녹음 듣기 (스페이스)</button><button id="modelBtn">모범 문장 듣기 (L)</button></div>`
-        + gradeHtml(c);
+        + (mid ? `<div class="recg">이 카드는 문장 ${run.idxs.length}개를 이어서 말합니다. 판정은 마지막 문장에서 한 번만 합니다.</div><div class="row2"><button id="stuckBtn">막힘 · 이 문장 내일 다시 (1)</button><button class="show" id="nextBtn">다음 문장 (Enter)</button></div>` : gradeHtml(c));
       $('mineBtn').onclick = playMine; $('modelBtn').onclick = () => speak(dr.en);
+      if ($('nextBtn')) $('nextBtn').onclick = () => nextInRun(false);
+      if ($('stuckBtn')) $('stuckBtn').onclick = () => nextInRun(true);
       $('actions').querySelectorAll('.grade button').forEach((b) => { b.onclick = () => grade(+b.dataset.g); });
     }
   };
@@ -2168,9 +2194,10 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
   // ---- 버튼·단축키 ----
   $('dirBtn').onclick = () => { dir = dir === 'ko' ? 'en' : 'ko'; save('dir2', dir); open = false; show(); };
   $('typeBtn').onclick = () => { typing = !typing; save('typing', typing); open = false; show(); };
-  const showLimit = () => { $('legacyOnly').checked=reviewOnly; $('limitRow').style.display=reviewOnly?'none':'inline-flex'; $('newLimit').value = limitOf(mode); $('limitMode').textContent = mode === 'say' ? '말하기' : mode === 'ask' ? '질문' : '쓰기'; };
+  const showLimit = () => { $('legacyOnly').checked=reviewOnly; $('limitRow').style.display=reviewOnly?'none':'inline-flex'; $('newLimit').value = limitOf(mode); $('limitMode').textContent = mode === 'say' ? '말하기' : mode === 'ask' ? '질문' : '쓰기'; $('perRow').style.display = mode === 'say' ? 'inline-flex' : 'none'; $('sayPer').value = String(sayPer); };
   showLimit();
   $('legacyOnly').onchange=()=>{reviewOnly=$('legacyOnly').checked; save('reviewOnly',reviewOnly);showLimit();next()};
+  $('sayPer').onchange = () => { sayPer = +$('sayPer').value || 3; save('sayPer', sayPer); next(); };
   $('newLimit').onchange = () => { newLimit = { ...newLimit, [mode]: Math.max(1, Math.min(50, +$('newLimit').value || 10)) }; save('newLimit', newLimit); next(); };
   // ---- 질문 신호 모아 보기: 청크마다 그 청크를 꺼내게 하는 질문과 신호 ----
   const openSig = () => {
@@ -2216,6 +2243,12 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
       if (!open && e.code === 'KeyH' && !recOn) { e.preventDefault(); hinted = true; showSay(); return; }
       if (open && e.code === 'Space') { e.preventDefault(); playMine(); return; }
       if (open && e.code === 'KeyL') { e.preventDefault(); speak(view(cur).drill.en); return; }
+      if (open && runOn(cur) && run.k < run.idxs.length - 1) {
+        if (e.key === 'Enter') { e.preventDefault(); nextInRun(false); }
+        else if (e.key === '1') { e.preventDefault(); nextInRun(true); }
+        else if (e.code === 'Space') e.preventDefault();
+        return;
+      }
       if (open && ['1', '2', '3', '4'].includes(e.key)) { e.preventDefault(); grade(+e.key); }
       if (e.code === 'Space') e.preventDefault();
       return;
