@@ -448,6 +448,9 @@
   .utility-top details.sub { order: 2; }
   .limit { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
   #sayPer { min-height: 31px; font-size: 15px; }
+  .own { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 4px; background: #2d5a4a; color: #d8f5e8; font-size: 11px; font-weight: 700; line-height: 1.7; }
+  #weekBtn.on { background: var(--accent); color: #0f1416; }
+  .wk td, .wk th { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: left; font-size: 14px; }
   #newLimit { width: 44px; min-height: 31px; padding: 2px 2px 2px 5px; font-size: 16px; font-variant-numeric: tabular-nums; }
   .foot .bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .foot button { min-height: 33px; padding: 4px 6px; font-size: 12px; }
@@ -699,6 +702,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     </div>
     <div class="bar" id="askBar" role="group" aria-label="질문 카드 도구">
       <button id="sigBtn">질문 신호 모아 보기</button>
+      <button id="weekBtn">최근 7일 청크 점검</button>
     </div>
   </section>
 
@@ -1430,7 +1434,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
   const SUB = {
     write: document.getElementById('subText').innerHTML,
     say: "카드 한 장이 나오면 그 청크의 문장을 설정한 개수(기본 3개)만큼 이어서 말합니다. 중간 문장은 비교한 뒤 'Enter'로 다음 문장, 막혔으면 '1'(그 문장만 내일 다시)을 누르고, 마지막 문장에서 카드 전체를 판정합니다. 한국어 문장을 보고, 청크를 넣어 영어로 소리 내어 말합니다. 'R'로 녹음을 시작하고 다시 'R'로 멈추면, 먼저 받아 적힌 내 대답을 확인·수정한 뒤 'Enter'로 모범 문장과 비교합니다. 같은 카드가 다시 나올 때마다 청크는 그대로, 나머지 단어만 바뀐 새 문장이 나옵니다. 녹음을 시작한 뒤 첫 소리까지 걸린 시간과 2초 넘게 멈춘 곳도 보여 줍니다.",
-    ask: "시험관 질문이 영어 소리로만 나옵니다. 어떤 청크를 쓸지는 알려 주지 않으니, 질문을 듣고 알맞은 청크를 직접 골라 대답하세요. 'R'을 누르면 질문이 나오고, 질문이 끝나는 순간 녹음과 시간 재기가 시작됩니다. 다시 'R'로 멈추면 받아 적힌 내 대답을 먼저 확인·수정하고, 'Enter'를 누르면 이 질문에 맞는 청크와 그 신호, 모범 답, 대답 시작까지 걸린 시간, 2초 넘게 멈춘 곳을 보여 줍니다. 'L'은 질문 다시 듣기, 'Q'는 질문 글자 보기입니다. 막히면 'H'로 힌트를 한 단계씩 엽니다(1단계: 질문의 신호와 청크의 한국어 뜻 / 2단계: 청크 영어). 비교한 뒤 맞는 청크가 안 나왔으면 'A'로 청크를 넣어 한 번 더 대답할 수 있습니다. 어느 단계까지 봤는지는 기록에 남고, '질문 신호 모아 보기'에서 청크마다 최근 결과를 볼 수 있습니다. Part 2는 실제 시험처럼 카드 글자가 보이고, 'R'로 바로 녹음을 시작합니다. 질문 카드는 그 질문에 쓰는 청크를 말하기 카드에서 모두 한 번 이상 연습해야 열립니다(모드 단추의 숫자는 열린 카드/전체 카드)."
+    ask: "시험관 질문이 영어 소리로만 나옵니다. 어떤 청크를 쓸지는 알려 주지 않으니, 질문을 듣고 알맞은 청크를 직접 골라 대답하세요. 'R'을 누르면 질문이 나오고, 질문이 끝나는 순간 녹음과 시간 재기가 시작됩니다. 다시 'R'로 멈추면 받아 적힌 내 대답을 먼저 확인·수정하고, 'Enter'를 누르면 이 질문에 맞는 청크와 그 신호, 모범 답, 대답 시작까지 걸린 시간, 2초 넘게 멈춘 곳을 보여 줍니다. 'L'은 질문 다시 듣기, 'Q'는 질문 글자 보기입니다. 막히면 'H'로 힌트를 한 단계씩 엽니다(1단계: 질문의 신호와 청크의 한국어 뜻 / 2단계: 청크 영어). 비교한 뒤 맞는 청크가 안 나왔으면 'A'로 청크를 넣어 한 번 더 대답할 수 있습니다. 어느 단계까지 봤는지는 기록에 남고, '질문 신호 모아 보기'에서 청크마다 최근 결과를 볼 수 있습니다. '최근 7일 청크 점검'은 최근 7일 안에 추가된 청크의 질문 카드만 섞어서 풀고, 끝나면 청크별 결과를 보여 줍니다(복습 일정은 바뀌지 않음). '내 문장' 표시는 내 상황 문장으로 만든 카드입니다. Part 2는 실제 시험처럼 카드 글자가 보이고, 'R'로 바로 녹음을 시작합니다. 질문 카드는 그 질문에 쓰는 청크를 말하기 카드에서 모두 한 번 이상 연습해야 열립니다(모드 단추의 숫자는 열린 카드/전체 카드)."
   };
 
   const allCards = () => [
@@ -1509,6 +1513,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     if(learn.length===1 && queue.length>1 && queue[0].id===lastMiss) queue.splice(1,0,queue.shift());
   };
   const next = () => { today=addDays(0); if(newDay.date!==today)newDay={date:today,ids:[]}; stopAll(); build(); cur = queue[0] || null; run = null;
+    if (week) cur = week.ids.length ? allCards().find((c) => c.id === week.ids[0]) || null : null;
     if (cur && modeOf(cur) === 'say' && cur.kind === 'word') {
       const n = exList(cur).length, base = exIdx(cur), idxs = [];
       for (let j = 0; j < n && idxs.length < Math.min(sayPer, n); j++) { const i = (base + j) % n; if (j === 0 || !active(cur.id + '::say-' + i)) idxs.push(i); }
@@ -1528,6 +1533,11 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
   };
   // 말하기 카드 묶음: 카드 한 장이 나오면 문장 여러 개(sayPer)를 이어서 말함. 마지막 문장에서만 카드 판정
   let sayPer = +load('sayPer', 3) || 3, run = null;
+  // 최근 7일 청크 점검: 최근 7일 안에 추가된 말하기 카드를 쓰는 질문 카드만 모아 풂. 복습 일정(srs)은 바꾸지 않음
+  let week = null;
+  const ownMark = (c) => { const ts = c.kind === 'ask' ? (c.targets || []).map((id) => data.words.find((w) => w.id === id)).filter(Boolean) : [c]; return ts.some((w) => w.own) ? '<span class="own">내 문장</span>' : ''; };
+  const weekCards = () => { const from = addDays(-6), hsh = (t) => { let h = 2166136261; for (const ch of t) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
+    return allCards().filter((c) => c.kind === 'ask' && unlocked(c) && c.targets.some((id) => (data.words.find((w) => w.id === id)?.added || '') >= from)).sort((a, b) => hsh(a.id + today) - hsh(b.id + today)); };
   const runOn = (c) => run && c && run.id === c.id && modeOf(c) === 'say' && c.kind === 'word';
   const exIdx = (c) => { if (runOn(c)) return run.idxs[run.k]; const n = exList(c).length; let i=n?Math.max(0,(exSeen[c.id]||0)-(replayPrevious(c)?1:0))%n:0;
     if(modeOf(c)==='say'&&c.kind==='word')for(let j=0;j<n&&active(c.id+'::say-'+i);j++)i=(i+1)%n;
@@ -1632,7 +1642,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     if($('smallSettings').getAttribute?.('aria-expanded')!=='true')compactSettings(false);
     const cnt = (m) => allCards().filter((c) => c.kind!=='retry'&&modeOf(c) === m).length;
     $('modeBar').innerHTML = `<button data-m="write" aria-pressed="${mode === 'write'}" class="${mode === 'write' ? 'on' : ''}">쓰기 카드 (${cnt('write')})</button><button data-m="say" aria-pressed="${mode === 'say'}" class="${mode === 'say' ? 'on' : ''}">말하기 카드 (${cnt('say')})</button><button data-m="ask" aria-pressed="${mode === 'ask'}" class="${mode === 'ask' ? 'on' : ''}">질문 카드 (${allCards().filter((c) => c.kind === 'ask' && unlocked(c)).length}/${cnt('ask')})</button>`;
-    $('modeBar').querySelectorAll('button').forEach((b) => { b.onclick = () => { if (mode === b.dataset.m) return; mode = b.dataset.m; save('mode', mode); showLimit(); group = '전체'; save('group', group); next(); }; });
+    $('modeBar').querySelectorAll('button').forEach((b) => { b.onclick = () => { if (mode === b.dataset.m && !week) return; week = null; mode = b.dataset.m; save('mode', mode); showLimit(); group = '전체'; save('group', group); next(); }; });
     $('subText').innerHTML = SUB[mode];
     $('writeBar').style.display = mode === 'write' ? '' : 'none';
     $('askBar').style.display = mode === 'ask' ? '' : 'none';
@@ -1641,6 +1651,8 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     $('dirBtn').textContent = dir === 'ko' ? '뜻 → 영어 (쓰기용)' : '영어 → 뜻 (읽기용)';
     $('typeBtn').textContent = typing ? '직접 쓰기 켬' : '직접 쓰기 끔'; $('typeBtn').classList.toggle('on', typing); $('typeBtn').setAttribute('aria-pressed', typing);
 
+    showWeekBtn();
+    if (!cur && week) { if (week.total) weekSummary(); else { renderCard(`<div class="ko">최근 7일 안에 추가된 청크의 질문 카드가 없습니다</div><div class="hint">말하기 카드에서 새 청크를 한 번 연습하면 그 청크의 질문 카드가 열리고, 여기에 모입니다.</div>`); $('actions').innerHTML = `<div class="row2"><button class="show" id="weekEnd" style="grid-column:1/-1">점검 닫기</button></div>`; $('weekEnd').onclick = () => { week = null; next(); }; } return; }
     if (!cur) {
       const later = allCards().filter(inGroup).filter((c) => rec(c.id) && rec(c.id).due > today).map((c) => rec(c.id).due).sort()[0];
       const locked = !reviewOnly && mode === 'ask' ? allCards().filter((c) => c.kind === 'ask' && (group === '전체' || c.group === group) && !unlocked(c)).length : 0;
@@ -1939,7 +1951,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
   const showSay = () => {
     const c = view(cur), r = rec(c.id), list = exList(cur), dr = c.drill;
     const state = isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
-    let h = `<div class="tag">${c.kind==="fix"?"":rankMark(tier(c))}${esc(c.group)} · 말하기 · ${state}${list.length > 1 ? ` · 문장 ${exIdx(cur) + 1}/${list.length}` : ''}${runOn(cur) && run.idxs.length > 1 ? ` · 이번 묶음 ${run.k + 1}/${run.idxs.length}` : ''}</div>`;
+    let h = `<div class="tag">${ownMark(c)}${c.kind==="fix"?"":rankMark(tier(c))}${esc(c.group)} · 말하기 · ${state}${list.length > 1 ? ` · 문장 ${exIdx(cur) + 1}/${list.length}` : ''}${runOn(cur) && run.idxs.length > 1 ? ` · 이번 묶음 ${run.k + 1}/${run.idxs.length}` : ''}</div>`;
     let extra = '';
     h += `<div class="ko">${esc(dr.ko)}</div>`;
     if (!open) {
@@ -1989,6 +2001,24 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
   const sayCards = () => data.words.filter((w) => w.mode === 'say');
   const byId = (id) => data.words.find((w) => w.id === id);
   const cueHtml = (c) => `<div class="cue">${esc(c.q)}</div>` + (c.bullets ? `<div class="small" style="margin-top:6px">You should say:</div><ul class="bul">${c.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : '');
+  const weekNext = () => {
+    if (!week || !cur || !open) return;
+    const ts = cur.targets.map(byId).filter(Boolean), noAns = !recUrl && !said && !qRetry;
+    const lv = (noAns || skipped) ? 3 : hintLevel() === 2 ? 2 : hintLevel();
+    week.log.push({ id: cur.id, chunks: ts.map((w) => w.word), lv: qRetry && !skipped ? 2 : lv });
+    week.ids.shift(); next();
+  };
+  const weekSummary = () => {
+    const names = ['힌트 없이 나옴', '한국어 뜻 보고 나옴', '청크 보고 나옴', '말하지 않고 정답 봄'];
+    const by = {}; week.log.forEach((x) => x.chunks.forEach((w) => { (by[w] = by[w] || []).push(x.lv); }));
+    const rows = Object.entries(by).map(([w, a]) => `<tr><td>${esc(w)}</td><td>${a.length}</td><td>${esc(names[Math.max(...a)])}</td></tr>`).join('');
+    renderCard(`<div class="ko">최근 7일 청크 점검이 끝났습니다</div><div class="hint">질문 ${week.log.length}개 · 청크마다 가장 많이 막힌 결과를 보여 줍니다.</div>`
+      + `<table class="wk" style="margin-top:12px;width:100%"><tr><th>청크</th><th>질문 수</th><th>가장 약했던 결과</th></tr>${rows}</table>`
+      + `<div class="hint" style="margin-top:10px">'청크 보고 나옴'이나 '정답 봄'인 청크는 다음 주 말하기 카드에서 문장 수를 늘려 다시 연습하세요.</div>`);
+    $('actions').innerHTML = `<div class="row2"><button class="show" id="weekEnd" style="grid-column:1/-1">점검 닫기</button></div>`;
+    $('weekEnd').onclick = () => { week = null; showWeekBtn(); next(); };
+  };
+  const showWeekBtn = () => { const b = $('weekBtn'); if (!b) return; const n = weekCards().length; b.textContent = week ? '점검 끝내기' : `최근 7일 청크 점검 (${n})`; b.classList.toggle('on', !!week); b.setAttribute('aria-pressed', !!week); };
   // 맞는 청크가 받아쓰기에 안 보이면(또는 말하지 않고 정답을 봤으면) 한 번만 다시 대답할 수 있음
   const canRetry = () => {
     if (!cur || modeOf(cur) !== 'ask' || !open || qRetry) return false;
@@ -2000,7 +2030,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
   const showAsk = () => {
     const c = cur, r = rec(c.id);
     const state = isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
-    let h = `<div class="tag">${c.kind==="fix"?"":rankMark(tier(c))}${esc(c.group)} · 질문 · ${state}${lastHint(c.id) ? ` · 지난번: ${hintText(lastHint(c.id))}` : ''}</div>`, extra = '';
+    let h = `<div class="tag">${ownMark(c)}${week ? `7일 점검 ${week.total - week.ids.length + 1}/${week.total} · ` : ''}${c.kind==="fix"?"":rankMark(tier(c))}${esc(c.group)} · 질문 · ${state}${lastHint(c.id) ? ` · 지난번: ${hintText(lastHint(c.id))}` : ''}</div>`, extra = '';
     const targets = c.targets.map(byId).filter(Boolean);
     const hintBox = () => (qHint >= 1 ? `<div class="box qhint"><div class="t">힌트 1 · 질문의 신호와 뜻</div><div class="answer-item">${esc(c.signal)}</div>${targets.map((w) => `<div class="answer-item">▸ ${esc(w.ko)}</div>`).join('')}</div>` : '')
       + (qHint >= 2 ? `<div class="box qhint"><div class="t">힌트 2 · 청크</div>${targets.map((w) => `<div class="answer-item">▸ <b>${esc(w.word)}</b></div>`).join('')}</div>` : '');
@@ -2054,7 +2084,8 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
       const retry = canRetry();
       $('actions').innerHTML = `<div class="row2"><button id="mineBtn"${recUrl ? '' : ' disabled'}>내 녹음 듣기 (스페이스)</button><button id="modelBtn">모범 답 듣기 (L)</button></div>`
         + (retry ? `<div class="row2"><button id="retryBtn" style="grid-column:1/-1">청크 넣어 다시 대답하기 (A)</button></div>` : '')
-        + gradeHtml(c);
+        + (week ? `<div class="recg">점검 중에는 복습 일정을 바꾸지 않습니다. 결과는 점검이 끝나면 모아서 보여 줍니다.</div><div class="row2"><button class="show" id="weekNext" style="grid-column:1/-1">다음 질문 (Enter)</button></div>` : gradeHtml(c));
+      if ($('weekNext')) $('weekNext').onclick = weekNext;
       $('mineBtn').onclick = playMine; $('modelBtn').onclick = () => speak(c.model);
       if ($('retryBtn')) $('retryBtn').onclick = retryAsk;
       $('actions').querySelectorAll('.grade button').forEach((b) => { b.onclick = () => grade(+b.dataset.g); });
@@ -2226,13 +2257,14 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
       const logs = mine.map((q) => lastHint(q.id)).filter(Boolean).sort((a, b) => a.d < b.d ? -1 : 1);
       const last = logs[logs.length - 1];
       const lvl = !last ? 'n' : (last.s || last.r || last.h === 2) ? '2' : last.h === 1 ? '1' : '0';
-      return `<div class="sg"><div class="sgc"><b>${esc(w.word)}</b><span>${esc(w.ko)}</span><span class="hl h${lvl}">최근 질문 카드: ${esc(hintText(last))}${last ? ' · ' + esc(last.d) : ''}</span></div>`
+      return `<div class="sg"><div class="sgc">${w.own ? '<span class="own">내 문장</span>' : ''}<b>${esc(w.word)}</b><span>${esc(w.ko)}</span><span class="hl h${lvl}">최근 질문 카드: ${esc(hintText(last))}${last ? ' · ' + esc(last.d) : ''}</span></div>`
         + mine.map((q) => `<div class="sgq"><span class="pt">P${q.part}</span>${esc(q.q)}<div class="sgs">${esc(q.signal)}${lastHint(q.id) ? ' · 지난번: ' + esc(hintText(lastHint(q.id))) : ''}</div></div>`).join('') + `</div>`;
     }).join('');
     $('sigPanel').hidden = false; $('sigPanel').scrollTop = 0; $('sigClose').focus({ preventScroll: true });
   };
   const closeSig = () => { $('sigPanel').hidden = true; show(); };
   $('sigBtn').onclick = openSig; $('sigClose').onclick = closeSig;
+  $('weekBtn').onclick = () => { if (week) { week = null; next(); return; } const ids = weekCards().map((c) => c.id); week = { ids, total: ids.length, log: [] }; next(); };
   document.addEventListener('keydown', (e) => {
     if(e.target===$('smallSettings')||inbox.open||$('transfer').open||$('rankPanel').open||e.target===$('openBox')||e.target?.closest?.('.deckNav'))return;
     if (!$('sigPanel').hidden) { if (e.key === 'Escape') { e.preventDefault(); closeSig(); } return; }
@@ -2249,6 +2281,8 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
       if (!open && !recOn && e.code === 'KeyQ' && cur.part !== 2) { e.preventDefault(); qShown = true; showAsk(); return; }
       if (!open && !recOn && !asking && e.code === 'KeyH') { e.preventDefault(); qHint = Math.min(2, qHint + 1); showAsk(); return; }
       if (open && e.code === 'KeyA' && canRetry()) { e.preventDefault(); retryAsk(); return; }
+      if (week && open && e.key === 'Enter') { e.preventDefault(); weekNext(); return; }
+      if (week && ['1', '2', '3', '4'].includes(e.key)) { e.preventDefault(); return; }
       if (open && e.code === 'Space') { e.preventDefault(); playMine(); return; }
       if (open && e.code === 'KeyL') { e.preventDefault(); speak(cur.model); return; }
       if (open && ['1', '2', '3', '4'].includes(e.key)) { e.preventDefault(); grade(+e.key); }
