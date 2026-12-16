@@ -844,6 +844,16 @@ async function copy(){
  catch{$('records').value=s;$('manual').showModal();$('records').select()}
 }
 let volume=100,muted=false;
+// 볼륨 확장 프로그램이 오디오를 Web Audio로 가져가면 Chrome은 a.volume을 무시한다.
+// 그래서 페이지가 먼저 오디오를 Web Audio에 연결하고 GainNode로 음량을 직접 조절한다.
+let gainNode=null,audioCtx=null;
+try{
+ audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ gainNode=audioCtx.createGain();
+ audioCtx.createMediaElementSource(a).connect(gainNode);
+ gainNode.connect(audioCtx.destination);
+ a.addEventListener('play',()=>{if(audioCtx.state!=='running')audioCtx.resume().catch(()=>{})});
+}catch{gainNode=null}
 function restoreSound(){
  try{
  const pref=JSON.parse(localStorage.getItem('drill-ui:sound'));
@@ -852,11 +862,13 @@ function restoreSound(){
  applySound(false)
 }
 function applySound(persist=true){
- a.volume=volume/100;a.muted=muted||volume===0;
+ const off=muted||volume===0;
+ if(gainNode){a.volume=1;a.muted=false;gainNode.gain.value=off?0:volume/100}
+ else{a.volume=volume/100;a.muted=off}
  $('volume').value=volume;$('volume').setAttribute('aria-valuetext',volume+'%');
- $('level').textContent=(a.muted?0:volume)+'%';press('mute',a.muted);
- $('mute').title=(a.muted?'음소거 해제':'음소거')+' (V)';
- $('waves').setAttribute('d',a.muted?'M16 9l6 6m0-6-6 6':'M16 8q4 4 0 8'+(volume>50?' M19 5q7 7 0 14':''));
+ $('level').textContent=(off?0:volume)+'%';press('mute',off);
+ $('mute').title=(off?'음소거 해제':'음소거')+' (V)';
+ $('waves').setAttribute('d',off?'M16 9l6 6m0-6-6 6':'M16 8q4 4 0 8'+(volume>50?' M19 5q7 7 0 14':''));
  if(persist)try{localStorage.setItem('drill-ui:sound',JSON.stringify({volume,muted}))}catch{}
 }
 function toggleMute(){if(volume===0){volume=10;muted=false}else muted=!muted;applySound()}
