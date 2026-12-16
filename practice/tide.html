@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23006c57%22%2F%3E%3Cg%20fill%3D%22white%22%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%2219%22%20height%3D%2218%22%20rx%3D%223%22%20transform%3D%22rotate(-12%2013%2015)%22%2F%3E%3Cg%20transform%3D%22rotate(5%2019%2018)%22%20stroke%3D%22%23006c57%22%3E%3Crect%20x%3D%229%22%20y%3D%228%22%20width%3D%2220%22%20height%3D%2220%22%20rx%3D%223%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M12%2021l3.5-9%203.5%209m-6-3h5m7-3v6m0-3a2.4%202.4%200%201%200%200%20.1M13%2024h12%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=Newsreader:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
   :root {
     color-scheme: light;
@@ -603,6 +603,74 @@ input:focus,textarea:focus{outline-color:#10857f}
   .card:not(.answer-card) .hint{font-size:12px}
   .deckNav button{min-height:30px}
 }
+
+/* Tide · dark study workspace */
+:root{
+ color-scheme:dark;--page:#0e1012;--surface:#191c1f;--ink:#f0f3f4;--muted:#a5aeb5;
+ --line:#303539;--accent:#87e5c8;--accent-hover:#a2efd7;--accent-soft:#1d3732;
+ --bronze:var(--accent);--success:var(--accent);--danger:#ffa499;--warm:#edc08c;--info:#a0c6f6;
+ --serif:Inter,"IBM Plex Sans KR",system-ui,sans-serif;
+ --shadow:inset 0 1px #ffffff05,0 1px 2px #0003;
+ --raised:#23272b;--field:#121517;--red:#392423;--amber:#372e23;--blue:#212f40;
+ accent-color:var(--accent);scrollbar-color:#424a4e transparent;
+}
+body{background:var(--page);font-family:var(--serif);letter-spacing:-.015em}
+.masthead{background:var(--page);border-color:#25292c}
+.masthead h1,.wordmark{color:var(--muted)}
+.wordmark-en{font-family:Inter,system-ui,sans-serif;color:var(--ink);font-weight:700;letter-spacing:-.05em}
+.brand-mark{background:transparent;border:0;box-shadow:none;border-radius:0}
+.brand-mark svg{stroke:var(--accent)}
+.controls,.foot,.stats,.card,.form,#inbox,#transfer,#rankPanel{
+ background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.controls{--panel-line:transparent;--panel-text:#cbd2d6;--panel-muted:#9da9af}
+.control-label{letter-spacing:.025em}
+button,.back-link,.foot button,.foot #addBtn,.foot #openBox,#smallSettings{
+ background:var(--raised);border-color:#343a3e;color:#dce1e4;border-radius:8px;box-shadow:none}
+.deckNav button,.deckNav .back-link{background:transparent;color:#bbc4c8;border-color:transparent;font-weight:500}
+.controls button{background:transparent;border-color:transparent;font-weight:500}
+.modebar button:after{display:none}
+.controls button:not(:disabled):hover,button:not(.g1,.g2,.g3,.g4):not(:disabled):hover,.back-link:hover,.foot :is(#addBtn,#openBox):hover{
+ background:#2b3034;color:var(--ink);border-color:#3a4145}
+.controls button.on,.controls .modebar button.on,.controls button.on:not(:disabled):hover,.controls .modebar button.on:hover,button.on,#smallSettings[aria-expanded=true]{
+ color:var(--accent);background:var(--accent-soft);border-color:#31504a;font-weight:600}
+button:disabled{color:#82898e;background:#1c1f22;border-color:#292d30}
+.controls button:focus-visible,:focus-visible,#ans:focus-visible{outline-color:var(--accent)}
+.stats{background:#171a1c;font-variant-numeric:tabular-nums}
+.stats b{font:600 23px/1 var(--serif);font-variant-numeric:tabular-nums}
+.stats .n{color:var(--ink)}
+.card{background:linear-gradient(145deg,#1e2225,#191c1f 75%);scrollbar-color:#454d51 transparent;border-color:#343a3e}
+.card:before,.card:after{display:none}
+.card .ex,.card .model,.card .pair,.card .syn,.card .box .t{color:var(--ink)}
+.card .ex,.card .model,.card .cue,.card .ko{text-wrap:pretty;letter-spacing:-.025em}
+.card .ex{font-weight:500}
+.card .w,.card .ex b,.card .model b,.card .box b,.baseword,.form .sgc b,#entries b,#transfer a,#rankPanel a{color:var(--accent)}
+.card .tag,.card .blank,.form .sgq .pt,.card .box.chunks,#entries label:has(:checked),#transferState,#exampleState{
+ background:var(--accent-soft);color:var(--accent);border-color:#33514b}
+.card .blank{border-bottom-color:var(--accent)}
+.card .box,.card .box.seen{background:#141719;color:#d7dee1;border-color:var(--line);border-radius:9px}
+.card .box.chunks{color:#d9eee8;background:#182b28}
+input,textarea,#rankSelect{background:var(--field);border-color:#383e43;color:var(--ink)}
+input::placeholder,textarea::placeholder{color:#899298}
+input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent)}
+#actions button.show,#actions button.rec:not(.on),#copyItems:not(:disabled),#fSave{
+ background:var(--accent);border-color:transparent;color:#0c2821;box-shadow:none}
+#actions button.show:not(:disabled):hover,#actions button.rec:not(.on):hover,#copyItems:not(:disabled):hover,#fSave:hover{background:var(--accent-hover);color:#0c2821}
+#actions .rec.on,#actions .rec.on:hover,.grade .g1,.verdict.wrong,.verdict.miss,.form .hl.h2{background:var(--red);color:var(--danger);border-color:#563836}
+.grade .g2,.verdict.partial,.verdict.agreement,.verdict.typo,.form .hl.h1,#clearSent{background:var(--amber);color:var(--warm);border-color:#524635}
+.grade .g3,.verdict.hit,.verdict.variant,.form .hl.h0,.rank1{background:var(--accent-soft);color:var(--accent);border-color:#31504a}
+.grade .g4,.verdict,.rank2{background:var(--blue);color:var(--info);border-color:#37495e}
+.verdict.unknown,.verdict.empty,.rank3,.form .hl.hn{background:var(--raised);color:var(--muted)}
+#inbox::backdrop,#transfer::backdrop,#rankPanel::backdrop{background:#050709bf}
+#entries .sent{color:var(--warm)}
+#removeItems:not(:disabled){color:var(--danger)}
+.tray input[type=checkbox]{accent-color:var(--accent)}
+@media(max-width:740px){
+ .card,.stats,.controls,.foot{border-radius:11px}
+ .stats b{font-size:18px}
+ .controls button{background:#222629}
+}
+.controls button.on:hover,.controls .modebar button.on:not(:disabled):hover{background:#25443d;color:var(--accent)}
+#footNote{color:var(--muted)}
 </style>
 </head>
 <body>
