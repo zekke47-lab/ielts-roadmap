@@ -200,6 +200,9 @@
   .form .sgq { margin-top: 6px; font: 400 15px/1.45 var(--serif); }
   .form .sgq .pt { display: inline-block; min-width: 28px; margin-right: 6px; padding: 0 4px; border: 1px solid #e1cfb6; border-radius: 4px; background: #f2e7d6; color: #694926; font: 600 11px/1.6 "IBM Plex Sans KR", sans-serif; text-align: center; }
   .form .sgs { margin: 1px 0 0 38px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+  .form .hl { display: inline-block; margin-left: 8px; padding: 0 6px; border-radius: 4px; font: 600 11px/1.7 "IBM Plex Sans KR", sans-serif; }
+  .form .hl.h0 { background: #dcefe0; color: #1f6b34; } .form .hl.h1 { background: #f6ead0; color: #87600f; } .form .hl.h2 { background: #f6dcd8; color: #9b2f22; } .form .hl.hn { background: #ece7df; color: #7a6d5e; }
+  .card .box.qhint { margin-top: 10px; }
 
   .sub { color: var(--muted); font-size: 12px; line-height: 1.55; }
   .sub summary { padding: 5px 0 5px 4px; cursor: pointer; font-weight: 600; }
@@ -1352,7 +1355,7 @@ input:focus,textarea:focus{outline-color:#10857f}
   const SUB = {
     write: document.getElementById('subText').innerHTML,
     say: "한국어 문장을 보고, 청크를 넣어 영어로 소리 내어 말합니다. 'R'로 녹음을 시작하고 다시 'R'로 멈추면, 먼저 받아 적힌 내 대답을 확인·수정한 뒤 'Enter'로 모범 문장과 비교합니다. 같은 카드가 다시 나올 때마다 청크는 그대로, 나머지 단어만 바뀐 새 문장이 나옵니다. 녹음을 시작한 뒤 첫 소리까지 걸린 시간과 2초 넘게 멈춘 곳도 보여 줍니다.",
-    ask: "시험관 질문이 영어 소리로만 나옵니다. 어떤 청크를 쓸지는 알려 주지 않으니, 질문을 듣고 알맞은 청크를 직접 골라 대답하세요. 'R'을 누르면 질문이 나오고, 질문이 끝나는 순간 녹음과 시간 재기가 시작됩니다. 다시 'R'로 멈추면 받아 적힌 내 대답을 먼저 확인·수정하고, 'Enter'를 누르면 이 질문에 맞는 청크와 그 신호, 모범 답, 대답 시작까지 걸린 시간, 2초 넘게 멈춘 곳을 보여 줍니다. 'L'은 질문 다시 듣기, 'Q'는 질문 글자 보기입니다. Part 2는 실제 시험처럼 카드 글자가 보이고, 'R'로 바로 녹음을 시작합니다. 질문 카드는 그 질문에 쓰는 청크를 말하기 카드에서 모두 한 번 이상 연습해야 열립니다(모드 단추의 숫자는 열린 카드/전체 카드)."
+    ask: "시험관 질문이 영어 소리로만 나옵니다. 어떤 청크를 쓸지는 알려 주지 않으니, 질문을 듣고 알맞은 청크를 직접 골라 대답하세요. 'R'을 누르면 질문이 나오고, 질문이 끝나는 순간 녹음과 시간 재기가 시작됩니다. 다시 'R'로 멈추면 받아 적힌 내 대답을 먼저 확인·수정하고, 'Enter'를 누르면 이 질문에 맞는 청크와 그 신호, 모범 답, 대답 시작까지 걸린 시간, 2초 넘게 멈춘 곳을 보여 줍니다. 'L'은 질문 다시 듣기, 'Q'는 질문 글자 보기입니다. 막히면 'H'로 힌트를 한 단계씩 엽니다(1단계: 질문의 신호와 청크의 한국어 뜻 / 2단계: 청크 영어). 비교한 뒤 맞는 청크가 안 나왔으면 'A'로 청크를 넣어 한 번 더 대답할 수 있습니다. 어느 단계까지 봤는지는 기록에 남고, '질문 신호 모아 보기'에서 청크마다 최근 결과를 볼 수 있습니다. Part 2는 실제 시험처럼 카드 글자가 보이고, 'R'로 바로 녹음을 시작합니다. 질문 카드는 그 질문에 쓰는 청크를 말하기 카드에서 모두 한 번 이상 연습해야 열립니다(모드 단추의 숫자는 열린 카드/전체 카드)."
   };
 
   const allCards = () => [
@@ -1430,7 +1433,7 @@ input:focus,textarea:focus{outline-color:#10857f}
     queue = [...learn.sort((a,b)=>rec(a.id).at-rec(b.id).at), ...mix(rev).sort((a,b)=>Number(b.kind==='retry')-Number(a.kind==='retry')), ...fresh];
     if(learn.length===1 && queue.length>1 && queue[0].id===lastMiss) queue.splice(1,0,queue.shift());
   };
-  const next = () => { today=addDays(0); if(newDay.date!==today)newDay={date:today,ids:[]}; stopAll(); build(); cur = queue[0] || null; open = false; typed = ''; hinted = false; said = ''; heard = ''; recErr = ''; vad = null; qShown = false; asking = false; reviewing = false; myBuf = null; if (recUrl) { URL.revokeObjectURL(recUrl); recUrl = null; } show(); };
+  const next = () => { today=addDays(0); if(newDay.date!==today)newDay={date:today,ids:[]}; stopAll(); build(); cur = queue[0] || null; open = false; typed = ''; hinted = false; said = ''; heard = ''; recErr = ''; vad = null; qShown = false; asking = false; qHint = 0; qRetry = false; skipped = false; reviewing = false; myBuf = null; if (recUrl) { URL.revokeObjectURL(recUrl); recUrl = null; } show(); };
 
   // ---- 예문 돌려 보기: example(첫 예문) + examples(추가 예문, 최대 6개) ----
   const exList = (c) => (c.kind === 'fix' || c.kind === 'ask') ? [] : modeOf(c) === 'say' ? (c.drills || []) : [{ en: c.example, blank: c.blank, ko: c.exampleKo }, ...(legacyOrder&&c.id==='v034'?[c.examples[1],c.examples[0],...c.examples.slice(2)]:c.examples||[])];
@@ -1618,6 +1621,12 @@ input:focus,textarea:focus{outline-color:#10857f}
   let stream = null, recorder = null, chunksA = [], recUrl = null, recognizing = null, said = '', heard = '', recErr = '', recOn = false, raf = 0, actx = null, analyser = null;
   // 질문 카드 상태: qShown 질문 글자 보기 / asking 질문 소리가 나오는 중
   let qShown = false, asking = false;
+  // qHint: 이번 질문 카드에서 연 힌트 단계(0 없음 / 1 신호·한국어 뜻 / 2 청크) · qRetry: 정답 확인 뒤 청크를 넣어 다시 대답함
+  let qHint = 0, qRetry = false;
+  const HNAME = ['힌트 없이', '한국어 뜻 보고', '청크 보고'];
+  const hintLevel = () => qRetry ? 2 : qHint;
+  const lastHint = (id) => { const h = rec(id)?.hints; return h && h.length ? h[h.length - 1] : null; };
+  const hintText = (x) => !x ? '아직 안 함' : x.s ? '말하지 않고 정답 봄' : x.r ? '정답 확인 뒤 다시 대답' : HNAME[x.h];
   // reviewing: 녹음을 멈춘 뒤 정답을 보기 전에 받아쓰기를 확인·수정하는 단계
   let reviewing = false;
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1740,7 +1749,14 @@ input:focus,textarea:focus{outline-color:#10857f}
     return { g: 3, why: `대답 시작 ${f.toFixed(1)}초, 멈춤 없음. 아주 쉽게 나왔다면 쉬움을 눌러도 됩니다.` };
   };
   const gradeHtml = (c) => {
-    const r = recommend();
+    let r = recommend();
+    // 질문 카드: 힌트를 열었으면 추천 판정을 낮춤 (뜻을 봤으면 어려움, 청크를 봤거나 다시 대답했으면 다시)
+    if (modeOf(c) === 'ask') {
+      const lv = hintLevel(), noAns = !recUrl && !said && !qRetry;
+      if (noAns || skipped) r = { g: 1, why: '말하지 않고 정답을 봤으므로 다시가 맞습니다.' };
+      else if (lv === 2) r = { g: 1, why: qRetry ? '처음 대답에서 청크가 나오지 않아 정답을 보고 다시 대답했으므로 다시가 맞습니다. 다시는 오늘 한 번 더, 내일 또 나옵니다.' : '청크를 보고 대답했으므로 혼자 떠올린 것이 아닙니다. 다시를 누르세요.' };
+      else if (lv === 1 && (!r || r.g > 2)) r = { g: 2, why: '한국어 뜻을 보고 떠올렸으므로 어려움이 맞습니다.' + (r ? ' (' + r.why.split('.')[0] + ')' : '') };
+    }
     return (r ? `<div class="recg">추천: <b>${GNAMES[r.g - 1]}</b> — ${esc(r.why)}</div>` : '')
       + `<div class="grade">${GNAMES.map((n, k) => `<button class="g${k + 1}${r && r.g === k + 1 ? ' pick' : ''}" data-g="${k + 1}">${n} (${k + 1})<small>${label(c, k + 1)}</small></button>`).join('')}</div>`;
   };
@@ -1871,15 +1887,27 @@ input:focus,textarea:focus{outline-color:#10857f}
   const sayCards = () => data.words.filter((w) => w.mode === 'say');
   const byId = (id) => data.words.find((w) => w.id === id);
   const cueHtml = (c) => `<div class="cue">${esc(c.q)}</div>` + (c.bullets ? `<div class="small" style="margin-top:6px">You should say:</div><ul class="bul">${c.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : '');
+  // 맞는 청크가 받아쓰기에 안 보이면(또는 말하지 않고 정답을 봤으면) 한 번만 다시 대답할 수 있음
+  const canRetry = () => {
+    if (!cur || modeOf(cur) !== 'ask' || !open || qRetry) return false;
+    if (!said) return true;
+    return cur.targets.map(byId).filter(Boolean).some((w) => !findChunk(said, w));
+  };
+  let skipped = false;
+  const retryAsk = () => { if (!canRetry()) return; skipped = skipped || (!recUrl && !said); qRetry = true; qHint = 2; open = false; said = ''; heard = ''; startAsk(); };
   const showAsk = () => {
     const c = cur, r = rec(c.id);
     const state = isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
-    let h = `<div class="tag">${c.kind==="fix"?"":rankMark(tier(c))}${esc(c.group)} · 질문 · ${state}</div>`, extra = '';
+    let h = `<div class="tag">${c.kind==="fix"?"":rankMark(tier(c))}${esc(c.group)} · 질문 · ${state}${lastHint(c.id) ? ` · 지난번: ${hintText(lastHint(c.id))}` : ''}</div>`, extra = '';
     const targets = c.targets.map(byId).filter(Boolean);
+    const hintBox = () => (qHint >= 1 ? `<div class="box qhint"><div class="t">힌트 1 · 질문의 신호와 뜻</div><div class="answer-item">${esc(c.signal)}</div>${targets.map((w) => `<div class="answer-item">▸ ${esc(w.ko)}</div>`).join('')}</div>` : '')
+      + (qHint >= 2 ? `<div class="box qhint"><div class="t">힌트 2 · 청크</div>${targets.map((w) => `<div class="answer-item">▸ <b>${esc(w.word)}</b></div>`).join('')}</div>` : '');
     if (!open) {
       if (c.part === 2) h += cueHtml(c) + `<div class="hint">카드를 보고 'R'로 바로 말을 시작하세요. 줄마다 어떤 청크가 어울릴지 떠올려 보세요.</div>`;
       else if (qShown) h += cueHtml(c) + `<div class="hint">글자를 보지 않고 소리만 듣고 대답하는 게 목표입니다.</div>`;
       else h += `<div class="ko">질문을 듣고 바로 영어로 대답하세요</div><div class="hint">질문은 소리로만 나옵니다. 어떤 청크를 쓸지는 직접 고르세요.</div>`;
+      if (qRetry) h += `<div class="hint">이번에는 아래 청크를 넣어 같은 질문에 다시 대답하세요.</div>`;
+      h += hintBox();
       if (asking) h += `<div class="live">질문이 나오는 중… 끝나면 바로 녹음이 시작됩니다.</div>`;
       if (reviewing) h += reviewNote();
       if (recOn) h += `<div class="lvl"><i id="lvlI"></i></div><div class="lat" id="lat">${latText()}</div><div class="live" id="live">${esc(heard) || (SR ? '듣는 중… 말해 보세요' : '녹음 중… (이 브라우저는 받아쓰기를 지원하지 않습니다)')}</div>`;
@@ -1900,6 +1928,7 @@ input:focus,textarea:focus{outline-color:#10857f}
         }
       } else h += `<div class="small">이 브라우저는 받아쓰기를 지원하지 않습니다. 내 녹음과 모범 답을 들어 보고 직접 비교하세요. (Chrome 권장)</div>`;
       if (recErr) h += `<div class="no">${esc(recErr)}</div>`;
+      h += `<div class="small" style="margin-top:6px">이번 대답: ${(!recUrl && !said) ? '말하지 않고 정답 봄' : qRetry ? '정답 확인 뒤 청크를 넣어 다시 대답' : HNAME[qHint]}</div>`;
       extra += timingHtml(c.part === 2 ? '녹음 시작 후 첫 소리까지' : '질문이 끝나고 대답 시작까지');
       extra += `<div class="box"><div class="t">이 질문의 신호</div><div class="answer-item">${esc(c.signal)}</div></div>`;
       extra += `<div class="box chunks"><div class="t">이 질문에 맞는 청크</div>${targets.map((w) => `<div class="answer-item">▸ <b>${esc(w.word)}</b> — ${esc(w.ko)}</div>`).join('')}</div>`;
@@ -1911,16 +1940,21 @@ input:focus,textarea:focus{outline-color:#10857f}
       const p2 = c.part === 2;
       const recLabel = recOn ? '■ 말하기 끝 (R)' : p2 ? '● 대답 시작 (R)' : '● 질문 듣고 대답하기 (R)';
       $('actions').innerHTML = `<button class="rec ${recOn ? 'on' : ''}" id="recBtn"${asking ? ' disabled' : ''}>${asking ? '질문 듣는 중…' : recLabel}</button>`
-        + (recOn || asking ? '' : p2 ? `<div class="row2"><button id="skipBtn" style="grid-column:1/-1">말하지 않고 정답 보기</button></div>`
-          : `<div class="row3"><button id="qListen">질문만 듣기 (L)</button><button id="qText"${qShown ? ' disabled' : ''}>질문 글자 보기 (Q)</button><button id="skipBtn">말하지 않고 정답 보기</button></div>`);
+        + (recOn || asking ? '' : (p2 ? `<div class="row2"><button id="skipBtn" style="grid-column:1/-1">말하지 않고 정답 보기</button></div>`
+          : `<div class="row3"><button id="qListen">질문만 듣기 (L)</button><button id="qText"${qShown ? ' disabled' : ''}>질문 글자 보기 (Q)</button><button id="skipBtn">말하지 않고 정답 보기</button></div>`)
+          + `<div class="row2"><button id="qHintBtn" style="grid-column:1/-1"${qHint >= 2 ? ' disabled' : ''}>${qHint === 0 ? '힌트 1 · 신호와 한국어 뜻 보기 (H)' : qHint === 1 ? '힌트 2 · 청크 보기 (H)' : '힌트를 모두 열었습니다'}</button></div>`);
       $('recBtn').onclick = () => recOn ? stopSay() : startAsk();
       if ($('qListen')) $('qListen').onclick = () => speak(c.q);
       if ($('qText')) $('qText').onclick = () => { qShown = true; showAsk(); };
+      if ($('qHintBtn')) $('qHintBtn').onclick = () => { qHint = Math.min(2, qHint + 1); showAsk(); };
       if ($('skipBtn')) $('skipBtn').onclick = () => { open = true; showAsk(); };
     } else {
+      const retry = canRetry();
       $('actions').innerHTML = `<div class="row2"><button id="mineBtn"${recUrl ? '' : ' disabled'}>내 녹음 듣기 (스페이스)</button><button id="modelBtn">모범 답 듣기 (L)</button></div>`
+        + (retry ? `<div class="row2"><button id="retryBtn" style="grid-column:1/-1">청크 넣어 다시 대답하기 (A)</button></div>` : '')
         + gradeHtml(c);
       $('mineBtn').onclick = playMine; $('modelBtn').onclick = () => speak(c.model);
+      if ($('retryBtn')) $('retryBtn').onclick = retryAsk;
       $('actions').querySelectorAll('.grade button').forEach((b) => { b.onclick = () => grade(+b.dataset.g); });
     }
   };
@@ -2031,6 +2065,7 @@ input:focus,textarea:focus{outline-color:#10857f}
     if(today!==addDays(0)){today=addDays(0);newDay={date:today,ids:[]};}
     if (isNew(cur) && cur.kind !== 'fix') { newDay.ids.push(cur.id); save('newDay', newDay); }
     const now=Date.now(), list=exList(cur), idx=exIdx(cur), repeat=!!srs[cur.id]?.repeatLegacy, holdPosition=replayPrevious(cur);
+    const prevHints=srs[cur.id]?.hints||[], askLog=modeOf(cur)==='ask'?{d:today,h:hintLevel(),r:qRetry?1:0,s:(skipped||(!recUrl&&!said&&!qRetry))?1:0,g}:null;
     lastMiss=null;
     const extraPractice=g>1&&typing&&mode==='write'&&producing(cur)&&cur.kind==='word'&&priority(cur)&&verdict(view(cur),typed)==='alt';
     if(cur.kind==='retry'){
@@ -2051,6 +2086,7 @@ input:focus,textarea:focus{outline-color:#10857f}
       srs[id]={stage:2,source:e,reps:old?.reps||0,ivl:1,ease:2.5,lapses:old?.lapses||0,last:today,cleared:today,due:addDays(1),at:now};
     }
     if(repeat&&srs[cur.id])delete srs[cur.id].repeatLegacy;
+    if(askLog&&srs[cur.id])srs[cur.id].hints=[...prevHints,askLog].slice(-10);   // 질문 카드: 최근 10번의 힌트 단계 기록
     save('srs2', srs);   // at: 채점 시각 (기기 간 기록 합치기용)
     if (!holdPosition && cur.kind==='word' && (g!==1||mode==='say'||(mode==='write'&&producing(cur)))) { exSeen[cur.id] = (exSeen[cur.id] || 0) + 1 + (idx-(exSeen[cur.id]||0)%list.length+list.length)%list.length; save('exSeen', exSeen); }
     next();
@@ -2070,8 +2106,11 @@ input:focus,textarea:focus{outline-color:#10857f}
     $('sigList').innerHTML = data.words.filter((w) => w.mode === 'say').map((w) => {
       const mine = qs.filter((q) => q.targets.includes(w.id));
       if (!mine.length) return '';
-      return `<div class="sg"><div class="sgc"><b>${esc(w.word)}</b><span>${esc(w.ko)}</span></div>`
-        + mine.map((q) => `<div class="sgq"><span class="pt">P${q.part}</span>${esc(q.q)}<div class="sgs">${esc(q.signal)}</div></div>`).join('') + `</div>`;
+      const logs = mine.map((q) => lastHint(q.id)).filter(Boolean).sort((a, b) => a.d < b.d ? -1 : 1);
+      const last = logs[logs.length - 1];
+      const lvl = !last ? 'n' : (last.s || last.r || last.h === 2) ? '2' : last.h === 1 ? '1' : '0';
+      return `<div class="sg"><div class="sgc"><b>${esc(w.word)}</b><span>${esc(w.ko)}</span><span class="hl h${lvl}">최근 질문 카드: ${esc(hintText(last))}${last ? ' · ' + esc(last.d) : ''}</span></div>`
+        + mine.map((q) => `<div class="sgq"><span class="pt">P${q.part}</span>${esc(q.q)}<div class="sgs">${esc(q.signal)}${lastHint(q.id) ? ' · 지난번: ' + esc(hintText(lastHint(q.id))) : ''}</div></div>`).join('') + `</div>`;
     }).join('');
     $('sigPanel').hidden = false; $('sigPanel').scrollTop = 0; $('sigClose').focus({ preventScroll: true });
   };
@@ -2091,6 +2130,8 @@ input:focus,textarea:focus{outline-color:#10857f}
       if (e.code === 'KeyR') { e.preventDefault(); if (!asking) (recOn ? stopSay() : startAsk()); return; }
       if (!open && !recOn && !asking && e.code === 'KeyL' && cur.part !== 2) { e.preventDefault(); speak(cur.q); return; }
       if (!open && !recOn && e.code === 'KeyQ' && cur.part !== 2) { e.preventDefault(); qShown = true; showAsk(); return; }
+      if (!open && !recOn && !asking && e.code === 'KeyH') { e.preventDefault(); qHint = Math.min(2, qHint + 1); showAsk(); return; }
+      if (open && e.code === 'KeyA' && canRetry()) { e.preventDefault(); retryAsk(); return; }
       if (open && e.code === 'Space') { e.preventDefault(); playMine(); return; }
       if (open && e.code === 'KeyL') { e.preventDefault(); speak(cur.model); return; }
       if (open && ['1', '2', '3', '4'].includes(e.key)) { e.preventDefault(); grade(+e.key); }

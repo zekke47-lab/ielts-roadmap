@@ -36,6 +36,8 @@ GitHub Settings → Pages → Deploy from a branch → main / (root) → Save. �
 
 2026-12-08: 시트 복습 항목과 45분은 그대로 유지. Notion 기존 45분에 R/L/W 도래 복습 항목 추가. 주차별 과제는 TRAINING/adaptiveTask로 자동 변경하며, 기존 기록 ID와 저장 키를 유지한다. Notion 복습 일정은 웹에서 자동 조회하지 않는다.
 
+2026-12-16: 오늘 루틴에 '오늘의 청크 1개'(iv-chunk, 20분) 추가. 단어장 플래시카드 링크를 Tide로 변경(id·시간 유지). Tide 질문 카드에 2단계 힌트(H)·'청크 넣어 다시 대답하기'(A)·힌트 기록(srs2의 hints)을 추가.
+
 ## 시험 연습장 (practice/)
 
 `practice/` 폴더는 IELTS on computer와 비슷한 화면의 리딩·리스닝·라이팅 연습장과 공용 단어장입니다. 주소: https://zekke47-lab.github.io/ielts-roadmap/practice/ — 문제 만드는 규칙과 파일 형식은 `practice/README.md`를 따릅니다. 로드맵(`index.html`)과는 따로 동작합니다.
