@@ -1785,7 +1785,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     } catch (e) { fin(); }
   };
 
-  // ---- 질문 목소리: 일레븐랩스 IELTS 시험관 Noah 목소리(Eleven v4)로 질문과 모범 답을 읽음 ----
+  // ---- Noah 목소리: 일레븐랩스 Noah 목소리(Eleven v4)로 질문·모범 답·말하기 카드 모범 문장을 읽음 (누른 문장만, 처음 한 번만 만듦) ----
   // 질문마다 처음 한 번만 만들어 이 브라우저에 저장해 두고(크레딧은 그때만 씀), 다음부터는 저장된 소리를 틂.
   // 키가 없거나 만들기에 실패하면 브라우저 기본 목소리로 읽음.
   const NOAH_VOICE = 'GhkQkxbimoIykF4iGYqh', NOAH_MODEL = 'eleven_v4', NOAH_PREF = 'ieltsTide:local:noahVoice', NOAH_CACHE = 'tide-noah-v2';
@@ -2105,7 +2105,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
       const mid = runOn(cur) && run.k < run.idxs.length - 1;
       $('actions').innerHTML = `<div class="row2"><button id="mineBtn"${recUrl ? '' : ' disabled'}>내 녹음 듣기 (스페이스)</button><button id="modelBtn">모범 문장 듣기 (L)</button></div>`
         + (mid ? `<div class="recg">이 카드는 문장 ${run.idxs.length}개를 이어서 말합니다. 판정은 마지막 문장에서 한 번만 합니다.</div><div class="row2"><button id="stuckBtn">막힘 · 이 문장 내일 다시 (1)</button><button class="show" id="nextBtn">다음 문장 (Enter)</button></div>` : gradeHtml(c));
-      $('mineBtn').onclick = playMine; $('modelBtn').onclick = () => speak(dr.en);
+      $('mineBtn').onclick = playMine; $('modelBtn').onclick = () => speakQ(dr.en);
       if ($('nextBtn')) $('nextBtn').onclick = () => nextInRun(false);
       if ($('stuckBtn')) $('stuckBtn').onclick = () => nextInRun(true);
       $('actions').querySelectorAll('.grade button').forEach((b) => { b.onclick = () => grade(+b.dataset.g); });
@@ -2427,7 +2427,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
       if (e.code === 'KeyR') { e.preventDefault(); recOn ? stopSay() : startSay(); return; }
       if (!open && e.code === 'KeyH' && !recOn) { e.preventDefault(); hinted = true; showSay(); return; }
       if (open && e.code === 'Space') { e.preventDefault(); playMine(); return; }
-      if (open && e.code === 'KeyL') { e.preventDefault(); speak(view(cur).drill.en); return; }
+      if (open && e.code === 'KeyL') { e.preventDefault(); speakQ(view(cur).drill.en); return; }
       if (open && runOn(cur) && run.k < run.idxs.length - 1) {
         if (e.key === 'Enter') { e.preventDefault(); nextInRun(false); }
         else if (e.key === '1') { e.preventDefault(); nextInRun(true); }
