@@ -1,5 +1,6 @@
 {
   "tests": [
+    {"id":"r-002","skill":"reading","file":"r-002.json","title":"Reading Section 2 — Working at Alder Community Repair Service","note":"12/17 복습용 · 14문제 · 20분 · 빈칸 근거, 답안 형식, TRUE/FALSE/NOT GIVEN"},
     {
       "id": "wr-004",
       "skill": "writing",
