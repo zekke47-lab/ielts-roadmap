@@ -1463,7 +1463,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
   const SUB = {
     write: document.getElementById('subText').innerHTML,
     say: "카드 한 장이 나오면 그 청크의 문장 3개를 이어서 말합니다. 중간 문장은 비교한 뒤 'Enter'로 다음 문장, 막혔으면 '1'(그 문장만 내일 다시)을 누르고, 마지막 문장에서 카드 전체를 판정합니다. 한국어 문장을 보고, 청크를 넣어 영어로 소리 내어 말합니다. 'R'로 녹음을 시작하고 다시 'R'로 멈추면, 먼저 받아 적힌 내 대답을 확인·수정한 뒤 'Enter'로 모범 문장과 비교합니다. 같은 카드가 다시 나올 때마다 청크는 그대로, 나머지 단어만 바뀐 새 문장이 나옵니다. 녹음을 시작한 뒤 첫 소리까지 걸린 시간과 2초 넘게 멈춘 곳도 보여 줍니다.",
-    ask: "시험관 질문이 영어 소리로만 나옵니다. 어떤 청크를 쓸지는 알려 주지 않으니, 질문을 듣고 알맞은 청크를 직접 골라 대답하세요. 'R'을 누르면 질문이 나오고, 질문이 끝나는 순간 녹음과 시간 재기가 시작됩니다. 다시 'R'로 멈추면 받아 적힌 내 대답을 먼저 확인·수정하고, 'Enter'를 누르면 이 질문에 맞는 청크와 그 신호, 모범 답, 대답 시작까지 걸린 시간, 2초 넘게 멈춘 곳을 보여 줍니다. 'L'은 질문 다시 듣기, 'Q'는 질문 글자 보기입니다. 일레븐랩스 키가 있으면 질문은 IELTS 시험관 Noah 목소리로 나오고(질문마다 처음 한 번만 만들고 이 브라우저에 저장), 위쪽 '질문 목소리' 단추로 브라우저 기본 목소리로 바꿀 수 있습니다. 막히면 'H'로 힌트를 한 단계씩 엽니다(1단계: 질문의 신호와 청크의 한국어 뜻 / 2단계: 청크 영어). 비교한 뒤 맞는 청크가 안 나왔으면 'A'로 청크를 넣어 한 번 더 대답할 수 있습니다. 어느 단계까지 봤는지는 기록에 남고, '질문 신호 모아 보기'에서 청크마다 최근 결과를 볼 수 있습니다. '최근 7일 청크 점검'은 최근 7일 안에 추가된 청크의 질문 카드만 섞어서 풀고, 끝나면 청크별 결과를 보여 줍니다(복습 일정은 바뀌지 않음). '내 문장' 표시는 내 상황 문장으로 만든 카드입니다. Part 2는 실제 시험처럼 카드 글자가 보이고, 'R'로 바로 녹음을 시작합니다. 질문 카드는 그 질문에 쓰는 청크를 말하기 카드에서 모두 한 번 이상 연습해야 열립니다(모드 단추의 숫자는 열린 카드/전체 카드)."
+    ask: "시험관 질문이 영어 소리로만 나옵니다. 어떤 청크를 쓸지는 알려 주지 않으니, 질문을 듣고 알맞은 청크를 직접 골라 대답하세요. 'R'을 누르면 질문이 나오고, 질문이 끝나는 순간 녹음과 시간 재기가 시작됩니다. 다시 'R'로 멈추면 받아 적힌 내 대답을 먼저 확인·수정하고, 'Enter'를 누르면 이 질문에 맞는 청크와 그 신호, 모범 답, 대답 시작까지 걸린 시간, 2초 넘게 멈춘 곳을 보여 줍니다. 'L'은 질문 다시 듣기, 'Q'는 질문 글자 보기입니다. 일레븐랩스 키가 있으면 질문과 모범 답은 IELTS 시험관 Noah 목소리(Eleven v4)로 나오고(문장마다 처음 한 번만 만들고 이 브라우저에 저장), 위쪽 '질문 목소리' 단추로 브라우저 기본 목소리로 바꿀 수 있습니다. 막히면 'H'로 힌트를 한 단계씩 엽니다(1단계: 질문의 신호와 청크의 한국어 뜻 / 2단계: 청크 영어). 비교한 뒤 맞는 청크가 안 나왔으면 'A'로 청크를 넣어 한 번 더 대답할 수 있습니다. 어느 단계까지 봤는지는 기록에 남고, '질문 신호 모아 보기'에서 청크마다 최근 결과를 볼 수 있습니다. '최근 7일 청크 점검'은 최근 7일 안에 추가된 청크의 질문 카드만 섞어서 풀고, 끝나면 청크별 결과를 보여 줍니다(복습 일정은 바뀌지 않음). '내 문장' 표시는 내 상황 문장으로 만든 카드입니다. Part 2는 실제 시험처럼 카드 글자가 보이고, 'R'로 바로 녹음을 시작합니다. 질문 카드는 그 질문에 쓰는 청크를 말하기 카드에서 모두 한 번 이상 연습해야 열립니다(모드 단추의 숫자는 열린 카드/전체 카드)."
   };
 
   const allCards = () => [
@@ -1784,10 +1784,11 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     } catch (e) { fin(); }
   };
 
-  // ---- 질문 목소리: 일레븐랩스 IELTS 시험관 Noah 목소리로 질문을 읽음 ----
+  // ---- 질문 목소리: 일레븐랩스 IELTS 시험관 Noah 목소리(Eleven v4)로 질문과 모범 답을 읽음 ----
   // 질문마다 처음 한 번만 만들어 이 브라우저에 저장해 두고(크레딧은 그때만 씀), 다음부터는 저장된 소리를 틂.
   // 키가 없거나 만들기에 실패하면 브라우저 기본 목소리로 읽음.
-  const NOAH_VOICE = 'GhkQkxbimoIykF4iGYqh', NOAH_MODEL = 'eleven_multilingual_v2', NOAH_PREF = 'ieltsTide:local:noahVoice', NOAH_CACHE = 'tide-noah-v1';
+  const NOAH_VOICE = 'GhkQkxbimoIykF4iGYqh', NOAH_MODEL = 'eleven_v4', NOAH_PREF = 'ieltsTide:local:noahVoice', NOAH_CACHE = 'tide-noah-v2';
+  try { caches.delete('tide-noah-v1'); } catch (e) {}   // 예전 모델(Multilingual v2)로 만든 소리는 지움
   const noahOn = () => { try { return localStorage.getItem(NOAH_PREF) !== '0'; } catch (e) { return true; } };
   const noahBlob = async (t) => {
     const key = 'https://tide.local/noah/' + NOAH_VOICE + '/' + NOAH_MODEL + '/' + encodeURIComponent(t);
@@ -2204,7 +2205,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
         + (retry ? `<div class="row2"><button id="retryBtn" style="grid-column:1/-1">청크 넣어 다시 대답하기 (A)</button></div>` : '')
         + (week ? `<div class="recg">점검 중에는 복습 일정을 바꾸지 않습니다. 결과는 점검이 끝나면 모아서 보여 줍니다.</div><div class="row2"><button class="show" id="weekNext" style="grid-column:1/-1">다음 질문 (Enter)</button></div>` : gradeHtml(c));
       if ($('weekNext')) $('weekNext').onclick = weekNext;
-      $('mineBtn').onclick = playMine; $('modelBtn').onclick = () => speak(c.model);
+      $('mineBtn').onclick = playMine; $('modelBtn').onclick = () => speakQ(c.model);
       if ($('retryBtn')) $('retryBtn').onclick = retryAsk;
       $('actions').querySelectorAll('.grade button').forEach((b) => { b.onclick = () => grade(+b.dataset.g); });
     }
@@ -2411,7 +2412,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
       if (week && open && e.key === 'Enter') { e.preventDefault(); weekNext(); return; }
       if (week && ['1', '2', '3', '4'].includes(e.key)) { e.preventDefault(); return; }
       if (open && e.code === 'Space') { e.preventDefault(); playMine(); return; }
-      if (open && e.code === 'KeyL') { e.preventDefault(); speak(cur.model); return; }
+      if (open && e.code === 'KeyL') { e.preventDefault(); speakQ(cur.model); return; }
       if (open && ['1', '2', '3', '4'].includes(e.key)) { e.preventDefault(); grade(+e.key); }
       if (e.code === 'Space') e.preventDefault();
       return;
