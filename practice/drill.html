@@ -191,6 +191,19 @@ main>section,.grid>section,.grid>aside{
 .entry{box-shadow:inset 0 0 0 1px #ffffff09}
 .item.active{box-shadow:inset 0 0 0 1px #e6cfa53d,inset 3px 0 var(--accent)}
 #mark,.rateGroup,#member,#filter{border-radius:8px;box-shadow:inset 0 0 0 1px #ffffff10}
+
+#daily{width:min(94vw,680px);padding:18px}
+#dailyList{overflow:auto;max-height:62dvh;overscroll-behavior:contain}
+#dailyInfo{font-size:13px;color:var(--muted);margin:8px 0}
+#daily h3{font-size:14px;color:var(--accent);overflow-wrap:anywhere;margin:16px 0 6px}
+#dailyList button{display:grid;grid-template-columns:48px auto 1fr;gap:10px;width:100%;text-align:left;align-items:center;background:#ffffff08;margin:4px 0;padding:10px;border-radius:8px;font-size:13px}
+#dailyList button:hover,#dailyList button:focus-visible{background:var(--soft)}
+#dailyList small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:13px}
+#dailyList strong,#undoGrade,#dailyUndo{color:var(--accent)}
+#undoGrade,#allRows,#dailyUndo{font-size:12px;padding:5px 6px}
+.grid>aside>.row{flex-wrap:wrap;gap:4px}
+#count{font-size:clamp(14px,1.3vw,20px)}
+@media(max-width:540px){#dailyList button{grid-template-columns:46px 1fr;gap:3px}#dailyList small{grid-column:2}#daily{padding:12px}}
 </style></head><body>
 <main>
 <header><div class="grow brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 11v2 M6 7v10 M10 2v20 M14 6v12 M18 9v6 M22 11v2"/></svg><h1>구간 연습</h1><small>LISTENING</small></div>
@@ -225,10 +238,11 @@ main>section,.grid>section,.grid>aside{
 <label for="note">메모</label><textarea id="note" rows="3" placeholder="어떤 소리가 안 들렸는지 적어 주세요."></textarea>
 <details id="history"><summary>받아쓰기 기록</summary><div id="attempts"></div></details>
 </div></section>
-<aside><div class="row"><h2 class="grow" id="count">문장 목록</h2><button id="filter" aria-pressed="false">오늘 복습</button></div><div class="listHint">문장을 클릭한 뒤 Space를 눌러 재생하세요.</div><div id="items"></div></aside></div>
+<aside><div class="row"><h2 class="grow" id="count">문장 목록</h2><button id="undoGrade" hidden>↶ 등급 취소</button><button id="allRows" hidden>전체 문장</button><button id="filter" aria-haspopup="dialog">오늘 복습</button></div><div class="listHint">문장을 클릭한 뒤 Space를 눌러 재생하세요.</div><div id="items"></div></aside></div>
 </main>
 <footer><span><kbd>Space</kbd>재생</span><span><kbd>M</kbd>구간 저장</span><span><kbd>D</kbd>받아쓰기</span><span><kbd>F</kbd>오늘 복습</span><span><kbd>1–4</kbd>등급</span><span><kbd>5</kbd>목록 ±</span><span><kbd>A</kbd>자동 나누기</span><span class="optional"><kbd>[ ]</kbd>배속</span><span class="optional"><kbd>?</kbd>도움말</span></footer>
 <div id="toast" role="status" hidden></div>
+<dialog id="daily" aria-labelledby="dailyTitle"><div class="row"><h2 class="grow" id="dailyTitle">오늘 복습 · 전체 음원</h2><button id="dailyUndo" hidden>↶ 등급 취소</button><button id="dailyClose">닫기</button></div><div id="dailyInfo" role="status"></div><div id="dailyList"></div></dialog>
 <dialog id="replaceDialog"><form method="dialog"><h2>자동 문장 나누기</h2><p>새 구간을 저장하면 기존 문장과 학습 기록이 삭제됩니다. 같은 음원의 단어 기록이 있으면 무료로 다시 나눕니다.</p><div class="row"><button value="cancel" autofocus>취소</button><button value="replace" class="primary">기존 문장 지우고 새로 나누기</button></div></form></dialog>
 <dialog id="pending">음원과 단어 기록을 확인하고 있습니다. 잠시 기다려 주세요.</dialog>
 <input id="linkFile" hidden type="file" accept=".mp3,.wav,.m4a">
@@ -261,7 +275,7 @@ A　자동 문장 나누기 (첫 전송은 유료입니다)
 마우스 휠　포인터 위치에서 확대 / 축소
 T　대본　　N　메모　　Delete　문장 삭제
 D　받아쓰기　　Ctrl + Enter　비교
-C　기록 복사　　F　오늘 복습　　?　도움말
+C　기록 복사　　F　전체 음원 복습　　Ctrl+Z　등급 취소　　?　도움말
 Esc　입력 종료 / 창 닫기
 
 문장을 좌클릭하면 대본을 펼치고 구간 시작점으로 이동합니다. Space를 누르면 해당 구간이 재생됩니다.
@@ -321,9 +335,128 @@ const again=r=>r.srs?.failDay===today()&&r.srs.cleared!==today();
 const due=r=>r.srs?.due||today();
 const gradeName=r=>!r.included?'빠짐':grades[r.grade]||'미평가';
 const paint=r=>!r.included?'#626872':colors[r.grade];
+
+// One review catalog across this browser's audio library.
+const dueNow=r=>r.included&&(due(r)<=today()||again(r));
+const reviewOrder=(a,b)=>(again(a)?a.retryAt:0)-(again(b)?b.retryAt:0);
+const undoKey='drill-ui:gradeUndo';
+let undoStack=[],dailySeq=0;
+try{undoStack=JSON.parse(sessionStorage.getItem(undoKey)||'[]').filter(u=>u.day===today())}catch{}
+function syncUndo(){
+ undoStack=undoStack.filter(u=>u.day===today()).slice(-40);
+ try{sessionStorage.setItem(undoKey,JSON.stringify(undoStack))}catch{}
+ const u=undoStack.at(-1);
+ for(const id of ['undoGrade','dailyUndo']){
+   $(id).hidden=!u;
+   $(id).title=u?u.title+' · '+fmt(u.s)+' · '+grades[u.g]+' 취소 (Ctrl+Z)':'';
+ }
+}
+function gradeState(r){
+ const h=r.history?.find(x=>x.date===today()&&x.first);
+ const t=r.session||{};
+ return JSON.stringify({included:r.included,grade:r.grade,srs:r.srs,retryAt:r.retryAt,
+   session:[t.graded??null,t.beforeGrade??null,t.retried??null],history:h?[h.grade??null,h.due??null]:null})
+}
+function restoreGrade(r,before){
+ const b=JSON.parse(before);
+ for(const field of ['included','grade','srs','retryAt'])r[field]=b[field];
+ const h=r.history?.find(x=>x.date===today()&&x.first);
+ const set=(o,k,v)=>{if(v===null)delete o[k];else o[k]=v};
+ if(h&&b.history){set(h,'grade',b.history[0]);set(h,'due',b.history[1])}
+ if(r.session)['graded','beforeGrade','retried'].forEach((k,i)=>set(r.session,k,b.session[i]));
+}
+function undoGrade(){
+ syncUndo();const u=undoStack.at(-1);if(!u)return say('되돌릴 등급이 없습니다.');
+ const here=u.k===key;
+ try{
+ const data=here?null:JSON.parse(localStorage.getItem(u.k));
+ const all=here?rows:data?.segments;
+ const r=all?.[u.index];
+ if(!r||r.s!==u.s||r.e!==u.e||r.marked!==u.marked||gradeState(r)!==u.after){
+  undoStack.pop();syncUndo();return dailyMessage('구간이나 등급이 변경되어 취소하지 않았습니다.')
+ }
+ restoreGrade(r,u.before);
+ if(here){if(!save()){restoreGrade(r,u.after);return dailyMessage('저장 공간을 확인해 주세요.')}}
+ else localStorage.setItem(u.k,JSON.stringify(data));
+ undoStack.pop();syncUndo();
+ if(here){if(!dueNow(r))filter=false;choose(r);center(r.s);if($("daily").open)$("daily").close()}
+ if($('daily').open||!here)openDaily('등급 취소 · '+u.title+' · '+fmt(u.s));
+ else say('등급 취소 · '+fmt(u.s)+' · '+gradeName(r))
+ }catch{dailyMessage('기록을 읽거나 저장하지 못했습니다.')}
+}
+function dailyMessage(msg){if($('daily').open)$('dailyInfo').textContent=msg;else say(msg)}
+function dailyRows(list){
+ const all=list.map(r=>({...r,...migrate(r),marked:!!r.marked})).sort((a,b)=>a.s-b.s);
+ const labels=markLabels(all);
+ return all.map((r,index)=>({...r,index,label:labels.get(r)})).filter(dueNow).sort(reviewOrder)
+}
+async function openDaily(msg=''){
+ stop();syncUndo();
+ const seq=++dailySeq,d=$('daily'),box=$('dailyList');
+ if(!d.open)d.showModal();
+ box.replaceChildren();$('dailyInfo').textContent='전체 음원 확인 중…';
+ const entries=await audioEntries();
+ if(seq!==dailySeq||!d.open)return;
+ let files=0,total=0,skipped=0;
+ for(const entry of entries){
+  const {k,name,file,stored}=entry;
+  let items;
+  try{items=dailyRows(k===key?rows:JSON.parse(localStorage.getItem(k))?.segments||[])}
+  catch{skipped++;continue}
+  if(!items.length)continue;
+  files++;total+=items.length;
+  const group=document.createElement('section'),head=document.createElement('h3');
+  const need=file&&!stored&&k!==key;
+  head.textContent=name+' · '+items.length+'개'+(need?' · 원본 연결 필요':'');
+  group.append(head);
+  for(const r of items){
+   const b=document.createElement('button'),label=document.createElement('strong'),time=document.createElement('span'),detail=document.createElement('small');
+   label.textContent=r.label;
+   time.textContent=fmt(r.s)+' – '+fmt(r.e);
+   detail.textContent=[again(r)?'오늘 다시':due(r)<today()?'밀린 복습':r.grade?'오늘 예정':'미평가',r.note].filter(Boolean).join(' · ');
+   b.append(label,time,detail);b.onclick=()=>goDaily(entry,r,seq);group.append(b);
+  }
+  box.append(group)
+ }
+ $('dailyInfo').textContent=[msg,total?files+'개 음원 · 남은 구간 '+total+'개':'오늘 복습할 구간이 없습니다.',skipped?'확인 불가 '+skipped+'개':''].filter(Boolean).join('　');
+ box.scrollTop=0
+}
+async function goDaily(entry,r,seq,original){
+ const {k,file,stored}=entry,d=$('daily');
+ if(k!==key&&file&&!stored&&!original){
+  $('linkFile').onchange=e=>{
+   const f=e.target.files[0];e.target.value='';
+   if(!f||!d.open||seq!==dailySeq)return;
+   if(audioKey(f)!==k)return dailyMessage('같은 이름과 크기의 원본 파일을 선택해 주세요.');
+   goDaily(entry,r,seq,f)
+  };
+  $('linkFile').click();return
+ }
+ try{
+  if(k!==key){
+   dailyMessage('음원 여는 중…');
+   const f=file?(original||await audioStore('get',k)):null;
+   if(!d.open||seq!==dailySeq)return;
+   if(file&&!f)throw Error();
+   const job=file?local(f,!!original):preset(k.slice(6));
+   const v=version;await job;
+   if(!d.open||seq!==dailySeq||v!==version)return;
+  }
+  if(key!==k)throw Error();
+  const row=rows[r.index];
+  if(!row||row.s!==r.s||Math.abs(row.e-r.e)>.5||row.marked!==r.marked||!dueNow(row))return openDaily('목록이 바뀌어 갱신했습니다.');
+  d.close();filter=true;choose(row);center(row.s);
+  $('items').querySelector('.active')?.scrollIntoView({block:'nearest'})
+ }catch{dailyMessage('음원을 열 수 없습니다. 음원 목록에서 원본을 다시 연결해 주세요.')}
+}
+$('dailyClose').onclick=()=>$('daily').close();
+$('dailyUndo').onclick=$('undoGrade').onclick=undoGrade;
+$('allRows').onclick=()=>{filter=false;render()};
+syncUndo();
+
 function visible(){
  if(!filter)return rows;
- return rows.filter(r=>r.included&&(due(r)<=today()||again(r))).sort((a,b)=>(again(a)?a.retryAt:0)-(again(b)?b.retryAt:0))
+ return rows.filter(dueNow).sort(reviewOrder)
 }
 function attempt(r){
  if(r.session?.date!==today())r.session={date:today(),count:0,rates:[],first:null,graded:false};
@@ -346,7 +479,7 @@ function toggleMember(){
  if(!cur)return say('문장을 먼저 선택해 주세요.');
  cur.included=!cur.included;
  if(cur.included&&!cur.srs)cur.srs=newReview();
- save();reviewUI();list();draw()
+ save();render()
 }
 function canGrade(r,t){
  return !t.graded||!t.first||again(r)
@@ -371,29 +504,33 @@ function grade(g){
  if(!cur)return say('문장을 먼저 선택해 주세요.');
  let t=attempt(cur);
  if(!canGrade(cur,t))return say('오늘의 등급은 이미 확정됐습니다.');
+ const u={day:today(),title,k:key,index:rows.indexOf(cur),s:cur.s,e:cur.e,marked:cur.marked,g,before:gradeState(cur)};
  cur.included=true;
  if(!t.beforeGrade)t.beforeGrade={...(cur.srs||newReview())};
  cur.srs=proposedGrade(cur,t,g);
  if(g===1)t.beforeGrade={...cur.srs};
  cur.grade=g;cur.retryAt=g===1?Date.now():0;t.graded=true;t.retried=false;
  let h=cur.history.find(h=>h.date===today()&&h.first);if(h){h.grade=g;h.due=due(cur)}
- save();reviewUI();list();draw();
+ if(!save()){restoreGrade(cur,u.before);return}
+ u.after=gradeState(cur);undoStack.push(u);syncUndo();
+ $('current').textContent=markLabels().get(cur)+' 구간';
+ reviewUI();list();draw();
  say(grades[g]+' · '+(g===1?'오늘 목록 맨 뒤 · ':'')+'다음 복습 '+due(cur));
  if(filter){
  let v=visible();if(v.length&&v[0]!==cur)choose(v[0]);
- else if(!v.length)say('오늘 복습을 마쳤습니다. 다음 복습 '+due(cur))
+ else if(!v.length){filter=false;render();openDaily('이 음원 복습 완료')}
  }
 }
 
 let expanded=null;
-function markLabels(){
+function markLabels(sourceRows=rows){
  const labels=new Map();
- for(const r of rows)if(r.marked)labels.set(r,'M'+pad(labels.size+1));
+ for(const r of sourceRows)if(r.marked||r.included)labels.set(r,'M'+pad(labels.size+1));
  return labels
 }
 function list(){
  const marks=markLabels();
- let v=visible(),box=$('items'),old=box.scrollTop;box.replaceChildren();$('count').textContent='문장 목록 · '+v.length;
+ let v=visible(),box=$('items'),old=box.scrollTop;box.replaceChildren();$('count').textContent=(filter?'복습 · ':'문장 목록 · ')+v.length;
  if(!v.includes(expanded))expanded=null;
  if(!v.length)box.textContent=filter?'오늘 복습할 문장이 없습니다.':'저장한 문장이 여기에 표시됩니다.';
 
@@ -404,7 +541,7 @@ function list(){
  b.style.setProperty('--color',paint(r));b.children[1].textContent=fmt(r.s);
  let part=r.marked&&contextFor(r);b.children[2].textContent=r.marked&&(part||dict||!r.text)?'~ '+fmt(r.e):dict?'문장 '+(rows.indexOf(r)+1):r.text||'대본 없음';let done=r.included&&due(r)>=addDays(30);entry.classList.toggle('finished',done);
  b.lastChild.textContent=done?'거의 끝남':gradeName(r);b.children[0].title=gradeName(r);
- if(r.marked){
+ if(marks.has(r)){
  const badge=document.createElement('span');
  badge.className='markBadge';badge.textContent=marks.get(r);
  b.insertBefore(badge,b.children[1])
@@ -441,11 +578,11 @@ function historyView(){
 }
 function times(){let r=cur||sel;if(r){$('start').value=+r.s.toFixed(3);$('end').value=+r.e.toFixed(3)}}
 function render(){
- $('current').textContent=cur?(cur.marked?markLabels().get(cur)+' 구간':'문장 '+pad(rows.indexOf(cur)+1)):sel?'선택 구간':'현재 문장';
+ $('current').textContent=cur?((cur.marked||cur.included)?markLabels().get(cur)+' 구간':'문장 '+pad(rows.indexOf(cur)+1)):sel?'선택 구간':'현재 문장';
  $('hint').hidden=!!cur;$('hint').textContent=sel?fmt(sel.s)+' ~ '+fmt(sel.e)+'　 M을 눌러 문장으로 저장하세요.':'파형에서 연습할 부분을 드래그한 뒤 ‘문장 저장’을 눌러 주세요.';
  for(let id of ['editor','member','del'])$(id).hidden=!cur;
  $('writing').hidden=!dict;$('scriptBox').hidden=dict;$('feedback').hidden=true;$('history').open=false;
- press('dict',dict);press('filter',filter);
+ press('dict',dict);$('allRows').hidden=!filter;
  $('script').value=dict?'':cur?.text||'';$('note').value=cur?.note||'';$('answer').value=cur?.draft||'';
  if(cur)times();scriptView();reviewUI()
  historyView();list();draw();clock()
@@ -778,7 +915,7 @@ const waveHint=cv.title;
 cv.onpointermove=e=>{
  if(!drag){
  const hovered=onBar(e)&&stripHit(pos(e));
- cv.title=hovered?.marked?markLabels().get(hovered)+' · '+fmt(hovered.s)+' ~ '+fmt(hovered.e):waveHint
+ cv.title=(hovered?.marked||hovered?.included)?markLabels().get(hovered)+' · '+fmt(hovered.s)+' ~ '+fmt(hovered.e):waveHint
  }
  if(!drag){cv.style.cursor=edge(e)?'ew-resize':onBar(e)?'pointer':'crosshair';return}
  let x=pos(e);if(!drag.moved&&Math.abs(x-drag.x)<3)return;
@@ -1240,11 +1377,14 @@ let buttons={
  in:()=>zoom(scale*2),out:()=>zoom(scale/2),fit:()=>{manualView=false;zoom(1)},mark,copy,compare,
  del:()=>{if(cur&&confirm('현재 문장과 받아쓰기 기록을 삭제하시겠습니까?')){stop();rows.splice(rows.indexOf(cur),1);cur=null;layout();save();render()}},
  dict:()=>{expanded=null;dict=!dict;render();if(dict&&cur)$('answer').focus()},
- filter:()=>{filter=!filter;let v=visible();if(filter&&!v.includes(cur)){if(v.length)return choose(v[0]);stop();cur=sel=null}render()}
+ filter:()=>openDaily()
 };
 for(let [id,fn] of Object.entries(buttons))$(id).onclick=fn;
 const shortcuts={Space:'play',KeyR:'again',KeyL:'loop',BracketLeft:'slow',BracketRight:'fast',Backslash:'rate',IntlBackslash:'rate',Equal:'in',NumpadAdd:'in',Minus:'out',NumpadSubtract:'out',Digit0:'fit',KeyM:'mark',KeyD:'dict',Delete:'del',KeyC:'copy',KeyF:'filter'};
 document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.code==='KeyZ'&&!e.isComposing&&!e.target.matches('input,textarea,select,[contenteditable]')&&(!document.querySelector('dialog[open]')||$('daily').open)){
+  e.preventDefault();if(!e.repeat)undoGrade();return
+ }
  if(e.isComposing||e.keyCode===229||document.querySelector('dialog[open]'))return;
  let input=e.target.matches('input,textarea,select,[contenteditable]');
  if(e.key==='Escape'){e.target.blur();return}
@@ -1262,7 +1402,7 @@ document.addEventListener('keydown',e=>{
  if(fn){e.preventDefault();if(!e.repeat||/Arrow|Bracket|Minus|Equal/.test(code))fn()}
 });
 let calendarDay=today();
-function syncDate(){if(calendarDay!==today()){calendarDay=today();reviewUI();list()}}
+function syncDate(){if(calendarDay!==today()){calendarDay=today();syncUndo();reviewUI();list();if($('daily').open)openDaily()}}
 window.addEventListener('focus',syncDate);setInterval(syncDate,30000);
 for(let id of ['auto','compact']){
  try{$(id).checked=localStorage.getItem('drill-ui:'+id)!=='off'}catch{}
