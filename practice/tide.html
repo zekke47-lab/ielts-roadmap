@@ -732,6 +732,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
       <button id="sigBtn">질문 신호 모아 보기</button>
       <button id="weekBtn">최근 7일 청크 점검</button>
       <button id="noahBtn"></button>
+      <span id="noahNote" class="privacy"></span>
     </div>
   </section>
 
@@ -1795,7 +1796,11 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     let box = null;
     try { box = await caches.open(NOAH_CACHE); const hit = await box.match(key); if (hit) return await hit.blob(); } catch (e) {}
     const r = await fetch('https://api.elevenlabs.io/v1/text-to-speech/' + NOAH_VOICE + '?output_format=mp3_44100_128', { method: 'POST', headers: { 'xi-api-key': elKey(), 'Content-Type': 'application/json', Accept: 'audio/mpeg' }, body: JSON.stringify({ text: t, model_id: NOAH_MODEL }) });
-    if (!r.ok) throw new Error('Noah 목소리 만들기 실패 ' + r.status);
+    if (!r.ok) {
+      let why = '';
+      try { const j = await r.json(); const d = j.detail || j; why = (d.status || d.code || '') + (d.message ? ' · ' + d.message : ''); } catch (e) {}
+      throw new Error('HTTP ' + r.status + (why ? ' · ' + why : ''));
+    }
     const b = await r.blob();
     try { if (box) await box.put(key, new Response(b, { headers: { 'Content-Type': 'audio/mpeg' } })); } catch (e) {}
     return b;
@@ -1807,12 +1812,13 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     stopQ(); try { speechSynthesis.cancel(); } catch (e) {}
     const my = qSeq; let fired = false;
     const fin = () => { if (fired || my !== qSeq) return; fired = true; if (done) done(); };
-    const fallback = (e) => { if (e) console.warn(e); if (my === qSeq) speak(t, fin); };
+    const note = (m) => { const n = $('noahNote'); if (n) n.textContent = m; };
+    const fallback = (e) => { console.warn('Noah 목소리 실패', e); note('Noah 목소리를 만들지 못해 브라우저 목소리로 읽었습니다 — ' + (e && e.message ? e.message : '재생 오류')); if (my === qSeq) speak(t, fin); };
     try {
       const b = await noahBlob(t); if (my !== qSeq) return;
       const a = new Audio(URL.createObjectURL(b)); qAudio = a;
-      a.onended = fin; a.onerror = () => fallback();
-      await a.play();
+      a.onended = fin; a.onerror = () => fallback(new Error('재생 오류'));
+      await a.play(); note('');
     } catch (e) { fallback(e); }
   };
   const noahLabel = () => { const b = $('noahBtn'); if (b) b.textContent = !elKey() ? '질문 목소리: 브라우저 기본 (일레븐랩스 키 없음)' : noahOn() ? '질문 목소리: Noah' : '질문 목소리: 브라우저 기본'; };
