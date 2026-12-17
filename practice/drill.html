@@ -466,6 +466,7 @@ function start(reset=false){
  if(reset||a.currentTime<r.s||a.currentTime>=r.e-.005)a.currentTime=r.s;
  playing=true;$('play').classList.add('running');$('play').textContent='Ⅱ 정지';
  let candidate=dict&&r===cur?cur:null,initialRate=speed;
+ preparePlaybackSound();
  a.play().then(()=>{if(id===token){if(candidate&&candidate===cur){track(candidate,initialRate,true);if(speed!==initialRate)track(candidate,speed,false)}check()}}).catch(()=>{if(id===token){stop();say('재생할 수 없습니다. 음원 형식을 확인해 주세요.')}})
 }
 function check(){
@@ -866,8 +867,31 @@ try{
  gainNode=audioCtx.createGain();
  audioCtx.createMediaElementSource(a).connect(gainNode);
  gainNode.connect(audioCtx.destination);
- a.addEventListener('play',()=>{if(audioCtx.state!=='running')audioCtx.resume().catch(()=>{})});
+
 }catch{gainNode=null}
+// The slider owns the level. Reconcile the media element on every restart,
+// without writing preferences or raising the gain above unity.
+function syncSoundOutput(){
+ const off=muted||volume===0,level=off?0:volume/100;
+ if(gainNode&&Math.abs(gainNode.gain.value-level)>1e-7)gainNode.gain.value=level;
+ const target=gainNode?1:volume/100;
+ if(Math.abs(a.volume-target)>1e-7)a.volume=target;
+ if(a.muted!==off)a.muted=off;
+}
+let soundRepairs=0;
+function preparePlaybackSound(){
+ soundRepairs=2;
+ syncSoundOutput();
+ if(gainNode&&audioCtx.state!=='running')audioCtx.resume().then(syncSoundOutput).catch(()=>{});
+}
+for(const event of ['loadedmetadata','play','playing'])a.addEventListener(event,syncSoundOutput);
+// Bound retries if another controller keeps rewriting media volume.
+a.addEventListener('volumechange',()=>{
+ if(!playing||waiting||!soundRepairs)return;
+ if(Math.abs(a.volume-(gainNode?1:volume/100))>1e-7){
+   --soundRepairs;syncSoundOutput();
+ }
+});
 function restoreSound(){
  try{
  const pref=JSON.parse(localStorage.getItem('drill-ui:sound'));
@@ -877,8 +901,7 @@ function restoreSound(){
 }
 function applySound(persist=true){
  const off=muted||volume===0;
- if(gainNode){a.volume=1;a.muted=false;gainNode.gain.value=off?0:volume/100}
- else{a.volume=volume/100;a.muted=off}
+ syncSoundOutput();
  $('volume').value=volume;$('volume').setAttribute('aria-valuetext',volume+'%');
  $('level').textContent=(off?0:volume)+'%';press('mute',off);
  $('mute').title=(off?'음소거 해제':'음소거')+' (V)';
