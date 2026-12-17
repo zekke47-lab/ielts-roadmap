@@ -4006,6 +4006,145 @@
      "ko": "(반대) 그게 될지 모르겠어요"
     }
    ]
+  },
+  {
+   "id": "v085",
+   "group": "편지 끝말",
+   "word": "make a formal complaint to the relevant authorities",
+   "blank": "make a formal complaint to the relevant authorities",
+   "ko": "관련 당국에 정식으로 신고하다 (요청이 지켜지지 않을 때의 경고)",
+   "example": "If the repairs are not done by Friday, I will make a formal complaint to the relevant authorities.",
+   "exampleKo": "관련 당국에 정식으로 신고하다",
+   "cue": "불만 편지 끝 · 요청을 안 들어주면 어디든 관련 기관에 신고하겠다고 경고하기 (기관 이름 몰라도 됨)",
+   "syn": "take this matter further",
+   "pair": "declare(선언·세관 신고)는 항의 뜻이 아님 / complaint 앞 동사는 make",
+   "added": "2026-12-17",
+   "chunks": [
+    "make a formal complaint to + 기관 (~에 정식으로 신고·항의하다)",
+    "make a complaint about + 문제 (~에 대해 항의하다)",
+    "the relevant authorities (관련 당국, 항상 the)",
+    "take this matter further (이 일을 더 크게 문제 삼다)"
+   ],
+   "examples": [
+    {
+     "en": "If the noise continues, I will make a formal complaint to the relevant authorities.",
+     "blank": "make a formal complaint to the relevant authorities",
+     "ko": "관련 당국에 정식으로 신고하다"
+    },
+    {
+     "en": "I made a formal complaint to the council about the broken streetlights.",
+     "blank": "made a formal complaint to",
+     "ko": "~에 정식으로 항의했다"
+    },
+    {
+     "en": "Several residents have made complaints about the smell from the factory.",
+     "blank": "made complaints about",
+     "ko": "~에 대해 항의했다"
+    },
+    {
+     "en": "The incident was reported to the relevant authorities.",
+     "blank": "the relevant authorities",
+     "ko": "관련 당국"
+    },
+    {
+     "en": "If I do not hear from you within a week, I will have no choice but to take this matter further.",
+     "blank": "take this matter further",
+     "ko": "이 일을 더 크게 문제 삼다"
+    }
+   ]
+  },
+  {
+   "id": "v086",
+   "group": "문법 틀",
+   "word": "give + 사람 + a full refund by + 기한",
+   "blank": "give me a full refund by",
+   "ko": "~까지 저에게 전액 환불해 주다 (환불하는 쪽 = 상대)",
+   "example": "Please give me a full refund by the end of this month.",
+   "exampleKo": "~까지 저에게 전액 환불해 주다",
+   "cue": "요청 문장 · please 뒤 동사는 상대가 할 일 — 상대가 돈을 돌려주는 자리",
+   "pair": "Please get a refund = 상대가 환불을 받으라는 뜻(틀림) / I would like to get a refund = 내가 받음(맞음) · 기한은 by, 기간은 within",
+   "accept": [
+    "give me a full refund before"
+   ],
+   "added": "2026-12-17",
+   "chunks": [
+    "give + 사람 + a (full) refund (~에게 (전액) 환불해 주다)",
+    "get / receive a refund (내가 환불을 받다)",
+    "by + 날짜 (~까지, 기한)",
+    "within + 기간 (~ 안에)",
+    "pay + 사람 + back (~에게 돈을 돌려주다)"
+   ],
+   "examples": [
+    {
+     "en": "Please give me a full refund by next Friday.",
+     "blank": "give me a full refund by",
+     "ko": "~까지 저에게 전액 환불해 주다"
+    },
+    {
+     "en": "I would like to get a full refund for the faulty heater.",
+     "blank": "get a full refund",
+     "ko": "(내가) 전액 환불을 받다"
+    },
+    {
+     "en": "The airline agreed to give all passengers a full refund.",
+     "blank": "give all passengers a full refund",
+     "ko": "모든 승객에게 전액 환불해 주다"
+    },
+    {
+     "en": "Please reply within seven days.",
+     "blank": "within seven days",
+     "ko": "7일 안에"
+    },
+    {
+     "en": "If you do not pay me back by then, I will take further action.",
+     "blank": "pay me back by then",
+     "ko": "그때까지 저에게 돈을 돌려주다"
+    }
+   ]
+  },
+  {
+   "id": "v087",
+   "group": "문법 틀",
+   "word": "be disappointed that + 주어 + 동사",
+   "blank": "disappointed that",
+   "ko": "~해서 실망스럽다 (불만 편지에서 유감 표현)",
+   "example": "I am very disappointed that this happened.",
+   "exampleKo": "~해서 실망스럽다",
+   "cue": "불만 편지 · 일어난 일에 대한 실망·유감 (사과로 오해받지 않게)",
+   "pair": "that 뒤에는 주어+동사 (what this happen ✗) / 명사면 disappointed with + 명사 · I'm sorry that ~은 사과로 읽힐 수 있음",
+   "added": "2026-12-17",
+   "chunks": [
+    "be disappointed that + 주어 + 동사",
+    "be disappointed with + 명사 (~에 실망하다)",
+    "be disappointed to + 동사원형 (~해서 실망하다)"
+   ],
+   "examples": [
+    {
+     "en": "I was disappointed that the room had not been cleaned.",
+     "blank": "disappointed that",
+     "ko": "~해서 실망스러웠다"
+    },
+    {
+     "en": "We were disappointed that nobody had told us about the change.",
+     "blank": "disappointed that",
+     "ko": "~해서 실망스러웠다"
+    },
+    {
+     "en": "I am disappointed with the quality of the service.",
+     "blank": "disappointed with",
+     "ko": "~에 실망하다"
+    },
+    {
+     "en": "I was disappointed to find that the course had been cancelled.",
+     "blank": "disappointed to find",
+     "ko": "~을 알고 실망하다"
+    },
+    {
+     "en": "Many customers are disappointed with the new opening hours.",
+     "blank": "disappointed with",
+     "ko": "~에 실망하다"
+    }
+   ]
   }
  ],
  "questions": [
