@@ -2004,7 +2004,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
       let r = await send('scribe_v3');
       if (r.status === 400 || r.status === 422) r = await send('scribe_v2');
       if (r.status === 401) { try { localStorage.removeItem(EL_KEY); } catch (e) {} throw new Error('API 키가 맞지 않습니다. 버튼을 다시 눌러 키를 새로 넣어 주세요.'); }
-      if (!r.ok) throw new Error('일레븐랩스 오류 (' + r.status + '). 크롬 받아쓰기 결과를 그대로 쓰거나 직접 고쳐 주세요.');
+      if (!r.ok) { let why = ''; try { const j = await r.json(); const d = j && j.detail; why = typeof d === 'string' ? d : (d && (d.message || d.status)) || (Array.isArray(d) && d[0] && d[0].msg) || ''; } catch (e) {} throw new Error('일레븐랩스 오류 (' + r.status + ')' + (why ? ': ' + String(why).slice(0, 200) : '') + '. 크롬 받아쓰기 결과를 그대로 쓰거나 직접 고쳐 주세요.'); }
       const text = ((await r.json()).text || '').trim();
       const t = $('fixSaid'); if (t && text) { t.value = text; }
       box.innerHTML = `<div class="ok" style="margin-top:8px">일레븐랩스 받아쓰기로 바꿨습니다. 확인한 뒤 '비교하기'를 누르세요.</div>`;
