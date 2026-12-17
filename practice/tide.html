@@ -1704,7 +1704,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
       $('actions').innerHTML = box + `<button class="show" id="showBtn">정답 보기 (${box ? 'Enter' : '스페이스'})</button>` + hintBtn;
       $('showBtn').onclick = reveal;
       if ($('hintBtn')) $('hintBtn').onclick = () => { const v = $('ans') ? $('ans').value : ''; hinted = true; show(); if ($('ans')) $('ans').value = v; };
-      if (box) { const a = $('ans'); if (matchMedia('(pointer: fine) and (min-width: 741px)').matches) a.focus({ preventScroll: true }); a.onkeydown = (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); reveal(); } }; }
+      if (box) { const a = $('ans'); if (matchMedia('(pointer: fine) and (min-width: 741px)').matches) a.focus({ preventScroll: true }); a.onkeydown = (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); e.stopPropagation(); reveal(); } }; }
     } else {
       const names = ['다시', '어려움', '알맞음', '쉬움'];
       // 쓰기 카드 추천: 부분 일치는 어려움, 철자 실수는 다시
@@ -1949,7 +1949,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     $('actions').innerHTML = `<textarea id="fixSaid" rows="3" spellcheck="false" autocapitalize="off" aria-label="받아쓰기 확인·수정">${esc(said)}</textarea>`
       + `<div class="row3"><button id="mineBtn"${recUrl ? '' : ' disabled'}>내 녹음 듣기</button><button id="reRec">다시 녹음</button><button class="show" id="okBtn">비교하기 (Enter)</button></div>`;
     const t = $('fixSaid');
-    t.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); confirmReview(redraw); } };
+    t.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); e.stopPropagation(); confirmReview(redraw); } };  // stopPropagation: 같은 Enter가 문서 단축키로 번져 비교 화면을 건너뛰지 않게
     if (matchMedia('(pointer: fine)').matches) { t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); }
     $('mineBtn').onclick = playMine; $('reRec').onclick = restart; $('okBtn').onclick = () => confirmReview(redraw);
   };
