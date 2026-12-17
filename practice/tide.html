@@ -1048,7 +1048,8 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
   for(const [key,base,ko,x,y,alts,pair] of boost2){
     const a=inputLine(x),b=inputLine(y),accept=alts.split(';').filter(Boolean),src=data.words.find(w=>w.id==='plus-'+base);
     const summary=a.blank+' · '+ko.split(' · ').pop();
-    data.words.push({id:'plus-'+key,group:'필수 연어',word:a.blank,ko,example:a.en,blank:a.blank,examples:[{...b,ko,accept}],accept,pair,chunks:[summary,...(src?[src.chunks[0]]:[])],levels:Object.fromEntries([[summary,2],...(src?[[src.chunks[0],3]]:[])]),sourceId:src?.sourceId});
+    data.words.push({id:'plus-'+key,group:'필수 연어',word:a.blank,ko,example:a.en,blank:a.blank,examples:[{...b,ko,accept}],accept,pair,chunks:[summary,...(src?[src.chunks[0]]:[])],levels:Object.fromEntries([[summary,2],...(src?[[src.chunks[0],3]]:[])]),sourceId:src?.sourceId,partner:src?.id});
+    if(src)src.partner='plus-'+key;
   }
   for(const w of data.words){
     if(!ratings[w.id]||!w.chunks)continue;
@@ -1556,9 +1557,14 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     // 질문 카드는 날마다 순서를 섞어서, 같은 청크가 줄지어 나오지 않게 함 (어떤 청크를 쓸지 직접 골라야 하므로)
     const hsh = (t) => { let h = 2166136261; for (const ch of t) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
     const mix = (arr) => mode === 'ask' ? [...arr].sort((a, b) => hsh(a.id + today) - hsh(b.id + today)) : arr;
-    const fresh = reviewOnly ? [] : [...cards.filter((c) => isNew(c) && c.kind === 'fix'), ...orderedFresh(mix(cards.filter((c) => isNew(c) && c.kind !== 'fix'))).slice(0, newLeft)];
-    $('sNew').textContent = fresh.length; $('sLearn').textContent = learn.length; $('sRev').textContent = rev.length;
-    queue = [...learn.sort((a,b)=>rec(a.id).at-rec(b.id).at), ...mix(rev).sort((a,b)=>Number(!!rec(b.id)?.boost)-Number(!!rec(a.id)?.boost)||Number(b.kind==='retry')-Number(a.kind==='retry')), ...fresh];
+    // 짝 카드(put pressure on ↔ under pressure 등)는 같은 날 함께 나오지 않게 함 — 섞여 헷갈리지 않고 따로 떠올리도록
+    const usedToday=new Set(pool.filter(c=>rec(c.id)?.last===today).map(c=>c.id));
+    const held=c=>{if(c.partner&&usedToday.has(c.partner))return true;usedToday.add(c.id);return false;};
+    const revQ = mix(rev).sort((a,b)=>Number(!!rec(b.id)?.boost)-Number(!!rec(a.id)?.boost)||Number(b.kind==='retry')-Number(a.kind==='retry')).filter(c=>!held(c));
+    const pick=[];if(!reviewOnly)for(const c of orderedFresh(mix(cards.filter((c) => isNew(c) && c.kind !== 'fix')))){if(pick.length>=newLeft)break;if(!held(c))pick.push(c);}
+    const fresh = reviewOnly ? [] : [...cards.filter((c) => isNew(c) && c.kind === 'fix'), ...pick];
+    $('sNew').textContent = fresh.length; $('sLearn').textContent = learn.length; $('sRev').textContent = revQ.length;
+    queue = [...learn.sort((a,b)=>rec(a.id).at-rec(b.id).at), ...revQ, ...fresh];
     if(learn.length===1 && queue.length>1 && queue[0].id===lastMiss) queue.splice(1,0,queue.shift());
   };
   const next = () => { purgeResets(srs); today=addDays(0); if(newDay.date!==today)newDay={date:today,ids:[]}; stopAll(); build(); cur = queue[0] || null; run = null;
