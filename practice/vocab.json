@@ -2154,7 +2154,7 @@
    ],
    "mode": "say",
    "sayCue": "지금 없는 것을 가정해서 '없다면 ~할 거예요'라고 말하기",
-   "check": "if i didn'?t have .{0,40}?(would|'d)",
+   "check": "if i didn'?t have .{0,40}?(would|'d|could|might)",
    "drills": [
     {
      "ko": "차가 없다면 출근하는 데 한 시간이 더 걸릴 거예요.",
@@ -2175,7 +2175,33 @@
     {
      "ko": "친구들이 없다면 많이 외로울 거예요.",
      "en": "If I didn't have my friends, I would feel very lonely."
+    },
+    {
+     "ko": "동기가 없었다면 지금까지도 운동을 안 하고 있을 거예요.",
+     "en": "If I didn't have this motivation, I still wouldn't be working out."
+    },
+    {
+     "ko": "지금 시력이 좋지 않다면 여태 답답한 안경을 쓰고 있을 거예요.",
+     "en": "If I didn't have good eyesight now, I would still be wearing those annoying glasses."
+    },
+    {
+     "ko": "친한 친구들이 없다면 막막할 거예요. 혼자 있는 걸 별로 안 좋아하거든요.",
+     "en": "If I didn't have my best friends, I would feel lost, because I don't really like being alone."
+    },
+    {
+     "ko": "솔직히 돈이 없다면 Claude를 쓸 여유가 없을 거예요.",
+     "en": "To be honest, if I didn't have money, I couldn't afford to use Claude."
+    },
+    {
+     "ko": "집에 에어컨이 없다면 여름마다 더워서 쪄 죽을 거예요.",
+     "en": "If I didn't have an air conditioner at home, I'd be dying from the heat every summer."
     }
+   ],
+   "own": true,
+   "swap": [
+    "정말: really → so, genuinely",
+    "would와 'd는 같은 뜻 (말할 때는 I'd가 더 자연스러움)",
+    "확신 정도: would → might(~할지도 몰라요), would probably(아마 ~할 거예요), couldn't(~할 수 없을 거예요)"
    ]
   },
   {
@@ -2217,7 +2243,7 @@
    ],
    "mode": "say",
    "sayCue": "예전에 시작해서 지금도 하고 있는 일과 그 기간 말하기",
-   "check": "(i'?ve|i have) been \\w+ing\\b.{0,40}?\\b(for|since)\\b",
+   "check": "\\b(i|we|you|they|he|she)('ve| have|'s| has) been \\w+ing\\b.{0,40}?\\b(for|since)\\b",
    "drills": [
     {
      "ko": "저는 3년째 이 동네에 살고 있어요.",
@@ -2238,7 +2264,33 @@
     {
      "ko": "저는 2020년부터 같은 회사에서 일하고 있어요.",
      "en": "I've been working at the same company since 2020."
+    },
+    {
+     "ko": "해외에서 일하겠다고 마음먹은 뒤로 쭉 영어 공부를 하고 있어요.",
+     "en": "I've been studying English ever since I made up my mind to work abroad."
+    },
+    {
+     "ko": "우리는 정말 잘 맞아서 4개월째 결혼 준비를 하고 있어요.",
+     "en": "We get along really well, so we've been getting ready for our wedding for four months."
+    },
+    {
+     "ko": "무려 5년째 같은 책상을 쓰고 있는데, 바꿀 필요를 못 느꼈어요.",
+     "en": "I've been using the same desk for five whole years, and I've never felt the need to replace it."
+    },
+    {
+     "ko": "이건 대학 때부터 쓰고 있는 텀블러예요.",
+     "en": "This is the tumbler I've been using since I was in college."
+    },
+    {
+     "ko": "3년째 운동하고 있는데, 무거운 걸 드는 게 점점 쉬워지고 있어요.",
+     "en": "I've been working out for three years, and it's getting easier to lift heavy weights."
     }
+   ],
+   "own": true,
+   "swap": [
+    "정말: really → so, genuinely",
+    "for + 기간: for three years → for over three years(3년 넘게), for almost three years(거의 3년), for a while now(꽤 오래)",
+    "since + 시점: since college → ever since college(그때부터 쭉)"
    ]
   },
   {
@@ -2301,7 +2353,33 @@
     {
      "ko": "저는 돈 관리하는 걸 잘 못해요.",
      "en": "I'm not good at managing money."
+    },
+    {
+     "ko": "모임에 가면 특히 처음 보는 사람과 꽤 잘 이야기해요.",
+     "en": "I'm pretty good at talking to strangers, especially at gatherings."
+    },
+    {
+     "ko": "저는 무언가를 오래 꾸준히 하는 걸 정말 잘해요.",
+     "en": "I'm really good at sticking to things for a long time."
+    },
+    {
+     "ko": "그림은 그렇게 잘 못 그리지만, 수학 문제는 꽤 잘 풀어요.",
+     "en": "I'm not that good at painting, but I'm pretty good at solving math problems."
+    },
+    {
+     "ko": "그녀는 사람들이 슬플 때 특히 그 마음을 정말 잘 이해해요.",
+     "en": "She's really good at understanding how people feel, especially when they're sad."
+    },
+    {
+     "ko": "저는 제가 아는 걸 다른 사람에게 설명하는 걸 꽤 잘해요.",
+     "en": "I'm pretty good at explaining what I know to other people."
     }
+   ],
+   "own": true,
+   "swap": [
+    "정말: really → so, genuinely, seriously",
+    "꽤: pretty → quite(같은 세기), fairly(그럭저럭), reasonably(무난하게, 겸손하게)",
+    "못하다: not that good at → not very good at, not great at"
    ]
   },
   {

@@ -2168,6 +2168,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
       const before = list.slice(0, seenN).map((e, k) => ({ e, k })).filter((o) => o.k !== now);
       if (before.length) extra += `<div class="box seen"><div class="t">앞서 연습한 문장</div>${before.map((o) => `<div class="answer-item">● ${markChunk(o.e.en, c)}</div>`).join('')}</div>`;
       if (c.pair) extra += `<div class="pair">${esc(c.pair)}</div>`;
+      if (c.swap?.length) extra += `<div class="box seen"><div class="t">바꿔 써도 되는 말</div>${c.swap.map((x) => `<div class="answer-item">● ${esc(x)}</div>`).join('')}</div>`;   // 부사·꾸미는 말 대안 (청크 자체는 그대로)
       extra = timingHtml('녹음 시작 후 첫 소리까지') + extra;
     }
     renderCard(h, open ? extra : null);
