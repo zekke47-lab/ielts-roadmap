@@ -1433,7 +1433,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
   const modeOf = (c) => c.kind === 'ask' ? 'ask' : (c.mode === 'say' && c.kind !== 'fix') ? 'say' : 'write';
   const SUB = {
     write: document.getElementById('subText').innerHTML,
-    say: "카드 한 장이 나오면 그 청크의 문장을 설정한 개수(기본 3개)만큼 이어서 말합니다. 중간 문장은 비교한 뒤 'Enter'로 다음 문장, 막혔으면 '1'(그 문장만 내일 다시)을 누르고, 마지막 문장에서 카드 전체를 판정합니다. 한국어 문장을 보고, 청크를 넣어 영어로 소리 내어 말합니다. 'R'로 녹음을 시작하고 다시 'R'로 멈추면, 먼저 받아 적힌 내 대답을 확인·수정한 뒤 'Enter'로 모범 문장과 비교합니다. 같은 카드가 다시 나올 때마다 청크는 그대로, 나머지 단어만 바뀐 새 문장이 나옵니다. 녹음을 시작한 뒤 첫 소리까지 걸린 시간과 2초 넘게 멈춘 곳도 보여 줍니다.",
+    say: "카드 한 장이 나오면 그 청크의 문장 3개를 이어서 말합니다. 중간 문장은 비교한 뒤 'Enter'로 다음 문장, 막혔으면 '1'(그 문장만 내일 다시)을 누르고, 마지막 문장에서 카드 전체를 판정합니다. 한국어 문장을 보고, 청크를 넣어 영어로 소리 내어 말합니다. 'R'로 녹음을 시작하고 다시 'R'로 멈추면, 먼저 받아 적힌 내 대답을 확인·수정한 뒤 'Enter'로 모범 문장과 비교합니다. 같은 카드가 다시 나올 때마다 청크는 그대로, 나머지 단어만 바뀐 새 문장이 나옵니다. 녹음을 시작한 뒤 첫 소리까지 걸린 시간과 2초 넘게 멈춘 곳도 보여 줍니다.",
     ask: "시험관 질문이 영어 소리로만 나옵니다. 어떤 청크를 쓸지는 알려 주지 않으니, 질문을 듣고 알맞은 청크를 직접 골라 대답하세요. 'R'을 누르면 질문이 나오고, 질문이 끝나는 순간 녹음과 시간 재기가 시작됩니다. 다시 'R'로 멈추면 받아 적힌 내 대답을 먼저 확인·수정하고, 'Enter'를 누르면 이 질문에 맞는 청크와 그 신호, 모범 답, 대답 시작까지 걸린 시간, 2초 넘게 멈춘 곳을 보여 줍니다. 'L'은 질문 다시 듣기, 'Q'는 질문 글자 보기입니다. 막히면 'H'로 힌트를 한 단계씩 엽니다(1단계: 질문의 신호와 청크의 한국어 뜻 / 2단계: 청크 영어). 비교한 뒤 맞는 청크가 안 나왔으면 'A'로 청크를 넣어 한 번 더 대답할 수 있습니다. 어느 단계까지 봤는지는 기록에 남고, '질문 신호 모아 보기'에서 청크마다 최근 결과를 볼 수 있습니다. '최근 7일 청크 점검'은 최근 7일 안에 추가된 청크의 질문 카드만 섞어서 풀고, 끝나면 청크별 결과를 보여 줍니다(복습 일정은 바뀌지 않음). '내 문장' 표시는 내 상황 문장으로 만든 카드입니다. Part 2는 실제 시험처럼 카드 글자가 보이고, 'R'로 바로 녹음을 시작합니다. 질문 카드는 그 질문에 쓰는 청크를 말하기 카드에서 모두 한 번 이상 연습해야 열립니다(모드 단추의 숫자는 열린 카드/전체 카드)."
   };
 
@@ -1532,7 +1532,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     return !last.blank||norm(last.blank)!==norm(list[at].blank);
   };
   // 말하기 카드 묶음: 카드 한 장이 나오면 문장 여러 개(sayPer)를 이어서 말함. 마지막 문장에서만 카드 판정
-  let sayPer = +load('sayPer', 3) || 3, run = null;
+  let sayPer = 3, run = null;   // 3개로 고정 (1개: 복습 한 번에 틀을 한 번만 꺼냄 / 5개: 카드 한 장이 너무 길어짐)
   // 최근 7일 청크 점검: 최근 7일 안에 추가된 말하기 카드를 쓰는 질문 카드만 모아 풂. 복습 일정(srs)은 바꾸지 않음
   let week = null;
   const ownMark = (c) => { const ts = c.kind === 'ask' ? (c.targets || []).map((id) => data.words.find((w) => w.id === id)).filter(Boolean) : [c]; return ts.some((w) => w.own) ? '<span class="own">내 문장</span>' : ''; };
@@ -1947,11 +1947,39 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
   const confirmReview = (redraw) => { const t = $('fixSaid'); if (t) said = t.value.trim(); reviewing = false; open = true; collectSpoken(cur, said); redraw(); };
   const reviewActions = (redraw, restart) => {
     $('actions').innerHTML = `<textarea id="fixSaid" rows="3" spellcheck="false" autocapitalize="off" aria-label="받아쓰기 확인·수정">${esc(said)}</textarea>`
-      + `<div class="row3"><button id="mineBtn"${recUrl ? '' : ' disabled'}>내 녹음 듣기</button><button id="reRec">다시 녹음</button><button class="show" id="okBtn">비교하기 (Enter)</button></div>`;
+      + `<div class="row3"><button id="mineBtn"${recUrl ? '' : ' disabled'}>내 녹음 듣기</button><button id="reRec">다시 녹음</button><button class="show" id="okBtn">비교하기 (Enter)</button></div>`
+      + `<button id="elBtn"${recUrl ? '' : ' disabled'} style="width:100%;margin-top:8px">정확하게 다시 받아쓰기 (일레븐랩스)</button><div id="elBox"></div>`;
     const t = $('fixSaid');
+    $('elBtn').onclick = () => elevenRetranscribe();
     t.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); e.stopPropagation(); confirmReview(redraw); } };  // stopPropagation: 같은 Enter가 문서 단축키로 번져 비교 화면을 건너뛰지 않게
     if (matchMedia('(pointer: fine)').matches) { t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); }
     $('mineBtn').onclick = playMine; $('reRec').onclick = restart; $('okBtn').onclick = () => confirmReview(redraw);
+  };
+  // 일레븐랩스 받아쓰기: 크롬 받아쓰기가 애매할 때만 버튼으로 씀. 키는 이 브라우저에만 저장(동기화·저장소에 올라가지 않음)
+  const EL_KEY = 'ieltsTide:local:elevenKey';
+  const elKey = () => { try { return localStorage.getItem(EL_KEY) || ''; } catch (e) { return ''; } };
+  const elevenRetranscribe = async () => {
+    const box = $('elBox'), btn = $('elBtn'); if (!box || !recUrl) return;
+    if (!elKey()) {
+      box.innerHTML = `<div class="small" style="margin-top:8px">일레븐랩스 API 키를 한 번만 넣어 주세요. 이 컴퓨터의 이 브라우저에만 저장되고, 다른 곳으로 동기화되지 않습니다.</div><div class="row2" style="margin-top:6px"><input id="elKeyIn" type="password" autocomplete="off" placeholder="xi-api-key" style="min-height:40px"><button class="show" id="elKeySave">저장하고 받아쓰기</button></div>`;
+      $('elKeySave').onclick = () => { const v = $('elKeyIn').value.trim(); if (!v) return; try { localStorage.setItem(EL_KEY, v); } catch (e) {} elevenRetranscribe(); };
+      $('elKeyIn').onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('elKeySave').click(); } };
+      $('elKeyIn').focus(); return;
+    }
+    btn.disabled = true; box.innerHTML = '<div class="live" style="margin-top:8px">일레븐랩스로 받아쓰는 중…</div>';
+    try {
+      const blob = await (await fetch(recUrl)).blob();
+      const send = async (model) => { const f = new FormData(); f.append('model_id', model); f.append('language_code', 'en'); f.append('tag_audio_events', 'false'); f.append('file', blob, 'answer.' + ((blob.type.split('/')[1] || 'webm').split(';')[0])); return fetch('https://api.elevenlabs.io/v1/speech-to-text', { method: 'POST', headers: { 'xi-api-key': elKey() }, body: f }); };
+      let r = await send('scribe_v3');
+      if (r.status === 400 || r.status === 422) r = await send('scribe_v2');
+      if (r.status === 401) { try { localStorage.removeItem(EL_KEY); } catch (e) {} throw new Error('API 키가 맞지 않습니다. 버튼을 다시 눌러 키를 새로 넣어 주세요.'); }
+      if (!r.ok) throw new Error('일레븐랩스 오류 (' + r.status + '). 크롬 받아쓰기 결과를 그대로 쓰거나 직접 고쳐 주세요.');
+      const text = ((await r.json()).text || '').trim();
+      const t = $('fixSaid'); if (t && text) { t.value = text; t.focus(); }
+      box.innerHTML = `<div class="ok" style="margin-top:8px">일레븐랩스 받아쓰기로 바꿨습니다. 확인한 뒤 '비교하기'를 누르세요.</div>`;
+    } catch (err) {
+      box.innerHTML = `<div class="no" style="margin-top:8px">${esc(err.message && !/Failed to fetch/.test(err.message) ? err.message : '일레븐랩스에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.')}</div>`;
+    } finally { if ($('elBtn')) $('elBtn').disabled = false; }
   };
   const nextInRun = (stuck) => {
     if (!runOn(cur) || !open || run.k >= run.idxs.length - 1) return;
@@ -2269,7 +2297,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
   // ---- 버튼·단축키 ----
   $('dirBtn').onclick = () => { dir = dir === 'ko' ? 'en' : 'ko'; save('dir2', dir); open = false; show(); };
   $('typeBtn').onclick = () => { typing = !typing; save('typing', typing); open = false; show(); };
-  const showLimit = () => { $('legacyOnly').checked=reviewOnly; $('limitRow').style.display=reviewOnly?'none':'inline-flex'; $('newLimit').value = limitOf(mode); $('limitMode').textContent = mode === 'say' ? '말하기' : mode === 'ask' ? '질문' : '쓰기'; $('perRow').style.display = mode === 'say' ? 'inline-flex' : 'none'; $('sayPer').value = String(sayPer); };
+  const showLimit = () => { $('legacyOnly').checked=reviewOnly; $('limitRow').style.display=reviewOnly?'none':'inline-flex'; $('newLimit').value = limitOf(mode); $('limitMode').textContent = mode === 'say' ? '말하기' : mode === 'ask' ? '질문' : '쓰기'; $('perRow').style.display = 'none'; $('sayPer').value = String(sayPer); };
   showLimit();
   $('legacyOnly').onchange=()=>{reviewOnly=$('legacyOnly').checked; save('reviewOnly',reviewOnly);showLimit();next()};
   $('sayPer').onchange = () => { sayPer = +$('sayPer').value || 3; save('sayPer', sayPer); next(); };
