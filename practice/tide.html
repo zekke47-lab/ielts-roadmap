@@ -641,13 +641,29 @@ button:disabled{color:#82898e;background:#1c1f22;border-color:#292d30}
 .stats{background:#171a1c;font-variant-numeric:tabular-nums}
 .stats b{font:600 23px/1 var(--serif);font-variant-numeric:tabular-nums}
 .stats .n{color:var(--ink)}
-.card{background:linear-gradient(145deg,#1e2225,#191c1f 75%);scrollbar-color:#454d51 transparent;border-color:#343a3e}
+.card{
+ --champagne:#e6cfa5;
+ --wash:rgba(189,145,84,.115);
+ background:
+   radial-gradient(ellipse 88% 74% at 12% 0%,var(--wash),transparent 100%),
+   linear-gradient(180deg,#222225 0%,#1c1e21 55%,#191b1e 100%) padding-box,
+   linear-gradient(160deg,#504a40,#383839 43%,#303337 85%) border-box;
+ background-clip:padding-box,padding-box,border-box;
+ border-color:transparent;
+ box-shadow:inset 0 1px 0 #fff3ce08,0 1px 2px #0003;
+ scrollbar-color:#454d51 transparent;
+}
+.card.answer-card{--wash:rgba(189,145,84,.075)}
 .card:before,.card:after{display:none}
 .card .ex,.card .model,.card .pair,.card .syn,.card .box .t{color:var(--ink)}
 .card .ex,.card .model,.card .cue,.card .ko{text-wrap:pretty;letter-spacing:-.025em}
 .card .ex{font-weight:500}
 .card .w,.card .ex b,.card .model b,.card .box b,.baseword,.form .sgc b,#entries b,#transfer a,#rankPanel a{color:var(--accent)}
-.card .tag,.card .blank,.form .sgq .pt,.card .box.chunks,#entries label:has(:checked),#transferState,#exampleState{
+.card .tag{
+ color:var(--champagne);background:#e6cfa50c;border-color:#e6cfa524;
+ font-weight:550;letter-spacing:.005em;border-radius:6px
+}
+.card .blank,.form .sgq .pt,.card .box.chunks,#entries label:has(:checked),#transferState,#exampleState{
  background:var(--accent-soft);color:var(--accent);border-color:#33514b}
 .card .blank{border-bottom-color:var(--accent)}
 .card .box,.card .box.seen{background:#141719;color:#d7dee1;border-color:var(--line);border-radius:9px}
