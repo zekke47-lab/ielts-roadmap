@@ -829,7 +829,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
   const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
   const load = (k, d) => { try { const v = localStorage.getItem('ieltsTide:v1:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   let queueSync = () => {};
-  const SYNCED = ['srs2', 'exSeen', 'mine', 'newDay', 'newLimit', 'legacyIds', 'legacyOrder'];
+  const SYNCED = ['srs2', 'exSeen', 'mine', 'newDay', 'newLimit', 'legacyIds', 'legacyOrder', 'resets'];
   const save = (k, v) => { try { localStorage.setItem('ieltsTide:v1:' + k, JSON.stringify(v)); } catch (e) {} if (SYNCED.includes(k)) queueSync(); };
   const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
@@ -1455,6 +1455,10 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
   if (!srs) {                              // 이전 버전 기록은 '새 카드'로 다시 시작
     srs = {}; save('srs2', srs);
   }
+  // 카드 기록 초기화: id -> 초기화 시각. 그보다 먼저 채점된 기록은 (다른 기기에서 합쳐 들어와도) 없는 것으로 봄
+  let resets = load('resets', {});
+  const purgeResets = (recs) => { for (const id of Object.keys(recs)) { const t = resets[id.split('::')[0]]; if (t && (recs[id]?.at || 0) <= t) delete recs[id]; } return recs; };
+  purgeResets(srs);
   let mine = load('mine', []);             // 내 실수 카드 (브라우저에만)
   let newDay = load('newDay', { date: today, ids: [] }); if (newDay.date !== today) newDay = { date: today, ids: [] };
   // 하루 새 카드 수: 쓰기 카드와 말하기 카드를 따로 정함 (이전 버전의 숫자 하나는 둘 다에 적용)
@@ -1471,7 +1475,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
   const modeOf = (c) => c.kind === 'ask' ? 'ask' : (c.mode === 'say' && c.kind !== 'fix') ? 'say' : 'write';
   const SUB = {
     write: document.getElementById('subText').innerHTML,
-    say: "카드 한 장이 나오면 그 청크의 문장 몇 개를 이어서 말합니다. 개수는 지난번 카드 판정으로 자동으로 정해집니다(처음 3개, 다시·어려움 4개, 알맞음 3개, 쉬움 2개). 문장마다 비교한 뒤 1~4로 판정합니다. '다시(1)'를 누른 문장은 그 문장만 내일 따로 나오고, 카드의 다음 복습 날짜는 그 묶음 문장들 중 가장 낮은 판정으로 정해집니다. '청크 목록 보기'에서 말하기 카드의 청크와 문장을 미리 볼 수 있습니다. 정답 화면에서 'R'을 누르면 정답을 보면서 다시 녹음해 볼 수 있습니다(판정에는 영향 없음). 한국어 문장을 보고, 청크를 넣어 영어로 소리 내어 말합니다. 'R'로 녹음을 시작하고 다시 'R'로 멈추면, 먼저 받아 적힌 내 대답을 확인·수정한 뒤 'Enter'로 모범 문장과 비교합니다. 같은 카드가 다시 나올 때마다 청크는 그대로, 나머지 단어만 바뀐 새 문장이 나옵니다. 녹음을 시작한 뒤 첫 소리까지 걸린 시간과 2초 넘게 멈춘 곳도 보여 줍니다.",
+    say: "카드 한 장이 나오면 그 청크의 문장 몇 개를 이어서 말합니다. 개수는 지난번 카드 판정으로 자동으로 정해집니다(처음 3개, 다시·어려움 4개, 알맞음 3개, 쉬움 2개). 문장마다 비교한 뒤 1~4로 판정합니다. '다시(1)'를 누른 문장은 그 문장만 내일 따로 나오고, 카드의 다음 복습 날짜는 그 묶음 문장들 중 가장 낮은 판정으로 정해집니다. '청크 목록 보기'에서 오늘 나올 말하기 카드와 전체 청크·문장을 미리 보고, 청크마다 기록을 초기화할 수 있습니다. 처음 보는 청크는 연습 전에 '청크 소개' 화면(뜻, 쓰는 때, 예문)이 먼저 나옵니다. 정답 화면에서 'R'을 누르면 정답을 보면서 다시 녹음해 볼 수 있습니다(판정에는 영향 없음). 한국어 문장을 보고, 청크를 넣어 영어로 소리 내어 말합니다. 'R'로 녹음을 시작하고 다시 'R'로 멈추면, 먼저 받아 적힌 내 대답을 확인·수정한 뒤 'Enter'로 모범 문장과 비교합니다. 같은 카드가 다시 나올 때마다 청크는 그대로, 나머지 단어만 바뀐 새 문장이 나옵니다. 녹음을 시작한 뒤 첫 소리까지 걸린 시간과 2초 넘게 멈춘 곳도 보여 줍니다.",
     ask: "시험관 질문이 영어 소리로만 나옵니다. 어떤 청크를 쓸지는 알려 주지 않으니, 질문을 듣고 알맞은 청크를 직접 골라 대답하세요. 'R'을 누르면 질문이 나오고, 질문이 끝나는 순간 녹음과 시간 재기가 시작됩니다. 다시 'R'로 멈추면 받아 적힌 내 대답을 먼저 확인·수정하고, 'Enter'를 누르면 이 질문에 맞는 청크와 그 신호, 모범 답, 대답 시작까지 걸린 시간, 2초 넘게 멈춘 곳을 보여 줍니다. 'L'은 질문 다시 듣기, 'Q'는 질문 글자 보기입니다. 일레븐랩스 키가 있으면 질문과 모범 답은 IELTS 시험관 Noah 목소리(Eleven v4)로 나오고(문장마다 처음 한 번만 만들고 이 브라우저에 저장), 위쪽 '질문 목소리' 단추로 브라우저 기본 목소리로 바꿀 수 있습니다. 막히면 'H'로 힌트를 한 단계씩 엽니다(1단계: 질문의 신호와 청크의 한국어 뜻 / 2단계: 청크 영어). 비교한 뒤 맞는 청크가 안 나왔으면 'A'로 청크를 넣어 한 번 더 대답할 수 있습니다. 어느 단계까지 봤는지는 기록에 남고, '질문 신호 모아 보기'에서 청크마다 최근 결과를 볼 수 있습니다. '최근 7일 청크 점검'은 최근 7일 안에 추가된 청크의 질문 카드만 섞어서 풀고, 끝나면 청크별 결과를 보여 줍니다(복습 일정은 바뀌지 않음). '내 문장' 표시는 내 상황 문장으로 만든 카드입니다. Part 2는 실제 시험처럼 카드 글자가 보이고, 'R'로 바로 녹음을 시작합니다. 질문 카드는 그 질문에 쓰는 청크를 말하기 카드에서 모두 한 번 이상 연습해야 열립니다(모드 단추의 숫자는 열린 카드/전체 카드)."
   };
 
@@ -1550,7 +1554,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     queue = [...learn.sort((a,b)=>rec(a.id).at-rec(b.id).at), ...mix(rev).sort((a,b)=>Number(!!rec(b.id)?.boost)-Number(!!rec(a.id)?.boost)||Number(b.kind==='retry')-Number(a.kind==='retry')), ...fresh];
     if(learn.length===1 && queue.length>1 && queue[0].id===lastMiss) queue.splice(1,0,queue.shift());
   };
-  const next = () => { today=addDays(0); if(newDay.date!==today)newDay={date:today,ids:[]}; stopAll(); build(); cur = queue[0] || null; run = null;
+  const next = () => { purgeResets(srs); today=addDays(0); if(newDay.date!==today)newDay={date:today,ids:[]}; stopAll(); build(); cur = queue[0] || null; run = null;
     if (week) cur = week.ids.length ? allCards().find((c) => c.id === week.ids[0]) || null : null;
     if (cur && modeOf(cur) === 'say' && cur.kind === 'word') {
       const n = exList(cur).length, base = exIdx(cur), idxs = [];
@@ -2100,7 +2104,24 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     if (recUrl) { URL.revokeObjectURL(recUrl); recUrl = null; }
     showSay();
   };
+  const introSeen = new Set();
+  const introOn = () => cur && modeOf(cur) === 'say' && cur.kind === 'word' && isNew(cur) && !introSeen.has(cur.id) && !open && !recOn && !reviewing && (!runOn(cur) || run.k === 0);
+  const introEx = () => { const l = exList(cur), used = runOn(cur) ? run.idxs : [exIdx(cur)]; const i = l.findIndex((_, k) => !used.includes(k)); return i >= 0 ? l[i] : l[used[used.length - 1]] || l[0]; };
+  const startPractice = () => { if (!introOn()) return; introSeen.add(cur.id); stopAll(); showSay(); };
+  const showIntro = () => {
+    const c = view(cur), ex = introEx();
+    let h = `<div class="tag">${ownMark(c)}${esc(c.group)} · 말하기 · 처음 보는 청크</div>`
+      + `<div class="w" style="font-size:30px">${esc(c.word)}</div><div class="ko" style="font-size:19px;margin-top:6px">${esc(c.ko)}</div>`
+      + (c.cue ? `<div class="hint" style="margin-top:12px">언제 쓰나요: ${esc(c.cue)}</div>` : '')
+      + (c.chunks?.length ? `<div class="small" style="margin-top:10px">${c.chunks.map(esc).join(' · ')}</div>` : '')
+      + `<hr><div class="small">예문</div><div class="model">${markChunk(ex.en, c)}</div><div class="ko" style="font-size:15px">${esc(ex.ko || '')}</div>`
+      + `<div class="small" style="margin-top:12px">예문을 듣고 소리 내어 두 번 따라 말한 뒤 연습을 시작하세요. 이 예문은 이번 연습 문제로 나오지 않습니다.</div>`;
+    renderCard(h, null);
+    $('actions').innerHTML = `<div class="row2"><button id="introListen">예문 듣기 (L)</button><button class="show" id="introGo">연습 시작 (Enter)</button></div>`;
+    $('introListen').onclick = () => speakQ(ex.en); $('introGo').onclick = startPractice;
+  };
   const showSay = () => {
+    if (introOn()) { showIntro(); return; }
     const c = view(cur), r = rec(c.id), list = exList(cur), dr = c.drill;
     const state = isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
     let h = `<div class="tag">${ownMark(c)}${c.kind==="fix"?"":rankMark(tier(c))}${esc(c.group)} · 말하기 · ${state}${list.length > 1 ? ` · 문장 ${exIdx(cur) + 1}/${list.length}` : ''}${runOn(cur) && run.idxs.length > 1 ? ` · 이번 묶음 ${run.k + 1}/${run.idxs.length}` : ''}</div>`;
@@ -2444,11 +2465,30 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     const st = (w) => { const r = srs[w.id]; if (!r || !r.reps && !r.due) return { k: 0, t: '아직 안 배움' }; if (r.due <= today) return { k: 1, t: '오늘 복습' }; return { k: 2, t: `다음 복습 ${r.due.slice(5).replace('-', '/')} (${r.ivl || 1}일 간격)` }; };
     const rows = ws.map((w) => ({ w, s: st(w) }));
     const cnt = [0, 1, 2].map((k) => rows.filter((x) => x.s.k === k).length);
-    $('chunkList').innerHTML = `<div class="small" style="margin:6px 0 10px">전체 ${ws.length}개 · 아직 안 배움 ${cnt[0]} · 오늘 복습 ${cnt[1]} · 복습 중 ${cnt[2]}</div>`
+    build();
+    const todays = queue.filter((c) => modeOf(c) === 'say');
+    const hasRec = (w) => Object.keys(srs).some((id) => id === w.id || id.startsWith(w.id + '::'));
+    $('chunkList').innerHTML = `<div class="sg" style="border-color:var(--accent,#7fe0c3)"><div class="sgc"><b>오늘 나올 말하기 카드 ${todays.length}장</b></div>`
+      + (todays.length ? todays.map((c) => `<div class="sgq"><span class="pt">${c.kind === 'retry' ? '문장' : isNew(c) ? '새' : '복습'}</span>${esc(c.word)}<div class="sgs">${esc(c.ko)}${c.kind === 'retry' ? ' · 따로 떼어진 문장: ' + esc(c.drills[0].ko) : ''}</div></div>`).join('') : '<div class="sgs">오늘 남은 말하기 카드가 없습니다.</div>') + `</div>`
+      + `<div class="small" style="margin:6px 0 10px">전체 ${ws.length}개 · 아직 안 배움 ${cnt[0]} · 오늘 복습 ${cnt[1]} · 복습 중 ${cnt[2]}</div>`
+      + (ws.some(hasRec) ? `<button class="resetBtn" data-id="*" style="margin:0 0 10px;min-height:30px;font-size:12px">배운 청크 기록 모두 초기화 (${ws.filter(hasRec).length}개)</button>` : '')
       + rows.map(({ w, s }) => `<details class="sg"><summary class="sgc">${w.own ? '<span class="own">내 문장</span>' : ''}<b>${esc(w.word)}</b><span>${esc(w.ko)}</span><span class="hl h${s.k === 0 ? 'n' : s.k === 1 ? '1' : '0'}">${esc(s.t)}${srs[w.id]?.lastG ? ' · 지난 판정 ' + GN[srs[w.id].lastG - 1] : ''} · 문장 ${(w.drills || []).length}개</span></summary>`
         + (w.cue ? `<div class="sgs" style="margin:4px 0 6px">${esc(w.cue)}</div>` : '')
+        + (hasRec(w) ? `<button class="resetBtn" data-id="${esc(w.id)}" style="margin:2px 0 8px;min-height:30px;font-size:12px">이 청크 기록 초기화</button>` : '')
         + (w.drills || []).map((d, i) => `<div class="sgq"><span class="pt">${i + 1}</span>${esc(d.en)}<div class="sgs">${esc(d.ko)}</div></div>`).join('') + `</details>`).join('');
+    $('chunkList').querySelectorAll('.resetBtn').forEach((b) => { b.onclick = () => {
+      if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = '한 번 더 누르면 초기화 (되돌릴 수 없음)'; return; }
+      (b.dataset.id === '*' ? ws.filter(hasRec).map((w) => w.id) : [b.dataset.id]).forEach(resetChunk); openChunks();
+    }; });
     $('chunkPanel').hidden = false; $('chunkPanel').scrollTop = 0; $('chunkClose').focus({ preventScroll: true });
+  };
+  // 청크 기록 초기화: 말하기 카드, 따로 떼어진 문장, 그 청크를 쓰는 질문 카드 기록을 지우고 '새 카드'로 되돌림
+  const resetChunk = (id) => {
+    const t = Date.now(), ids = [id, ...(data.questions || []).filter((q) => q.targets.includes(id)).map((q) => q.id)];
+    for (const x of ids) resets[x] = t;
+    purgeResets(srs); delete exSeen[id];
+    newDay.ids = newDay.ids.filter((x) => x !== id);
+    save('resets', resets); save('srs2', srs); save('exSeen', exSeen); save('newDay', newDay);
   };
   const closeChunks = () => { $('chunkPanel').hidden = true; show(); };
   $('chunkBtn').onclick = openChunks; $('chunkClose').onclick = closeChunks;
@@ -2488,6 +2528,12 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
       return;
     }
     if (cur && modeOf(cur) === 'say') {
+      if (introOn()) {
+        if (e.key === 'Enter') { e.preventDefault(); startPractice(); }
+        else if (e.code === 'KeyL') { e.preventDefault(); speakQ(introEx().en); }
+        else if (e.code === 'Space' || e.code === 'KeyR' || e.code === 'KeyH') e.preventDefault();
+        return;
+      }
       if (e.code === 'KeyR') { e.preventDefault(); recOn ? stopSay() : open ? reSay() : startSay(); return; }
       if (!open && e.code === 'KeyH' && !recOn) { e.preventDefault(); hinted = true; showSay(); return; }
       if (open && e.code === 'Space') { e.preventDefault(); playMine(); return; }
@@ -2544,7 +2590,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
   if(legacyIds.size)save('legacyIds',[...legacyIds]);
   const present=o=>Object.keys(o.srs2||{}).length||Object.keys(o.exSeen||{}).length||o.mine?.length;
   const transfer=$('transfer');
-  const summary=()=>({deck:'tide1',legacyIds:[...legacyIds],srs2:srs,exSeen,mine,newDay,newLimit,mode,legacyOrder});
+  const summary=()=>({deck:'tide1',legacyIds:[...legacyIds],srs2:srs,exSeen,mine,newDay,newLimit,mode,legacyOrder,resets});
   const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   const localKey='ieltsTide:v1:';
   const mergeProgress=(o,auto=false)=>{
@@ -2555,6 +2601,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     const allowed=id=>known.has(id)||(!old&&id.includes('::')&&known.has(id.split('::')[0]));
     let added=0,replaced=0,progress=0,order=legacyOrder,fixes=0;
     const before=summary();
+    if(o.resets&&typeof o.resets==='object')for(const [id,t] of Object.entries(o.resets))if(Number.isFinite(t)&&t>(resets[id]||0))resets[id]=t;
     for(const m of o.mine||[]){
       if(!/^m\d+$/.test(m?.id)||typeof m.wrong!=='string'||typeof m.right!=='string')throw Error('실수 카드 형식을 확인하세요.');
       if(!known.has(m.id)){mistakes.push(m);known.add(m.id);fixes++}
@@ -2579,8 +2626,9 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     if(load('newLimit',null)===null)for(const k of ['write','say','ask']){
       const n=typeof o.newLimit==='number'?o.newLimit:o.newLimit?.[k];if(Number.isInteger(n)&&n>=1&&n<=50)limits[k]=n;
     }
+    purgeResets(records);
     const result='추가 '+added+'장 · 일정 갱신 '+replaced+'장 · 예문 진도 반영 '+progress+'장 · 실수 추가 '+fixes+'장';
-    const resultData={srs2:records,exSeen:seen,newDay:day,mine:mistakes,newLimit:limits,legacyOrder:order};
+    const resultData={srs2:records,exSeen:seen,newDay:day,mine:mistakes,newLimit:limits,legacyOrder:order,resets};
     const sourceIds=old?Object.keys(o.srs2):Array.isArray(o.legacyIds)?o.legacyIds:[];
     resultData.legacyIds=[...new Set([...legacyIds,...sourceIds.filter(id=>known.has(id)&&records[id])])];
     if(old&&!added&&!replaced&&!progress&&!fixes&&!Object.keys(o.srs2).some(id=>known.has(id))&&!o.mine?.length)throw Error('현재 단어장과 일치하는 기록이 없습니다.');
