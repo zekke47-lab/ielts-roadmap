@@ -731,6 +731,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     <div class="bar" id="askBar" role="group" aria-label="질문 카드 도구">
       <button id="sigBtn">질문 신호 모아 보기</button>
       <button id="weekBtn">최근 7일 청크 점검</button>
+      <button id="noahBtn"></button>
     </div>
   </section>
 
@@ -1462,7 +1463,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
   const SUB = {
     write: document.getElementById('subText').innerHTML,
     say: "카드 한 장이 나오면 그 청크의 문장 3개를 이어서 말합니다. 중간 문장은 비교한 뒤 'Enter'로 다음 문장, 막혔으면 '1'(그 문장만 내일 다시)을 누르고, 마지막 문장에서 카드 전체를 판정합니다. 한국어 문장을 보고, 청크를 넣어 영어로 소리 내어 말합니다. 'R'로 녹음을 시작하고 다시 'R'로 멈추면, 먼저 받아 적힌 내 대답을 확인·수정한 뒤 'Enter'로 모범 문장과 비교합니다. 같은 카드가 다시 나올 때마다 청크는 그대로, 나머지 단어만 바뀐 새 문장이 나옵니다. 녹음을 시작한 뒤 첫 소리까지 걸린 시간과 2초 넘게 멈춘 곳도 보여 줍니다.",
-    ask: "시험관 질문이 영어 소리로만 나옵니다. 어떤 청크를 쓸지는 알려 주지 않으니, 질문을 듣고 알맞은 청크를 직접 골라 대답하세요. 'R'을 누르면 질문이 나오고, 질문이 끝나는 순간 녹음과 시간 재기가 시작됩니다. 다시 'R'로 멈추면 받아 적힌 내 대답을 먼저 확인·수정하고, 'Enter'를 누르면 이 질문에 맞는 청크와 그 신호, 모범 답, 대답 시작까지 걸린 시간, 2초 넘게 멈춘 곳을 보여 줍니다. 'L'은 질문 다시 듣기, 'Q'는 질문 글자 보기입니다. 막히면 'H'로 힌트를 한 단계씩 엽니다(1단계: 질문의 신호와 청크의 한국어 뜻 / 2단계: 청크 영어). 비교한 뒤 맞는 청크가 안 나왔으면 'A'로 청크를 넣어 한 번 더 대답할 수 있습니다. 어느 단계까지 봤는지는 기록에 남고, '질문 신호 모아 보기'에서 청크마다 최근 결과를 볼 수 있습니다. '최근 7일 청크 점검'은 최근 7일 안에 추가된 청크의 질문 카드만 섞어서 풀고, 끝나면 청크별 결과를 보여 줍니다(복습 일정은 바뀌지 않음). '내 문장' 표시는 내 상황 문장으로 만든 카드입니다. Part 2는 실제 시험처럼 카드 글자가 보이고, 'R'로 바로 녹음을 시작합니다. 질문 카드는 그 질문에 쓰는 청크를 말하기 카드에서 모두 한 번 이상 연습해야 열립니다(모드 단추의 숫자는 열린 카드/전체 카드)."
+    ask: "시험관 질문이 영어 소리로만 나옵니다. 어떤 청크를 쓸지는 알려 주지 않으니, 질문을 듣고 알맞은 청크를 직접 골라 대답하세요. 'R'을 누르면 질문이 나오고, 질문이 끝나는 순간 녹음과 시간 재기가 시작됩니다. 다시 'R'로 멈추면 받아 적힌 내 대답을 먼저 확인·수정하고, 'Enter'를 누르면 이 질문에 맞는 청크와 그 신호, 모범 답, 대답 시작까지 걸린 시간, 2초 넘게 멈춘 곳을 보여 줍니다. 'L'은 질문 다시 듣기, 'Q'는 질문 글자 보기입니다. 일레븐랩스 키가 있으면 질문은 IELTS 시험관 Noah 목소리로 나오고(질문마다 처음 한 번만 만들고 이 브라우저에 저장), 위쪽 '질문 목소리' 단추로 브라우저 기본 목소리로 바꿀 수 있습니다. 막히면 'H'로 힌트를 한 단계씩 엽니다(1단계: 질문의 신호와 청크의 한국어 뜻 / 2단계: 청크 영어). 비교한 뒤 맞는 청크가 안 나왔으면 'A'로 청크를 넣어 한 번 더 대답할 수 있습니다. 어느 단계까지 봤는지는 기록에 남고, '질문 신호 모아 보기'에서 청크마다 최근 결과를 볼 수 있습니다. '최근 7일 청크 점검'은 최근 7일 안에 추가된 청크의 질문 카드만 섞어서 풀고, 끝나면 청크별 결과를 보여 줍니다(복습 일정은 바뀌지 않음). '내 문장' 표시는 내 상황 문장으로 만든 카드입니다. Part 2는 실제 시험처럼 카드 글자가 보이고, 'R'로 바로 녹음을 시작합니다. 질문 카드는 그 질문에 쓰는 청크를 말하기 카드에서 모두 한 번 이상 연습해야 열립니다(모드 단추의 숫자는 열린 카드/전체 카드)."
   };
 
   const allCards = () => [
@@ -1783,6 +1784,38 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     } catch (e) { fin(); }
   };
 
+  // ---- 질문 목소리: 일레븐랩스 IELTS 시험관 Noah 목소리로 질문을 읽음 ----
+  // 질문마다 처음 한 번만 만들어 이 브라우저에 저장해 두고(크레딧은 그때만 씀), 다음부터는 저장된 소리를 틂.
+  // 키가 없거나 만들기에 실패하면 브라우저 기본 목소리로 읽음.
+  const NOAH_VOICE = 'GhkQkxbimoIykF4iGYqh', NOAH_MODEL = 'eleven_multilingual_v2', NOAH_PREF = 'ieltsTide:local:noahVoice', NOAH_CACHE = 'tide-noah-v1';
+  const noahOn = () => { try { return localStorage.getItem(NOAH_PREF) !== '0'; } catch (e) { return true; } };
+  const noahBlob = async (t) => {
+    const key = 'https://tide.local/noah/' + NOAH_VOICE + '/' + NOAH_MODEL + '/' + encodeURIComponent(t);
+    let box = null;
+    try { box = await caches.open(NOAH_CACHE); const hit = await box.match(key); if (hit) return await hit.blob(); } catch (e) {}
+    const r = await fetch('https://api.elevenlabs.io/v1/text-to-speech/' + NOAH_VOICE + '?output_format=mp3_44100_128', { method: 'POST', headers: { 'xi-api-key': elKey(), 'Content-Type': 'application/json', Accept: 'audio/mpeg' }, body: JSON.stringify({ text: t, model_id: NOAH_MODEL }) });
+    if (!r.ok) throw new Error('Noah 목소리 만들기 실패 ' + r.status);
+    const b = await r.blob();
+    try { if (box) await box.put(key, new Response(b, { headers: { 'Content-Type': 'audio/mpeg' } })); } catch (e) {}
+    return b;
+  };
+  let qAudio = null, qSeq = 0;
+  const stopQ = () => { qSeq++; try { if (qAudio) { qAudio.pause(); URL.revokeObjectURL(qAudio.src); } } catch (e) {} qAudio = null; };
+  const speakQ = async (t, done) => {
+    if (!noahOn() || !elKey()) { speak(t, done); return; }
+    stopQ(); try { speechSynthesis.cancel(); } catch (e) {}
+    const my = qSeq; let fired = false;
+    const fin = () => { if (fired || my !== qSeq) return; fired = true; if (done) done(); };
+    const fallback = (e) => { if (e) console.warn(e); if (my === qSeq) speak(t, fin); };
+    try {
+      const b = await noahBlob(t); if (my !== qSeq) return;
+      const a = new Audio(URL.createObjectURL(b)); qAudio = a;
+      a.onended = fin; a.onerror = () => fallback();
+      await a.play();
+    } catch (e) { fallback(e); }
+  };
+  const noahLabel = () => { const b = $('noahBtn'); if (b) b.textContent = !elKey() ? '질문 목소리: 브라우저 기본 (일레븐랩스 키 없음)' : noahOn() ? '질문 목소리: Noah' : '질문 목소리: 브라우저 기본'; };
+
   // ---- 내 녹음 재생: 전체 듣기, 그리고 멈춘 곳부터 듣기 ----
   let player = null, myBuf = null, srcNode = null;
   const stopPlay = () => { try { if (player) player.pause(); } catch (e) {} try { if (srcNode) srcNode.stop(); } catch (e) {} srcNode = null; };
@@ -1800,7 +1833,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     } catch (e) { playMine(); }
   };
   const stopAll = () => {
-    stopPlay();
+    stopPlay(); stopQ();
     try { speechSynthesis.cancel(); } catch (e) {}
     asking = false;
     if (recOn) { recOn = false; cancelAnimationFrame(raf); try { recorder.onstop = null; recorder.stop(); } catch (e) {} try { recognizing && recognizing.abort(); } catch (e) {} }
@@ -1957,7 +1990,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     const card = cur;
     if (cur.part === 2) { beginRec(showAsk); return; }
     asking = true; showAsk();
-    speak(cur.q, () => { if (!asking || cur !== card) return; asking = false; beginRec(showAsk); });
+    speakQ(cur.q, () => { if (!asking || cur !== card) return; asking = false; beginRec(showAsk); });
   };
   const stopSay = async () => {
     if (!recOn) return;
@@ -1993,7 +2026,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     const box = $('elBox'), btn = $('elBtn'); if (!box || !recUrl) return;
     if (!elKey()) {
       box.innerHTML = `<div class="small" style="margin-top:8px">일레븐랩스 API 키를 한 번만 넣어 주세요. 이 컴퓨터의 이 브라우저에만 저장되고, 다른 곳으로 동기화되지 않습니다.</div><div class="row2" style="margin-top:6px"><input id="elKeyIn" type="password" autocomplete="off" placeholder="xi-api-key" style="min-height:40px"><button class="show" id="elKeySave">저장하고 받아쓰기</button></div>`;
-      $('elKeySave').onclick = () => { const v = $('elKeyIn').value.trim(); if (!v) return; try { localStorage.setItem(EL_KEY, v); } catch (e) {} elevenRetranscribe(); };
+      $('elKeySave').onclick = () => { const v = $('elKeyIn').value.trim(); if (!v) return; try { localStorage.setItem(EL_KEY, v); } catch (e) {} noahLabel(); elevenRetranscribe(); };
       $('elKeyIn').onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('elKeySave').click(); } };
       $('elKeyIn').focus(); return;
     }
@@ -2161,7 +2194,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
           : `<div class="row3"><button id="qListen">질문만 듣기 (L)</button><button id="qText"${qShown ? ' disabled' : ''}>질문 글자 보기 (Q)</button><button id="skipBtn">말하지 않고 정답 보기</button></div>`)
           + `<div class="row2"><button id="qHintBtn" style="grid-column:1/-1"${qHint >= 2 ? ' disabled' : ''}>${qHint === 0 ? '힌트 1 · 신호와 한국어 뜻 보기 (H)' : qHint === 1 ? '힌트 2 · 청크 보기 (H)' : '힌트를 모두 열었습니다'}</button></div>`);
       $('recBtn').onclick = () => recOn ? stopSay() : startAsk();
-      if ($('qListen')) $('qListen').onclick = () => speak(c.q);
+      if ($('qListen')) $('qListen').onclick = () => speakQ(c.q);
       if ($('qText')) $('qText').onclick = () => { qShown = true; showAsk(); };
       if ($('qHintBtn')) $('qHintBtn').onclick = () => { qHint = Math.min(2, qHint + 1); showAsk(); };
       if ($('skipBtn')) $('skipBtn').onclick = () => { open = true; showAsk(); };
@@ -2350,6 +2383,12 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
   };
   const closeSig = () => { $('sigPanel').hidden = true; show(); };
   $('sigBtn').onclick = openSig; $('sigClose').onclick = closeSig;
+  $('noahBtn').onclick = () => {
+    if (!elKey()) { const v = (prompt('일레븐랩스 API 키를 넣어 주세요. 이 브라우저에만 저장됩니다.') || '').trim(); if (!v) return; try { localStorage.setItem(EL_KEY, v); localStorage.setItem(NOAH_PREF, '1'); } catch (e) {} }
+    else { try { localStorage.setItem(NOAH_PREF, noahOn() ? '0' : '1'); } catch (e) {} }
+    noahLabel();
+  };
+  noahLabel();
   $('weekBtn').onclick = () => { if (week) { week = null; next(); return; } const ids = weekCards().map((c) => c.id); week = { ids, total: ids.length, log: [] }; next(); };
   document.addEventListener('keydown', (e) => {
     if(e.target===$('smallSettings')||inbox.open||$('transfer').open||$('rankPanel').open||e.target===$('openBox')||e.target?.closest?.('.deckNav'))return;
@@ -2365,7 +2404,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     }
     if (cur && modeOf(cur) === 'ask') {
       if (e.code === 'KeyR') { e.preventDefault(); if (!asking) (recOn ? stopSay() : startAsk()); return; }
-      if (!open && !recOn && !asking && e.code === 'KeyL' && cur.part !== 2) { e.preventDefault(); speak(cur.q); return; }
+      if (!open && !recOn && !asking && e.code === 'KeyL' && cur.part !== 2) { e.preventDefault(); speakQ(cur.q); return; }
       if (!open && !recOn && e.code === 'KeyQ' && cur.part !== 2) { e.preventDefault(); qShown = true; showAsk(); return; }
       if (!open && !recOn && !asking && e.code === 'KeyH') { e.preventDefault(); qHint = Math.min(2, qHint + 1); showAsk(); return; }
       if (open && e.code === 'KeyA' && canRetry()) { e.preventDefault(); retryAsk(); return; }
