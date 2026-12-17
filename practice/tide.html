@@ -641,26 +641,38 @@ button:disabled{color:#82898e;background:#1c1f22;border-color:#292d30}
 .stats{background:#171a1c;font-variant-numeric:tabular-nums}
 .stats b{font:600 23px/1 var(--serif);font-variant-numeric:tabular-nums}
 .stats .n{color:var(--ink)}
-.card{
- --champagne:#e6cfa5;
- --wash:rgba(189,145,84,.115);
+:root{--mint-rgb:135 229 200}
+::selection{background:#316858;color:#f3fffb}
+.controls,.foot,.stats,.card{
+ --tint: .055;
+ --edge: .17;
+ --base:#191c1f;
  background:
-   radial-gradient(ellipse 88% 74% at 12% 0%,var(--wash),transparent 100%),
-   linear-gradient(180deg,#222225 0%,#1c1e21 55%,#191b1e 100%) padding-box,
-   linear-gradient(160deg,#504a40,#383839 43%,#303337 85%) border-box;
- background-clip:padding-box,padding-box,border-box;
+   radial-gradient(ellipse 95% 76% at 8% 0%,rgb(var(--mint-rgb) / var(--tint)),transparent) padding-box,
+   linear-gradient(var(--base),var(--base)) padding-box,
+   linear-gradient(155deg,rgb(var(--mint-rgb) / var(--edge)),#31383a 42%,#2e3236 85%) border-box;
  border-color:transparent;
- box-shadow:inset 0 1px 0 #fff3ce08,0 1px 2px #0003;
- scrollbar-color:#454d51 transparent;
+ box-shadow:inset 0 1px 0 #d1fff905,0 1px 2px #0003
 }
-.card.answer-card{--wash:rgba(189,145,84,.075)}
+.card{--tint:.092;--edge:.25;--base:#1a1d20;scrollbar-color:#454d51 transparent}
+.card.answer-card{--tint:.055}
+.controls{--tint:.064;--edge:.205}
+.foot{--tint:.028;--edge:.14}
+.stats{
+ background:linear-gradient(102deg,#192322,#171c1e 46%,#192725) padding-box,
+ linear-gradient(100deg,#33413f,#2e3537,#344844) border-box
+}
+.stats .r{color:#c5d3d1}
+.control-label{color:#a5bcb6}
+.masthead{border-bottom-color:#23302f}
+#actions button.show,#actions button.rec:not(.on){background:linear-gradient(105deg,#95e9d0,#7fdec2);color:#0c2821}
 .card:before,.card:after{display:none}
 .card .ex,.card .model,.card .pair,.card .syn,.card .box .t{color:var(--ink)}
 .card .ex,.card .model,.card .cue,.card .ko{text-wrap:pretty;letter-spacing:-.025em}
 .card .ex{font-weight:500}
 .card .w,.card .ex b,.card .model b,.card .box b,.baseword,.form .sgc b,#entries b,#transfer a,#rankPanel a{color:var(--accent)}
 .card .tag{
- color:var(--champagne);background:#e6cfa50c;border-color:#e6cfa524;
+ color:#a0e5d1;background:#87e5c80c;border-color:#87e5c823;
  font-weight:550;letter-spacing:.005em;border-radius:6px
 }
 .card .blank,.form .sgq .pt,.card .box.chunks,#entries label:has(:checked),#transferState,#exampleState{
