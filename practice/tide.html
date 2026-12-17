@@ -1034,6 +1034,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
   const rankText=['','필수','권장','참고'];
   const rankMark=n=>'<span class="rank rank'+n+'">'+rankText[n]+'</span> ';
   const inputLine=x=>({en:x.replace(/[\[\]]/g,''),blank:x.match(/\[(.*?)\]/)[1]});
+  const boost2=[["under-pressure","pressure","부담 · 압박을 받고 있다","Many nurses are [under pressure] to work extra shifts.","Students are [under pressure] to get high grades.","","pressure 앞에 a를 붙이지 않습니다. 무엇을 하라는 압박인지는 to + 동사원형으로 잇습니다."],["have-trouble","difficulty","어려움 · ~하는 데 애먹다","Older patients often [have trouble] using mobile apps.","I sometimes [have trouble] understanding fast speakers.","has trouble;had trouble","have difficulty보다 일상적인 말입니다. 뒤의 동작은 -ing로 씁니다."],["responsible-for","responsibility","책임 · ~을 책임지다·맡다","Parents are [responsible for] their children's safety.","I am [responsible for] checking the X-ray equipment every morning.","","for 뒤에는 명사나 -ing가 옵니다. to 동사원형을 쓰지 마세요."],["at-risk","risk","위험 · ~할 위험이 있다","People who sit all day are [at risk of] back problems.","Small shops are [at risk of] closing because of online shopping.","","of 뒤에는 명사나 -ing가 옵니다."],["have-access","access","접근성 · ~을 이용할 수 있다","Rural residents do not [have access to] good hospitals.","All students should [have access to] the internet at school.","","access는 셀 수 없는 명사라 an을 붙이지 않고, 뒤에 to를 씁니다."],["get-in-touch","touch","연락 · ~에게 연락하다","Please [get in touch with] me if you have any questions.","I will [get in touch with] the manager tomorrow.","contact","keep in touch는 연락을 계속 유지하는 것, get in touch는 연락을 하는 한 번의 행동입니다."],["be-aware","awareness","인식 · ~을 알고 있다","Many people are not [aware of] the risks of smoking.","Young people should be [aware of] online scams.","","aware는 형용사라 be동사와 함께 쓰고, 대상은 of 뒤에 둡니다."],["adjust-to","adjust","변화 · ~에 적응하다","It took me a few weeks to [adjust to] the new schedule.","International students need time to [adjust to] a new culture.","get used to","adjust to 뒤에는 명사나 -ing가 옵니다."]];
   data.groups.push('필수 연어');
   for(const [key,num,ko,x,y,alts,pair] of boost){
     const id='plus-'+key,src=data.words.find(w=>w.id==='v'+num.padStart(3,'0')),a=inputLine(x),b=inputLine(y),accept=alts.split(';').filter(Boolean);
@@ -1043,6 +1044,11 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     const summary=word+extra+' · '+ko.split(' · ').pop();
     if(src&&linked===undefined)(src.moreLinks??=[]).push(summary);
     data.words.push({id,group:'필수 연어',word,ko,example:a.en,blank:a.blank,examples:[{...b,ko,accept}],accept,pair,chunks:[summary,...(boostMore[key]||[]).map(m=>m[1])],levels:Object.fromEntries([[summary,1],...(boostMore[key]||[]).map(([n,t])=>[t,n])]),sourceId:src?.id});
+  }
+  for(const [key,base,ko,x,y,alts,pair] of boost2){
+    const a=inputLine(x),b=inputLine(y),accept=alts.split(';').filter(Boolean),src=data.words.find(w=>w.id==='plus-'+base);
+    const summary=a.blank+' · '+ko.split(' · ').pop();
+    data.words.push({id:'plus-'+key,group:'필수 연어',word:a.blank,ko,example:a.en,blank:a.blank,examples:[{...b,ko,accept}],accept,pair,chunks:[summary,...(src?[src.chunks[0]]:[])],levels:Object.fromEntries([[summary,2],...(src?[[src.chunks[0],3]]:[])]),sourceId:src?.sourceId});
   }
   for(const w of data.words){
     if(!ratings[w.id]||!w.chunks)continue;
