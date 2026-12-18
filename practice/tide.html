@@ -896,6 +896,21 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
 .card .seen .exko-ctx{margin-top:6px}
 .card .exko-ctx+details.exko{margin-top:6px}
 .card details.exko[open] .exko-ko{margin-top:7px}
+
+/* The dictionary form is visually separate from the contextual target answer. */
+.card .baseword{
+ display:block;margin:0 0 11px;padding:0 0 9px;
+ border-bottom:1px solid #59647a66;color:#d7dff3;break-inside:avoid
+}
+.card .baseword-label{
+ display:inline-block;margin-bottom:5px;padding:2px 7px;border-radius:5px;
+ border:1px solid #626486;background:#302e44;color:#d6ceff;font-size:11px;
+ font-weight:650;line-height:1.4
+}
+.card .baseword-text{
+ margin:0;color:#d9d6ee;font-size:clamp(15px,1.55vw,20px);font-weight:600;
+ line-height:1.35;overflow-wrap:anywhere
+}
 </style>
 </head>
 <body>
@@ -1817,7 +1832,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
       }
     }
     if (open && c.kind !== 'fix') {
-      if(producing(c) && norm(c.word)!==norm(answerOf(c))) extra+='<div class="baseword">기본 표현 · '+esc(c.word)+'</div>';
+      if(producing(c) && norm(c.word)!==norm(answerOf(c))) extra+='<div class="baseword"><span class="baseword-label">기본 표현</span><div class="baseword-text">'+esc(c.word)+'</div></div>';
       extra+=showLinks(c);
       const seenN = Math.min(list.length, (exSeen[cur.id] || 0) + 1), now = exIdx(cur);
       const before = list.slice(0, seenN).map((e, k) => ({ e, k })).filter((o) => o.k !== now);
