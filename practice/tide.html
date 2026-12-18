@@ -720,30 +720,146 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
   .card .answer-item details.exko { margin: 4px 0 2px 1.1em; }
 </style>
 <style>
-.stats>span{min-height:25px;padding:2px 16px;font-size:13px}
-.stats>span:nth-child(n+4){border-top:1px solid var(--line);margin-top:4px;padding-top:5px;color:var(--muted);font-size:12px}
+/* Study workspace — one main surface, lighter visual separators inside it. */
+:root{
+ --page:#0d1112;--surface:#171e20;--raised:#20282b;--field:#101718;
+ --line:#334144;--ink:#f1f5f3;--muted:#a6b5b7;
+ --accent:#8ce9ca;--accent-soft:#203b35;--warm:#f0c58e;--info:#a9c6f6;--danger:#ffaba5
+}
+body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
+.masthead{background:#101617e8;border-color:#2b3837}
+.controls,.foot{
+ background:#151c1e;border:1px solid #2d3a3c;
+ box-shadow:0 5px 17px #0002;
+}
+.controls .control-label{color:#b1c4c2;font-weight:650}
+.controls #groupLabel,.controls #writeBar{border-top:1px solid #34413f;padding-top:12px}
+.controls button{color:#c2cecf}
+.controls .modebar button.on,.controls .modebar button.on:hover{
+ background:linear-gradient(90deg,#294a40,#1c302d);border:1px solid #477568;color:#a1f1d4;
+ box-shadow:inset 3px 0 #8ce9ca
+}
+.controls #groupBar button.on,.controls #writeBar button.on{background:#243e37;border-color:#47675d;color:#b1efda}
+.controls button:not(:disabled):hover{background:#222d30;border-color:#3c4d50}
+.foot button,.foot #addBtn,.foot #openBox{background:#20292c;border-color:#354549}
+.foot #openBox{background:#292d3a;border-color:#454e67;color:#c6d5ff}
+.foot #addBtn{background:#2c2923;border-color:#514438;color:#edcda6}
+.stats{
+ background:#141c1e;border:1px solid #344643;box-shadow:0 5px 16px #0002;
+ padding:5px 0 4px;
+}
+.stats>span{min-height:28px;padding:3px 16px;font-size:13px;color:#bdcbcc;border-inline-start-color:#34413f}
+.stats>span:nth-child(-n+3) b{font-size:clamp(22px,2.1vw,28px);font-weight:700}
+.stats>span:nth-child(3){background:linear-gradient(90deg,#233f3380,transparent)}
+.stats>span:nth-child(n+4){border-top:1px solid #34413f;margin-top:4px;padding-top:5px;color:var(--muted);font-size:12px;min-height:24px}
 .stats>span:nth-child(4){border-left:0}
-.stats>span:nth-child(n+4) b{font-size:15px}
-.card .tideCue{font-size:clamp(17px,2vw,23px);color:#cfdbde}
-.tideExample,.comparison,.answer-extra>.pair,.answer-extra>.syn,.answer-main:has(.comparison)>.ko:not(.tideCue){
- background:#10151799;border:1px solid #ffffff20;border-radius:11px;padding:10px 13px;margin:9px 0;overflow-wrap:anywhere}
+.stats>span:nth-child(n+4) b{font-size:16px}
+.stats :is(#dayNew,#sNew){color:#a9c6f6}
+.stats #dayTotal{color:#f0f5f3}
+.stats #dayLeft{color:#9aefd1}
+.stats #sLearn{color:#f0c58e}
+.stats #sRev{color:#b9b5f2}
+.card{
+ background:radial-gradient(ellipse at 50% 0%,#253b35 0%,#1a2927 32%,#172021 70%,#161d20 100%) padding-box,
+ linear-gradient(155deg,#6ca797 0%,#465f58 26%,#314143 70%,#334244) border-box;
+ border:1px solid transparent;border-radius:18px;box-shadow:0 8px 26px #0003,inset 0 1px #c3ffeb0c
+}
+.card.answer-card{
+ background:linear-gradient(120deg,#1b2927 0%,#192222 38%,#171e21 100%) padding-box,
+ linear-gradient(140deg,#577e70,#354643 52%,#314044) border-box
+}
+.card .tag{background:#172522;border-color:#416258;color:#b4cfc7;letter-spacing:0;padding:4px 9px}
+.card .rank1{color:#a4efd5;background:#24483d}
+.card .rank2{color:#bdd3ff;background:#29394d}
+.card .rank3{color:#c9cbd4;background:#34383f}
+.card .tideCue{color:#dce9e4;font-size:clamp(17px,2vw,27px)}
+/* The eg sentence is part of the main surface. Do not nest a dark rectangle. */
+.card:not(.answer-card) .tideExample{
+ position:relative;width:min(100%,840px);margin:clamp(14px,3vh,26px) auto 0;padding:clamp(15px,3vh,27px) clamp(4px,2vw,26px) 10px;
+ border:0;background:transparent;border-radius:0;overflow-wrap:anywhere
+}
+.card:not(.answer-card) .tideExample::before{
+ content:"";position:absolute;inset:0 8% auto;height:1px;
+ background:linear-gradient(90deg,transparent,#6aa38d80 25%,#8ce9ca99 50%,#6aa38d80 75%,transparent)
+}
 .card .tideExample .ex{margin:0;max-width:none}
-.card:not(.answer-card) .tideExample{margin:18px auto 6px;padding:clamp(12px,2vw,26px);width:min(100%,32em)}
-.card:not(.answer-card) .tideExample .ex{font-size:clamp(20px,2.6vw,32px)}
+.card:not(.answer-card) .tideExample .ex{
+ font-size:clamp(23px,2.65vw,38px);line-height:1.6;font-weight:570;letter-spacing:-.03em;color:#f5f8f6
+}
+.card .blank{
+ background:linear-gradient(180deg,#24433aab,#2b5547c9);border:1px solid #4d8472;border-bottom:2px solid #91e9cc;
+ border-radius:7px;box-shadow:inset 0 1px #baeed211;vertical-align:baseline;
+}
+.card:not(.answer-card) .hint{color:#a7b8b5}
+.card details.exko>summary{
+ background:#253445;border:1px solid #4a6078;color:#c5d8f3;border-radius:7px;font-size:12px;padding:4px 10px
+}
+.card details.exko>summary:hover,.card details.exko[open]>summary{background:#304760;color:#e2eeff;border-color:#7795be}
+.card details.exko[open] .exko-ko,.card details.exko[open] .exko-ctx{color:#c9d9e8}
+.card .tideExample details.exko{margin:12px auto 0}
+.card.answer-card .tideCue{font-size:clamp(16px,1.65vw,22px);font-weight:600}
+.answer-card .tideExample{
+ background:#14211f;border:0;border-inline-start:3px solid #79bcaa;border-radius:0 9px 9px 0;
+ padding:9px 12px;margin:9px 0;overflow-wrap:anywhere;break-inside:avoid
+}
+.card.answer-card .tideExample details.exko{margin:7px 0 0}
 .answer-main:has(.comparison) hr{display:none}
-.card .answer-main:has(.comparison)>.ko:not(.tideCue),.card .answer-extra>.pair,.card .answer-extra>.syn{font-size:15px;font-weight:500;line-height:1.45}
-.comparison{padding:0;break-inside:avoid}
-.comparison>div{display:grid;grid-template-columns:72px 1fr;align-items:center;padding:8px 12px;gap:6px;font:600 clamp(18px,1.8vw,23px)/1.3 var(--serif)}
-.comparison>div+div{border-top:1px solid #ffffff1c;background:#73efcd0c;color:var(--accent)}
-.comparison mark{color:#ffb4af;background:#702f34;border-radius:4px;text-decoration:underline;text-underline-offset:3px}
-.comparison>div+div mark{color:#071e1a;background:#84e5ca;text-decoration:none}
-.comparison small,.seen small{font:600 12px/1.4 system-ui;color:#afbfbe}
-.seen .t small{float:right;font-weight:400}
-.card .box.seen{background:transparent;border:0;padding:0;margin-top:12px}
-.seen .answer-item{margin-top:6px;padding:9px 11px;border:1px solid #ffffff21;border-radius:10px;background:#111517;line-height:1.5}
-.seen .answer-item small{display:block;color:var(--accent);margin-bottom:3px}
+.comparison{margin:8px 0;display:grid;gap:5px;break-inside:avoid;overflow-wrap:anywhere}
+.comparison>div{
+ display:grid;grid-template-columns:73px minmax(0,1fr);align-items:center;padding:9px 12px;gap:7px;
+ font:600 clamp(18px,1.8vw,23px)/1.4 var(--serif);background:#25272b;border-left:3px solid #8995a1;border-radius:0 8px 8px 0
+}
+.comparison>div:has(mark){background:#322327;border-color:#dd918a}
+.comparison>div+div,.comparison>div+div:has(mark){background:#20392e;border-color:#8ce9ca;color:#a9f0d4}
+.comparison small{font:600 12px/1.4 system-ui;color:#bec9ce}
+.comparison>div+div small{color:#a9e0d0}
+.comparison mark{color:#ffd5ce;background:#773a3d;border-radius:4px;text-decoration:underline;text-underline-offset:3px}
+.comparison>div+div mark{color:#062b20;background:#9cf2cc;text-decoration:none}
+.card .answer-main:has(.comparison)>.ko:not(.tideCue){
+ margin:10px 0 0;padding:8px 0 0;border-top:1px solid #455450;color:#e1e8e4;font-size:15px;font-weight:500;line-height:1.5
+}
+.card .answer-extra>.pair,.card .answer-extra>.syn{
+ padding:8px 11px;margin-top:8px;border-radius:0 7px 7px 0;border-left:3px solid #8880c7;
+ background:#292839;color:#dfd9f5;font-size:14px;line-height:1.45
+}
+.card .box.chunks{background:#20342d;border:0;border-left:3px solid #8ce9ca;border-radius:0 8px 8px 0;padding:9px 12px}
+.card .box.chunks .t{color:#a5e2ce;margin-bottom:5px}
+.card .box.seen{background:transparent;border:0;padding:0;margin-top:13px}
+.card .seen .t{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#d5dfef;padding-bottom:6px;border-bottom:1px solid #435060}
+.card .seen .t small{font:400 10px/1.4 system-ui;color:#a3b3cb}
+.card .seen .answer-item{
+ margin-top:7px;padding:7px 10px;border:0;border-left:2px solid #6e8cae;border-radius:0 6px 6px 0;
+ background:#202b35;line-height:1.5
+}
+.card .seen .answer-item small{display:block;color:#b6cbee;font:600 11px/1.4 system-ui;margin-bottom:4px}
 .card .seen .answer-item details.exko{margin:5px 0 0}
-@media(max-width:740px){.stats>span,.stats>span:nth-child(n+4){font-size:10px;padding-inline:4px;gap:2px}.stats b{font-size:16px}.comparison>div{grid-template-columns:56px 1fr;padding:7px}.card:not(.answer-card) .tideExample{margin-top:8px;padding:9px}}
+.verdict.typo,.verdict.partial,.verdict.agreement{background:#3d3020;color:#ffd39a}
+#ans{border-color:#526660;background:#101819}
+#ans:focus{border-color:#8ce9ca}
+#actions button.show,#actions button.rec:not(.on){
+ background:linear-gradient(100deg,#9af0d2,#7ddcb9);color:#102e24;border-color:#98edcf;
+ box-shadow:0 3px 12px #61d6b118
+}
+#hintBtn{background:#263141;color:#cfddf2;border-color:#435870}
+.grade .g1{background:#372326;color:#ffb4ad;border-color:#74514e}
+.grade .g2{background:#393022;color:#f4d29e;border-color:#705a3b}
+.grade .g3{background:#203c32;color:#a6efcf;border-color:#477c68}
+.grade .g4{background:#26364b;color:#c3d8fc;border-color:#4e6b91}
+@media(max-width:740px){
+ .card{border-radius:13px}
+ .stats>span,.stats>span:nth-child(n+4){font-size:10px;padding-inline:4px;gap:2px}
+ .stats>span:nth-child(-n+3) b{font-size:18px}
+ .stats>span:nth-child(n+4) b{font-size:13px}
+ .comparison>div{grid-template-columns:55px minmax(0,1fr);padding:7px}
+ .card:not(.answer-card) .tideExample{margin-top:10px;padding:12px 4px 4px}
+ .card:not(.answer-card) .tideExample .ex{font-size:clamp(20px,5.2vw,28px)}
+ .controls #groupLabel,.controls #writeBar{padding-top:6px}
+}
+@media(max-height:820px){
+ .card:not(.answer-card) .tideExample{margin-top:12px;padding-block:13px 6px}
+ .card .tideExample details.exko{margin-top:7px}
+ .controls #groupLabel,.controls #writeBar{padding-top:6px}
+}
 </style>
 </head>
 <body>
