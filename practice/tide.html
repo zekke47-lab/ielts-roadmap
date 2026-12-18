@@ -2343,14 +2343,21 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     }
   };
 
-  // Private, per-browser writing inbox. No network calls or export with SRS backups.
+  // 검토함: 이 브라우저에 저장하고, 기기 간 동기화를 켰으면 내 비공개 Gist로만 함께 옮깁니다(공개 저장소에는 올리지 않음).
+  // 지운 답은 boxGone(키 -> 지운 시각)에 남겨서, 다른 기기의 옛 사본이 동기화로 되살아나지 않게 합니다.
   const boxKey='ieltsTide:v1:inbox';
+  let boxGone=load('boxGone',{});
   const readBox=()=>{const arr=load('inbox',[]);return Array.isArray(arr)?arr:[]};
   const inbox=$('inbox');
   let items=[],selected=new Set();
   const badge=()=>{const a=adviceAll().length;$('openBox').textContent='검토함 ('+readBox().length+(a?' · 추천 '+a:'')+')'};
   const writeBox=arr=>{
-    try{localStorage.setItem(boxKey,JSON.stringify(arr));badge();return true}
+    try{
+      const prev=readBox(),now=Date.now(),keep=new Set(arr.map(x=>x.key));let gone=false;
+      for(const x of prev)if(!keep.has(x.key)){boxGone[x.key]=now;gone=true}
+      localStorage.setItem(boxKey,JSON.stringify(arr));
+      if(gone){const old=now-120*864e5;for(const k of Object.keys(boxGone))if(boxGone[k]<old)delete boxGone[k];save('boxGone',boxGone)}
+      badge();queueSync();return true}
     catch(err){alert('검토함에 저장하지 못했습니다. 브라우저의 저장 공간이나 사이트 데이터 설정을 확인해 주세요.');return false}
   };
   const collect=(c,input)=>{
@@ -2360,7 +2367,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     const id=c.parent||c.id, span=findBlank(c), answer=input.trim();
     const key=JSON.stringify([id,c.example,norm(answer)]);
     const arr=readBox(), prior=arr.find(x=>x.key===key);
-    const entry={key,id,group:c.group,date:ymd(new Date()),count:(prior?.count||0)+1,answer,goal:answerOf(c),original:c.example,
+    const entry={key,id,t:Date.now(),group:c.group,date:ymd(new Date()),count:(prior?.count||0)+1,answer,goal:answerOf(c),original:c.example,
       cue:c.cue||c.ko,question:span?c.example.slice(0,span[0])+'____'+c.example.slice(span[1]):'문장 전체',
       label:result==='unknown'?'미등록':result==='agreement'?'수 일치 확인':'부분 일치'};
     writeBox([entry,...arr.filter(x=>x.key!==key)]);
@@ -2382,7 +2389,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     }
     const key=JSON.stringify([entry.id,entry.original,norm(answer)]);
     const arr=readBox(), prior=arr.find(x=>x.key===key);
-    writeBox([{...entry,key,date:ymd(new Date()),count:(prior?.count||0)+1,answer},...arr.filter(x=>x.key!==key)]);
+    writeBox([{...entry,key,t:Date.now(),date:ymd(new Date()),count:(prior?.count||0)+1,answer},...arr.filter(x=>x.key!==key)]);
   };
   let lastSent=[];
   // 검토 ID: 답 내용을 공개 저장소에 올리지 않도록 key를 짧은 해시로 바꿉니다.
@@ -2664,7 +2671,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
   if(legacyIds.size)save('legacyIds',[...legacyIds]);
   const present=o=>Object.keys(o.srs2||{}).length||Object.keys(o.exSeen||{}).length||o.mine?.length;
   const transfer=$('transfer');
-  const summary=()=>({deck:'tide1',legacyIds:[...legacyIds],srs2:srs,exSeen,mine,newDay,newLimit,mode,legacyOrder,resets});
+  const summary=()=>({deck:'tide1',legacyIds:[...legacyIds],srs2:srs,exSeen,mine,newDay,newLimit,mode,legacyOrder,resets,inbox:readBox(),boxGone});
   const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   const localKey='ieltsTide:v1:';
   const mergeProgress=(o,auto=false)=>{
@@ -2701,8 +2708,18 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
       const n=typeof o.newLimit==='number'?o.newLimit:o.newLimit?.[k];if(Number.isInteger(n)&&n>=1&&n<=50)limits[k]=n;
     }
     purgeResets(records);
+    // 검토함 합치기: 같은 답은 하나로(횟수는 큰 쪽, 검토 요청 표시는 어느 한쪽이라도 있으면 유지), 지운 답은 지운 시각 뒤에 다시 모인 경우만 남김
+    const gone={...boxGone};
+    if(o.boxGone&&typeof o.boxGone==='object')for(const [k,t] of Object.entries(o.boxGone))if(Number.isFinite(t)&&t>(gone[k]||0))gone[k]=t;
+    const bm=new Map(readBox().map(x=>[x.key,x]));
+    if(Array.isArray(o.inbox))for(const x of o.inbox){
+      if(!x||typeof x.key!=='string'||typeof x.answer!=='string')continue;
+      const m=bm.get(x.key);
+      bm.set(x.key,!m?x:{...((x.t||0)>(m.t||0)?x:m),count:Math.max(+m.count||1,+x.count||1),...((m.sent||x.sent)?{sent:m.sent||x.sent}:{})});
+    }
+    const box=[...bm.values()].filter(x=>!((gone[x.key]||0)>=(x.t||0)&&gone[x.key])).sort((a,b)=>(b.t||0)-(a.t||0)||String(b.date||'').localeCompare(String(a.date||'')));
     const result='추가 '+added+'장 · 일정 갱신 '+replaced+'장 · 예문 진도 반영 '+progress+'장 · 실수 추가 '+fixes+'장';
-    const resultData={srs2:records,exSeen:seen,newDay:day,mine:mistakes,newLimit:limits,legacyOrder:order,resets};
+    const resultData={srs2:records,exSeen:seen,newDay:day,mine:mistakes,newLimit:limits,legacyOrder:order,resets,inbox:box,boxGone:gone};
     const sourceIds=old?Object.keys(o.srs2):Array.isArray(o.legacyIds)?o.legacyIds:[];
     resultData.legacyIds=[...new Set([...legacyIds,...sourceIds.filter(id=>known.has(id)&&records[id])])];
     if(old&&!added&&!replaced&&!progress&&!fixes&&!Object.keys(o.srs2).some(id=>known.has(id))&&!o.mine?.length)throw Error('현재 단어장과 일치하는 기록이 없습니다.');
@@ -2711,7 +2728,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     const stash=Object.keys(resultData).map(k=>[localKey+k,localStorage.getItem(localKey+k)]);
     try{for(const [k,v] of Object.entries(resultData))localStorage.setItem(localKey+k,JSON.stringify(v))}
     catch(e){for(const [k,v] of stash.reverse()){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch{}}throw Error('저장 공간이 부족하거나 브라우저 저장이 차단됐습니다.')}
-    srs=records;exSeen=seen;newDay=day;mine=mistakes;newLimit=limits;legacyOrder=order;
+    srs=records;exSeen=seen;newDay=day;mine=mistakes;newLimit=limits;legacyOrder=order;boxGone=gone;badge();
     legacyIds=new Set(resultData.legacyIds);
     if(!groups().includes(group))group='전체';
     showLimit();return result;
