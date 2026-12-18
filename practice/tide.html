@@ -1711,7 +1711,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
     answerPage = 0;
     cardEl.classList.toggle('answer-card', revealed);
     cardEl.classList.remove('is-paged');
-    cardEl.innerHTML = revealed ? `<div class="answer-viewport"><div class="answer-sheet"><div class="answer-main">${main}</div>${extra ? `<div class="answer-extra">${extra}</div>` : ''}</div></div><div class="answer-pages" role="group" aria-label="정답 페이지" hidden><button type="button" aria-label="이전 페이지">← 이전</button><output aria-live="polite"></output><button type="button" aria-label="다음 페이지">다음 →</button></div>` : main;
+    cardEl.innerHTML = revealed ? `<div class="answer-viewport"><div class="answer-sheet"><div class="answer-main">${main}</div>${extra ? `<div class="answer-extra">${extra}</div>` : ''}</div></div><div class="answer-pages" role="group" aria-label="정답 페이지" hidden><button type="button" aria-label="이전 페이지" aria-keyshortcuts="ArrowLeft" title="이전 페이지 (←)">← 이전</button><output aria-live="polite"></output><button type="button" aria-label="다음 페이지" aria-keyshortcuts="ArrowRight" title="다음 페이지 (→)">다음 →</button></div>` : main;
     cardEl.scrollTop = 0;
     if (!revealed) return;
     const pager = cardEl.querySelector('.answer-pages');
@@ -2626,6 +2626,17 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
     }
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
     if (e.ctrlKey || e.altKey || e.metaKey) return;
+    // Left / right arrows navigate explanation pages without grading the card.
+    if (open && !e.shiftKey && !e.isComposing && !document.activeElement.isContentEditable &&
+        (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+      const pager = cardEl.querySelector('.answer-pages');
+      if (pager && !pager.hidden) {
+        e.preventDefault();
+        const button = e.key === 'ArrowLeft' ? pager.firstElementChild : pager.lastElementChild;
+        if (!button.disabled) button.click();
+        return;
+      }
+    }
     if ((e.key === ' ' || e.key === 'Enter') && document.activeElement.matches('.back-link, summary, .answer-pages button')) return;
     if (e.code === 'KeyR' && (e.repeat || e.isComposing || e.target.isContentEditable)) return;
     if (cur && reviewing && !open && modeOf(cur) !== 'write') {
