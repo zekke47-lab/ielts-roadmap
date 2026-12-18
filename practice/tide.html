@@ -860,6 +860,32 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
  .card .tideExample details.exko{margin-top:7px}
  .controls #groupLabel,.controls #writeBar{padding-top:6px}
 }
+
+/* Word-level comparison: only the different word is highlighted. */
+.comparison>div>span{color:#f0f4f3}
+.comparison>div+div>span{color:#e2eee8}
+.comparison mark{
+ color:#ff9f99;background:transparent;border-radius:0;
+ text-decoration:none;font-weight:750;
+}
+.comparison>div+div mark{color:#9cf2cc;background:transparent;font-weight:750}
+.comparison>div:has(mark){background:#292427;border-color:#cc7c76}
+.comparison>div+div:has(mark){background:#20392e;border-color:#8ce9ca}
+.comparison .empty-answer{color:#a6aab0;font-size:.83em;font-weight:500}
+.card .exko-ko{padding-bottom:3px}
+.card .exko-ctx{
+ display:grid;gap:4px;margin-top:7px;padding-top:6px;border-top:1px solid #4b5b6277;text-align:left
+}
+.card .ctx-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;line-height:1.4}
+.ctx-badge{display:inline-block;flex:none;padding:2px 7px;border-radius:5px;font-size:11px;font-weight:650;line-height:1.4;border:1px solid transparent}
+.ctx-badge.reading{background:#273d52;color:#c8e5ff;border-color:#47657f}
+.ctx-badge.listening{background:#372f4d;color:#e0d2ff;border-color:#655187}
+.ctx-badge.writing{background:#403421;color:#ffe0ac;border-color:#725b38}
+.ctx-badge.speaking{background:#244539;color:#b2efd4;border-color:#426a57}
+.card .ctx-topic{font-size:12px;color:#d2dee1;flex:1 1 100px;overflow-wrap:anywhere}
+.card:not(.answer-card) .exko-ctx{display:flex;flex-direction:column;align-items:center}
+.card:not(.answer-card) .ctx-row{justify-content:center}
+.card:not(.answer-card) .ctx-topic{flex:0 1 auto}
 </style>
 </head>
 <body>
@@ -1000,8 +1026,23 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
     for (const a of Object.values(data.retryVariants || {})) for (const x of a) put(x.en, x.trans, x.ctx);
     return exKoMap = m; };
   const koOpen = new Set();   // 이번 접속에서 펼쳐 둔 예문 — 화면을 다시 그려도 펼친 상태 유지
+  // Keep each exam skill and its situation separate, including multi-skill contexts.
+  const contextHtml=(ctx)=>{
+    const rows=String(ctx||'').split(/\s+\/\s+/).map(raw=>{
+      const parts=raw.trim().split(/\s+·\s+/);
+      let head=parts.shift()||'', detail=parts.join(' · '), type='';
+      const prefix=head.match(/^(Reading(?: GT| Academic)?(?: Section \d+(?:·\d+)*)?|Listening(?: Section \d+(?:·\d+)*)?|Writing(?: Task \d+(?:·\d+)*)?|스피킹(?: Part \d+(?:·\d+)*)?|GT(?:\s+\S+)?\s+편지|Task \d+(?:·\d+)*|Part \d+(?:·\d+)*)(?=\s|$)/i);
+      if(prefix){
+        const label=prefix[0], remainder=head.slice(label.length).trim();
+        type=/^Reading/i.test(label)?'reading':/^Listening/i.test(label)?'listening':/^(Writing|GT|Task)/i.test(label)?'writing':/^(스피킹|Part)/i.test(label)?'speaking':'';
+        return '<div class="ctx-row"><span class="ctx-badge '+type+'">'+esc(label)+'</span>'+([remainder,detail].filter(Boolean).length?'<span class="ctx-topic">'+esc([remainder,detail].filter(Boolean).join(' · '))+'</span>':'')+'</div>';
+      }
+      return '<div class="ctx-row"><span class="ctx-topic">'+esc([head,detail].filter(Boolean).join(' · '))+'</span></div>';
+    });
+    return '<div class="exko-ctx" aria-label="IELTS 시험 상황">'+rows.join('')+'</div>';
+  };
   const koBox = (en) => { const k = String(en || '').trim(), x = exKo()[k]; if (!x) return '';
-    return `<details class="exko" data-en="${esc(k)}"${koOpen.has(k) ? ' open' : ''}><summary title="단축키 K · 입력칸에서는 Alt+K">한글 뜻 · 시험 상황 (K)</summary><div class="exko-ko">${esc(x.ko)}</div>${x.ctx ? `<div class="exko-ctx">IELTS · ${esc(x.ctx)}</div>` : ''}</details>`; };
+    return `<details class="exko" data-en="${esc(k)}"${koOpen.has(k) ? ' open' : ''}><summary title="단축키 K · 입력칸에서는 Alt+K">한글 뜻 · 시험 상황 (K)</summary><div class="exko-ko">${esc(x.ko)}</div>${x.ctx ? contextHtml(x.ctx) : ''}</details>`; };
 
   const original = data.words;
   const demo = original.find(w=>w.id==='v034');
@@ -1402,26 +1443,25 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
     return keys.length?'miss':'unknown';
   };
   const priority=c=>tier(c)===1;
-  // Align the two strings without changing the stored response or verdict.
+  // Compare whole words. Matching words stay unchanged; no placeholder glyphs.
   const contrastAnswer=(mine,key)=>{
-    const a=Array.from(mine.trim()), b=Array.from(key.trim());
-    if(!a.length||a.length*b.length>60000)return [esc(mine)||'미입력',esc(key)];
-    const dp=Array.from({length:a.length+1},()=>new Uint16Array(b.length+1));
-    const same=(i,j)=>a[i].toLowerCase()===b[j].toLowerCase();
-    for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)
-      dp[i][j]=same(i,j)?1+dp[i+1][j+1]:Math.max(dp[i+1][j],dp[i][j+1]);
-    let i=0,j=0,left='',right='';
-    const mark=t=>'<mark>'+ (t?esc(t).replace(/ /g,'␣'):'▁')+'</mark>';
-    while(i<a.length||j<b.length){
-      if(i<a.length&&j<b.length&&same(i,j)){left+=esc(a[i++]);right+=esc(b[j++]);continue;}
-      const x=i,y=j;
-      while(i<a.length||j<b.length){
-        if(i<a.length&&j<b.length&&same(i,j))break;
-        if(j===b.length||(i<a.length&&dp[i+1][j]>=dp[i][j+1]))i++;else j++;
+    const a=mine.trim().match(/\S+/g)||[], b=key.trim().match(/\S+/g)||[];
+    const mark=t=>'<mark>'+esc(t)+'</mark>';
+    const display=(rows,matched)=>rows.map((t,i)=>matched.has(i)?esc(t):mark(t)).join(' ');
+    const am=new Set(),bm=new Set();
+    const normalize=t=>t.toLowerCase().replace(/[’‘]/g,"'").replace(/[“”]/g,'"');
+    if((a.length+1)*(b.length+1)<=60000){
+      const x=a.map(normalize),y=b.map(normalize);
+      const dp=Array.from({length:a.length+1},()=>new Uint16Array(b.length+1));
+      for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)
+        dp[i][j]=x[i]===y[j]?1+dp[i+1][j+1]:Math.max(dp[i+1][j],dp[i][j+1]);
+      let i=0,j=0;
+      while(i<a.length&&j<b.length){
+        if(x[i]===y[j]){am.add(i++);bm.add(j++);}
+        else if(dp[i+1][j]>=dp[i][j+1])i++;else j++;
       }
-      left+=mark(a.slice(x,i).join(''));right+=mark(b.slice(y,j).join(''));
     }
-    return [left,right];
+    return [a.length?display(a,am):'<span class="empty-answer">미입력</span>',display(b,bm)];
   };
   const compareRows=(mine,key,correct)=>{
     const [a,b]=correct?[esc(mine),esc(key)]:contrastAnswer(mine,key);
