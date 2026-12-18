@@ -886,6 +886,16 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
 .card:not(.answer-card) .exko-ctx{display:flex;flex-direction:column;align-items:center}
 .card:not(.answer-card) .ctx-row{justify-content:center}
 .card:not(.answer-card) .ctx-topic{flex:0 1 auto}
+
+/* Exam situations accompany the English example; only the translation is collapsible. */
+.card .exko-ctx{margin:7px 0 0;padding:0;border-top:0}
+.card .exko-ctx .ctx-row{gap:5px 8px}
+.card:not(.answer-card) .exko-ctx{margin:10px auto 0}
+.card:not(.answer-card) .tideExample details.exko{margin-top:8px}
+.card.answer-card .exko-ctx{margin-top:6px}
+.card .seen .exko-ctx{margin-top:6px}
+.card .exko-ctx+details.exko{margin-top:6px}
+.card details.exko[open] .exko-ko{margin-top:7px}
 </style>
 </head>
 <body>
@@ -1042,7 +1052,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
     return '<div class="exko-ctx" aria-label="IELTS 시험 상황">'+rows.join('')+'</div>';
   };
   const koBox = (en) => { const k = String(en || '').trim(), x = exKo()[k]; if (!x) return '';
-    return `<details class="exko" data-en="${esc(k)}"${koOpen.has(k) ? ' open' : ''}><summary title="단축키 K · 입력칸에서는 Alt+K">한글 뜻 · 시험 상황 (K)</summary><div class="exko-ko">${esc(x.ko)}</div>${x.ctx ? contextHtml(x.ctx) : ''}</details>`; };
+    return `${x.ctx ? contextHtml(x.ctx) : ''}<details class="exko" data-en="${esc(k)}"${koOpen.has(k) ? ' open' : ''}><summary title="단축키 K · 입력칸에서는 Alt+K">한글 뜻 (K)</summary><div class="exko-ko">${esc(x.ko)}</div></details>`; };
 
   const original = data.words;
   const demo = original.find(w=>w.id==='v034');
@@ -2612,7 +2622,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
     if(e.target===$('smallSettings')||inbox.open||$('transfer').open||$('rankPanel').open||e.target===$('openBox')||e.target?.closest?.('.deckNav'))return;
     if (!$('sigPanel').hidden) { if (e.key === 'Escape') { e.preventDefault(); closeSig(); } return; }
     if (!$('chunkPanel').hidden) { if (e.key === 'Escape') { e.preventDefault(); closeChunks(); } return; }
-    // K: 예문의 '한글 뜻 · 시험 상황' 펼치기/접기. 빈칸 입력칸에 글자를 쓰는 중에는 Alt+K(맥은 Option+K)
+    // K: 예문의 '한글 뜻' 펼치기/접기. 빈칸 입력칸에 글자를 쓰는 중에는 Alt+K(맥은 Option+K)
     if (e.code === 'KeyK' && !e.ctrlKey && !e.metaKey && !e.shiftKey && (e.altKey || !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName))) {
       const boxes=[...cardEl.querySelectorAll('details.exko')];
       if(boxes.length){
