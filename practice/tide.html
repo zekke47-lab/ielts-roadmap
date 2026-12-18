@@ -856,7 +856,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     return exKoMap = m; };
   const koOpen = new Set();   // 이번 접속에서 펼쳐 둔 예문 — 화면을 다시 그려도 펼친 상태 유지
   const koBox = (en) => { const k = String(en || '').trim(), x = exKo()[k]; if (!x) return '';
-    return `<details class="exko" data-en="${esc(k)}"${koOpen.has(k) ? ' open' : ''}><summary>한글 뜻 · 시험 상황</summary><div class="exko-ko">${esc(x.ko)}</div>${x.ctx ? `<div class="exko-ctx">IELTS · ${esc(x.ctx)}</div>` : ''}</details>`; };
+    return `<details class="exko" data-en="${esc(k)}"${koOpen.has(k) ? ' open' : ''}><summary title="단축키 K · 입력칸에서는 Alt+K">한글 뜻 · 시험 상황 (K)</summary><div class="exko-ko">${esc(x.ko)}</div>${x.ctx ? `<div class="exko-ctx">IELTS · ${esc(x.ctx)}</div>` : ''}</details>`; };
 
   const original = data.words;
   const demo = original.find(w=>w.id==='v034');
@@ -2397,6 +2397,10 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     if(e.target===$('smallSettings')||inbox.open||$('transfer').open||$('rankPanel').open||e.target===$('openBox')||e.target?.closest?.('.deckNav'))return;
     if (!$('sigPanel').hidden) { if (e.key === 'Escape') { e.preventDefault(); closeSig(); } return; }
     if (!$('chunkPanel').hidden) { if (e.key === 'Escape') { e.preventDefault(); closeChunks(); } return; }
+    // K: 예문의 '한글 뜻 · 시험 상황' 펼치기/접기. 빈칸 입력칸에 글자를 쓰는 중에는 Alt+K(맥은 Option+K)
+    if (e.code === 'KeyK' && !e.ctrlKey && !e.metaKey && !e.shiftKey && (e.altKey || !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName))) {
+      const d = cardEl.querySelector('details.exko'); if (d) { e.preventDefault(); d.open = !d.open; return; }
+    }
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
     if (e.ctrlKey || e.altKey || e.metaKey) return;
     if ((e.key === ' ' || e.key === 'Enter') && document.activeElement.matches('.back-link, summary, .answer-pages button')) return;
