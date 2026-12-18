@@ -84,6 +84,7 @@ practice/
 빈칸과 뜻 규칙(2026-12-12, 사용자 요청):
 - 빈칸(`blank`)에는 표제어만 넣거나, 실제로 자주 붙어 다니는 짝(콜로케이션: set aside time 같은 동사구, conflict resolution 같은 명사+명사, sincere apologies 같은 형용사+명사)까지만 넣는다. 그 문장에서만 우연히 붙은 말(turned out to be, the landlord, socket is not working 등)은 빈칸에 넣지 않는다.
 - 예문마다 빈칸에 들어갈 말의 한국어 뜻을 단다. 첫 예문은 `exampleKo`, 추가 예문은 `examples[].ko`. 빈칸이 sincere apologies면 뜻도 '진심 어린 사과'처럼 빈칸 전체의 뜻을 쓴다(화면 위에 이 뜻이 나온다).
+- 예문마다 **문장 전체 한글 해석**과 **IELTS 상황**도 단다(쓰기 카드만, 필수). 첫 예문은 `exampleTrans`·`exampleCtx`, 추가 예문은 `examples[].trans`·`examples[].ctx`. Tide 문제·정답 화면의 '한글 뜻 · 시험 상황' 접기 상자에 나온다. `ctx`는 어느 시험 파트의 어떤 상황인지 짧게 쓴다(예: `GT 편지 · 집주인에게 수리 요청`, `Listening Section 1 · 예약 전화`, `Writing Task 2 · 교육 에세이`, `스피킹 Part 1 · 일`). 예문 영어를 고치면 trans도 같이 고친다. 이 두 칸이 없는 예문은 접기 상자가 나오지 않는다.
 - 같은 뜻으로 맞는 다른 표현은 `accept`에 넣는다.
 
 - `blank`는 단어 하나가 아니라 **같이 쓰는 말까지 포함한 덩어리**로 잡는다 (예: `notify the landlord of`, `prevented us from leaving`, `faulty wiring`). 화면이 이 덩어리 전체를 빈칸으로 만든다.

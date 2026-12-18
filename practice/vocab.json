@@ -26,35 +26,49 @@
     {
      "en": "The front two rows are reserved for guests with mobility needs.",
      "blank": "reserved for",
-     "ko": "(~을 위해) 따로 잡아 둔"
+     "ko": "(~을 위해) 따로 잡아 둔",
+     "trans": "앞쪽 두 줄은 거동이 불편한 손님을 위해 따로 잡혀 있다.",
+     "ctx": "Listening Section 2 · 공연장·행사 좌석 안내"
     },
     {
      "en": "This meeting room is reserved for training sessions on Mondays.",
      "blank": "reserved for",
-     "ko": "(~ 용도로) 따로 잡아 둔"
+     "ko": "(~ 용도로) 따로 잡아 둔",
+     "trans": "이 회의실은 월요일마다 교육 시간용으로 잡혀 있다.",
+     "ctx": "Reading GT Section 2 · 직장 시설 안내문"
     },
     {
      "en": "I would like to reserve a table for four at seven o'clock.",
      "blank": "reserve a table",
-     "ko": "테이블을 예약하다"
+     "ko": "테이블을 예약하다",
+     "trans": "7시에 4명 자리 테이블을 예약하고 싶어요.",
+     "ctx": "Listening Section 1 · 식당 예약 전화 / 스피킹 롤플레이"
     },
     {
      "en": "Several seats on the coach have been reserved for volunteers.",
      "blank": "reserved for",
-     "ko": "(~을 위해) 따로 잡아 둔"
+     "ko": "(~을 위해) 따로 잡아 둔",
+     "trans": "버스 좌석 몇 자리는 자원봉사자용으로 따로 잡혀 있다.",
+     "ctx": "Listening Section 2 · 단체 여행·행사 안내"
     },
     {
      "en": "Please reserve a place on the course by Friday.",
      "blank": "reserve a place",
-     "ko": "(강좌 등에) 자리를 예약하다"
+     "ko": "(강좌 등에) 자리를 예약하다",
+     "trans": "금요일까지 강좌 자리를 예약해 주세요.",
+     "ctx": "Listening Section 1 · 강좌 등록 / Reading GT 안내문"
     },
     {
      "en": "Free parking is reserved for residents with a valid permit.",
      "blank": "reserved for",
-     "ko": "(~ 전용으로) 따로 잡아 둔"
+     "ko": "(~ 전용으로) 따로 잡아 둔",
+     "trans": "무료 주차는 유효한 주차증이 있는 주민만 이용할 수 있다.",
+     "ctx": "Reading GT Section 1 · 지역 공지문"
     }
    ],
-   "exampleKo": "(~을 위해) 따로 잡아 둔"
+   "exampleKo": "(~을 위해) 따로 잡아 둔",
+   "exampleTrans": "주차 공간 10곳은 이른 근무조 직원용으로 따로 잡혀 있다.",
+   "exampleCtx": "Reading GT Section 2 · 직장 안내문 / Listening Section 2 · 시설 안내"
   },
   {
    "id": "v002",
@@ -75,35 +89,49 @@
     {
      "en": "These ancient woodlands must be preserved for future generations.",
      "blank": "preserved for future generations",
-     "ko": "후손을 위해 보존되는"
+     "ko": "후손을 위해 보존되는",
+     "trans": "이 오래된 숲은 다음 세대를 위해 반드시 보존되어야 한다.",
+     "ctx": "Writing Task 2 · 환경 보호 에세이"
     },
     {
      "en": "The castle is remarkably well preserved, considering its age.",
      "blank": "well preserved",
-     "ko": "잘 보존된"
+     "ko": "잘 보존된",
+     "trans": "그 성은 나이를 생각하면 놀라울 만큼 잘 보존되어 있다.",
+     "ctx": "Listening Section 2 · 관광지 가이드 설명"
     },
     {
      "en": "Recycling helps to preserve natural resources.",
      "blank": "preserve natural resources",
-     "ko": "천연자원을 보존하다"
+     "ko": "천연자원을 보존하다",
+     "trans": "재활용은 천연자원을 보존하는 데 도움이 된다.",
+     "ctx": "Writing Task 2 · 환경 에세이 / 스피킹 Part 3"
     },
     {
      "en": "Local groups are working hard to preserve the character of the village.",
      "blank": "preserve the character",
-     "ko": "(마을의) 특색을 지키다"
+     "ko": "(마을의) 특색을 지키다",
+     "trans": "지역 단체들이 마을의 고유한 분위기를 지키려고 애쓰고 있다.",
+     "ctx": "Writing Task 2 · 개발 vs 보존 에세이"
     },
     {
      "en": "Photographs should be kept in a dry place to preserve their quality.",
      "blank": "preserve",
-     "ko": "보존하다, (좋은 상태를) 지키다"
+     "ko": "보존하다, (좋은 상태를) 지키다",
+     "trans": "사진은 질을 유지하려면 건조한 곳에 보관해야 한다.",
+     "ctx": "Reading Academic · 보존·기록 관련 지문"
     },
     {
      "en": "The town council has promised to preserve the old market building.",
      "blank": "preserve",
-     "ko": "보존하다"
+     "ko": "보존하다",
+     "trans": "시의회는 오래된 시장 건물을 보존하겠다고 약속했다.",
+     "ctx": "Listening Section 2 · 지역 개발 안내"
     }
    ],
-   "exampleKo": "후손을 위해 보존되는"
+   "exampleKo": "후손을 위해 보존되는",
+   "exampleTrans": "소장품이 다음 세대를 위해 보존되도록 자원봉사자들이 교육을 받는다.",
+   "exampleCtx": "Reading GT Section 2 · 박물관·도서관 자원봉사 안내문"
   },
   {
    "id": "v003",
@@ -124,35 +152,49 @@
     {
      "en": "The discount is available exclusively to members of the sports centre.",
      "blank": "exclusively to",
-     "ko": "오직 ~에게만"
+     "ko": "오직 ~에게만",
+     "trans": "할인은 스포츠 센터 회원에게만 제공된다.",
+     "ctx": "Listening Section 1 · 시설 이용 문의 / Reading 안내문"
     },
     {
      "en": "The car park is used exclusively for delivery vehicles.",
      "blank": "exclusively for",
-     "ko": "오직 ~ 용도로만"
+     "ko": "오직 ~ 용도로만",
+     "trans": "그 주차장은 배송 차량 전용이다.",
+     "ctx": "Reading GT Section 1 · 시설 공지문"
     },
     {
      "en": "Tickets can be purchased exclusively through our official website.",
      "blank": "exclusively through",
-     "ko": "오직 ~을 통해서만"
+     "ko": "오직 ~을 통해서만",
+     "trans": "표는 공식 웹사이트를 통해서만 구매할 수 있다.",
+     "ctx": "Listening Section 2 · 행사·공연 안내"
     },
     {
      "en": "This room is reserved exclusively for staff.",
      "blank": "exclusively for",
-     "ko": "오직 ~만을 위해"
+     "ko": "오직 ~만을 위해",
+     "trans": "이 방은 직원 전용이다.",
+     "ctx": "Reading GT Section 2 · 직장 안내문"
     },
     {
      "en": "Applications are accepted exclusively through the online form.",
      "blank": "exclusively through",
-     "ko": "오직 ~을 통해서만"
+     "ko": "오직 ~을 통해서만",
+     "trans": "지원서는 온라인 양식으로만 받는다.",
+     "ctx": "Reading GT Section 2 · 채용 공고"
     },
     {
      "en": "The course is aimed almost exclusively at beginners.",
      "blank": "almost exclusively",
-     "ko": "거의 전적으로, 거의 ~만"
+     "ko": "거의 전적으로, 거의 ~만",
+     "trans": "이 강좌는 거의 초보자만을 대상으로 한다.",
+     "ctx": "Listening Section 1 · 강좌 문의 전화"
     }
    ],
-   "exampleKo": "오직 ~에게만"
+   "exampleKo": "오직 ~에게만",
+   "exampleTrans": "예약 시스템 접근 권한은 두 단계를 모두 마친 자원봉사자에게만 주어진다.",
+   "exampleCtx": "Reading GT Section 2 · 자원봉사 규정 안내문"
   },
   {
    "id": "v004",
@@ -175,35 +217,49 @@
      "ko": "갈등 해결 능력",
      "accept": [
       "conflict resolution abilities"
-     ]
+     ],
+     "trans": "좋은 갈등 해결 능력은 팀 리더에게 꼭 필요하다.",
+     "ctx": "Writing Task 2 · 리더십·직장 에세이 / 스피킹 Part 3"
     },
     {
      "en": "The manager stepped in to resolve the conflict between the two departments.",
      "blank": "resolve the conflict",
-     "ko": "갈등을 해결하다"
+     "ko": "갈등을 해결하다",
+     "trans": "매니저가 나서서 두 부서 사이의 갈등을 해결했다.",
+     "ctx": "스피킹 Part 2 · 문제를 해결한 경험 말하기"
     },
     {
      "en": "We offer a free conflict resolution service for tenants and landlords.",
      "blank": "conflict resolution",
-     "ko": "갈등 해결, 분쟁 조정"
+     "ko": "갈등 해결, 분쟁 조정",
+     "trans": "저희는 세입자와 집주인을 위한 무료 분쟁 조정 서비스를 제공합니다.",
+     "ctx": "Listening Section 2 · 지역 서비스 안내"
     },
     {
      "en": "New volunteers attend a session on conflict resolution in their first week.",
      "blank": "conflict resolution",
-     "ko": "갈등 해결"
+     "ko": "갈등 해결",
+     "trans": "새 자원봉사자는 첫 주에 갈등 해결 교육에 참석한다.",
+     "ctx": "Reading GT Section 2 · 자원봉사 안내문"
     },
     {
      "en": "It took several meetings to resolve the dispute over parking.",
      "blank": "resolve the dispute",
-     "ko": "분쟁을 해결하다"
+     "ko": "분쟁을 해결하다",
+     "trans": "주차 문제로 생긴 분쟁을 해결하는 데 회의가 여러 번 필요했다.",
+     "ctx": "GT 편지 · 이웃 문제 설명 / 스피킹 Part 2"
     },
     {
      "en": "The workshop focuses on conflict resolution between neighbours.",
      "blank": "conflict resolution",
-     "ko": "갈등 해결"
+     "ko": "갈등 해결",
+     "trans": "이 워크숍은 이웃 사이의 갈등 해결에 초점을 둔다.",
+     "ctx": "Listening Section 2 · 지역 프로그램 안내"
     }
    ],
-   "exampleKo": "갈등 해결"
+   "exampleKo": "갈등 해결",
+   "exampleTrans": "모든 안내 데스크 직원은 갈등 해결 교육을 받는다.",
+   "exampleCtx": "Reading GT Section 2 · 직원 교육 안내문"
   },
   {
    "id": "v005",
@@ -223,35 +279,49 @@
     {
      "en": "You may bring a guest, provided that you inform reception in advance.",
      "blank": "provided that",
-     "ko": "~라는 조건으로"
+     "ko": "~라는 조건으로",
+     "trans": "미리 안내 데스크에 알리면 손님을 데려와도 된다.",
+     "ctx": "Reading GT Section 1 · 시설 이용 규정"
     },
     {
      "en": "The refund will be issued provided that the item is returned unused.",
      "blank": "provided that",
-     "ko": "~라는 조건으로"
+     "ko": "~라는 조건으로",
+     "trans": "물건을 쓰지 않은 상태로 돌려보내면 환불해 준다.",
+     "ctx": "Reading GT Section 1 · 환불 규정 / GT 편지"
     },
     {
      "en": "Staff can work from home on Fridays, provided that their manager agrees.",
      "blank": "provided that",
-     "ko": "~라는 조건으로"
+     "ko": "~라는 조건으로",
+     "trans": "매니저가 동의하면 직원은 금요일에 재택근무를 할 수 있다.",
+     "ctx": "Reading GT Section 2 · 근무 규정"
     },
     {
      "en": "I would be happy to help, provided that the meeting finishes by six.",
      "blank": "provided that",
-     "ko": "~라는 조건으로"
+     "ko": "~라는 조건으로",
+     "trans": "회의가 6시까지 끝난다면 기꺼이 도와드릴게요.",
+     "ctx": "GT 편지 · 조건을 붙여 제안 수락하기"
     },
     {
      "en": "Pets are allowed in the flat, providing that they do not disturb the neighbours.",
      "blank": "providing that",
-     "ko": "~라는 조건으로 (provided의 -ing 형태)"
+     "ko": "~라는 조건으로 (provided의 -ing 형태)",
+     "trans": "이웃에게 방해가 되지 않는다면 집에서 반려동물을 키울 수 있다.",
+     "ctx": "Reading GT Section 1 · 임대 규정 / Listening Section 1"
     },
     {
      "en": "You can borrow the equipment as long as you return it by Monday.",
      "blank": "as long as",
-     "ko": "~하기만 하면 (일상에서 더 흔한 말)"
+     "ko": "~하기만 하면 (일상에서 더 흔한 말)",
+     "trans": "월요일까지 돌려준다면 장비를 빌려 가도 된다.",
+     "ctx": "Listening Section 1 · 대여 문의 전화"
     }
    ],
-   "exampleKo": "~라는 조건으로"
+   "exampleKo": "~라는 조건으로",
+   "exampleTrans": "영수증을 한 달 안에 내면 교통비를 청구할 수 있다.",
+   "exampleCtx": "Reading GT Section 2 · 회사 경비 규정"
   },
   {
    "id": "v006",
@@ -275,7 +345,9 @@
      "ko": "예외적인 상황에서만",
      "accept": [
       "in exceptional circumstances"
-     ]
+     ],
+     "trans": "늦은 제출은 예외적인 상황에서만 받아 준다.",
+     "ctx": "Reading · 학교 과제 규정 / Listening Section 3"
     },
     {
      "en": "In exceptional circumstances, the deadline may be extended by one week.",
@@ -283,17 +355,23 @@
      "ko": "예외적인 상황에서는",
      "accept": [
       "under exceptional circumstances"
-     ]
+     ],
+     "trans": "예외적인 상황에서는 마감이 일주일 연장될 수 있다.",
+     "ctx": "Listening Section 3 · 과제 마감 상담"
     },
     {
      "en": "Due to unforeseen circumstances, the concert has been cancelled.",
      "blank": "Due to unforeseen circumstances",
-     "ko": "예상치 못한 사정으로"
+     "ko": "예상치 못한 사정으로",
+     "trans": "예상치 못한 사정으로 콘서트가 취소되었습니다.",
+     "ctx": "Listening Section 2 · 행사 공지"
     },
     {
      "en": "Under no circumstances should the fire doors be locked.",
      "blank": "Under no circumstances",
-     "ko": "어떤 경우에도 (~해서는 안 된다)"
+     "ko": "어떤 경우에도 (~해서는 안 된다)",
+     "trans": "어떤 경우에도 비상문을 잠가서는 안 됩니다.",
+     "ctx": "Reading GT Section 2 · 안전 수칙"
     },
     {
      "en": "Refunds are given only in exceptional circumstances.",
@@ -301,18 +379,24 @@
      "ko": "예외적인 상황에서만",
      "accept": [
       "under exceptional circumstances"
-     ]
+     ],
+     "trans": "환불은 예외적인 상황에서만 해 준다.",
+     "ctx": "Reading GT Section 1 · 환불 규정"
     },
     {
      "en": "Due to circumstances beyond our control, the train will arrive late.",
      "blank": "circumstances beyond our control",
-     "ko": "어쩔 수 없는 사정(으로)"
+     "ko": "어쩔 수 없는 사정(으로)",
+     "trans": "저희가 통제할 수 없는 사정으로 열차가 늦게 도착하겠습니다.",
+     "ctx": "Listening Section 2 · 안내 방송"
     }
    ],
    "exampleKo": "예외적인 상황에서는",
    "accept": [
     "In exceptional circumstances"
-   ]
+   ],
+   "exampleTrans": "갑작스러운 질병 같은 예외적인 상황에서는 자원봉사자가 당직 사서에게 전화할 수 있다.",
+   "exampleCtx": "Reading GT Section 2 · 자원봉사 규정 안내문"
   },
   {
    "id": "v007",
@@ -333,35 +417,49 @@
     {
      "en": "You need to obtain permission before using the hall for private events.",
      "blank": "obtain permission",
-     "ko": "허락을 받다"
+     "ko": "허락을 받다",
+     "trans": "개인 행사로 강당을 쓰려면 먼저 허가를 받아야 한다.",
+     "ctx": "Reading GT Section 1 · 시설 이용 규정"
     },
     {
      "en": "Further information can be obtained from the main office.",
      "blank": "obtained from",
-     "ko": "~에서 얻을 수 있다"
+     "ko": "~에서 얻을 수 있다",
+     "trans": "자세한 정보는 본관 사무실에서 얻을 수 있다.",
+     "ctx": "Listening Section 2 · 안내 끝맺음 / Reading 안내문"
     },
     {
      "en": "Residents must obtain a parking permit from the council.",
      "blank": "obtain",
-     "ko": "(허가증 등을) 받다, 발급받다"
+     "ko": "(허가증 등을) 받다, 발급받다",
+     "trans": "주민은 시의회에서 주차증을 받아야 한다.",
+     "ctx": "Reading GT Section 1 · 지역 공지"
     },
     {
      "en": "All visitors must obtain approval from security before entering the lab.",
      "blank": "obtain approval from",
-     "ko": "~에게서 승인을 받다"
+     "ko": "~에게서 승인을 받다",
+     "trans": "모든 방문객은 실험실에 들어가기 전에 보안팀 승인을 받아야 한다.",
+     "ctx": "Reading GT Section 2 · 출입 규정"
     },
     {
      "en": "I was unable to obtain a copy of the receipt.",
      "blank": "obtain a copy",
-     "ko": "사본을 받다"
+     "ko": "사본을 받다",
+     "trans": "영수증 사본을 받을 수 없었습니다.",
+     "ctx": "GT 편지 · 환불·비용 문제 설명"
     },
     {
      "en": "Students should obtain written permission from their tutor.",
      "blank": "obtain written permission",
-     "ko": "서면 허락을 받다"
+     "ko": "서면 허락을 받다",
+     "trans": "학생은 지도 교수의 서면 허가를 받아야 한다.",
+     "ctx": "Listening Section 3 · 학업 상담 / Reading 규정"
     }
    ],
-   "exampleKo": "~에게서 승인을 받다"
+   "exampleKo": "~에게서 승인을 받다",
+   "exampleTrans": "직원은 근무를 시작하기 전에 당직 매니저의 승인을 받아야 한다.",
+   "exampleCtx": "Reading GT Section 2 · 직장 규정"
   },
   {
    "id": "v008",
@@ -382,35 +480,49 @@
     {
      "en": "I try to set aside time every evening to study English.",
      "blank": "set aside time",
-     "ko": "시간을 따로 내다"
+     "ko": "시간을 따로 내다",
+     "trans": "저는 매일 저녁 영어 공부할 시간을 따로 내려고 해요.",
+     "ctx": "스피킹 Part 1 · 공부·일상 습관"
     },
     {
      "en": "Please set aside time for a short meeting on Friday.",
      "blank": "set aside time for",
-     "ko": "~을 위해 시간을 따로 내다"
+     "ko": "~을 위해 시간을 따로 내다",
+     "trans": "금요일에 짧은 회의 시간을 따로 잡아 주세요.",
+     "ctx": "GT 편지 · 회의 요청"
     },
     {
      "en": "We have set aside money for repairs to the roof.",
      "blank": "set aside money for",
-     "ko": "~에 쓸 돈을 떼어 두다"
+     "ko": "~에 쓸 돈을 떼어 두다",
+     "trans": "우리는 지붕 수리비를 따로 떼어 두었다.",
+     "ctx": "GT 편지 · 비용 계획 설명"
     },
     {
      "en": "Managers should set aside time each month to review progress.",
      "blank": "set aside time",
-     "ko": "시간을 따로 내다"
+     "ko": "시간을 따로 내다",
+     "trans": "매니저는 매달 진행 상황을 검토할 시간을 따로 내야 한다.",
+     "ctx": "Writing Task 2 · 직장 관리 에세이"
     },
     {
      "en": "I would appreciate it if you could set aside half an hour to look at my proposal.",
      "blank": "set aside half an hour",
-     "ko": "30분을 따로 내다"
+     "ko": "30분을 따로 내다",
+     "trans": "제 제안서를 볼 시간을 30분만 내 주시면 감사하겠습니다.",
+     "ctx": "GT 편지 · 정중한 요청"
     },
     {
      "en": "The council has set aside funds for a new playground.",
      "blank": "set aside funds for",
-     "ko": "~에 쓸 자금을 떼어 두다"
+     "ko": "~에 쓸 자금을 떼어 두다",
+     "trans": "시의회는 새 놀이터를 위한 예산을 따로 마련했다.",
+     "ctx": "Listening Section 2 · 지역 개발 안내"
     }
    ],
-   "exampleKo": "시간을 좀 따로 내다"
+   "exampleKo": "시간을 좀 따로 내다",
+   "exampleTrans": "다음 주에 이 문제를 논의할 시간을 따로 내 주실 수 있나요?",
+   "exampleCtx": "GT 편지 · 만남 요청"
   },
   {
    "id": "v009",
@@ -431,35 +543,49 @@
     {
      "en": "I would like to express my sincere thanks to all the volunteers.",
      "blank": "sincere thanks",
-     "ko": "진심 어린 감사"
+     "ko": "진심 어린 감사",
+     "trans": "모든 자원봉사자께 진심으로 감사드립니다.",
+     "ctx": "GT 편지 · 감사 편지 / Listening Section 2 연설"
     },
     {
      "en": "We offer our sincere apologies for the delay in replying.",
      "blank": "sincere apologies",
-     "ko": "진심 어린 사과"
+     "ko": "진심 어린 사과",
+     "trans": "답장이 늦어진 점 진심으로 사과드립니다.",
+     "ctx": "GT 편지 · 사과 편지 첫 문장"
     },
     {
      "en": "Please pass on my sincere gratitude to your team.",
      "blank": "sincere gratitude",
-     "ko": "진심 어린 감사 (thanks보다 격식)"
+     "ko": "진심 어린 감사 (thanks보다 격식)",
+     "trans": "팀원분들께 제 진심 어린 감사를 전해 주세요.",
+     "ctx": "GT 편지 · 감사 편지"
     },
     {
      "en": "I sincerely hope that this problem can be solved soon.",
      "blank": "sincerely hope",
-     "ko": "진심으로 바라다"
+     "ko": "진심으로 바라다",
+     "trans": "이 문제가 곧 해결되기를 진심으로 바랍니다.",
+     "ctx": "GT 편지 · 불만 편지 마무리"
     },
     {
      "en": "She gave a sincere apology to the customers who had waited.",
      "blank": "sincere apology",
-     "ko": "진심 어린 사과 (한 번의 사과)"
+     "ko": "진심 어린 사과 (한 번의 사과)",
+     "trans": "그녀는 기다린 손님들에게 진심으로 사과했다.",
+     "ctx": "스피킹 Part 2 · 좋은 서비스 경험 묘사"
     },
     {
      "en": "He seemed sincere in his wish to help.",
      "blank": "sincere",
-     "ko": "진심인, 진정성 있는"
+     "ko": "진심인, 진정성 있는",
+     "trans": "그는 진심으로 돕고 싶어 하는 것 같았다.",
+     "ctx": "스피킹 Part 2 · 사람 묘사"
     }
    ],
-   "exampleKo": "진심 어린 사과"
+   "exampleKo": "진심 어린 사과",
+   "exampleTrans": "불편을 드린 점 진심으로 사과드립니다.",
+   "exampleCtx": "GT 편지 · 사과 편지"
   },
   {
    "id": "v010",
@@ -480,35 +606,49 @@
     {
      "en": "The agency will notify you of any changes to the rent.",
      "blank": "notify you of",
-     "ko": "당신에게 ~을 알리다"
+     "ko": "당신에게 ~을 알리다",
+     "trans": "월세에 변동이 있으면 중개업체가 알려 드립니다.",
+     "ctx": "Reading GT Section 1 · 임대 안내 / Listening Section 1"
     },
     {
      "en": "You will be notified of the results by email.",
      "blank": "notified of",
-     "ko": "~을 통지받다"
+     "ko": "~을 통지받다",
+     "trans": "결과는 이메일로 알려 드립니다.",
+     "ctx": "Listening Section 1·2 · 지원·시험 안내"
     },
     {
      "en": "I am writing to notify you of a change of address.",
      "blank": "notify you of",
-     "ko": "당신에게 ~을 알리다"
+     "ko": "당신에게 ~을 알리다",
+     "trans": "주소 변경을 알려 드리려고 편지를 씁니다.",
+     "ctx": "GT 편지 · 정보 변경 알림"
     },
     {
      "en": "Please notify us of any problems with the equipment.",
      "blank": "notify us of",
-     "ko": "우리에게 ~을 알리다"
+     "ko": "우리에게 ~을 알리다",
+     "trans": "장비에 문제가 있으면 저희에게 알려 주세요.",
+     "ctx": "Reading GT Section 2 · 직장 안내문"
     },
     {
      "en": "Customers will be notified of any delays in advance.",
      "blank": "notified of",
-     "ko": "~을 통지받다"
+     "ko": "~을 통지받다",
+     "trans": "지연이 생기면 고객에게 미리 알려 드립니다.",
+     "ctx": "Reading GT Section 1 · 배송 규정"
     },
     {
      "en": "Please notify us in writing if you wish to cancel.",
      "blank": "notify us in writing",
-     "ko": "우리에게 서면으로 알리다"
+     "ko": "우리에게 서면으로 알리다",
+     "trans": "취소를 원하시면 서면으로 알려 주세요.",
+     "ctx": "Reading GT Section 1 · 계약·예약 규정"
     }
    ],
-   "exampleKo": "우리에게 ~을 알리다"
+   "exampleKo": "우리에게 ~을 알리다",
+   "exampleTrans": "연락처가 바뀌면 저희에게 알려 주세요.",
+   "exampleCtx": "Reading GT Section 1 · 신청서·안내문"
   },
   {
    "id": "v011",
@@ -528,35 +668,49 @@
     {
      "en": "The heavy rain prevented us from leaving on time.",
      "blank": "prevented us from leaving",
-     "ko": "우리가 ~하지 못하게 막았다"
+     "ko": "우리가 ~하지 못하게 막았다",
+     "trans": "폭우 때문에 우리는 제시간에 떠나지 못했다.",
+     "ctx": "스피킹 Part 2 · 여행 중 문제 경험 / GT 편지"
     },
     {
      "en": "The noise prevents me from sleeping at night.",
      "blank": "prevents me from",
-     "ko": "내가 ~하지 못하게 막다"
+     "ko": "내가 ~하지 못하게 막다",
+     "trans": "소음 때문에 밤에 잠을 못 자요.",
+     "ctx": "GT 편지 · 소음 불만"
     },
     {
      "en": "New locks have been fitted to prevent anyone from entering.",
      "blank": "prevent anyone from",
-     "ko": "누구도 ~하지 못하게 막다"
+     "ko": "누구도 ~하지 못하게 막다",
+     "trans": "아무도 들어오지 못하게 새 자물쇠를 달았다.",
+     "ctx": "GT 편지 · 조치 결과 알리기"
     },
     {
      "en": "Illness prevented her from attending the interview.",
      "blank": "prevented her from",
-     "ko": "그녀가 ~하지 못하게 막았다"
+     "ko": "그녀가 ~하지 못하게 막았다",
+     "trans": "병 때문에 그녀는 면접에 가지 못했다.",
+     "ctx": "GT 편지 · 불참 사유 설명"
     },
     {
      "en": "Regular cleaning helps prevent mould from growing.",
      "blank": "prevent mould from",
-     "ko": "곰팡이가 ~하지 못하게 막다"
+     "ko": "곰팡이가 ~하지 못하게 막다",
+     "trans": "정기적으로 청소하면 곰팡이가 자라는 것을 막는 데 도움이 된다.",
+     "ctx": "GT 편지 · 집 관리 / Reading 안내문"
     },
     {
      "en": "Nothing should prevent you from asking for help.",
      "blank": "prevent you from",
-     "ko": "당신이 ~하지 못하게 막다"
+     "ko": "당신이 ~하지 못하게 막다",
+     "trans": "도움을 청하는 데 망설일 이유는 없어요.",
+     "ctx": "Writing Task 2 · 정신 건강·도움 요청 에세이"
     }
    ],
-   "exampleKo": "이런 일이 생기지 않게 하다"
+   "exampleKo": "이런 일이 생기지 않게 하다",
+   "exampleTrans": "이런 일이 다시 일어나지 않도록 조치해 주세요.",
+   "exampleCtx": "GT 편지 · 불만 편지 요구 사항"
   },
   {
    "id": "v012",
@@ -578,35 +732,49 @@
     {
      "en": "I am writing to confirm that I will attend the interview on Monday.",
      "blank": "confirm that",
-     "ko": "~라고 확인해 드리다"
+     "ko": "~라고 확인해 드리다",
+     "trans": "월요일 면접에 참석하겠다는 것을 확인드리려고 편지를 씁니다.",
+     "ctx": "GT 편지 · 참석 확인"
     },
     {
      "en": "Please confirm your attendance by Friday.",
      "blank": "confirm your attendance",
-     "ko": "참석 여부를 확정해 주다"
+     "ko": "참석 여부를 확정해 주다",
+     "trans": "금요일까지 참석 여부를 확인해 주세요.",
+     "ctx": "Reading GT 안내문 · 행사 초대"
     },
     {
      "en": "The hotel has confirmed the reservation in writing.",
      "blank": "confirmed the reservation",
-     "ko": "예약을 확정했다"
+     "ko": "예약을 확정했다",
+     "trans": "호텔은 예약을 서면으로 확정해 주었다.",
+     "ctx": "Listening Section 1 · 숙박 예약"
     },
     {
      "en": "Could you confirm the date and time of the appointment?",
      "blank": "confirm the date",
-     "ko": "날짜를 확인해 주다"
+     "ko": "날짜를 확인해 주다",
+     "trans": "예약 날짜와 시간을 확인해 주실 수 있나요?",
+     "ctx": "Listening Section 1 · 예약 전화"
     },
     {
      "en": "We will send you a confirmation email within 24 hours.",
      "blank": "confirmation email",
-     "ko": "확인 메일"
+     "ko": "확인 메일",
+     "trans": "24시간 안에 확인 이메일을 보내 드립니다.",
+     "ctx": "Listening Section 1 · 예약 전화 끝맺음"
     },
     {
      "en": "Can you confirm whether the price includes delivery?",
      "blank": "confirm whether",
-     "ko": "~인지 확인해 주다"
+     "ko": "~인지 확인해 주다",
+     "trans": "가격에 배송비가 포함되는지 확인해 주실 수 있나요?",
+     "ctx": "GT 편지 · 구매 문의 / Listening Section 1"
     }
    ],
-   "exampleKo": "내 예약을 확정해 주다"
+   "exampleKo": "내 예약을 확정해 주다",
+   "exampleTrans": "제 예약을 이메일로 확정해 주실 수 있나요?",
+   "exampleCtx": "GT 편지 · 예약 확인 요청 / Listening Section 1"
   },
   {
    "id": "v013",
@@ -628,21 +796,31 @@
    "examples": [
     {
      "en": "Dear Sir or Madam, I am writing to complain about the service I received at your restaurant.",
-     "blank": "Dear Sir or Madam"
+     "blank": "Dear Sir or Madam",
+     "trans": "담당자님께, 귀 식당에서 받은 서비스에 대해 불만을 말씀드리려고 편지를 씁니다.",
+     "ctx": "GT 편지 · 격식 불만 편지 첫 문장"
     },
     {
      "en": "Dear Sir or Madam, I am writing regarding the advertisement in yesterday's newspaper.",
-     "blank": "Dear Sir or Madam"
+     "blank": "Dear Sir or Madam",
+     "trans": "담당자님께, 어제 신문에 난 광고와 관련하여 편지를 씁니다.",
+     "ctx": "GT 편지 · 광고 문의 첫 문장"
     },
     {
      "en": "Dear Sir or Madam, I would like to apply for the position of receptionist.",
-     "blank": "Dear Sir or Madam"
+     "blank": "Dear Sir or Madam",
+     "trans": "담당자님께, 접수 담당자 자리에 지원하고 싶습니다.",
+     "ctx": "GT 편지 · 지원 편지 첫 문장"
     },
     {
      "en": "Dear Sir or Madam, I am writing to request information about your summer courses.",
-     "blank": "Dear Sir or Madam"
+     "blank": "Dear Sir or Madam",
+     "trans": "담당자님께, 여름 강좌에 대한 정보를 요청드리려고 편지를 씁니다.",
+     "ctx": "GT 편지 · 정보 요청 첫 문장"
     }
-   ]
+   ],
+   "exampleTrans": "담당자님께, 귀 대학의 저녁 강좌에 대해 문의드리려고 편지를 씁니다.",
+   "exampleCtx": "GT 편지 · 격식 문의 편지 첫 문장"
   },
   {
    "id": "v014",
@@ -665,25 +843,37 @@
    "examples": [
     {
      "en": "I am writing to complain about the poor service I received at your hotel.",
-     "blank": "I am writing to complain about"
+     "blank": "I am writing to complain about",
+     "trans": "귀 호텔에서 받은 형편없는 서비스에 대해 불만을 말씀드리려고 편지를 씁니다.",
+     "ctx": "GT 편지 · 호텔 불만"
     },
     {
      "en": "I am writing to complain about the noise from the flat above mine.",
-     "blank": "I am writing to complain about"
+     "blank": "I am writing to complain about",
+     "trans": "위층 집의 소음에 대해 불만을 말씀드리려고 편지를 씁니다.",
+     "ctx": "GT 편지 · 소음 불만"
     },
     {
      "en": "I am writing to complain about a delay in the delivery of my order.",
-     "blank": "I am writing to complain about"
+     "blank": "I am writing to complain about",
+     "trans": "주문한 물건의 배송 지연에 대해 불만을 말씀드리려고 편지를 씁니다.",
+     "ctx": "GT 편지 · 배송 불만"
     },
     {
      "en": "I am writing to complain about the condition of the hire car.",
-     "blank": "I am writing to complain about"
+     "blank": "I am writing to complain about",
+     "trans": "렌터카의 상태에 대해 불만을 말씀드리려고 편지를 씁니다.",
+     "ctx": "GT 편지 · 렌터카 불만"
     },
     {
      "en": "I am writing to complain about the rude behaviour of one of your staff.",
-     "blank": "I am writing to complain about"
+     "blank": "I am writing to complain about",
+     "trans": "직원 한 분의 무례한 행동에 대해 불만을 말씀드리려고 편지를 씁니다.",
+     "ctx": "GT 편지 · 직원 태도 불만"
     }
-   ]
+   ],
+   "exampleTrans": "제 아파트의 고장 난 난방기에 대해 불만을 말씀드리려고 편지를 씁니다.",
+   "exampleCtx": "GT 편지 · 집주인에게 불만"
   },
   {
    "id": "v015",
@@ -708,25 +898,37 @@
    "examples": [
     {
      "en": "I am writing to enquire about the cost of hiring the community hall.",
-     "blank": "I am writing to enquire about"
+     "blank": "I am writing to enquire about",
+     "trans": "주민 회관 대여 비용에 대해 문의드리려고 편지를 씁니다.",
+     "ctx": "GT 편지 · 시설 대여 문의"
     },
     {
      "en": "I am writing to enquire about evening classes at your college.",
-     "blank": "I am writing to enquire about"
+     "blank": "I am writing to enquire about",
+     "trans": "귀 대학의 저녁 강좌에 대해 문의드리려고 편지를 씁니다.",
+     "ctx": "GT 편지 · 강좌 문의"
     },
     {
      "en": "I am writing to enquire about the availability of rooms in July.",
-     "blank": "I am writing to enquire about"
+     "blank": "I am writing to enquire about",
+     "trans": "7월에 방이 있는지 문의드리려고 편지를 씁니다.",
+     "ctx": "GT 편지 · 숙박 문의"
     },
     {
      "en": "I am writing to enquire about volunteering opportunities at your museum.",
-     "blank": "I am writing to enquire about"
+     "blank": "I am writing to enquire about",
+     "trans": "귀 박물관의 자원봉사 기회에 대해 문의드리려고 편지를 씁니다.",
+     "ctx": "GT 편지 · 자원봉사 문의"
     },
     {
      "en": "I am writing to enquire about the opening hours of the library.",
-     "blank": "I am writing to enquire about"
+     "blank": "I am writing to enquire about",
+     "trans": "도서관 운영 시간에 대해 문의드리려고 편지를 씁니다.",
+     "ctx": "GT 편지 · 시설 문의"
     }
-   ]
+   ],
+   "exampleTrans": "웹사이트에 공고된 시간제 일자리에 대해 문의드리려고 편지를 씁니다.",
+   "exampleCtx": "GT 편지 · 일자리 문의"
   },
   {
    "id": "v016",
@@ -749,25 +951,37 @@
    "examples": [
     {
      "en": "I am writing to request further information about the course.",
-     "blank": "I am writing to request"
+     "blank": "I am writing to request",
+     "trans": "강좌에 대한 추가 정보를 요청드리려고 편지를 씁니다.",
+     "ctx": "GT 편지 · 정보 요청"
     },
     {
      "en": "I am writing to request a change to my working hours.",
-     "blank": "I am writing to request"
+     "blank": "I am writing to request",
+     "trans": "근무 시간 변경을 요청드리려고 편지를 씁니다.",
+     "ctx": "GT 편지 · 상사에게 요청"
     },
     {
      "en": "I am writing to request a copy of my contract.",
-     "blank": "I am writing to request"
+     "blank": "I am writing to request",
+     "trans": "제 계약서 사본을 요청드리려고 편지를 씁니다.",
+     "ctx": "GT 편지 · 서류 요청"
     },
     {
      "en": "I am writing to request a meeting to discuss the problem.",
-     "blank": "I am writing to request"
+     "blank": "I am writing to request",
+     "trans": "문제를 논의할 회의를 요청드리려고 편지를 씁니다.",
+     "ctx": "GT 편지 · 만남 요청"
     },
     {
      "en": "I am writing to request a replacement for the damaged item.",
-     "blank": "I am writing to request"
+     "blank": "I am writing to request",
+     "trans": "파손된 물건의 교환을 요청드리려고 편지를 씁니다.",
+     "ctx": "GT 편지 · 교환 요청"
     }
-   ]
+   ],
+   "exampleTrans": "지난주에 산 고장 난 프린터의 환불을 요청드리려고 편지를 씁니다.",
+   "exampleCtx": "GT 편지 · 환불 요청"
   },
   {
    "id": "v017",
@@ -791,25 +1005,37 @@
    "examples": [
     {
      "en": "I am writing regarding my recent stay at your hotel.",
-     "blank": "I am writing regarding"
+     "blank": "I am writing regarding",
+     "trans": "최근 귀 호텔에 묵은 일과 관련하여 편지를 씁니다.",
+     "ctx": "GT 편지 · 숙박 후기·불만"
     },
     {
      "en": "I am writing regarding the job advertised in the local newspaper.",
-     "blank": "I am writing regarding"
+     "blank": "I am writing regarding",
+     "trans": "지역 신문에 난 채용 공고와 관련하여 편지를 씁니다.",
+     "ctx": "GT 편지 · 지원 편지"
     },
     {
      "en": "I am writing regarding the parking arrangements for residents.",
-     "blank": "I am writing regarding"
+     "blank": "I am writing regarding",
+     "trans": "주민 주차 방식과 관련하여 편지를 씁니다.",
+     "ctx": "GT 편지 · 시의회에 의견"
     },
     {
      "en": "I am writing regarding an error on my latest bill.",
-     "blank": "I am writing regarding"
+     "blank": "I am writing regarding",
+     "trans": "최근 청구서의 오류와 관련하여 편지를 씁니다.",
+     "ctx": "GT 편지 · 요금 오류 정정 요청"
     },
     {
      "en": "I am writing regarding the community event planned for next month.",
-     "blank": "I am writing regarding"
+     "blank": "I am writing regarding",
+     "trans": "다음 달 예정된 지역 행사와 관련하여 편지를 씁니다.",
+     "ctx": "GT 편지 · 행사 제안·문의"
     }
-   ]
+   ],
+   "exampleTrans": "우리 집 옆 공사장 소음과 관련하여 편지를 씁니다.",
+   "exampleCtx": "GT 편지 · 시의회에 불만"
   },
   {
    "id": "v018",
@@ -830,17 +1056,25 @@
    "examples": [
     {
      "en": "Hi Sarah, Thanks for your email. It was great to hear from you.",
-     "blank": "It was great to hear from you"
+     "blank": "It was great to hear from you",
+     "trans": "사라에게, 이메일 고마워. 연락 줘서 정말 반가웠어.",
+     "ctx": "GT 편지 · 친구 편지 첫 문장"
     },
     {
      "en": "Dear Mike, It was great to hear from you after such a long time.",
-     "blank": "It was great to hear from you"
+     "blank": "It was great to hear from you",
+     "trans": "마이크에게, 오랜만에 연락 줘서 정말 반가웠어.",
+     "ctx": "GT 편지 · 친구 편지 첫 문장"
     },
     {
      "en": "Dear Anna, It was great to hear from you and to know that you're settling in well.",
-     "blank": "It was great to hear from you"
+     "blank": "It was great to hear from you",
+     "trans": "애나에게, 연락 줘서 반가웠고 잘 적응하고 있다니 다행이야.",
+     "ctx": "GT 편지 · 친구 편지 첫 문장"
     }
-   ]
+   ],
+   "exampleTrans": "톰에게, 편지 고마워. 연락 줘서 정말 반가웠어.",
+   "exampleCtx": "GT 편지 · 친구에게 쓰는 비격식 편지 첫 문장"
   },
   {
    "id": "v019",
@@ -864,25 +1098,37 @@
    "examples": [
     {
      "en": "I would be grateful if you could send me a copy of the timetable.",
-     "blank": "I would be grateful if you could"
+     "blank": "I would be grateful if you could",
+     "trans": "시간표 사본을 보내 주시면 감사하겠습니다.",
+     "ctx": "GT 편지 · 정보 요청 마무리"
     },
     {
      "en": "I would be grateful if you could reply by the end of the week.",
-     "blank": "I would be grateful if you could"
+     "blank": "I would be grateful if you could",
+     "trans": "이번 주 안에 답장 주시면 감사하겠습니다.",
+     "ctx": "GT 편지 · 마무리 문장"
     },
     {
      "en": "I would be grateful if you could look into this matter.",
-     "blank": "I would be grateful if you could"
+     "blank": "I would be grateful if you could",
+     "trans": "이 문제를 살펴봐 주시면 감사하겠습니다.",
+     "ctx": "GT 편지 · 불만 편지 마무리"
     },
     {
      "en": "I would be grateful if you could arrange a refund.",
-     "blank": "I would be grateful if you could"
+     "blank": "I would be grateful if you could",
+     "trans": "환불을 처리해 주시면 감사하겠습니다.",
+     "ctx": "GT 편지 · 환불 요청 마무리"
     },
     {
      "en": "I would be grateful if you could let me know the cost.",
-     "blank": "I would be grateful if you could"
+     "blank": "I would be grateful if you could",
+     "trans": "비용을 알려 주시면 감사하겠습니다.",
+     "ctx": "GT 편지 · 문의 편지 마무리"
     }
-   ]
+   ],
+   "exampleTrans": "난방기를 가능한 한 빨리 고쳐 주시면 감사하겠습니다.",
+   "exampleCtx": "GT 편지 · 수리 요청 마무리"
   },
   {
    "id": "v020",
@@ -902,21 +1148,31 @@
    "examples": [
     {
      "en": "Please do not hesitate to contact me if you have any questions.",
-     "blank": "Please do not hesitate to contact me"
+     "blank": "Please do not hesitate to contact me",
+     "trans": "궁금한 점이 있으시면 언제든 연락 주세요.",
+     "ctx": "GT 편지 · 격식 편지 마무리"
     },
     {
      "en": "If anything is unclear, please do not hesitate to contact me.",
-     "blank": "please do not hesitate to contact me"
+     "blank": "please do not hesitate to contact me",
+     "trans": "불분명한 점이 있으면 언제든 연락 주세요.",
+     "ctx": "GT 편지 · 격식 편지 마무리"
     },
     {
      "en": "Please do not hesitate to contact me by phone or email.",
-     "blank": "Please do not hesitate to contact me"
+     "blank": "Please do not hesitate to contact me",
+     "trans": "전화나 이메일로 언제든 연락 주세요.",
+     "ctx": "GT 편지 · 격식 편지 마무리"
     },
     {
      "en": "Please do not hesitate to contact me at any time.",
-     "blank": "Please do not hesitate to contact me"
+     "blank": "Please do not hesitate to contact me",
+     "trans": "언제든 편하게 연락 주세요.",
+     "ctx": "GT 편지 · 격식 편지 마무리"
     }
-   ]
+   ],
+   "exampleTrans": "추가 정보가 필요하시면 언제든 연락 주세요.",
+   "exampleCtx": "GT 편지 · 격식 편지 마무리"
   },
   {
    "id": "v021",
@@ -939,17 +1195,25 @@
    "examples": [
     {
      "en": "Thank you for considering my application. I look forward to hearing from you.",
-     "blank": "I look forward to hearing from you"
+     "blank": "I look forward to hearing from you",
+     "trans": "제 지원서를 검토해 주셔서 감사합니다. 답장 기다리겠습니다.",
+     "ctx": "GT 편지 · 지원 편지 마지막 문장"
     },
     {
      "en": "I hope the problem can be solved quickly. I look forward to hearing from you.",
-     "blank": "I look forward to hearing from you"
+     "blank": "I look forward to hearing from you",
+     "trans": "문제가 빨리 해결되길 바랍니다. 답장 기다리겠습니다.",
+     "ctx": "GT 편지 · 불만 편지 마지막 문장"
     },
     {
      "en": "I look forward to hearing from you at your earliest convenience.",
-     "blank": "I look forward to hearing from you"
+     "blank": "I look forward to hearing from you",
+     "trans": "편하실 때 되도록 빨리 답장 주시길 기다리겠습니다.",
+     "ctx": "GT 편지 · 격식 편지 마지막 문장"
     }
-   ]
+   ],
+   "exampleTrans": "도와주셔서 감사합니다. 답장 기다리겠습니다.",
+   "exampleCtx": "GT 편지 · 격식 편지 마지막 문장"
   },
   {
    "id": "v022",
@@ -967,13 +1231,19 @@
    "examples": [
     {
      "en": "Thank you for your attention to this matter. Yours faithfully, Jordan Lee",
-     "blank": "Yours faithfully"
+     "blank": "Yours faithfully",
+     "trans": "이 문제에 신경 써 주셔서 감사합니다. 조던 리 올림",
+     "ctx": "GT 편지 · 이름 모르는 격식 편지 끝맺음"
     },
     {
      "en": "I would be grateful for a prompt reply. Yours faithfully, Sam Park",
-     "blank": "Yours faithfully"
+     "blank": "Yours faithfully",
+     "trans": "빠른 답장 주시면 감사하겠습니다. 샘 박 올림",
+     "ctx": "GT 편지 · 이름 모르는 격식 편지 끝맺음"
     }
-   ]
+   ],
+   "exampleTrans": "답장 기다리겠습니다. 알렉스 김 올림",
+   "exampleCtx": "GT 편지 · 받는 사람 이름을 모르는 격식 편지 끝맺음"
   },
   {
    "id": "v023",
@@ -991,13 +1261,19 @@
    "examples": [
     {
      "en": "I look forward to meeting you next week. Yours sincerely, Jordan Lee",
-     "blank": "Yours sincerely"
+     "blank": "Yours sincerely",
+     "trans": "다음 주에 뵙기를 기대합니다. 조던 리 올림",
+     "ctx": "GT 편지 · 이름을 아는 격식 편지 끝맺음"
     },
     {
      "en": "Thank you again for your help with my application. Yours sincerely, Sam Park",
-     "blank": "Yours sincerely"
+     "blank": "Yours sincerely",
+     "trans": "제 지원을 도와주셔서 다시 한번 감사합니다. 샘 박 올림",
+     "ctx": "GT 편지 · 이름을 아는 격식 편지 끝맺음"
     }
-   ]
+   ],
+   "exampleTrans": "시간 내 주셔서 감사합니다. 알렉스 김 올림",
+   "exampleCtx": "GT 편지 · 이름을 아는 격식 편지 끝맺음"
   },
   {
    "id": "v024",
@@ -1018,13 +1294,19 @@
    "examples": [
     {
      "en": "Say hello to your family for me. Best wishes, Alex",
-     "blank": "Best wishes"
+     "blank": "Best wishes",
+     "trans": "가족들한테 안부 전해 줘. 잘 지내, 알렉스가",
+     "ctx": "GT 편지 · 친구 편지 끝맺음"
     },
     {
      "en": "Let me know when you're free. Best wishes, Jo",
-     "blank": "Best wishes"
+     "blank": "Best wishes",
+     "trans": "시간 될 때 알려 줘. 잘 지내, 조가",
+     "ctx": "GT 편지 · 친구 편지 끝맺음"
     }
-   ]
+   ],
+   "exampleTrans": "다음 달에 빨리 보고 싶어. 잘 지내, 알렉스가",
+   "exampleCtx": "GT 편지 · 친구 편지 끝맺음"
   },
   {
    "id": "v025",
@@ -1045,25 +1327,35 @@
     {
      "en": "We regret to notify you that the course has been cancelled.",
      "blank": "notify you that",
-     "ko": "당신에게 ~라고 알리다"
+     "ko": "당신에게 ~라고 알리다",
+     "trans": "유감스럽게도 강좌가 취소되었음을 알려 드립니다.",
+     "ctx": "Reading GT 안내문 · 취소 공지"
     },
     {
      "en": "I was notified that my application had been successful.",
      "blank": "notified that",
-     "ko": "~라는 통지를 받았다"
+     "ko": "~라는 통지를 받았다",
+     "trans": "나는 지원에 합격했다는 통보를 받았다.",
+     "ctx": "스피킹 Part 2 · 좋은 소식을 들은 경험"
     },
     {
      "en": "I am writing to notify you that my contact number has changed.",
      "blank": "notify you that",
-     "ko": "당신에게 ~라고 알리다"
+     "ko": "당신에게 ~라고 알리다",
+     "trans": "제 연락처가 바뀌었음을 알려 드리려고 편지를 씁니다.",
+     "ctx": "GT 편지 · 정보 변경 알림"
     },
     {
      "en": "Tenants were notified that the water would be turned off on Monday.",
      "blank": "notified that",
-     "ko": "~라는 통지를 받았다"
+     "ko": "~라는 통지를 받았다",
+     "trans": "세입자들은 월요일에 물이 끊긴다는 통보를 받았다.",
+     "ctx": "Reading GT Section 1 · 건물 공지"
     }
    ],
-   "exampleKo": "당신에게 ~라고 알리다"
+   "exampleKo": "당신에게 ~라고 알리다",
+   "exampleTrans": "6월 30일에 집에서 나간다는 것을 알려 드리려고 편지를 씁니다.",
+   "exampleCtx": "GT 편지 · 집주인에게 퇴거 알림"
   },
   {
    "id": "v026",
@@ -1084,30 +1376,42 @@
     {
      "en": "We have damp walls in the bathroom.",
      "blank": "damp walls",
-     "ko": "축축한 벽"
+     "ko": "축축한 벽",
+     "trans": "욕실 벽이 축축해요.",
+     "ctx": "GT 편지 · 집 문제 설명"
     },
     {
      "en": "Don't leave damp towels on the floor.",
      "blank": "damp towels",
-     "ko": "젖은 수건"
+     "ko": "젖은 수건",
+     "trans": "축축한 수건을 바닥에 두지 마세요.",
+     "ctx": "Reading GT Section 1 · 숙소 이용 안내"
     },
     {
      "en": "The flat suffers from damp in the winter months.",
      "blank": "suffers from damp",
-     "ko": "습기로 고생하다"
+     "ko": "습기로 고생하다",
+     "trans": "그 집은 겨울이면 습기가 차서 고생한다.",
+     "ctx": "GT 편지 · 집 문제 설명"
     },
     {
      "en": "A large damp patch has appeared near the window.",
      "blank": "damp patch",
-     "ko": "습기 얼룩"
+     "ko": "습기 얼룩",
+     "trans": "창문 근처에 큰 습기 얼룩이 생겼어요.",
+     "ctx": "GT 편지 · 집주인에게 수리 요청"
     },
     {
      "en": "My clothes are still damp because there is nowhere to dry them.",
      "blank": "damp",
-     "ko": "축축한"
+     "ko": "축축한",
+     "trans": "말릴 곳이 없어서 옷이 아직 축축해요.",
+     "ctx": "GT 편지 · 집 문제 설명 / 스피킹 Part 1 · 집"
     }
    ],
-   "exampleKo": "습기 얼룩"
+   "exampleKo": "습기 얼룩",
+   "exampleTrans": "침실 천장에 습기 얼룩이 있어요.",
+   "exampleCtx": "GT 편지 · 집주인에게 수리 요청"
   },
   {
    "id": "v027",
@@ -1128,30 +1432,42 @@
     {
      "en": "Mould grows quickly in damp rooms.",
      "blank": "Mould grows",
-     "ko": "곰팡이가 생기다"
+     "ko": "곰팡이가 생기다",
+     "trans": "곰팡이는 습한 방에서 빨리 자란다.",
+     "ctx": "GT 편지 · 문제의 원인 설명"
     },
     {
      "en": "The landlord promised to remove the mould from the kitchen ceiling.",
      "blank": "remove the mould",
-     "ko": "곰팡이를 없애다"
+     "ko": "곰팡이를 없애다",
+     "trans": "집주인이 부엌 천장의 곰팡이를 없애 주겠다고 약속했다.",
+     "ctx": "GT 편지 · 지난 약속 상기시키기"
     },
     {
      "en": "Black mould can cause health problems.",
      "blank": "Black mould",
-     "ko": "검은 곰팡이"
+     "ko": "검은 곰팡이",
+     "trans": "검은 곰팡이는 건강 문제를 일으킬 수 있다.",
+     "ctx": "GT 편지 · 문제의 심각성 강조"
     },
     {
      "en": "I noticed mould on the inside of the wardrobe.",
      "blank": "mould",
-     "ko": "곰팡이"
+     "ko": "곰팡이",
+     "trans": "옷장 안쪽에 곰팡이가 핀 걸 봤어요.",
+     "ctx": "GT 편지 · 집 문제 설명"
     },
     {
      "en": "Poor ventilation has caused mould to spread across the ceiling.",
      "blank": "mould",
-     "ko": "곰팡이"
+     "ko": "곰팡이",
+     "trans": "환기가 잘 안 돼서 곰팡이가 천장 전체로 퍼졌어요.",
+     "ctx": "GT 편지 · 원인과 피해 설명"
     }
    ],
-   "exampleKo": "검은 곰팡이"
+   "exampleKo": "검은 곰팡이",
+   "exampleTrans": "욕실 벽에 검은 곰팡이가 좀 있어요.",
+   "exampleCtx": "GT 편지 · 집주인에게 수리 요청"
   },
   {
    "id": "v028",
@@ -1172,30 +1488,42 @@
     {
      "en": "Could you send someone to fix the dripping tap in the bathroom?",
      "blank": "dripping tap",
-     "ko": "물이 새는 수도꼭지"
+     "ko": "물이 새는 수도꼭지",
+     "trans": "욕실의 물 새는 수도꼭지를 고칠 사람을 보내 주실 수 있나요?",
+     "ctx": "GT 편지 · 수리 요청"
     },
     {
      "en": "Water is dripping from the ceiling in the hall.",
      "blank": "dripping",
-     "ko": "(물이) 똑똑 떨어지는"
+     "ko": "(물이) 똑똑 떨어지는",
+     "trans": "복도 천장에서 물이 떨어지고 있어요.",
+     "ctx": "GT 편지 · 긴급 수리 요청"
     },
     {
      "en": "The shower has been dripping for days.",
      "blank": "dripping",
-     "ko": "(물이) 똑똑 떨어지는"
+     "ko": "(물이) 똑똑 떨어지는",
+     "trans": "샤워기에서 며칠째 물이 떨어지고 있어요.",
+     "ctx": "GT 편지 · 수리 요청"
     },
     {
      "en": "I can hear water dripping through the ceiling.",
      "blank": "dripping",
-     "ko": "(물이) 똑똑 떨어지는"
+     "ko": "(물이) 똑똑 떨어지는",
+     "trans": "천장으로 물이 떨어지는 소리가 들려요.",
+     "ctx": "GT 편지 · 집 문제 설명"
     },
     {
      "en": "There is a leaking pipe under the sink.",
      "blank": "leaking pipe",
-     "ko": "새는 배관 (dripping과 다른 단어)"
+     "ko": "새는 배관 (dripping과 다른 단어)",
+     "trans": "싱크대 밑에 물이 새는 배관이 있어요.",
+     "ctx": "GT 편지 · 수리 요청 / Listening Section 1"
     }
    ],
-   "exampleKo": "물이 새는 수도꼭지"
+   "exampleKo": "물이 새는 수도꼭지",
+   "exampleTrans": "부엌 수도꼭지에서 물이 똑똑 떨어져서 잠을 못 자요.",
+   "exampleCtx": "GT 편지 · 집주인에게 수리 요청"
   },
   {
    "id": "v029",
@@ -1216,30 +1544,42 @@
     {
      "en": "We have a blocked drain in the kitchen.",
      "blank": "blocked drain",
-     "ko": "막힌 배수구"
+     "ko": "막힌 배수구",
+     "trans": "부엌 배수구가 막혔어요.",
+     "ctx": "GT 편지 · 수리 요청 / Listening Section 1"
     },
     {
      "en": "Please don't pour cooking oil down the drain.",
      "blank": "down the drain",
-     "ko": "배수구에 (붓다)"
+     "ko": "배수구에 (붓다)",
+     "trans": "식용유를 배수구에 붓지 마세요.",
+     "ctx": "Reading GT Section 1 · 숙소 이용 안내"
     },
     {
      "en": "The water drains away very slowly in the shower.",
      "blank": "drains away",
-     "ko": "(물이) 빠지다"
+     "ko": "(물이) 빠지다",
+     "trans": "샤워실에서 물이 아주 천천히 빠져요.",
+     "ctx": "GT 편지 · 수리 요청"
     },
     {
      "en": "A plumber came to unblock the drain.",
      "blank": "unblock the drain",
-     "ko": "배수구를 뚫다"
+     "ko": "배수구를 뚫다",
+     "trans": "배관공이 와서 배수구를 뚫었다.",
+     "ctx": "GT 편지 · 이전 조치 설명"
     },
     {
      "en": "Hair often blocks the shower drain.",
      "blank": "drain",
-     "ko": "배수구"
+     "ko": "배수구",
+     "trans": "머리카락 때문에 샤워실 배수구가 자주 막힌다.",
+     "ctx": "Reading GT Section 1 · 숙소 이용 안내"
     }
    ],
-   "exampleKo": "배수구가 막혔다"
+   "exampleKo": "배수구가 막혔다",
+   "exampleTrans": "배수구가 막혀서 물이 안 내려가요.",
+   "exampleCtx": "GT 편지 · 수리 요청"
   },
   {
    "id": "v030",
@@ -1260,30 +1600,42 @@
     {
      "en": "I am writing to request a refund for a faulty printer.",
      "blank": "faulty",
-     "ko": "고장 난"
+     "ko": "고장 난",
+     "trans": "고장 난 프린터의 환불을 요청드리려고 편지를 씁니다.",
+     "ctx": "GT 편지 · 환불 요청"
     },
     {
      "en": "The fire was caused by faulty wiring.",
      "blank": "faulty wiring",
-     "ko": "결함 있는 배선"
+     "ko": "결함 있는 배선",
+     "trans": "화재는 결함 있는 배선 때문에 일어났다.",
+     "ctx": "Listening Section 2 · 안전 안내 / Reading 지문"
     },
     {
      "en": "The heater turned out to be faulty.",
      "blank": "faulty",
-     "ko": "고장 난"
+     "ko": "고장 난",
+     "trans": "그 난방기는 결국 고장 난 것으로 드러났다.",
+     "ctx": "GT 편지 · 구매 후 문제 설명"
     },
     {
      "en": "Please return any faulty goods within 30 days.",
      "blank": "faulty goods",
-     "ko": "불량품"
+     "ko": "불량품",
+     "trans": "결함 있는 상품은 30일 안에 반품해 주세요.",
+     "ctx": "Reading GT Section 1 · 환불 규정"
     },
     {
      "en": "The lift has been out of order because of a faulty part.",
      "blank": "faulty part",
-     "ko": "결함 있는 부품"
+     "ko": "결함 있는 부품",
+     "trans": "부품 결함 때문에 엘리베이터가 고장 나 있었다.",
+     "ctx": "GT 편지 · 건물 문제 불만"
     }
    ],
-   "exampleKo": "고장 난 콘센트"
+   "exampleKo": "고장 난 콘센트",
+   "exampleTrans": "고장 난 콘센트를 고칠 전기 기사가 필요해요.",
+   "exampleCtx": "GT 편지 · 수리 요청"
   },
   {
    "id": "v031",
@@ -1304,30 +1656,42 @@
     {
      "en": "Please plug the charger into the socket by the desk.",
      "blank": "socket",
-     "ko": "콘센트"
+     "ko": "콘센트",
+     "trans": "충전기를 책상 옆 콘센트에 꽂아 주세요.",
+     "ctx": "Listening Section 1 · 숙소 안내"
     },
     {
      "en": "The kitchen socket is not working.",
      "blank": "socket",
-     "ko": "콘센트"
+     "ko": "콘센트",
+     "trans": "부엌 콘센트가 작동하지 않아요.",
+     "ctx": "GT 편지 · 수리 요청"
     },
     {
      "en": "There is a loose socket in the living room that could be dangerous.",
      "blank": "loose socket",
-     "ko": "헐거운 콘센트"
+     "ko": "헐거운 콘센트",
+     "trans": "거실에 헐거운 콘센트가 있어서 위험할 수 있어요.",
+     "ctx": "GT 편지 · 안전 문제 알리기"
     },
     {
      "en": "Never plug too many devices into one socket.",
      "blank": "socket",
-     "ko": "콘센트"
+     "ko": "콘센트",
+     "trans": "콘센트 하나에 기기를 너무 많이 꽂지 마세요.",
+     "ctx": "Reading GT Section 1 · 안전 수칙"
     },
     {
      "en": "Is there a spare socket near the bed?",
      "blank": "spare socket",
-     "ko": "남는 콘센트"
+     "ko": "남는 콘센트",
+     "trans": "침대 근처에 남는 콘센트가 있나요?",
+     "ctx": "Listening Section 1 · 숙소 문의"
     }
    ],
-   "exampleKo": "콘센트"
+   "exampleKo": "콘센트",
+   "exampleTrans": "침대 옆 콘센트가 작동하지 않아요.",
+   "exampleCtx": "GT 편지 · 수리 요청 / 호텔 불만"
   },
   {
    "id": "v032",
@@ -1347,25 +1711,35 @@
     {
      "en": "We had to call a plumber to fix the leaking pipe.",
      "blank": "call a plumber",
-     "ko": "배관공을 부르다"
+     "ko": "배관공을 부르다",
+     "trans": "물 새는 배관을 고치려고 배관공을 불러야 했다.",
+     "ctx": "GT 편지 · 이전 수리 경과 설명"
     },
     {
      "en": "Could you arrange for a plumber to visit this week?",
      "blank": "arrange for a plumber",
-     "ko": "배관공이 오도록 잡아 주다"
+     "ko": "배관공이 오도록 잡아 주다",
+     "trans": "이번 주에 배관공이 방문하도록 조치해 주실 수 있나요?",
+     "ctx": "GT 편지 · 수리 요청"
     },
     {
      "en": "I have been waiting for a plumber for three days.",
      "blank": "plumber",
-     "ko": "배관공"
+     "ko": "배관공",
+     "trans": "배관공을 3일째 기다리고 있어요.",
+     "ctx": "GT 편지 · 처리 지연 불만"
     },
     {
      "en": "A qualified plumber should check the gas boiler.",
      "blank": "qualified plumber",
-     "ko": "자격 있는 배관공"
+     "ko": "자격 있는 배관공",
+     "trans": "자격을 갖춘 배관공이 가스 보일러를 점검해야 한다.",
+     "ctx": "Reading GT Section 1 · 임대 안전 규정"
     }
    ],
-   "exampleKo": "배관공을 보내다"
+   "exampleKo": "배관공을 보내다",
+   "exampleTrans": "중개업체가 토요일 아침에 배관공을 보내 줄 거예요.",
+   "exampleCtx": "Listening Section 1 · 집 수리 일정 통화 / GT 편지"
   },
   {
    "id": "v033",
@@ -1387,30 +1761,42 @@
     {
      "en": "My lease ends at the end of June.",
      "blank": "lease ends",
-     "ko": "임대 계약이 끝나다"
+     "ko": "임대 계약이 끝나다",
+     "trans": "제 임대 계약은 6월 말에 끝나요.",
+     "ctx": "GT 편지 · 집주인에게 계약 관련 문의"
     },
     {
      "en": "I would like to renew the lease for another year.",
      "blank": "renew the lease",
-     "ko": "임대 계약을 연장하다"
+     "ko": "임대 계약을 연장하다",
+     "trans": "임대 계약을 1년 더 연장하고 싶어요.",
+     "ctx": "GT 편지 · 계약 연장 요청"
     },
     {
      "en": "Under the terms of the lease, tenants cannot keep pets.",
      "blank": "terms of the lease",
-     "ko": "임대 계약 조건"
+     "ko": "임대 계약 조건",
+     "trans": "임대 계약 조건에 따라 세입자는 반려동물을 키울 수 없다.",
+     "ctx": "Reading GT Section 1 · 임대 규정"
     },
     {
      "en": "We signed a twelve-month lease on the flat.",
      "blank": "lease",
-     "ko": "임대 계약"
+     "ko": "임대 계약",
+     "trans": "우리는 그 집에 12개월 임대 계약을 맺었다.",
+     "ctx": "Listening Section 1 · 집 이야기 / 스피킹 Part 1"
     },
     {
      "en": "I am writing to ask whether I can end my lease early.",
      "blank": "lease",
-     "ko": "임대 계약"
+     "ko": "임대 계약",
+     "trans": "임대 계약을 일찍 끝낼 수 있는지 여쭤보려고 편지를 씁니다.",
+     "ctx": "GT 편지 · 조기 해지 문의"
     }
    ],
-   "exampleKo": "임대 계약서에 서명하다"
+   "exampleKo": "임대 계약서에 서명하다",
+   "exampleTrans": "이사 들어오기 전에 임대 계약서에 서명해야 해요.",
+   "exampleCtx": "Listening Section 1 · 집 구하기 통화"
   },
   {
    "id": "v034",
@@ -1430,20 +1816,28 @@
     {
      "en": "Drying clothes indoors causes condensation.",
      "blank": "causes condensation",
-     "ko": "결로를 일으키다"
+     "ko": "결로를 일으키다",
+     "trans": "실내에서 빨래를 말리면 결로가 생겨요.",
+     "ctx": "GT 편지 · 집 문제의 원인 설명하기"
     },
     {
      "en": "Condensation forms on the bathroom mirror every morning.",
      "blank": "Condensation forms",
-     "ko": "결로가 생기다"
+     "ko": "결로가 생기다",
+     "trans": "매일 아침 욕실 거울에 결로가 생겨요.",
+     "ctx": "GT 편지 · 집주인에게 습기 문제 설명하기"
     },
     {
      "en": "Opening the window helps reduce condensation.",
      "blank": "reduce condensation",
-     "ko": "결로를 줄이다"
+     "ko": "결로를 줄이다",
+     "trans": "창문을 열어 두면 결로를 줄이는 데 도움이 돼요.",
+     "ctx": "GT 편지 · 해결 방법 제안하기"
     }
    ],
-   "exampleKo": "결로"
+   "exampleKo": "결로",
+   "exampleTrans": "겨울에는 창문에 결로가 많이 생겨요.",
+   "exampleCtx": "GT 편지 · 집주인에게 집 문제 알리기 / 스피킹 Part 1 · 집 이야기"
   },
   {
    "id": "v035",
@@ -1464,30 +1858,42 @@
     {
      "en": "The bathroom has no window, so ventilation is very poor.",
      "blank": "ventilation",
-     "ko": "환기"
+     "ko": "환기",
+     "trans": "욕실에 창문이 없어서 환기가 아주 안 돼요.",
+     "ctx": "GT 편지 · 집주인에게 개선 요청"
     },
     {
      "en": "Good ventilation is important in kitchens.",
      "blank": "Good ventilation",
-     "ko": "환기가 잘 됨"
+     "ko": "환기가 잘 됨",
+     "trans": "부엌에서는 환기가 잘되는 것이 중요하다.",
+     "ctx": "Reading GT Section 1 · 생활 안내문"
     },
     {
      "en": "The landlord has agreed to improve the ventilation in the bedroom.",
      "blank": "improve the ventilation",
-     "ko": "환기를 개선하다"
+     "ko": "환기를 개선하다",
+     "trans": "집주인이 침실 환기를 개선해 주기로 했다.",
+     "ctx": "GT 편지 · 합의 내용 상기시키기"
     },
     {
      "en": "The room is well ventilated, with two large windows.",
      "blank": "well ventilated",
-     "ko": "환기가 잘 되는"
+     "ko": "환기가 잘 되는",
+     "trans": "그 방은 큰 창문이 두 개 있어서 환기가 잘된다.",
+     "ctx": "Listening Section 1 · 집 보러 가기 / 스피킹 Part 2 · 집 묘사"
     },
     {
      "en": "A fan was installed to provide better ventilation.",
      "blank": "better ventilation",
-     "ko": "더 나은 환기"
+     "ko": "더 나은 환기",
+     "trans": "환기를 더 잘하려고 환풍기를 설치했다.",
+     "ctx": "GT 편지 · 조치 결과 설명"
     }
    ],
-   "exampleKo": "환기가 잘 안 됨"
+   "exampleKo": "환기가 잘 안 됨",
+   "exampleTrans": "환기가 잘 안 되면 습기와 곰팡이가 생길 수 있다.",
+   "exampleCtx": "GT 편지 · 집 문제 원인 설명"
   },
   {
    "id": "v036",
@@ -1509,30 +1915,42 @@
     {
      "en": "I live in a two-bedroom flat on the third floor.",
      "blank": "two-bedroom flat",
-     "ko": "방 두 개짜리 아파트"
+     "ko": "방 두 개짜리 아파트",
+     "trans": "저는 3층에 있는 방 두 개짜리 집에 살아요.",
+     "ctx": "스피킹 Part 1 · 사는 곳 / Listening Section 1"
     },
     {
      "en": "We are looking for a flat to rent near the city centre.",
      "blank": "flat to rent",
-     "ko": "세놓는 집"
+     "ko": "세놓는 집",
+     "trans": "시내 근처에 세 얻을 집을 찾고 있어요.",
+     "ctx": "Listening Section 1 · 부동산 통화"
     },
     {
      "en": "I am moving out of the flat at the end of the month.",
      "blank": "flat",
-     "ko": "아파트, 집"
+     "ko": "아파트, 집",
+     "trans": "이번 달 말에 이 집에서 나가요.",
+     "ctx": "GT 편지 · 퇴거 알림"
     },
     {
      "en": "The rent for the flat includes water and heating.",
      "blank": "flat",
-     "ko": "아파트, 집"
+     "ko": "아파트, 집",
+     "trans": "그 집 월세에는 수도와 난방비가 포함되어 있다.",
+     "ctx": "Listening Section 1 · 집 조건 문의"
     },
     {
      "en": "Please send the letter to Flat 4, 27 Park Road.",
      "blank": "Flat",
-     "ko": "(주소) ~호 아파트"
+     "ko": "(주소) ~호 아파트",
+     "trans": "편지는 파크 로드 27번지 4호로 보내 주세요.",
+     "ctx": "Listening Section 1 · 주소 받아 적기"
     }
    ],
-   "exampleKo": "(주소) ~호 아파트"
+   "exampleKo": "(주소) ~호 아파트",
+   "exampleTrans": "제 주소는 워터사이드 가든스 12B호입니다.",
+   "exampleCtx": "Listening Section 1 · 주소 받아 적기"
   },
   {
    "id": "v037",
@@ -1551,25 +1969,35 @@
     {
      "en": "The museum opens at half past nine.",
      "blank": "half past nine",
-     "ko": "9시 반, 9시 30분"
+     "ko": "9시 반, 9시 30분",
+     "trans": "박물관은 9시 30분에 문을 연다.",
+     "ctx": "Listening Section 2 · 관광지 안내"
     },
     {
      "en": "I finish work at half past five.",
      "blank": "half past five",
-     "ko": "5시 반, 5시 30분"
+     "ko": "5시 반, 5시 30분",
+     "trans": "저는 5시 30분에 일이 끝나요.",
+     "ctx": "스피킹 Part 1 · 일·하루 일과 / Listening Section 1"
     },
     {
      "en": "Lunch will be served at half past twelve.",
      "blank": "half past twelve",
-     "ko": "12시 반, 12시 30분"
+     "ko": "12시 반, 12시 30분",
+     "trans": "점심은 12시 30분에 제공됩니다.",
+     "ctx": "Listening Section 2 · 일정 안내"
     },
     {
      "en": "The last train leaves at half past eleven.",
      "blank": "half past eleven",
-     "ko": "11시 반, 11시 30분"
+     "ko": "11시 반, 11시 30분",
+     "trans": "마지막 열차는 11시 30분에 떠난다.",
+     "ctx": "Listening Section 1·2 · 교통 안내"
     }
    ],
-   "exampleKo": "8시 반, 8시 30분"
+   "exampleKo": "8시 반, 8시 30분",
+   "exampleTrans": "기사는 8시 30분 이후 아무 때나 올 수 있어요.",
+   "exampleCtx": "Listening Section 1 · 방문 시간 정하기"
   },
   {
    "id": "v038",
@@ -1591,7 +2019,9 @@
      "ko": "10시 15분",
      "accept": [
       "a quarter past ten"
-     ]
+     ],
+     "trans": "수업은 10시 15분에 시작한다.",
+     "ctx": "Listening Section 1 · 강좌 문의"
     },
     {
      "en": "Please arrive at a quarter past seven.",
@@ -1599,7 +2029,9 @@
      "ko": "7시 15분",
      "accept": [
       "a quarter past seven"
-     ]
+     ],
+     "trans": "7시 15분에 도착해 주세요.",
+     "ctx": "Listening Section 2 · 행사 안내"
     },
     {
      "en": "The film starts at quarter past six.",
@@ -1607,10 +2039,14 @@
      "ko": "6시 15분",
      "accept": [
       "a quarter past six"
-     ]
+     ],
+     "trans": "영화는 6시 15분에 시작한다.",
+     "ctx": "Listening Section 1 · 약속 시간 정하기"
     }
    ],
-   "exampleKo": "8시 15분"
+   "exampleKo": "8시 15분",
+   "exampleTrans": "버스는 8시 15분에 출발한다.",
+   "exampleCtx": "Listening Section 1·2 · 교통 시간 받아 적기"
   },
   {
    "id": "v039",
@@ -1632,7 +2068,9 @@
      "ko": "6시 15분 전 = 5시 45분",
      "accept": [
       "a quarter to six"
-     ]
+     ],
+     "trans": "그 가게는 5시 45분에 문을 닫는다.",
+     "ctx": "Listening Section 1 · 영업시간 문의"
     },
     {
      "en": "We should leave at a quarter to nine.",
@@ -1640,7 +2078,9 @@
      "ko": "9시 15분 전 = 8시 45분",
      "accept": [
       "a quarter to nine"
-     ]
+     ],
+     "trans": "우리는 8시 45분에 출발해야 해.",
+     "ctx": "Listening Section 1 · 약속 시간 정하기"
     },
     {
      "en": "The doctor can see you at quarter to four.",
@@ -1648,10 +2088,14 @@
      "ko": "4시 15분 전 = 3시 45분",
      "accept": [
       "a quarter to four"
-     ]
+     ],
+     "trans": "의사 선생님은 3시 45분에 진료해 드릴 수 있어요.",
+     "ctx": "Listening Section 1 · 병원 예약 전화"
     }
    ],
-   "exampleKo": "8시 15분 전 = 7시 45분"
+   "exampleKo": "8시 15분 전 = 7시 45분",
+   "exampleTrans": "7시 45분까지 도착해 주세요.",
+   "exampleCtx": "Listening Section 2 · 행사·여행 안내"
   },
   {
    "id": "v040",
@@ -1670,20 +2114,28 @@
     {
      "en": "The bus arrives at ten past three.",
      "blank": "ten past three",
-     "ko": "3시 10분"
+     "ko": "3시 10분",
+     "trans": "버스는 3시 10분에 도착한다.",
+     "ctx": "Listening Section 1·2 · 교통 안내"
     },
     {
      "en": "The talk begins at twenty past seven.",
      "blank": "twenty past seven",
-     "ko": "7시 20분"
+     "ko": "7시 20분",
+     "trans": "강연은 7시 20분에 시작한다.",
+     "ctx": "Listening Section 2 · 행사 일정 안내"
     },
     {
      "en": "The tour starts at five past ten.",
      "blank": "five past ten",
-     "ko": "10시 5분"
+     "ko": "10시 5분",
+     "trans": "투어는 10시 5분에 시작한다.",
+     "ctx": "Listening Section 2 · 관광 안내"
     }
    ],
-   "exampleKo": "8시 10분"
+   "exampleKo": "8시 10분",
+   "exampleTrans": "회의는 8시 10분에 시작한다.",
+   "exampleCtx": "Listening Section 1·2 · 시간 받아 적기"
   },
   {
    "id": "v041",
@@ -1702,20 +2154,28 @@
     {
      "en": "The train leaves at twenty to six.",
      "blank": "twenty to six",
-     "ko": "6시 20분 전 = 5시 40분"
+     "ko": "6시 20분 전 = 5시 40분",
+     "trans": "열차는 5시 40분에 떠난다.",
+     "ctx": "Listening Section 1·2 · 교통 안내"
     },
     {
      "en": "Please call me back at ten to four.",
      "blank": "ten to four",
-     "ko": "4시 10분 전 = 3시 50분"
+     "ko": "4시 10분 전 = 3시 50분",
+     "trans": "3시 50분에 다시 전화 주세요.",
+     "ctx": "Listening Section 1 · 통화 약속"
     },
     {
      "en": "The meeting ends at five to twelve.",
      "blank": "five to twelve",
-     "ko": "12시 5분 전 = 11시 55분"
+     "ko": "12시 5분 전 = 11시 55분",
+     "trans": "회의는 11시 55분에 끝난다.",
+     "ctx": "Listening Section 1·2 · 시간 받아 적기"
     }
    ],
-   "exampleKo": "9시 20분 전 = 8시 40분"
+   "exampleKo": "9시 20분 전 = 8시 40분",
+   "exampleTrans": "사무실은 금요일에 8시 40분에 문을 닫는다.",
+   "exampleCtx": "Listening Section 1 · 운영 시간 문의"
   },
   {
    "id": "v042",
@@ -2407,30 +2867,42 @@
     {
      "en": "Exercise helps me relax after work.",
      "blank": "helps me relax",
-     "ko": "내가 긴장을 풀도록 돕다"
+     "ko": "내가 긴장을 풀도록 돕다",
+     "trans": "운동은 퇴근 후 긴장을 푸는 데 도움이 돼요.",
+     "ctx": "스피킹 Part 1 · 운동·휴식"
     },
     {
      "en": "This app helps students learn new words.",
      "blank": "helps students learn",
-     "ko": "학생들이 배우도록 돕다"
+     "ko": "학생들이 배우도록 돕다",
+     "trans": "이 앱은 학생들이 새 단어를 익히도록 돕는다.",
+     "ctx": "스피킹 Part 1·2 · 앱·기술 이야기"
     },
     {
      "en": "Could you help me carry these boxes?",
      "blank": "help me carry",
-     "ko": "내가 나르는 걸 돕다"
+     "ko": "내가 나르는 걸 돕다",
+     "trans": "이 상자들 옮기는 것 좀 도와줄래요?",
+     "ctx": "스피킹 · 일상 대화 / Listening Section 1"
     },
     {
      "en": "Working from home helps people save time.",
      "blank": "helps people save",
-     "ko": "사람들이 아끼도록 돕다"
+     "ko": "사람들이 아끼도록 돕다",
+     "trans": "재택근무는 사람들이 시간을 아끼도록 돕는다.",
+     "ctx": "Writing Task 2 · 재택근무 장점"
     },
     {
      "en": "A shared calendar helps families avoid missing important events.",
      "blank": "helps families avoid",
-     "ko": "가족들이 피하도록 돕다"
+     "ko": "가족들이 피하도록 돕다",
+     "trans": "공유 달력은 가족이 중요한 일정을 놓치지 않도록 돕는다.",
+     "ctx": "Writing Task 2 · 기술과 가족 생활 에세이"
     }
    ],
-   "exampleKo": "우리가 개선하도록 돕다"
+   "exampleKo": "우리가 개선하도록 돕다",
+   "exampleTrans": "꾸준한 피드백은 우리가 일을 개선하는 데 도움이 된다.",
+   "exampleCtx": "Writing Task 2 · 직장·교육 에세이 / 스피킹 Part 3"
   },
   {
    "id": "v052",
@@ -2451,30 +2923,42 @@
     {
      "en": "The more we meet, the happier we get.",
      "blank": "The more we meet, the happier we get",
-     "ko": "우리가 만날수록 더 행복해진다"
+     "ko": "우리가 만날수록 더 행복해진다",
+     "trans": "자주 만날수록 우리는 더 행복해진다.",
+     "ctx": "스피킹 Part 2 · 친구·가족 이야기"
     },
     {
      "en": "The earlier you leave, the easier it is to find a seat.",
      "blank": "The earlier you leave, the easier it is",
-     "ko": "일찍 떠날수록 더 쉽다"
+     "ko": "일찍 떠날수록 더 쉽다",
+     "trans": "일찍 출발할수록 자리 잡기가 쉽다.",
+     "ctx": "스피킹 Part 1 · 출퇴근·교통"
     },
     {
      "en": "The more I read, the more I understand.",
      "blank": "The more I read, the more I understand",
-     "ko": "많이 읽을수록 더 많이 이해한다"
+     "ko": "많이 읽을수록 더 많이 이해한다",
+     "trans": "많이 읽을수록 더 많이 이해하게 된다.",
+     "ctx": "스피킹 Part 1 · 독서"
     },
     {
      "en": "The older I get, the more I enjoy quiet weekends.",
      "blank": "The older I get, the more I enjoy",
-     "ko": "나이가 들수록 더 즐긴다"
+     "ko": "나이가 들수록 더 즐긴다",
+     "trans": "나이가 들수록 조용한 주말이 더 좋아진다.",
+     "ctx": "스피킹 Part 1 · 주말·취향 변화"
     },
     {
      "en": "The busier the road is, the longer the trip takes.",
      "blank": "The busier the road is, the longer the trip takes",
-     "ko": "길이 붐빌수록 이동이 오래 걸린다"
+     "ko": "길이 붐빌수록 이동이 오래 걸린다",
+     "trans": "도로가 붐빌수록 이동 시간이 길어진다.",
+     "ctx": "Writing Task 2 · 교통 에세이 / 스피킹 Part 3"
     }
    ],
-   "exampleKo": "연습할수록 더 잘하게 된다"
+   "exampleKo": "연습할수록 더 잘하게 된다",
+   "exampleTrans": "연습을 많이 할수록 더 잘하게 된다.",
+   "exampleCtx": "스피킹 Part 1·3 · 배움·실력 향상"
   },
   {
    "id": "v053",
@@ -2495,30 +2979,42 @@
     {
      "en": "I spend about an hour cooking every evening.",
      "blank": "spend about an hour cooking",
-     "ko": "요리하는 데 한 시간쯤 쓰다"
+     "ko": "요리하는 데 한 시간쯤 쓰다",
+     "trans": "저는 매일 저녁 요리하는 데 한 시간쯤 써요.",
+     "ctx": "스피킹 Part 1 · 요리·하루 일과"
     },
     {
      "en": "Children spend too much time playing games online.",
      "blank": "spend too much time playing",
-     "ko": "노는 데 너무 많은 시간을 쓰다"
+     "ko": "노는 데 너무 많은 시간을 쓰다",
+     "trans": "아이들은 온라인 게임을 하는 데 시간을 너무 많이 쓴다.",
+     "ctx": "Writing Task 2 · 아이와 기술 에세이"
     },
     {
      "en": "I spent the whole weekend studying for the exam.",
      "blank": "spent the whole weekend studying",
-     "ko": "주말 내내 공부하며 보냈다"
+     "ko": "주말 내내 공부하며 보냈다",
+     "trans": "시험공부를 하느라 주말 내내 보냈어요.",
+     "ctx": "스피킹 Part 1·2 · 공부 경험"
     },
     {
      "en": "Online shopping helps us save time and spend it on our hobbies.",
      "blank": "save time",
-     "ko": "시간을 아끼다"
+     "ko": "시간을 아끼다",
+     "trans": "온라인 쇼핑은 시간을 아껴 취미에 쓸 수 있게 해 준다.",
+     "ctx": "Writing Task 2 · 온라인 쇼핑 장점"
     },
     {
      "en": "We wasted a lot of time waiting for the bus.",
      "blank": "wasted a lot of time waiting",
-     "ko": "기다리느라 시간을 많이 낭비했다"
+     "ko": "기다리느라 시간을 많이 낭비했다",
+     "trans": "버스를 기다리느라 시간을 많이 낭비했다.",
+     "ctx": "스피킹 Part 1 · 교통 / Part 2 · 경험"
     }
    ],
-   "exampleKo": "~하는 데 더 많은 시간을 쓰다"
+   "exampleKo": "~하는 데 더 많은 시간을 쓰다",
+   "exampleTrans": "재택근무를 하면 좋아하는 일을 하는 데 시간을 더 쓸 수 있다.",
+   "exampleCtx": "Writing Task 2 · 재택근무 장점"
   },
   {
    "id": "v054",
@@ -2540,30 +3036,42 @@
     {
      "en": "Flexible hours allow parents to spend more time with their children.",
      "blank": "allow parents to spend",
-     "ko": "부모가 (시간을) 쓸 수 있게 해 주다"
+     "ko": "부모가 (시간을) 쓸 수 있게 해 주다",
+     "trans": "유연한 근무 시간 덕분에 부모는 아이들과 더 많은 시간을 보낼 수 있다.",
+     "ctx": "Writing Task 2 · 일과 가정 에세이"
     },
     {
      "en": "The new system allows customers to book online.",
      "blank": "allows customers to book",
-     "ko": "고객이 예약할 수 있게 해 주다"
+     "ko": "고객이 예약할 수 있게 해 주다",
+     "trans": "새 시스템으로 고객이 온라인 예약을 할 수 있다.",
+     "ctx": "Listening Section 2 · 서비스 안내"
     },
     {
      "en": "Technology allows people to work from anywhere.",
      "blank": "allows people to work",
-     "ko": "사람들이 일할 수 있게 해 주다"
+     "ko": "사람들이 일할 수 있게 해 주다",
+     "trans": "기술 덕분에 사람들은 어디서든 일할 수 있다.",
+     "ctx": "Writing Task 2 · 기술·재택근무 에세이"
     },
     {
      "en": "Pets are not allowed in the building.",
      "blank": "are not allowed in",
-     "ko": "~ 안에 들어올 수 없다"
+     "ko": "~ 안에 들어올 수 없다",
+     "trans": "건물 안에는 반려동물을 데려올 수 없다.",
+     "ctx": "Reading GT Section 1 · 건물 규정"
     },
     {
      "en": "Staff are not allowed to park in front of the entrance.",
      "blank": "are not allowed to park",
-     "ko": "주차하면 안 된다"
+     "ko": "주차하면 안 된다",
+     "trans": "직원은 입구 앞에 주차할 수 없다.",
+     "ctx": "Reading GT Section 2 · 직장 규정"
     }
    ],
-   "exampleKo": "우리가 ~에 집중할 수 있게 해 주다"
+   "exampleKo": "우리가 ~에 집중할 수 있게 해 주다",
+   "exampleTrans": "온라인 쇼핑 덕분에 우리는 일에 집중할 수 있다.",
+   "exampleCtx": "Writing Task 2 · 온라인 쇼핑 장점"
   },
   {
    "id": "v055",
@@ -2585,30 +3093,42 @@
     {
      "en": "I'd recommend booking a table in advance.",
      "blank": "recommend booking",
-     "ko": "예약하는 걸 추천하다"
+     "ko": "예약하는 걸 추천하다",
+     "trans": "미리 테이블을 예약하는 걸 추천해요.",
+     "ctx": "스피킹 Part 2 · 식당 추천 / Listening Section 1"
     },
     {
      "en": "Doctors recommend drinking plenty of water.",
      "blank": "recommend drinking",
-     "ko": "마시는 걸 추천하다"
+     "ko": "마시는 걸 추천하다",
+     "trans": "의사들은 물을 많이 마시라고 권한다.",
+     "ctx": "스피킹 Part 3 · 건강 / Writing Task 2"
     },
     {
      "en": "I wouldn't recommend taking a taxi at that time of day.",
      "blank": "recommend taking",
-     "ko": "타는 걸 추천하다"
+     "ko": "타는 걸 추천하다",
+     "trans": "그 시간대에는 택시 타는 걸 추천하지 않아요.",
+     "ctx": "Listening Section 1·2 · 교통 조언"
     },
     {
      "en": "I recommend that you arrive early.",
      "blank": "recommend that you arrive",
-     "ko": "당신이 도착하기를 권하다 (that 문장)"
+     "ko": "당신이 도착하기를 권하다 (that 문장)",
+     "trans": "일찍 도착하시길 권해요.",
+     "ctx": "Listening Section 2 · 행사 안내"
     },
     {
      "en": "Can you recommend a good restaurant near here?",
      "blank": "recommend a good restaurant",
-     "ko": "좋은 식당을 추천하다"
+     "ko": "좋은 식당을 추천하다",
+     "trans": "이 근처에 좋은 식당 추천해 주실 수 있나요?",
+     "ctx": "Listening Section 1 · 여행 문의 / 스피킹 일상"
     }
    ],
-   "exampleKo": "운동하는 걸 추천하다"
+   "exampleKo": "운동하는 걸 추천하다",
+   "exampleTrans": "점심시간에 운동하는 걸 강력히 추천해요.",
+   "exampleCtx": "스피킹 Part 1·3 · 운동·건강 조언"
   },
   {
    "id": "v056",
@@ -2629,30 +3149,42 @@
     {
      "en": "Thank you for helping me with my homework.",
      "blank": "Thank you for helping",
-     "ko": "도와줘서 고마워요"
+     "ko": "도와줘서 고마워요",
+     "trans": "숙제 도와줘서 고마워.",
+     "ctx": "스피킹 · 일상 대화 / GT 친구 편지"
     },
     {
      "en": "I'd like to thank you for replying so quickly.",
      "blank": "thank you for replying",
-     "ko": "답장해 줘서 고맙다고 하다"
+     "ko": "답장해 줘서 고맙다고 하다",
+     "trans": "빨리 답장해 주셔서 감사드립니다.",
+     "ctx": "GT 편지 · 답장 편지 첫 문장"
     },
     {
      "en": "She thanked us for coming to the party.",
      "blank": "thanked us for coming",
-     "ko": "와 줘서 우리에게 고맙다고 했다"
+     "ko": "와 줘서 우리에게 고맙다고 했다",
+     "trans": "그녀는 파티에 와 줘서 우리에게 고맙다고 했다.",
+     "ctx": "스피킹 Part 2 · 파티·행사 경험"
     },
     {
      "en": "Thank you for your help last week.",
      "blank": "Thank you for your help",
-     "ko": "도움에 감사해요 (명사)"
+     "ko": "도움에 감사해요 (명사)",
+     "trans": "지난주에 도와줘서 고마워.",
+     "ctx": "GT 친구 편지 · 감사 인사"
     },
     {
      "en": "We thanked the volunteers for giving up their weekend.",
      "blank": "thanked the volunteers for giving up",
-     "ko": "봉사자들에게 (주말을) 내줘서 고맙다고 했다"
+     "ko": "봉사자들에게 (주말을) 내줘서 고맙다고 했다",
+     "trans": "우리는 주말을 내준 자원봉사자들에게 감사를 전했다.",
+     "ctx": "Listening Section 2 · 행사 연설 / GT 감사 편지"
     }
    ],
-   "exampleKo": "간호사에게 돌봐 줘서 고맙다고 하다"
+   "exampleKo": "간호사에게 돌봐 줘서 고맙다고 하다",
+   "exampleTrans": "환자들은 자주 간호사에게 잘 돌봐 줘서 고맙다고 한다.",
+   "exampleCtx": "스피킹 Part 2 · 일·도움을 준 경험"
   },
   {
    "id": "v057",
@@ -2932,30 +3464,42 @@
     {
      "en": "I fell asleep during the film.",
      "blank": "during the film",
-     "ko": "영화 보는 동안"
+     "ko": "영화 보는 동안",
+     "trans": "영화 보다가 잠들었어요.",
+     "ctx": "스피킹 Part 1 · 영화"
     },
     {
      "en": "Please turn off your phone during the exam.",
      "blank": "during the exam",
-     "ko": "시험 동안"
+     "ko": "시험 동안",
+     "trans": "시험 중에는 휴대폰을 꺼 주세요.",
+     "ctx": "Listening Section 2 · 시험 안내"
     },
     {
      "en": "I usually listen to podcasts while I'm driving.",
      "blank": "while I'm driving",
-     "ko": "내가 운전하는 동안"
+     "ko": "내가 운전하는 동안",
+     "trans": "저는 보통 운전하면서 팟캐스트를 들어요.",
+     "ctx": "스피킹 Part 1 · 출퇴근·취미"
     },
     {
      "en": "The power went out while we were having dinner.",
      "blank": "while we were having dinner",
-     "ko": "우리가 저녁을 먹던 동안"
+     "ko": "우리가 저녁을 먹던 동안",
+     "trans": "우리가 저녁을 먹는 동안 정전이 됐다.",
+     "ctx": "스피킹 Part 2 · 기억나는 사건"
     },
     {
      "en": "Many shops close during the holidays.",
      "blank": "during the holidays",
-     "ko": "휴일 동안"
+     "ko": "휴일 동안",
+     "trans": "휴일 동안 많은 가게가 문을 닫는다.",
+     "ctx": "스피킹 Part 1 · 휴일 / Listening Section 2"
     }
    ],
-   "exampleKo": "근무 시간 동안"
+   "exampleKo": "근무 시간 동안",
+   "exampleTrans": "저는 가끔 근무 시간 중에 운동해요.",
+   "exampleCtx": "스피킹 Part 1 · 운동·일"
   },
   {
    "id": "v062",
@@ -2980,30 +3524,42 @@
     {
      "en": "Lack of sleep can have a negative effect on your health.",
      "blank": "have a negative effect on",
-     "ko": "~에 나쁜 영향을 주다"
+     "ko": "~에 나쁜 영향을 주다",
+     "trans": "잠이 부족하면 건강에 나쁜 영향을 줄 수 있다.",
+     "ctx": "Writing Task 2 · 건강 에세이"
     },
     {
      "en": "Regular exercise has a positive effect on concentration.",
      "blank": "has a positive effect on",
-     "ko": "~에 좋은 영향을 주다"
+     "ko": "~에 좋은 영향을 주다",
+     "trans": "규칙적인 운동은 집중력에 좋은 영향을 준다.",
+     "ctx": "Writing Task 2 · 건강·학업 에세이 / 스피킹 Part 3"
     },
     {
      "en": "The new law had little effect on prices.",
      "blank": "had little effect on",
-     "ko": "~에 거의 영향을 주지 않았다"
+     "ko": "~에 거의 영향을 주지 않았다",
+     "trans": "새 법은 물가에 거의 영향을 주지 못했다.",
+     "ctx": "Writing Task 2 · 정부 정책 에세이 / Task 1 해석"
     },
     {
      "en": "Short breaks have a refreshing effect on workers.",
      "blank": "have a refreshing effect on",
-     "ko": "~에 기분 전환 효과를 주다"
+     "ko": "~에 기분 전환 효과를 주다",
+     "trans": "짧은 휴식은 노동자에게 기분 전환 효과가 있다.",
+     "ctx": "Writing Task 2 · 직장 환경 에세이"
     },
     {
      "en": "Noise can affect how well people sleep.",
      "blank": "affect how well",
-     "ko": "얼마나 잘 ~하는지에 영향을 주다 (동사)"
+     "ko": "얼마나 잘 ~하는지에 영향을 주다 (동사)",
+     "trans": "소음은 사람들이 얼마나 잘 자는지에 영향을 줄 수 있다.",
+     "ctx": "Writing Task 2 · 도시 소음 에세이"
     }
    ],
-   "exampleKo": "~에 큰 영향을 주다"
+   "exampleKo": "~에 큰 영향을 주다",
+   "exampleTrans": "날씨는 제 기분에 큰 영향을 줘요.",
+   "exampleCtx": "스피킹 Part 1 · 날씨"
   },
   {
    "id": "v063",
@@ -3151,30 +3707,42 @@
     {
      "en": "Please don't distract the driver.",
      "blank": "distract",
-     "ko": "(주의를) 흐트러뜨리다"
+     "ko": "(주의를) 흐트러뜨리다",
+     "trans": "운전자의 주의를 흩뜨리지 마세요.",
+     "ctx": "Reading GT Section 1 · 버스 안내문"
     },
     {
      "en": "Phones can distract you from your studies.",
      "blank": "distract you from",
-     "ko": "당신이 ~에 집중하지 못하게 하다"
+     "ko": "당신이 ~에 집중하지 못하게 하다",
+     "trans": "휴대폰은 공부에 방해가 될 수 있다.",
+     "ctx": "Writing Task 2 · 기술·교육 에세이"
     },
     {
      "en": "I was distracted by the noise outside.",
      "blank": "distracted by",
-     "ko": "~ 때문에 집중이 흐트러진"
+     "ko": "~ 때문에 집중이 흐트러진",
+     "trans": "밖의 소음 때문에 집중이 안 됐어요.",
+     "ctx": "스피킹 Part 1·2 · 공부·집 환경"
     },
     {
      "en": "Social media is a big distraction for young people.",
      "blank": "distraction",
-     "ko": "방해 요소"
+     "ko": "방해 요소",
+     "trans": "소셜 미디어는 젊은 사람들에게 큰 방해 요소다.",
+     "ctx": "Writing Task 2 · 소셜 미디어 에세이"
     },
     {
      "en": "Music helps me focus, but TV distracts me.",
      "blank": "distracts me",
-     "ko": "나를 방해하다"
+     "ko": "나를 방해하다",
+     "trans": "음악은 집중하는 데 도움이 되지만 TV는 방해가 돼요.",
+     "ctx": "스피킹 Part 1 · 음악·공부"
     }
    ],
-   "exampleKo": "나를 방해하다"
+   "exampleKo": "나를 방해하다",
+   "exampleTrans": "저는 다른 사람들이 신경 쓰여서 혼자 운동하는 걸 좋아해요.",
+   "exampleCtx": "스피킹 Part 1 · 운동"
   },
   {
    "id": "v066",
@@ -3199,30 +3767,42 @@
     {
      "en": "Research shows that people who sleep well are more productive.",
      "blank": "Research shows that",
-     "ko": "연구에 따르면 ~"
+     "ko": "연구에 따르면 ~",
+     "trans": "연구에 따르면 잘 자는 사람이 더 생산적이다.",
+     "ctx": "Writing Task 2 · 근거 문장"
     },
     {
      "en": "Studies have shown that reading to children improves their vocabulary.",
      "blank": "Studies have shown that",
-     "ko": "여러 연구에서 ~라는 것이 밝혀졌다"
+     "ko": "여러 연구에서 ~라는 것이 밝혀졌다",
+     "trans": "연구들은 아이에게 책을 읽어 주면 어휘가 늘어난다는 것을 보여 주었다.",
+     "ctx": "Writing Task 2 · 교육 에세이 근거"
     },
     {
      "en": "According to recent research, more people are working from home.",
      "blank": "According to recent research",
-     "ko": "최근 연구에 따르면"
+     "ko": "최근 연구에 따르면",
+     "trans": "최근 연구에 따르면 재택근무하는 사람이 늘고 있다.",
+     "ctx": "Writing Task 2 · 재택근무 에세이 근거"
     },
     {
      "en": "There is evidence that green spaces reduce stress.",
      "blank": "There is evidence that",
-     "ko": "~라는 증거가 있다"
+     "ko": "~라는 증거가 있다",
+     "trans": "녹지 공간이 스트레스를 줄인다는 증거가 있다.",
+     "ctx": "Writing Task 2 · 도시 환경 에세이 근거"
     },
     {
      "en": "Research suggests that short breaks help workers stay focused.",
      "blank": "Research suggests that",
-     "ko": "연구에 따르면 ~인 것 같다 (shows보다 약함)"
+     "ko": "연구에 따르면 ~인 것 같다 (shows보다 약함)",
+     "trans": "연구에 따르면 짧은 휴식이 노동자의 집중 유지에 도움이 된다.",
+     "ctx": "Writing Task 2 · 직장 환경 에세이 근거"
     }
    ],
-   "exampleKo": "~라는 것을 보여 주는 연구"
+   "exampleKo": "~라는 것을 보여 주는 연구",
+   "exampleTrans": "쉬는 시간에 규칙적으로 운동하면 집중력이 좋아진다는 연구를 읽었어요.",
+   "exampleCtx": "스피킹 Part 3 · 근거 들어 의견 말하기"
   },
   {
    "id": "v067",
@@ -3409,24 +3989,34 @@
     {
      "en": "The concert was sponsored by a mobile phone company.",
      "blank": "sponsored",
-     "ko": "후원을 받은"
+     "ko": "후원을 받은",
+     "trans": "그 콘서트는 휴대폰 회사가 후원했다.",
+     "ctx": "Listening Section 2 · 행사 안내"
     },
     {
      "en": "We're looking for a company to sponsor our charity run.",
      "blank": "sponsor",
-     "ko": "후원하다"
+     "ko": "후원하다",
+     "trans": "자선 달리기를 후원해 줄 회사를 찾고 있어요.",
+     "ctx": "Listening Section 1 · 행사 준비 통화 / GT 편지"
     },
     {
      "en": "The study is sponsored by the city council.",
      "blank": "sponsored",
-     "ko": "후원을 받는"
+     "ko": "후원을 받는",
+     "trans": "이 연구는 시의회가 후원한다.",
+     "ctx": "Listening Section 3 · 연구 프로젝트 토론"
     },
     {
      "en": "Several local shops have offered to sponsor the event.",
      "blank": "sponsor",
-     "ko": "후원하다"
+     "ko": "후원하다",
+     "trans": "지역 가게 여러 곳이 행사를 후원하겠다고 했다.",
+     "ctx": "Listening Section 2 · 행사 안내"
     }
-   ]
+   ],
+   "exampleTrans": "지역 은행이 축구 대회를 후원하기로 했다.",
+   "exampleCtx": "Listening Section 2 · 지역 행사 안내"
   },
   {
    "id": "v072",
@@ -3448,24 +4038,34 @@
     {
      "en": "Did you notice the sign on the door?",
      "blank": "notice",
-     "ko": "봤다, 눈에 띄었다"
+     "ko": "봤다, 눈에 띄었다",
+     "trans": "문에 붙은 안내 봤어요?",
+     "ctx": "Listening Section 1 · 일상 대화"
     },
     {
      "en": "She noticed a mistake in the report.",
      "blank": "noticed",
-     "ko": "발견했다"
+     "ko": "발견했다",
+     "trans": "그녀는 보고서에서 실수를 발견했다.",
+     "ctx": "Listening Section 3 · 과제 토론"
     },
     {
      "en": "I noticed that the shop was closed.",
      "blank": "noticed that",
-     "ko": "~라는 걸 알아차렸다"
+     "ko": "~라는 걸 알아차렸다",
+     "trans": "가게가 문을 닫은 걸 알게 됐어요.",
+     "ctx": "스피킹 Part 2 · 경험 말하기"
     },
     {
      "en": "I first noticed the article on the department website.",
      "blank": "noticed",
-     "ko": "처음 봤다"
+     "ko": "처음 봤다",
+     "trans": "학과 웹사이트에서 그 기사를 처음 봤어요.",
+     "ctx": "Listening Section 3 · 연구 자료 토론"
     }
-   ]
+   ],
+   "exampleTrans": "지역 신문에서 그 강좌 광고를 봤어요.",
+   "exampleCtx": "GT 편지 · 광고 보고 문의 / Listening Section 1"
   },
   {
    "id": "v073",
@@ -3487,24 +4087,34 @@
     {
      "en": "The subjects were asked to rate their sleep each morning.",
      "blank": "subjects",
-     "ko": "참가자들"
+     "ko": "참가자들",
+     "trans": "참가자들은 매일 아침 수면 상태를 평가하라는 요청을 받았다.",
+     "ctx": "Reading Academic · 실험 지문 / Listening Section 3·4"
     },
     {
      "en": "Half of the subjects were over sixty.",
      "blank": "subjects",
-     "ko": "참가자들"
+     "ko": "참가자들",
+     "trans": "참가자의 절반은 60세 이상이었다.",
+     "ctx": "Reading Academic · 연구 지문 / Writing Task 1"
     },
     {
      "en": "We recruited forty subjects from the local area.",
      "blank": "subjects",
-     "ko": "참가자들"
+     "ko": "참가자들",
+     "trans": "우리는 지역에서 참가자 40명을 모집했다.",
+     "ctx": "Listening Section 3 · 연구 프로젝트 토론"
     },
     {
      "en": "Each of the research subjects received a small payment.",
      "blank": "research subjects",
-     "ko": "연구 참가자"
+     "ko": "연구 참가자",
+     "trans": "각 연구 참가자는 소액의 사례비를 받았다.",
+     "ctx": "Listening Section 3·4 · 연구 설명"
     }
-   ]
+   ],
+   "exampleTrans": "모든 참가자가 컴퓨터로 설문을 작성했다.",
+   "exampleCtx": "Listening Section 3 · 연구 방법 설명 / Reading Academic"
   },
   {
    "id": "v074",
@@ -3530,24 +4140,34 @@
     {
      "en": "Can you give me feedback on my presentation?",
      "blank": "give me feedback on",
-     "ko": "~에 대해 의견을 주다"
+     "ko": "~에 대해 의견을 주다",
+     "trans": "제 발표에 대해 의견 좀 주실 수 있나요?",
+     "ctx": "Listening Section 3 · 학생 간 대화"
     },
     {
      "en": "I got some useful feedback from my tutor.",
      "blank": "got some useful feedback from",
-     "ko": "~에게서 유용한 의견을 받았다"
+     "ko": "~에게서 유용한 의견을 받았다",
+     "trans": "지도 교수님께 유용한 조언을 받았어요.",
+     "ctx": "Listening Section 3 · 과제 진행 토론"
     },
     {
      "en": "The teacher gave us detailed feedback on our essays.",
      "blank": "gave us detailed feedback on",
-     "ko": "~에 대해 자세한 의견을 줬다"
+     "ko": "~에 대해 자세한 의견을 줬다",
+     "trans": "선생님이 우리 에세이에 자세한 피드백을 주셨다.",
+     "ctx": "스피킹 Part 2 · 선생님 묘사 / Listening Section 3"
     },
     {
      "en": "We'd like to get feedback from customers.",
      "blank": "get feedback from",
-     "ko": "~에게서 의견을 받다"
+     "ko": "~에게서 의견을 받다",
+     "trans": "저희는 고객 의견을 받고 싶습니다.",
+     "ctx": "Listening Section 2 · 서비스 안내"
     }
-   ]
+   ],
+   "exampleTrans": "지도 교수님이 당신의 첫 초안에 대해 의견을 주실 거예요.",
+   "exampleCtx": "Listening Section 3 · 과제 상담"
   },
   {
    "id": "v075",
@@ -3569,24 +4189,34 @@
     {
      "en": "The faculty voted to change the exam rules.",
      "blank": "faculty",
-     "ko": "교수진"
+     "ko": "교수진",
+     "trans": "교수진은 시험 규정을 바꾸기로 표결했다.",
+     "ctx": "Listening Section 3 · 대학 소식"
     },
     {
      "en": "She joined the faculty of medicine last year.",
      "blank": "faculty of medicine",
-     "ko": "의과대학"
+     "ko": "의과대학",
+     "trans": "그녀는 작년에 의대 교수진에 합류했다.",
+     "ctx": "Listening Section 4 · 강연자 소개"
     },
     {
      "en": "Two faculty members will judge the competition.",
      "blank": "faculty members",
-     "ko": "교수들"
+     "ko": "교수들",
+     "trans": "교수 두 명이 대회를 심사할 것이다.",
+     "ctx": "Listening Section 2·3 · 대회 안내"
     },
     {
      "en": "The new library is open to students and faculty.",
      "blank": "faculty",
-     "ko": "교수진"
+     "ko": "교수진",
+     "trans": "새 도서관은 학생과 교수진 모두에게 열려 있다.",
+     "ctx": "Listening Section 2 · 캠퍼스 안내"
     }
-   ]
+   ],
+   "exampleTrans": "여러 교수진이 학생 학회에 참석했다.",
+   "exampleCtx": "Listening Section 3·4 · 대학 생활"
   },
   {
    "id": "v076",
@@ -3609,24 +4239,34 @@
     {
      "en": "The donor wished to remain anonymous.",
      "blank": "remain anonymous",
-     "ko": "익명으로 남다"
+     "ko": "익명으로 남다",
+     "trans": "기부자는 이름을 밝히지 않기를 원했다.",
+     "ctx": "Listening Section 2 · 행사 안내 / Reading"
     },
     {
      "en": "All answers in this anonymous survey are confidential.",
      "blank": "anonymous survey",
-     "ko": "익명 설문"
+     "ko": "익명 설문",
+     "trans": "이 익명 설문의 모든 답변은 비밀이 보장된다.",
+     "ctx": "Reading GT Section 2 · 직장 설문 안내"
     },
     {
      "en": "We changed the names to protect their anonymity.",
      "blank": "protect their anonymity",
-     "ko": "그들의 익명성을 지켜 주다"
+     "ko": "그들의 익명성을 지켜 주다",
+     "trans": "그들의 익명성을 지키려고 이름을 바꿨다.",
+     "ctx": "Listening Section 3 · 연구 보고서 토론"
     },
     {
      "en": "Staff can stay anonymous when they report a problem.",
      "blank": "stay anonymous",
-     "ko": "익명으로 남다"
+     "ko": "익명으로 남다",
+     "trans": "직원은 문제를 신고할 때 익명으로 할 수 있다.",
+     "ctx": "Reading GT Section 2 · 직장 규정"
     }
-   ]
+   ],
+   "exampleTrans": "원하면 참가자는 익명으로 남을 수 있다.",
+   "exampleCtx": "Listening Section 3 · 설문·연구 윤리 토론"
   },
   {
    "id": "v077",
@@ -3648,24 +4288,34 @@
     {
      "en": "We called around a few hotels, but they were all full.",
      "blank": "called around",
-     "ko": "돌아가며 전화했다"
+     "ko": "돌아가며 전화했다",
+     "trans": "호텔 몇 곳에 전화해 봤는데 다 꽉 찼었어요.",
+     "ctx": "스피킹 Part 2 · 여행 경험 / Listening Section 1"
     },
     {
      "en": "It's worth calling around for a better price.",
      "blank": "calling around",
-     "ko": "여기저기 전화해 보는 것"
+     "ko": "여기저기 전화해 보는 것",
+     "trans": "더 싼 가격을 찾으려면 여기저기 전화해 볼 만하다.",
+     "ctx": "Listening Section 1 · 조언 대화"
     },
     {
      "en": "She called around to see if anyone had found her bag.",
      "blank": "called around",
-     "ko": "여기저기 전화했다"
+     "ko": "여기저기 전화했다",
+     "trans": "그녀는 누가 가방을 찾았는지 알아보려고 여기저기 전화했다.",
+     "ctx": "스피킹 Part 2 · 물건을 잃어버린 경험"
     },
     {
      "en": "I'll call around and let you know what I find.",
      "blank": "call around",
-     "ko": "여기저기 전화해 보다"
+     "ko": "여기저기 전화해 보다",
+     "trans": "여기저기 전화해 보고 알아낸 걸 알려 줄게요.",
+     "ctx": "Listening Section 1·3 · 할 일 나누기"
     }
-   ]
+   ],
+   "exampleTrans": "오늘 고쳐 줄 수 있는 정비소를 찾으려고 여기저기 전화했어요.",
+   "exampleCtx": "Listening Section 1 · 일상 문제 해결 / 스피킹 Part 2"
   },
   {
    "id": "v078",
@@ -3688,24 +4338,34 @@
     {
      "en": "Visitors must sign in at the reception desk.",
      "blank": "reception desk",
-     "ko": "안내 데스크"
+     "ko": "안내 데스크",
+     "trans": "방문객은 안내 데스크에서 방문 기록을 해야 한다.",
+     "ctx": "Reading GT Section 2 · 출입 규정"
     },
     {
      "en": "You can collect your parcel from reception after 2 p.m.",
      "blank": "from reception",
-     "ko": "접수처에서"
+     "ko": "접수처에서",
+     "trans": "오후 2시 이후에 안내 데스크에서 소포를 찾아가실 수 있어요.",
+     "ctx": "Listening Section 1 · 안내 통화"
     },
     {
      "en": "Please wait in the reception area until your name is called.",
      "blank": "reception area",
-     "ko": "로비 대기 공간"
+     "ko": "로비 대기 공간",
+     "trans": "이름이 불릴 때까지 접수 구역에서 기다려 주세요.",
+     "ctx": "Listening Section 1·2 · 병원·관공서 안내"
     },
     {
      "en": "I couldn't call you because there was poor reception in the mountains.",
      "blank": "poor reception",
-     "ko": "수신 상태가 나쁨"
+     "ko": "수신 상태가 나쁨",
+     "trans": "산에서 수신 상태가 안 좋아서 전화를 못 했어요.",
+     "ctx": "스피킹 Part 2 · 여행 경험 (reception의 다른 뜻 = 수신 상태)"
     }
-   ]
+   ],
+   "exampleTrans": "체크아웃할 때 방 열쇠를 안내 데스크에 맡겨 주세요.",
+   "exampleCtx": "Listening Section 1 · 숙소 안내"
   },
   {
    "id": "v079",
@@ -3728,34 +4388,48 @@
     {
      "en": "We could book the room now, but let's put it off until we know the numbers.",
      "blank": "put it off",
-     "ko": "(미루기) 그걸 미루다"
+     "ko": "(미루기) 그걸 미루다",
+     "trans": "지금 방을 예약할 수도 있지만 인원이 정해질 때까지 미루자.",
+     "ctx": "Listening Section 3 · 계획 토론"
     },
     {
      "en": "Have you contacted the museum yet? Not yet. I'll do it after the meeting.",
      "blank": "Not yet",
-     "ko": "(아직 안 함) 아직이요"
+     "ko": "(아직 안 함) 아직이요",
+     "trans": "박물관에 벌써 연락했어요? 아직요. 회의 끝나고 할게요.",
+     "ctx": "Listening Section 3 · 진행 상황 확인"
     },
     {
      "en": "I was going to take the train, but in the end I drove.",
      "blank": "I was going to",
-     "ko": "(계획이 바뀜) ~하려고 했었다"
+     "ko": "(계획이 바뀜) ~하려고 했었다",
+     "trans": "기차를 타려고 했는데 결국 차를 몰고 갔다.",
+     "ctx": "Listening Section 1·2 · 앞말이 오답이 되는 함정"
     },
     {
      "en": "Let's hold off on ordering the equipment until next month.",
      "blank": "hold off on",
-     "ko": "(미루기) ~을 보류하다"
+     "ko": "(미루기) ~을 보류하다",
+     "trans": "장비 주문은 다음 달까지 보류하자.",
+     "ctx": "Listening Section 3 · 계획 토론"
     },
     {
      "en": "Let's scrap the second survey. There isn't enough time.",
      "blank": "scrap",
-     "ko": "(취소) 없애다, 그만두다"
+     "ko": "(취소) 없애다, 그만두다",
+     "trans": "두 번째 설문은 없애자. 시간이 부족해.",
+     "ctx": "Listening Section 3 · 연구 계획 수정"
     },
     {
      "en": "The field trip has been called off because of the weather.",
      "blank": "called off",
-     "ko": "(취소) 취소되다"
+     "ko": "(취소) 취소되다",
+     "trans": "현장 학습이 날씨 때문에 취소되었다.",
+     "ctx": "Listening Section 2 · 일정 변경 안내"
     }
-   ]
+   ],
+   "exampleTrans": "오늘 참가자들에게 이메일을 보내려고 했는데 금요일로 미룰게요.",
+   "exampleCtx": "Listening Section 3 · 할 일 정리 대화 (먼저 나온 '오늘'이 오답)"
   },
   {
    "id": "v080",
@@ -3778,34 +4452,48 @@
     {
      "en": "First of all, you need to register at reception.",
      "blank": "First of all",
-     "ko": "(순서) 우선 첫째로"
+     "ko": "(순서) 우선 첫째로",
+     "trans": "우선 안내 데스크에서 등록해야 합니다.",
+     "ctx": "Listening Section 2 · 절차 안내"
     },
     {
      "en": "The first thing we need to do is choose a topic.",
      "blank": "The first thing we need to do is",
-     "ko": "(순서) 우리가 가장 먼저 할 일은"
+     "ko": "(순서) 우리가 가장 먼저 할 일은",
+     "trans": "우리가 가장 먼저 해야 할 일은 주제를 고르는 거야.",
+     "ctx": "Listening Section 3 · 과제 계획"
     },
     {
      "en": "Before that, could you check the dates with the tutor?",
      "blank": "Before that",
-     "ko": "(순서) 그 전에"
+     "ko": "(순서) 그 전에",
+     "trans": "그 전에 지도 교수님께 날짜 좀 확인해 줄래?",
+     "ctx": "Listening Section 3 · 할 일 순서"
     },
     {
      "en": "Once we've done the interviews, we can start writing the report.",
      "blank": "Once we've done",
-     "ko": "(순서) ~을 끝내고 나면"
+     "ko": "(순서) ~을 끝내고 나면",
+     "trans": "인터뷰를 마치고 나면 보고서를 쓰기 시작할 수 있어.",
+     "ctx": "Listening Section 3 · 과제 순서"
     },
     {
      "en": "After that, we'll have lunch in the main hall.",
      "blank": "After that",
-     "ko": "(순서) 그다음에"
+     "ko": "(순서) 그다음에",
+     "trans": "그다음에는 본관 홀에서 점심을 먹겠습니다.",
+     "ctx": "Listening Section 2 · 일정 안내"
     },
     {
      "en": "Finally, don't forget to hand in your forms.",
      "blank": "Finally",
-     "ko": "(순서) 마지막으로"
+     "ko": "(순서) 마지막으로",
+     "trans": "마지막으로 신청서 제출하는 거 잊지 마세요.",
+     "ctx": "Listening Section 2 · 안내 끝맺음"
     }
-   ]
+   ],
+   "exampleTrans": "무엇보다 먼저, 이 박사님께 검토를 받는 게 좋겠어요.",
+   "exampleCtx": "Listening Section 3 · 다음 할 일 문제"
   },
   {
    "id": "v081",
@@ -3828,34 +4516,48 @@
     {
      "en": "I think I'll go with the cheaper option.",
      "blank": "I'll go with",
-     "ko": "(선택) ~으로 할게요"
+     "ko": "(선택) ~으로 할게요",
+     "trans": "저는 더 싼 쪽으로 할게요.",
+     "ctx": "Listening Section 1 · 선택지 고르기 문제"
     },
     {
      "en": "We've decided to focus on young drivers.",
      "blank": "We've decided to",
-     "ko": "(결정) ~하기로 했다"
+     "ko": "(결정) ~하기로 했다",
+     "trans": "우리는 젊은 운전자에게 초점을 맞추기로 했다.",
+     "ctx": "Listening Section 3 · 연구 주제 결정"
     },
     {
      "en": "Let's go for the Saturday session, then.",
      "blank": "Let's go for",
-     "ko": "(선택) ~으로 하자"
+     "ko": "(선택) ~으로 하자",
+     "trans": "그럼 토요일 수업으로 하죠.",
+     "ctx": "Listening Section 1 · 일정 결정"
     },
     {
      "en": "So that's settled. We'll meet in the library.",
      "blank": "that's settled",
-     "ko": "(확정) 그건 정해졌다"
+     "ko": "(확정) 그건 정해졌다",
+     "trans": "그럼 정해졌네. 도서관에서 만나자.",
+     "ctx": "Listening Section 3 · 장소 결정"
     },
     {
      "en": "In the end, we chose the smaller hall.",
      "blank": "In the end",
-     "ko": "(최종) 결국"
+     "ko": "(최종) 결국",
+     "trans": "결국 우리는 더 작은 홀을 골랐다.",
+     "ctx": "Listening Section 1·3 · 최종 선택"
     },
     {
      "en": "Right, I'll sort that out this afternoon.",
      "blank": "I'll sort that out",
-     "ko": "(맡음) 그건 제가 처리할게요"
+     "ko": "(맡음) 그건 제가 처리할게요",
+     "trans": "좋아요, 오늘 오후에 그거 처리할게요.",
+     "ctx": "Listening Section 3 · 할 일 맡기"
     }
-   ]
+   ],
+   "exampleTrans": "이 박사님께 검토를 받는 게 좋겠어요.",
+   "exampleCtx": "Listening Section 3 · 최종 결정 문제"
   },
   {
    "id": "v082",
@@ -3878,34 +4580,48 @@
     {
      "en": "The questionnaire looks fine. Actually, there's one problem with question five.",
      "blank": "Actually",
-     "ko": "(반전) 사실은"
+     "ko": "(반전) 사실은",
+     "trans": "설문지는 괜찮아 보여요. 그런데 사실 5번 문항에 문제가 하나 있어요.",
+     "ctx": "Listening Section 3 · 의견 반전"
     },
     {
      "en": "The thing is, most people won't answer that many questions.",
      "blank": "The thing is",
-     "ko": "(진짜 문제) 문제는"
+     "ko": "(진짜 문제) 문제는",
+     "trans": "문제는 대부분 사람들이 그렇게 많은 질문에 답하지 않으려 한다는 거야.",
+     "ctx": "Listening Section 3 · 진짜 문제 지적"
     },
     {
      "en": "To be honest, I didn't find the lecture very useful.",
      "blank": "To be honest",
-     "ko": "(본심) 솔직히"
+     "ko": "(본심) 솔직히",
+     "trans": "솔직히 그 강의는 별로 도움이 안 됐어.",
+     "ctx": "Listening Section 3 · 의견 문제"
     },
     {
      "en": "The idea sounds good, but in practice it's hard to organise.",
      "blank": "in practice",
-     "ko": "(현실) 실제로는"
+     "ko": "(현실) 실제로는",
+     "trans": "아이디어는 좋아 보이지만 실제로는 준비하기 어려워.",
+     "ctx": "Listening Section 3 · 계획에 대한 진짜 의견"
     },
     {
      "en": "I thought the course would be expensive, but it turned out to be quite cheap.",
      "blank": "it turned out",
-     "ko": "(결과 반전) 알고 보니"
+     "ko": "(결과 반전) 알고 보니",
+     "trans": "그 강좌가 비쌀 줄 알았는데 알고 보니 꽤 쌌다.",
+     "ctx": "Listening Section 1 · 예상과 다른 실제 상황 (앞말이 오답)"
     },
     {
      "en": "The bus is cheaper. Mind you, it takes twice as long.",
      "blank": "Mind you",
-     "ko": "(덧붙여 뒤집기) 하긴, 그래도"
+     "ko": "(덧붙여 뒤집기) 하긴, 그래도",
+     "trans": "버스가 더 싸. 그래도 시간이 두 배나 걸려.",
+     "ctx": "Listening Section 1 · 선택지 비교 함정"
     }
-   ]
+   ],
+   "exampleTrans": "걱정되는 건 시간이 아니에요. 그냥 운전기사들이 하루에 승객 수백 명과 이야기한다는 거죠.",
+   "exampleCtx": "Listening Section 3 · 진짜 이유 찾기 문제"
   },
   {
    "id": "v083",
@@ -3928,34 +4644,48 @@
     {
      "en": "It's on the second floor. No, wait, it's the third.",
      "blank": "No, wait",
-     "ko": "(정정) 아니, 잠깐만요"
+     "ko": "(정정) 아니, 잠깐만요",
+     "trans": "2층이에요. 아니, 잠깐만요, 3층이에요.",
+     "ctx": "Listening Section 1·2 · 위치 받아 적기"
     },
     {
      "en": "There were about fifty, or rather fifty-five, students.",
      "blank": "or rather",
-     "ko": "(정정) 아니 더 정확히는"
+     "ko": "(정정) 아니 더 정확히는",
+     "trans": "학생이 50명쯤, 아니 정확히는 55명 있었어요.",
+     "ctx": "Listening Section 1·3 · 숫자 받아 적기"
     },
     {
      "en": "The fee is thirty pounds. Oh, hang on, it went up to thirty-five last month.",
      "blank": "hang on",
-     "ko": "(정정) 잠깐만요"
+     "ko": "(정정) 잠깐만요",
+     "trans": "요금은 30파운드예요. 아, 잠깐만요, 지난달에 35파운드로 올랐어요.",
+     "ctx": "Listening Section 1 · 가격 받아 적기"
     },
     {
      "en": "Did I say Monday? I meant Wednesday.",
      "blank": "I meant",
-     "ko": "(정정) ~라는 뜻이었어요"
+     "ko": "(정정) ~라는 뜻이었어요",
+     "trans": "제가 월요일이라고 했나요? 수요일 말한 거예요.",
+     "ctx": "Listening Section 1 · 날짜 정정"
     },
     {
      "en": "Let me correct that: the deadline is the fifteenth, not the thirteenth.",
      "blank": "Let me correct that",
-     "ko": "(정정) 그걸 바로잡을게요"
+     "ko": "(정정) 그걸 바로잡을게요",
+     "trans": "정정할게요. 마감은 13일이 아니라 15일입니다.",
+     "ctx": "Listening Section 2·3 · 마감일 정정"
     },
     {
      "en": "That was the plan originally, but the date has changed.",
      "blank": "originally",
-     "ko": "(원래 계획) 원래는"
+     "ko": "(원래 계획) 원래는",
+     "trans": "원래 계획은 그랬는데 날짜가 바뀌었어요.",
+     "ctx": "Listening Section 1·2 · 변경된 정보"
     }
-   ]
+   ],
+   "exampleTrans": "화요일에 만나요. 아, 죄송해요, 목요일이요.",
+   "exampleCtx": "Listening Section 1 · 날짜 받아 적기 (고친 말이 정답)"
   },
   {
    "id": "v084",
@@ -3978,34 +4708,48 @@
     {
      "en": "I see your point, but the survey is still too long.",
      "blank": "I see your point, but",
-     "ko": "(일부 인정 후 반대) 무슨 말인지 알지만"
+     "ko": "(일부 인정 후 반대) 무슨 말인지 알지만",
+     "trans": "무슨 말인지는 알겠지만 설문이 여전히 너무 길어요.",
+     "ctx": "Listening Section 3 · 반대 의견"
     },
     {
      "en": "That's true, but we also need to think about the cost.",
      "blank": "That's true, but",
-     "ko": "(인정 후 반대) 맞는 말이지만"
+     "ko": "(인정 후 반대) 맞는 말이지만",
+     "trans": "맞아요, 하지만 비용도 생각해야 해요.",
+     "ctx": "Listening Section 3 · 반대 의견"
     },
     {
      "en": "I'm not convinced that online classes are better.",
      "blank": "I'm not convinced",
-     "ko": "(반대) 확신이 안 서요"
+     "ko": "(반대) 확신이 안 서요",
+     "trans": "온라인 수업이 더 낫다는 데는 확신이 안 서요.",
+     "ctx": "Listening Section 3 · 반대 의견"
     },
     {
      "en": "Do you really think so? Most students I know prefer printed books.",
      "blank": "Do you really think so",
-     "ko": "(의심) 정말 그렇게 생각해요?"
+     "ko": "(의심) 정말 그렇게 생각해요?",
+     "trans": "정말 그렇게 생각해? 내가 아는 학생들은 대부분 종이책을 더 좋아해.",
+     "ctx": "Listening Section 3 · 반대 의견"
     },
     {
      "en": "Maybe, but I don't think the tutor would agree.",
      "blank": "Maybe, but",
-     "ko": "(약한 반대) 그럴 수도 있지만"
+     "ko": "(약한 반대) 그럴 수도 있지만",
+     "trans": "그럴 수도 있지만 지도 교수님은 동의하지 않으실 것 같아.",
+     "ctx": "Listening Section 3 · 반대 의견"
     },
     {
      "en": "Hmm, I'm not sure that would work in a small group.",
      "blank": "I'm not sure that would work",
-     "ko": "(반대) 그게 될지 모르겠어요"
+     "ko": "(반대) 그게 될지 모르겠어요",
+     "trans": "음, 소규모 그룹에서는 그게 통할지 잘 모르겠어.",
+     "ctx": "Listening Section 3 · 반대 의견"
     }
-   ]
+   ],
+   "exampleTrans": "글쎄요, 잘 모르겠어요. 인터뷰는 시간이 많이 걸려요.",
+   "exampleCtx": "Listening Section 3 · 누가 반대하는지 묻는 문제"
   },
   {
    "id": "v085",
@@ -4029,29 +4773,41 @@
     {
      "en": "If the noise continues, I will make a formal complaint to the relevant authorities.",
      "blank": "make a formal complaint to the relevant authorities",
-     "ko": "관련 당국에 정식으로 신고하다"
+     "ko": "관련 당국에 정식으로 신고하다",
+     "trans": "소음이 계속되면 관련 당국에 정식으로 신고하겠습니다.",
+     "ctx": "GT 편지 · 소음 불만 경고"
     },
     {
      "en": "I made a formal complaint to the council about the broken streetlights.",
      "blank": "made a formal complaint to",
-     "ko": "~에 정식으로 항의했다"
+     "ko": "~에 정식으로 항의했다",
+     "trans": "나는 고장 난 가로등에 대해 시의회에 정식으로 민원을 넣었다.",
+     "ctx": "GT 편지 · 이전 조치 설명"
     },
     {
      "en": "Several residents have made complaints about the smell from the factory.",
      "blank": "made complaints about",
-     "ko": "~에 대해 항의했다"
+     "ko": "~에 대해 항의했다",
+     "trans": "주민 여러 명이 공장 냄새에 대해 민원을 넣었다.",
+     "ctx": "GT 편지 · 지역 문제 불만 / Listening Section 2"
     },
     {
      "en": "The incident was reported to the relevant authorities.",
      "blank": "the relevant authorities",
-     "ko": "관련 당국"
+     "ko": "관련 당국",
+     "trans": "그 사건은 관련 당국에 신고되었다.",
+     "ctx": "Reading GT Section 2 · 사고 보고 안내"
     },
     {
      "en": "If I do not hear from you within a week, I will have no choice but to take this matter further.",
      "blank": "take this matter further",
-     "ko": "이 일을 더 크게 문제 삼다"
+     "ko": "이 일을 더 크게 문제 삼다",
+     "trans": "일주일 안에 답이 없으면 이 문제를 더 높은 곳으로 가져갈 수밖에 없습니다.",
+     "ctx": "GT 편지 · 불만 편지 마지막 경고"
     }
-   ]
+   ],
+   "exampleTrans": "금요일까지 수리가 안 되면 관련 당국에 정식으로 신고하겠습니다.",
+   "exampleCtx": "GT 편지 · 불만 편지 마지막 경고"
   },
   {
    "id": "v086",
@@ -4078,29 +4834,41 @@
     {
      "en": "Please give me a full refund by next Friday.",
      "blank": "give me a full refund by",
-     "ko": "~까지 저에게 전액 환불해 주다"
+     "ko": "~까지 저에게 전액 환불해 주다",
+     "trans": "다음 주 금요일까지 전액 환불해 주세요.",
+     "ctx": "GT 편지 · 환불 요구"
     },
     {
      "en": "I would like to get a full refund for the faulty heater.",
      "blank": "get a full refund",
-     "ko": "(내가) 전액 환불을 받다"
+     "ko": "(내가) 전액 환불을 받다",
+     "trans": "고장 난 난방기에 대해 전액 환불을 받고 싶습니다.",
+     "ctx": "GT 편지 · 환불 요구"
     },
     {
      "en": "The airline agreed to give all passengers a full refund.",
      "blank": "give all passengers a full refund",
-     "ko": "모든 승객에게 전액 환불해 주다"
+     "ko": "모든 승객에게 전액 환불해 주다",
+     "trans": "항공사는 모든 승객에게 전액 환불해 주기로 했다.",
+     "ctx": "Listening Section 2 · 여행 안내 / 스피킹 Part 2"
     },
     {
      "en": "Please reply within seven days.",
      "blank": "within seven days",
-     "ko": "7일 안에"
+     "ko": "7일 안에",
+     "trans": "7일 안에 답장해 주세요.",
+     "ctx": "GT 편지 · 기한을 정한 요구"
     },
     {
      "en": "If you do not pay me back by then, I will take further action.",
      "blank": "pay me back by then",
-     "ko": "그때까지 저에게 돈을 돌려주다"
+     "ko": "그때까지 저에게 돈을 돌려주다",
+     "trans": "그때까지 돈을 돌려주지 않으시면 추가 조치를 하겠습니다.",
+     "ctx": "GT 편지 · 불만 편지 경고"
     }
-   ]
+   ],
+   "exampleTrans": "이번 달 말까지 전액 환불해 주세요.",
+   "exampleCtx": "GT 편지 · 환불 요구"
   },
   {
    "id": "v087",
@@ -4122,29 +4890,41 @@
     {
      "en": "I was disappointed that the room had not been cleaned.",
      "blank": "disappointed that",
-     "ko": "~해서 실망스러웠다"
+     "ko": "~해서 실망스러웠다",
+     "trans": "방이 청소되어 있지 않아서 실망스러웠습니다.",
+     "ctx": "GT 편지 · 호텔 불만"
     },
     {
      "en": "We were disappointed that nobody had told us about the change.",
      "blank": "disappointed that",
-     "ko": "~해서 실망스러웠다"
+     "ko": "~해서 실망스러웠다",
+     "trans": "아무도 변경 사항을 알려 주지 않아서 실망스러웠습니다.",
+     "ctx": "GT 편지 · 서비스 불만"
     },
     {
      "en": "I am disappointed with the quality of the service.",
      "blank": "disappointed with",
-     "ko": "~에 실망하다"
+     "ko": "~에 실망하다",
+     "trans": "서비스 질에 실망했습니다.",
+     "ctx": "GT 편지 · 불만 표현"
     },
     {
      "en": "I was disappointed to find that the course had been cancelled.",
      "blank": "disappointed to find",
-     "ko": "~을 알고 실망하다"
+     "ko": "~을 알고 실망하다",
+     "trans": "강좌가 취소된 것을 알게 되어 실망스러웠습니다.",
+     "ctx": "GT 편지 · 강좌 불만"
     },
     {
      "en": "Many customers are disappointed with the new opening hours.",
      "blank": "disappointed with",
-     "ko": "~에 실망하다"
+     "ko": "~에 실망하다",
+     "trans": "많은 고객이 새 영업시간에 실망하고 있다.",
+     "ctx": "GT 편지 · 의견 전달 / Listening Section 2"
     }
-   ]
+   ],
+   "exampleTrans": "이런 일이 생겨서 매우 실망스럽습니다.",
+   "exampleCtx": "GT 편지 · 불만 표현"
   }
  ],
  "questions": [

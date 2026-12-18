@@ -848,12 +848,15 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
 
   let data;
   try { data = await (await fetch('vocab.json', { cache: 'no-store' })).json(); } catch (e) { $('card').textContent = '단어장을 불러오지 못했습니다.'; return; }
-  // 예문 한글 뜻·IELTS 상황 (tide-ko.json, 영어 문장이 열쇠). 없으면 접기 상자를 그리지 않음
-  let exKo = {};
-  try { exKo = await (await fetch('tide-ko.json', { cache: 'no-store' })).json(); } catch (e) {}
+  // 예문 한글 뜻·IELTS 상황: vocab.json의 exampleTrans·exampleCtx / examples[].trans·ctx, 화면 코드의 inlineKo에서 모음. 영어 문장이 열쇠
+  let exKoMap = null;
+  const exKo = () => { if (exKoMap) return exKoMap; const m = {}; for (const [k, [ko, ctx]] of Object.entries(inlineKo)) m[k] = { ko, ctx };
+    for (const w of data.words) { if (w.mode === 'say') continue; if (w.exampleTrans) m[String(w.example).trim()] = { ko: w.exampleTrans, ctx: w.exampleCtx || '' };
+      for (const e of w.examples || []) if (e.trans) m[String(e.en).trim()] = { ko: e.trans, ctx: e.ctx || '' }; }
+    return exKoMap = m; };
   const koOpen = new Set();   // 이번 접속에서 펼쳐 둔 예문 — 화면을 다시 그려도 펼친 상태 유지
-  const koBox = (en) => { const k = String(en || '').trim(), x = exKo[k]; if (!x) return '';
-    return `<details class="exko" data-en="${esc(k)}"${koOpen.has(k) ? ' open' : ''}><summary>한글 뜻 · 시험 상황</summary><div class="exko-ko">${esc(x.ko)}</div><div class="exko-ctx">IELTS · ${esc(x.ctx)}</div></details>`; };
+  const koBox = (en) => { const k = String(en || '').trim(), x = exKo()[k]; if (!x) return '';
+    return `<details class="exko" data-en="${esc(k)}"${koOpen.has(k) ? ' open' : ''}><summary>한글 뜻 · 시험 상황</summary><div class="exko-ko">${esc(x.ko)}</div>${x.ctx ? `<div class="exko-ctx">IELTS · ${esc(x.ctx)}</div>` : ''}</details>`; };
 
   const extras = [
   {
@@ -868,15 +871,21 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
       {
         "ko": "역할 설명 · ~에 핵심적인 역할을 하다",
         "en": "Local clinics play a key role in preventing disease.",
-        "blank": "play a key role in"
+        "blank": "play a key role in",
+        "trans": "지역 의원은 질병을 예방하는 데 핵심적인 역할을 한다.",
+        "ctx": "Writing Task 2 · 의료·공공보건 에세이"
       },
       {
         "ko": "역할 설명 · ~에 핵심적인 역할을 하다",
         "en": "Public libraries play a key role in supporting adult learners.",
-        "blank": "play a key role in"
+        "blank": "play a key role in",
+        "trans": "공공 도서관은 성인 학습자를 돕는 데 핵심적인 역할을 한다.",
+        "ctx": "Writing Task 2 · 공공시설·평생교육 에세이"
       }
     ],
-    "pair": "in 뒤에는 명사나 동명사를 씁니다."
+    "pair": "in 뒤에는 명사나 동명사를 씁니다.",
+    "exampleTrans": "부모는 아이들의 식습관을 만드는 데 핵심적인 역할을 한다.",
+    "exampleCtx": "Writing Task 2 · 아이 건강·교육 에세이에서 책임 주체 말하기"
   },
   {
     "id": "focus02",
@@ -890,15 +899,21 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
       {
         "ko": "기회·격차 · ~을 이용할 수 있다",
         "en": "All students should have access to a quiet place to study.",
-        "blank": "have access to"
+        "blank": "have access to",
+        "trans": "모든 학생은 조용히 공부할 공간을 이용할 수 있어야 한다.",
+        "ctx": "Writing Task 2 · 교육 환경 에세이"
       },
       {
         "ko": "기회·격차 · ~을 이용할 수 있다",
         "en": "Employees who work from home may not have access to the same equipment.",
-        "blank": "have access to"
+        "blank": "have access to",
+        "trans": "재택근무 직원은 같은 장비를 쓰지 못할 수도 있다.",
+        "ctx": "Writing Task 2 · 재택근무 장단점 에세이"
       }
     ],
-    "pair": "to 뒤에 이용할 수 있는 자원이나 서비스를 붙입니다."
+    "pair": "to 뒤에 이용할 수 있는 자원이나 서비스를 붙입니다.",
+    "exampleTrans": "많은 농촌 주민은 믿을 만한 대중교통을 이용하지 못한다.",
+    "exampleCtx": "Writing Task 2 · 교통·도시와 농촌 격차 에세이"
   },
   {
     "id": "focus03",
@@ -912,15 +927,21 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
       {
         "ko": "문제 설명 · 간호사들이 ~하기 어렵게 만들다",
         "en": "Long shifts make it difficult for nurses to get enough sleep.",
-        "blank": "make it difficult for nurses to"
+        "blank": "make it difficult for nurses to",
+        "trans": "긴 근무 시간 때문에 간호사들이 충분히 자기 어렵다.",
+        "ctx": "Writing Task 2 · 직장·건강 에세이"
       },
       {
         "ko": "문제 설명 · 통근자들이 ~하기 어렵게 만들다",
         "en": "Frequent delays make it difficult for commuters to arrive on time.",
-        "blank": "make it difficult for commuters to"
+        "blank": "make it difficult for commuters to",
+        "trans": "잦은 지연 때문에 통근자들이 제시간에 도착하기 어렵다.",
+        "ctx": "Writing Task 2 · 교통 문제 에세이 / GT 불만 편지"
       }
     ],
-    "pair": "for 뒤에는 어려움을 겪는 사람, to 뒤에는 동사원형을 씁니다."
+    "pair": "for 뒤에는 어려움을 겪는 사람, to 뒤에는 동사원형을 씁니다.",
+    "exampleTrans": "높은 월세 때문에 젊은 사람들이 돈을 모으기 어렵다.",
+    "exampleCtx": "Writing Task 2 · 주거비·청년 문제 에세이"
   },
   {
     "id": "focus04",
@@ -934,15 +955,21 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
       {
         "ko": "의견·대안 · 비용을 고려하다",
         "en": "Schools should take the cost into account when organising trips.",
-        "blank": "take the cost into account"
+        "blank": "take the cost into account",
+        "trans": "학교는 견학을 계획할 때 비용을 고려해야 한다.",
+        "ctx": "Writing Task 2 · 교육 에세이"
       },
       {
         "ko": "의견·대안 · 지역 수요를 고려하다",
         "en": "We need to take local demand into account when planning new bus routes.",
-        "blank": "take local demand into account"
+        "blank": "take local demand into account",
+        "trans": "새 버스 노선을 계획할 때 지역 수요를 고려해야 한다.",
+        "ctx": "Writing Task 2 · 교통 정책 에세이"
       }
     ],
-    "pair": "목적어가 길면 take into account 뒤로 보낼 수도 있습니다."
+    "pair": "목적어가 길면 take into account 뒤로 보낼 수도 있습니다.",
+    "exampleTrans": "고용주는 근무표를 짤 때 이동 시간을 고려해야 한다.",
+    "exampleCtx": "Writing Task 2 · 직장 환경 에세이"
   },
   {
     "id": "focus05",
@@ -956,15 +983,21 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
       {
         "ko": "경향 비교 · ~할 가능성이 더 높다",
         "en": "Children who read at home are more likely to enjoy reading at school.",
-        "blank": "are more likely to"
+        "blank": "are more likely to",
+        "trans": "집에서 책을 읽는 아이는 학교에서도 독서를 즐길 가능성이 더 높다.",
+        "ctx": "Writing Task 2 · 독서·교육 에세이"
       },
       {
         "ko": "경향 비교 · ~할 가능성이 더 높다",
         "en": "Employees with flexible hours are more likely to stay with the company.",
-        "blank": "are more likely to"
+        "blank": "are more likely to",
+        "trans": "근무 시간이 유연한 직원은 회사에 계속 남을 가능성이 더 높다.",
+        "ctx": "Writing Task 2 · 직장·근무 형태 에세이"
       }
     ],
-    "pair": "확정하기 어려운 경향을 설명할 때 씁니다."
+    "pair": "확정하기 어려운 경향을 설명할 때 씁니다.",
+    "exampleTrans": "공원 근처에 사는 사람은 멀리 사는 사람보다 야외 운동을 할 가능성이 더 높다.",
+    "exampleCtx": "Writing Task 2 · 도시 녹지·건강 에세이 / Task 1 비교"
   },
   {
     "id": "focus06",
@@ -978,15 +1011,21 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
       {
         "ko": "장단점 비교 · ~을 희생하면서",
         "en": "Some students focus on grades at the expense of sleep.",
-        "blank": "at the expense of"
+        "blank": "at the expense of",
+        "trans": "어떤 학생들은 잠을 희생하면서 성적에만 집중한다.",
+        "ctx": "Writing Task 2 · 학업 스트레스 에세이"
       },
       {
         "ko": "장단점 비교 · ~을 희생하면서",
         "en": "Expanding roads at the expense of green space can make cities less attractive.",
-        "blank": "at the expense of"
+        "blank": "at the expense of",
+        "trans": "녹지를 희생하며 도로를 넓히면 도시의 매력이 떨어질 수 있다.",
+        "ctx": "Writing Task 2 · 도시 개발 에세이"
       }
     ],
-    "pair": "한쪽의 이익 때문에 다른 쪽에 손해가 생기는 상황입니다."
+    "pair": "한쪽의 이익 때문에 다른 쪽에 손해가 생기는 상황입니다.",
+    "exampleTrans": "생산성이 높아진다고 해서 노동자의 건강이 희생되어서는 안 된다.",
+    "exampleCtx": "Writing Task 2 · 일과 건강 에세이"
   },
   {
     "id": "focus07",
@@ -1000,15 +1039,21 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
       {
         "ko": "GT 편지 · 수리 요청 · 누군가가 ~하도록 조치하다",
         "en": "Please arrange for someone to collect the faulty laptop.",
-        "blank": "arrange for someone to"
+        "blank": "arrange for someone to",
+        "trans": "누군가 고장 난 노트북을 가져가도록 조치해 주세요.",
+        "ctx": "GT 편지 · 회사·판매처에 처리 요청"
       },
       {
         "ko": "GT 편지 · 수리 요청 · 배관공이 ~하도록 조치하다",
         "en": "Could you arrange for a plumber to repair the leak?",
-        "blank": "arrange for a plumber to"
+        "blank": "arrange for a plumber to",
+        "trans": "배관공이 누수를 고치도록 조치해 주실 수 있나요?",
+        "ctx": "GT 편지 · 집주인에게 수리 요청"
       }
     ],
-    "pair": "직접 행동할 사람을 for 뒤에 넣습니다."
+    "pair": "직접 행동할 사람을 for 뒤에 넣습니다.",
+    "exampleTrans": "기술자가 난방 시스템을 점검하도록 조치해 주실 수 있나요?",
+    "exampleCtx": "GT 편지 · 집주인·관리인에게 수리 요청"
   },
   {
     "id": "focus08",
@@ -1022,15 +1067,21 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
       {
         "ko": "GT 편지 · 비용 청구 · 제가 쓴 비용을 돌려주다",
         "en": "I would appreciate it if you could reimburse me for the taxi fare.",
-        "blank": "reimburse me for"
+        "blank": "reimburse me for",
+        "trans": "택시비를 돌려주시면 감사하겠습니다.",
+        "ctx": "GT 편지 · 비용 청구"
       },
       {
         "ko": "GT 편지 · 비용 청구 · 저희가 쓴 비용을 돌려주다",
         "en": "The airline agreed to reimburse us for our hotel expenses.",
-        "blank": "reimburse us for"
+        "blank": "reimburse us for",
+        "trans": "항공사는 우리 호텔 비용을 돌려주기로 했다.",
+        "ctx": "GT 편지 · 여행 문제 설명 / 스피킹 Part 2"
       }
     ],
-    "pair": "제품값 환불은 refund, 대신 지출한 비용의 보전은 reimburse가 적절합니다."
+    "pair": "제품값 환불은 refund, 대신 지출한 비용의 보전은 reimburse가 적절합니다.",
+    "exampleTrans": "수리 비용을 돌려주실 수 있나요?",
+    "exampleCtx": "GT 편지 · 비용 청구"
   }
 ];
   data.groups.unshift('핵심 청크');
@@ -1090,6 +1141,213 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
     'causes condensation':['Poor ventilation often causes condensation on cold walls.','The steam from the shower causes condensation on the mirror.'],
     'reduce condensation':['A fan can help reduce condensation in the bathroom.','Better ventilation can reduce condensation on the windows.'],
     'condensation':['I noticed condensation on the bedroom window this morning.','There was condensation on the glass after my shower.']
+  };
+  // 화면 코드 안에서 만드는 예문(필수 연어·결로 변형)의 한글 뜻·IELTS 상황. vocab.json 예문은 trans·ctx 칸에 있음
+  const inlineKo = {
+    "All children deserve equal access to education.": [
+      "모든 아이는 교육을 공평하게 받을 자격이 있다.",
+      "Writing Task 2 · 교육 기회 평등 에세이"
+    ],
+    "Everyone should have equal access to healthcare.": [
+      "모든 사람은 의료 서비스를 공평하게 이용할 수 있어야 한다.",
+      "Writing Task 2 · 공공 의료 에세이"
+    ],
+    "Long working hours can have a negative impact on family life.": [
+      "긴 근무 시간은 가정생활에 나쁜 영향을 미칠 수 있다.",
+      "Writing Task 2 · 일과 가정 균형 에세이"
+    ],
+    "Lack of sleep may have a negative impact on concentration.": [
+      "잠이 부족하면 집중력에 나쁜 영향을 줄 수 있다.",
+      "Writing Task 2 · 건강 에세이"
+    ],
+    "Regular breaks can reduce the risk of injury.": [
+      "규칙적으로 쉬면 부상 위험을 줄일 수 있다.",
+      "Writing Task 2 · 직장 건강 에세이"
+    ],
+    "Better ventilation may reduce the risk of mould growth.": [
+      "환기를 더 잘하면 곰팡이가 생길 위험을 줄일 수 있다.",
+      "GT 편지 · 해결책 제안"
+    ],
+    "Parents often struggle to strike a balance between work and family life.": [
+      "부모들은 일과 가정생활 사이에서 균형을 잡는 데 자주 애를 먹는다.",
+      "Writing Task 2 · 일과 가정 균형 에세이"
+    ],
+    "Cities must strike a balance between growth and environmental protection.": [
+      "도시는 성장과 환경 보호 사이에서 균형을 잡아야 한다.",
+      "Writing Task 2 · 개발 vs 환경 에세이"
+    ],
+    "Employers should take responsibility for staff training.": [
+      "고용주는 직원 교육에 책임을 져야 한다.",
+      "Writing Task 2 · 책임 주체 에세이 (정부 vs 기업)"
+    ],
+    "Students need to take responsibility for their own learning.": [
+      "학생은 자기 학습에 스스로 책임을 져야 한다.",
+      "Writing Task 2 · 교육 에세이"
+    ],
+    "Some commuters have difficulty finding a seat during rush hour.": [
+      "어떤 통근자들은 출퇴근 시간에 자리 잡는 데 어려움을 겪는다.",
+      "Writing Task 2 · 교통 에세이 / 스피킹 Part 1"
+    ],
+    "Many learners have difficulty understanding unfamiliar accents.": [
+      "많은 학습자가 낯선 억양을 알아듣는 데 어려움을 겪는다.",
+      "스피킹 Part 1·3 · 언어 학습"
+    ],
+    "Video calls help me keep in touch with my friends overseas.": [
+      "영상 통화 덕분에 외국에 있는 친구들과 연락을 유지해요.",
+      "스피킹 Part 1 · 기술·친구"
+    ],
+    "I use a group chat to keep in touch with my former colleagues.": [
+      "단체 채팅방으로 예전 동료들과 연락을 유지해요.",
+      "스피킹 Part 1 · 연락·인간관계"
+    ],
+    "Rising rents can put pressure on low-income families.": [
+      "오르는 월세는 저소득 가정에 부담을 줄 수 있다.",
+      "Writing Task 2 · 주거비 에세이"
+    ],
+    "Staff shortages often put pressure on hospital workers.": [
+      "인력 부족은 병원 직원들에게 자주 압박을 준다.",
+      "Writing Task 2 · 의료·직장 에세이"
+    ],
+    "I am writing to request a full refund for the faulty laptop.": [
+      "고장 난 노트북의 전액 환불을 요청드리려고 편지를 씁니다.",
+      "GT 편지 · 환불 요청 첫 문장"
+    ],
+    "I would like to request a full refund for the cancelled course.": [
+      "취소된 강좌의 전액 환불을 요청드리고 싶습니다.",
+      "GT 편지 · 환불 요청"
+    ],
+    "Schools can raise awareness of online privacy.": [
+      "학교는 온라인 개인정보 보호에 대한 인식을 높일 수 있다.",
+      "Writing Task 2 · 해결책 제시 문장"
+    ],
+    "Public campaigns can raise awareness of the benefits of exercise.": [
+      "공공 캠페인은 운동의 이점에 대한 인식을 높일 수 있다.",
+      "Writing Task 2 · 건강 정책 해결책"
+    ],
+    "It took me a month to get used to working night shifts.": [
+      "야간 근무에 익숙해지는 데 한 달이 걸렸어요.",
+      "스피킹 Part 1·2 · 일·변화 경험"
+    ],
+    "New staff need time to get used to using the booking system.": [
+      "신입 직원은 예약 시스템 사용에 익숙해질 시간이 필요하다.",
+      "Reading GT Section 2 · 직장 안내 / 스피킹 Part 3"
+    ],
+    "I would appreciate it if you could send me a replacement.": [
+      "교환품을 보내 주시면 감사하겠습니다.",
+      "GT 편지 · 교환 요청 마무리"
+    ],
+    "I would appreciate it if you could confirm the new date.": [
+      "새 날짜를 확정해 주시면 감사하겠습니다.",
+      "GT 편지 · 일정 확인 요청"
+    ],
+    "I have been working here since 2020.": [
+      "저는 2020년부터 여기서 일해 오고 있어요.",
+      "스피킹 Part 1 · 일 / GT 편지 · 자기소개"
+    ],
+    "I have been working here since last September.": [
+      "저는 지난 9월부터 여기서 일해 오고 있어요.",
+      "스피킹 Part 1 · 일 / GT 편지 · 자기소개"
+    ],
+    "Many nurses are under pressure to work extra shifts.": [
+      "많은 간호사가 추가 근무를 하라는 압박을 받고 있다.",
+      "Writing Task 2 · 의료·직장 에세이"
+    ],
+    "Students are under pressure to get high grades.": [
+      "학생들은 높은 성적을 받으라는 압박을 받고 있다.",
+      "Writing Task 2 · 학업 스트레스 에세이"
+    ],
+    "Older patients often have trouble using mobile apps.": [
+      "나이 든 환자들은 모바일 앱을 쓰는 데 자주 애를 먹는다.",
+      "Writing Task 2 · 기술과 노인 에세이 / 스피킹 Part 3"
+    ],
+    "I sometimes have trouble understanding fast speakers.": [
+      "저는 말이 빠른 사람을 알아듣는 데 가끔 애먹어요.",
+      "스피킹 Part 1 · 언어 학습"
+    ],
+    "Parents are responsible for their children's safety.": [
+      "부모는 아이의 안전을 책임진다.",
+      "Writing Task 2 · 책임 주체 에세이"
+    ],
+    "I am responsible for checking the X-ray equipment every morning.": [
+      "저는 매일 아침 엑스레이 장비 점검을 맡고 있어요.",
+      "스피킹 Part 1 · 일 (내 직업 소개)"
+    ],
+    "People who sit all day are at risk of back problems.": [
+      "하루 종일 앉아 있는 사람은 허리 문제가 생길 위험이 있다.",
+      "Writing Task 2 · 건강·생활 습관 에세이"
+    ],
+    "Small shops are at risk of closing because of online shopping.": [
+      "작은 가게들은 온라인 쇼핑 때문에 문을 닫을 위험이 있다.",
+      "Writing Task 2 · 온라인 쇼핑 단점 에세이"
+    ],
+    "Rural residents do not have access to good hospitals.": [
+      "농촌 주민은 좋은 병원을 이용하지 못한다.",
+      "Writing Task 2 · 도시와 농촌 격차 에세이"
+    ],
+    "All students should have access to the internet at school.": [
+      "모든 학생이 학교에서 인터넷을 쓸 수 있어야 한다.",
+      "Writing Task 2 · 교육과 기술 에세이"
+    ],
+    "Please get in touch with me if you have any questions.": [
+      "궁금한 점이 있으면 저에게 연락 주세요.",
+      "GT 편지 · 마무리 문장"
+    ],
+    "I will get in touch with the manager tomorrow.": [
+      "내일 매니저에게 연락할게요.",
+      "Listening Section 1·3 · 할 일 정하기"
+    ],
+    "Many people are not aware of the risks of smoking.": [
+      "많은 사람이 흡연의 위험을 잘 모른다.",
+      "Writing Task 2 · 건강 에세이"
+    ],
+    "Young people should be aware of online scams.": [
+      "젊은 사람들은 온라인 사기를 알고 조심해야 한다.",
+      "Writing Task 2 · 인터넷 안전 에세이"
+    ],
+    "It took me a few weeks to adjust to the new schedule.": [
+      "새 일정에 적응하는 데 몇 주가 걸렸어요.",
+      "스피킹 Part 1·2 · 변화 경험"
+    ],
+    "International students need time to adjust to a new culture.": [
+      "유학생은 새로운 문화에 적응할 시간이 필요하다.",
+      "Writing Task 2 · 유학 에세이 / 스피킹 Part 3"
+    ],
+    "Historic buildings should be preserved for future generations.": [
+      "역사적인 건물은 다음 세대를 위해 보존되어야 한다.",
+      "Writing Task 2 · 역사 건물 보존 에세이"
+    ],
+    "In winter, condensation forms on the inside of our windows.": [
+      "겨울에는 우리 집 창문 안쪽에 결로가 생겨요.",
+      "GT 편지 · 집주인에게 습기 문제 설명"
+    ],
+    "When the bathroom gets steamy, condensation forms on the tiles.": [
+      "욕실에 김이 차면 타일에 결로가 생겨요.",
+      "GT 편지 · 습기 문제 설명"
+    ],
+    "Poor ventilation often causes condensation on cold walls.": [
+      "환기가 잘 안 되면 차가운 벽에 결로가 자주 생긴다.",
+      "GT 편지 · 문제의 원인 설명"
+    ],
+    "The steam from the shower causes condensation on the mirror.": [
+      "샤워할 때 나오는 김 때문에 거울에 결로가 생긴다.",
+      "GT 편지 · 문제의 원인 설명"
+    ],
+    "A fan can help reduce condensation in the bathroom.": [
+      "환풍기는 욕실 결로를 줄이는 데 도움이 된다.",
+      "GT 편지 · 해결책 제안"
+    ],
+    "Better ventilation can reduce condensation on the windows.": [
+      "환기를 더 잘하면 창문 결로를 줄일 수 있다.",
+      "GT 편지 · 해결책 제안"
+    ],
+    "I noticed condensation on the bedroom window this morning.": [
+      "오늘 아침 침실 창문에 결로가 생긴 걸 봤어요.",
+      "GT 편지 · 집 문제 설명"
+    ],
+    "There was condensation on the glass after my shower.": [
+      "샤워하고 나니 유리에 결로가 맺혀 있었어요.",
+      "GT 편지 · 집 문제 설명"
+    ]
   };
   const retryKey = (id,blank) => id+'::'+norm(blank);
   const active = id => srs[id]?.stage > 0;
