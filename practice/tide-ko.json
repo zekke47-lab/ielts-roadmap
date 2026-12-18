@@ -1,0 +1,1862 @@
+{
+ "There's a lot of condensation on the windows in winter.": {
+  "ko": "겨울에는 창문에 결로가 많이 생겨요.",
+  "ctx": "GT 편지 · 집주인에게 집 문제 알리기 / 스피킹 Part 1 · 집 이야기"
+ },
+ "Condensation forms on the bathroom mirror every morning.": {
+  "ko": "매일 아침 욕실 거울에 결로가 생겨요.",
+  "ctx": "GT 편지 · 집주인에게 습기 문제 설명하기"
+ },
+ "Drying clothes indoors causes condensation.": {
+  "ko": "실내에서 빨래를 말리면 결로가 생겨요.",
+  "ctx": "GT 편지 · 집 문제의 원인 설명하기"
+ },
+ "Opening the window helps reduce condensation.": {
+  "ko": "창문을 열어 두면 결로를 줄이는 데 도움이 돼요.",
+  "ctx": "GT 편지 · 해결 방법 제안하기"
+ },
+ "Parents play a key role in shaping children’s eating habits.": {
+  "ko": "부모는 아이들의 식습관을 만드는 데 핵심적인 역할을 한다.",
+  "ctx": "Writing Task 2 · 아이 건강·교육 에세이에서 책임 주체 말하기"
+ },
+ "Local clinics play a key role in preventing disease.": {
+  "ko": "지역 의원은 질병을 예방하는 데 핵심적인 역할을 한다.",
+  "ctx": "Writing Task 2 · 의료·공공보건 에세이"
+ },
+ "Public libraries play a key role in supporting adult learners.": {
+  "ko": "공공 도서관은 성인 학습자를 돕는 데 핵심적인 역할을 한다.",
+  "ctx": "Writing Task 2 · 공공시설·평생교육 에세이"
+ },
+ "Ten parking spaces are reserved for staff on early shifts.": {
+  "ko": "주차 공간 10곳은 이른 근무조 직원용으로 따로 잡혀 있다.",
+  "ctx": "Reading GT Section 2 · 직장 안내문 / Listening Section 2 · 시설 안내"
+ },
+ "The front two rows are reserved for guests with mobility needs.": {
+  "ko": "앞쪽 두 줄은 거동이 불편한 손님을 위해 따로 잡혀 있다.",
+  "ctx": "Listening Section 2 · 공연장·행사 좌석 안내"
+ },
+ "This meeting room is reserved for training sessions on Mondays.": {
+  "ko": "이 회의실은 월요일마다 교육 시간용으로 잡혀 있다.",
+  "ctx": "Reading GT Section 2 · 직장 시설 안내문"
+ },
+ "I would like to reserve a table for four at seven o'clock.": {
+  "ko": "7시에 4명 자리 테이블을 예약하고 싶어요.",
+  "ctx": "Listening Section 1 · 식당 예약 전화 / 스피킹 롤플레이"
+ },
+ "Several seats on the coach have been reserved for volunteers.": {
+  "ko": "버스 좌석 몇 자리는 자원봉사자용으로 따로 잡혀 있다.",
+  "ctx": "Listening Section 2 · 단체 여행·행사 안내"
+ },
+ "Please reserve a place on the course by Friday.": {
+  "ko": "금요일까지 강좌 자리를 예약해 주세요.",
+  "ctx": "Listening Section 1 · 강좌 등록 / Reading GT 안내문"
+ },
+ "Free parking is reserved for residents with a valid permit.": {
+  "ko": "무료 주차는 유효한 주차증이 있는 주민만 이용할 수 있다.",
+  "ctx": "Reading GT Section 1 · 지역 공지문"
+ },
+ "Many rural residents do not have access to reliable public transport.": {
+  "ko": "많은 농촌 주민은 믿을 만한 대중교통을 이용하지 못한다.",
+  "ctx": "Writing Task 2 · 교통·도시와 농촌 격차 에세이"
+ },
+ "All students should have access to a quiet place to study.": {
+  "ko": "모든 학생은 조용히 공부할 공간을 이용할 수 있어야 한다.",
+  "ctx": "Writing Task 2 · 교육 환경 에세이"
+ },
+ "Employees who work from home may not have access to the same equipment.": {
+  "ko": "재택근무 직원은 같은 장비를 쓰지 못할 수도 있다.",
+  "ctx": "Writing Task 2 · 재택근무 장단점 에세이"
+ },
+ "Volunteers are trained so that the collection is preserved for future generations.": {
+  "ko": "소장품이 다음 세대를 위해 보존되도록 자원봉사자들이 교육을 받는다.",
+  "ctx": "Reading GT Section 2 · 박물관·도서관 자원봉사 안내문"
+ },
+ "These ancient woodlands must be preserved for future generations.": {
+  "ko": "이 오래된 숲은 다음 세대를 위해 반드시 보존되어야 한다.",
+  "ctx": "Writing Task 2 · 환경 보호 에세이"
+ },
+ "The castle is remarkably well preserved, considering its age.": {
+  "ko": "그 성은 나이를 생각하면 놀라울 만큼 잘 보존되어 있다.",
+  "ctx": "Listening Section 2 · 관광지 가이드 설명"
+ },
+ "Recycling helps to preserve natural resources.": {
+  "ko": "재활용은 천연자원을 보존하는 데 도움이 된다.",
+  "ctx": "Writing Task 2 · 환경 에세이 / 스피킹 Part 3"
+ },
+ "Local groups are working hard to preserve the character of the village.": {
+  "ko": "지역 단체들이 마을의 고유한 분위기를 지키려고 애쓰고 있다.",
+  "ctx": "Writing Task 2 · 개발 vs 보존 에세이"
+ },
+ "Photographs should be kept in a dry place to preserve their quality.": {
+  "ko": "사진은 질을 유지하려면 건조한 곳에 보관해야 한다.",
+  "ctx": "Reading Academic · 보존·기록 관련 지문"
+ },
+ "The town council has promised to preserve the old market building.": {
+  "ko": "시의회는 오래된 시장 건물을 보존하겠다고 약속했다.",
+  "ctx": "Listening Section 2 · 지역 개발 안내"
+ },
+ "High rents make it difficult for young people to save money.": {
+  "ko": "높은 월세 때문에 젊은 사람들이 돈을 모으기 어렵다.",
+  "ctx": "Writing Task 2 · 주거비·청년 문제 에세이"
+ },
+ "Long shifts make it difficult for nurses to get enough sleep.": {
+  "ko": "긴 근무 시간 때문에 간호사들이 충분히 자기 어렵다.",
+  "ctx": "Writing Task 2 · 직장·건강 에세이"
+ },
+ "Frequent delays make it difficult for commuters to arrive on time.": {
+  "ko": "잦은 지연 때문에 통근자들이 제시간에 도착하기 어렵다.",
+  "ctx": "Writing Task 2 · 교통 문제 에세이 / GT 불만 편지"
+ },
+ "Access to the booking system is granted exclusively to volunteers who have completed both stages.": {
+  "ko": "예약 시스템 접근 권한은 두 단계를 모두 마친 자원봉사자에게만 주어진다.",
+  "ctx": "Reading GT Section 2 · 자원봉사 규정 안내문"
+ },
+ "The discount is available exclusively to members of the sports centre.": {
+  "ko": "할인은 스포츠 센터 회원에게만 제공된다.",
+  "ctx": "Listening Section 1 · 시설 이용 문의 / Reading 안내문"
+ },
+ "The car park is used exclusively for delivery vehicles.": {
+  "ko": "그 주차장은 배송 차량 전용이다.",
+  "ctx": "Reading GT Section 1 · 시설 공지문"
+ },
+ "Tickets can be purchased exclusively through our official website.": {
+  "ko": "표는 공식 웹사이트를 통해서만 구매할 수 있다.",
+  "ctx": "Listening Section 2 · 행사·공연 안내"
+ },
+ "This room is reserved exclusively for staff.": {
+  "ko": "이 방은 직원 전용이다.",
+  "ctx": "Reading GT Section 2 · 직장 안내문"
+ },
+ "Applications are accepted exclusively through the online form.": {
+  "ko": "지원서는 온라인 양식으로만 받는다.",
+  "ctx": "Reading GT Section 2 · 채용 공고"
+ },
+ "The course is aimed almost exclusively at beginners.": {
+  "ko": "이 강좌는 거의 초보자만을 대상으로 한다.",
+  "ctx": "Listening Section 1 · 강좌 문의 전화"
+ },
+ "Employers should take travel time into account when planning shifts.": {
+  "ko": "고용주는 근무표를 짤 때 이동 시간을 고려해야 한다.",
+  "ctx": "Writing Task 2 · 직장 환경 에세이"
+ },
+ "Schools should take the cost into account when organising trips.": {
+  "ko": "학교는 견학을 계획할 때 비용을 고려해야 한다.",
+  "ctx": "Writing Task 2 · 교육 에세이"
+ },
+ "We need to take local demand into account when planning new bus routes.": {
+  "ko": "새 버스 노선을 계획할 때 지역 수요를 고려해야 한다.",
+  "ctx": "Writing Task 2 · 교통 정책 에세이"
+ },
+ "All front-desk staff receive training in conflict resolution.": {
+  "ko": "모든 안내 데스크 직원은 갈등 해결 교육을 받는다.",
+  "ctx": "Reading GT Section 2 · 직원 교육 안내문"
+ },
+ "Good conflict resolution skills are essential for team leaders.": {
+  "ko": "좋은 갈등 해결 능력은 팀 리더에게 꼭 필요하다.",
+  "ctx": "Writing Task 2 · 리더십·직장 에세이 / 스피킹 Part 3"
+ },
+ "The manager stepped in to resolve the conflict between the two departments.": {
+  "ko": "매니저가 나서서 두 부서 사이의 갈등을 해결했다.",
+  "ctx": "스피킹 Part 2 · 문제를 해결한 경험 말하기"
+ },
+ "We offer a free conflict resolution service for tenants and landlords.": {
+  "ko": "저희는 세입자와 집주인을 위한 무료 분쟁 조정 서비스를 제공합니다.",
+  "ctx": "Listening Section 2 · 지역 서비스 안내"
+ },
+ "New volunteers attend a session on conflict resolution in their first week.": {
+  "ko": "새 자원봉사자는 첫 주에 갈등 해결 교육에 참석한다.",
+  "ctx": "Reading GT Section 2 · 자원봉사 안내문"
+ },
+ "It took several meetings to resolve the dispute over parking.": {
+  "ko": "주차 문제로 생긴 분쟁을 해결하는 데 회의가 여러 번 필요했다.",
+  "ctx": "GT 편지 · 이웃 문제 설명 / 스피킹 Part 2"
+ },
+ "The workshop focuses on conflict resolution between neighbours.": {
+  "ko": "이 워크숍은 이웃 사이의 갈등 해결에 초점을 둔다.",
+  "ctx": "Listening Section 2 · 지역 프로그램 안내"
+ },
+ "People who live near a park are more likely to exercise outdoors than those who live far away.": {
+  "ko": "공원 근처에 사는 사람은 멀리 사는 사람보다 야외 운동을 할 가능성이 더 높다.",
+  "ctx": "Writing Task 2 · 도시 녹지·건강 에세이 / Task 1 비교"
+ },
+ "Children who read at home are more likely to enjoy reading at school.": {
+  "ko": "집에서 책을 읽는 아이는 학교에서도 독서를 즐길 가능성이 더 높다.",
+  "ctx": "Writing Task 2 · 독서·교육 에세이"
+ },
+ "Employees with flexible hours are more likely to stay with the company.": {
+  "ko": "근무 시간이 유연한 직원은 회사에 계속 남을 가능성이 더 높다.",
+  "ctx": "Writing Task 2 · 직장·근무 형태 에세이"
+ },
+ "Travel expenses can be claimed, provided that receipts are submitted within one month.": {
+  "ko": "영수증을 한 달 안에 내면 교통비를 청구할 수 있다.",
+  "ctx": "Reading GT Section 2 · 회사 경비 규정"
+ },
+ "You may bring a guest, provided that you inform reception in advance.": {
+  "ko": "미리 안내 데스크에 알리면 손님을 데려와도 된다.",
+  "ctx": "Reading GT Section 1 · 시설 이용 규정"
+ },
+ "The refund will be issued provided that the item is returned unused.": {
+  "ko": "물건을 쓰지 않은 상태로 돌려보내면 환불해 준다.",
+  "ctx": "Reading GT Section 1 · 환불 규정 / GT 편지"
+ },
+ "Staff can work from home on Fridays, provided that their manager agrees.": {
+  "ko": "매니저가 동의하면 직원은 금요일에 재택근무를 할 수 있다.",
+  "ctx": "Reading GT Section 2 · 근무 규정"
+ },
+ "I would be happy to help, provided that the meeting finishes by six.": {
+  "ko": "회의가 6시까지 끝난다면 기꺼이 도와드릴게요.",
+  "ctx": "GT 편지 · 조건을 붙여 제안 수락하기"
+ },
+ "Pets are allowed in the flat, providing that they do not disturb the neighbours.": {
+  "ko": "이웃에게 방해가 되지 않는다면 집에서 반려동물을 키울 수 있다.",
+  "ctx": "Reading GT Section 1 · 임대 규정 / Listening Section 1"
+ },
+ "You can borrow the equipment as long as you return it by Monday.": {
+  "ko": "월요일까지 돌려준다면 장비를 빌려 가도 된다.",
+  "ctx": "Listening Section 1 · 대여 문의 전화"
+ },
+ "Higher productivity should not come at the expense of workers’ health.": {
+  "ko": "생산성이 높아진다고 해서 노동자의 건강이 희생되어서는 안 된다.",
+  "ctx": "Writing Task 2 · 일과 건강 에세이"
+ },
+ "Some students focus on grades at the expense of sleep.": {
+  "ko": "어떤 학생들은 잠을 희생하면서 성적에만 집중한다.",
+  "ctx": "Writing Task 2 · 학업 스트레스 에세이"
+ },
+ "Expanding roads at the expense of green space can make cities less attractive.": {
+  "ko": "녹지를 희생하며 도로를 넓히면 도시의 매력이 떨어질 수 있다.",
+  "ctx": "Writing Task 2 · 도시 개발 에세이"
+ },
+ "Under exceptional circumstances, such as sudden illness, a volunteer may phone the duty librarian.": {
+  "ko": "갑작스러운 질병 같은 예외적인 상황에서는 자원봉사자가 당직 사서에게 전화할 수 있다.",
+  "ctx": "Reading GT Section 2 · 자원봉사 규정 안내문"
+ },
+ "Late submissions are accepted only under exceptional circumstances.": {
+  "ko": "늦은 제출은 예외적인 상황에서만 받아 준다.",
+  "ctx": "Reading · 학교 과제 규정 / Listening Section 3"
+ },
+ "In exceptional circumstances, the deadline may be extended by one week.": {
+  "ko": "예외적인 상황에서는 마감이 일주일 연장될 수 있다.",
+  "ctx": "Listening Section 3 · 과제 마감 상담"
+ },
+ "Due to unforeseen circumstances, the concert has been cancelled.": {
+  "ko": "예상치 못한 사정으로 콘서트가 취소되었습니다.",
+  "ctx": "Listening Section 2 · 행사 공지"
+ },
+ "Under no circumstances should the fire doors be locked.": {
+  "ko": "어떤 경우에도 비상문을 잠가서는 안 됩니다.",
+  "ctx": "Reading GT Section 2 · 안전 수칙"
+ },
+ "Refunds are given only in exceptional circumstances.": {
+  "ko": "환불은 예외적인 상황에서만 해 준다.",
+  "ctx": "Reading GT Section 1 · 환불 규정"
+ },
+ "Due to circumstances beyond our control, the train will arrive late.": {
+  "ko": "저희가 통제할 수 없는 사정으로 열차가 늦게 도착하겠습니다.",
+  "ctx": "Listening Section 2 · 안내 방송"
+ },
+ "Could you arrange for a technician to inspect the heating system?": {
+  "ko": "기술자가 난방 시스템을 점검하도록 조치해 주실 수 있나요?",
+  "ctx": "GT 편지 · 집주인·관리인에게 수리 요청"
+ },
+ "Please arrange for someone to collect the faulty laptop.": {
+  "ko": "누군가 고장 난 노트북을 가져가도록 조치해 주세요.",
+  "ctx": "GT 편지 · 회사·판매처에 처리 요청"
+ },
+ "Could you arrange for a plumber to repair the leak?": {
+  "ko": "배관공이 누수를 고치도록 조치해 주실 수 있나요?",
+  "ctx": "GT 편지 · 집주인에게 수리 요청"
+ },
+ "Staff must obtain approval from the Duty Manager before their shift begins.": {
+  "ko": "직원은 근무를 시작하기 전에 당직 매니저의 승인을 받아야 한다.",
+  "ctx": "Reading GT Section 2 · 직장 규정"
+ },
+ "You need to obtain permission before using the hall for private events.": {
+  "ko": "개인 행사로 강당을 쓰려면 먼저 허가를 받아야 한다.",
+  "ctx": "Reading GT Section 1 · 시설 이용 규정"
+ },
+ "Further information can be obtained from the main office.": {
+  "ko": "자세한 정보는 본관 사무실에서 얻을 수 있다.",
+  "ctx": "Listening Section 2 · 안내 끝맺음 / Reading 안내문"
+ },
+ "Residents must obtain a parking permit from the council.": {
+  "ko": "주민은 시의회에서 주차증을 받아야 한다.",
+  "ctx": "Reading GT Section 1 · 지역 공지"
+ },
+ "All visitors must obtain approval from security before entering the lab.": {
+  "ko": "모든 방문객은 실험실에 들어가기 전에 보안팀 승인을 받아야 한다.",
+  "ctx": "Reading GT Section 2 · 출입 규정"
+ },
+ "I was unable to obtain a copy of the receipt.": {
+  "ko": "영수증 사본을 받을 수 없었습니다.",
+  "ctx": "GT 편지 · 환불·비용 문제 설명"
+ },
+ "Students should obtain written permission from their tutor.": {
+  "ko": "학생은 지도 교수의 서면 허가를 받아야 한다.",
+  "ctx": "Listening Section 3 · 학업 상담 / Reading 규정"
+ },
+ "Could you reimburse me for the cost of the repairs?": {
+  "ko": "수리 비용을 돌려주실 수 있나요?",
+  "ctx": "GT 편지 · 비용 청구"
+ },
+ "I would appreciate it if you could reimburse me for the taxi fare.": {
+  "ko": "택시비를 돌려주시면 감사하겠습니다.",
+  "ctx": "GT 편지 · 비용 청구"
+ },
+ "The airline agreed to reimburse us for our hotel expenses.": {
+  "ko": "항공사는 우리 호텔 비용을 돌려주기로 했다.",
+  "ctx": "GT 편지 · 여행 문제 설명 / 스피킹 Part 2"
+ },
+ "Could you set aside some time next week to discuss this matter?": {
+  "ko": "다음 주에 이 문제를 논의할 시간을 따로 내 주실 수 있나요?",
+  "ctx": "GT 편지 · 만남 요청"
+ },
+ "I try to set aside time every evening to study English.": {
+  "ko": "저는 매일 저녁 영어 공부할 시간을 따로 내려고 해요.",
+  "ctx": "스피킹 Part 1 · 공부·일상 습관"
+ },
+ "Please set aside time for a short meeting on Friday.": {
+  "ko": "금요일에 짧은 회의 시간을 따로 잡아 주세요.",
+  "ctx": "GT 편지 · 회의 요청"
+ },
+ "We have set aside money for repairs to the roof.": {
+  "ko": "우리는 지붕 수리비를 따로 떼어 두었다.",
+  "ctx": "GT 편지 · 비용 계획 설명"
+ },
+ "Managers should set aside time each month to review progress.": {
+  "ko": "매니저는 매달 진행 상황을 검토할 시간을 따로 내야 한다.",
+  "ctx": "Writing Task 2 · 직장 관리 에세이"
+ },
+ "I would appreciate it if you could set aside half an hour to look at my proposal.": {
+  "ko": "제 제안서를 볼 시간을 30분만 내 주시면 감사하겠습니다.",
+  "ctx": "GT 편지 · 정중한 요청"
+ },
+ "The council has set aside funds for a new playground.": {
+  "ko": "시의회는 새 놀이터를 위한 예산을 따로 마련했다.",
+  "ctx": "Listening Section 2 · 지역 개발 안내"
+ },
+ "Please accept my sincere apologies for the inconvenience.": {
+  "ko": "불편을 드린 점 진심으로 사과드립니다.",
+  "ctx": "GT 편지 · 사과 편지"
+ },
+ "I would like to express my sincere thanks to all the volunteers.": {
+  "ko": "모든 자원봉사자께 진심으로 감사드립니다.",
+  "ctx": "GT 편지 · 감사 편지 / Listening Section 2 연설"
+ },
+ "We offer our sincere apologies for the delay in replying.": {
+  "ko": "답장이 늦어진 점 진심으로 사과드립니다.",
+  "ctx": "GT 편지 · 사과 편지 첫 문장"
+ },
+ "Please pass on my sincere gratitude to your team.": {
+  "ko": "팀원분들께 제 진심 어린 감사를 전해 주세요.",
+  "ctx": "GT 편지 · 감사 편지"
+ },
+ "I sincerely hope that this problem can be solved soon.": {
+  "ko": "이 문제가 곧 해결되기를 진심으로 바랍니다.",
+  "ctx": "GT 편지 · 불만 편지 마무리"
+ },
+ "She gave a sincere apology to the customers who had waited.": {
+  "ko": "그녀는 기다린 손님들에게 진심으로 사과했다.",
+  "ctx": "스피킹 Part 2 · 좋은 서비스 경험 묘사"
+ },
+ "He seemed sincere in his wish to help.": {
+  "ko": "그는 진심으로 돕고 싶어 하는 것 같았다.",
+  "ctx": "스피킹 Part 2 · 사람 묘사"
+ },
+ "Please notify us of any changes to your contact details.": {
+  "ko": "연락처가 바뀌면 저희에게 알려 주세요.",
+  "ctx": "Reading GT Section 1 · 신청서·안내문"
+ },
+ "The agency will notify you of any changes to the rent.": {
+  "ko": "월세에 변동이 있으면 중개업체가 알려 드립니다.",
+  "ctx": "Reading GT Section 1 · 임대 안내 / Listening Section 1"
+ },
+ "You will be notified of the results by email.": {
+  "ko": "결과는 이메일로 알려 드립니다.",
+  "ctx": "Listening Section 1·2 · 지원·시험 안내"
+ },
+ "I am writing to notify you of a change of address.": {
+  "ko": "주소 변경을 알려 드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 정보 변경 알림"
+ },
+ "Please notify us of any problems with the equipment.": {
+  "ko": "장비에 문제가 있으면 저희에게 알려 주세요.",
+  "ctx": "Reading GT Section 2 · 직장 안내문"
+ },
+ "Customers will be notified of any delays in advance.": {
+  "ko": "지연이 생기면 고객에게 미리 알려 드립니다.",
+  "ctx": "Reading GT Section 1 · 배송 규정"
+ },
+ "Please notify us in writing if you wish to cancel.": {
+  "ko": "취소를 원하시면 서면으로 알려 주세요.",
+  "ctx": "Reading GT Section 1 · 계약·예약 규정"
+ },
+ "Please take steps to prevent this from happening again.": {
+  "ko": "이런 일이 다시 일어나지 않도록 조치해 주세요.",
+  "ctx": "GT 편지 · 불만 편지 요구 사항"
+ },
+ "The heavy rain prevented us from leaving on time.": {
+  "ko": "폭우 때문에 우리는 제시간에 떠나지 못했다.",
+  "ctx": "스피킹 Part 2 · 여행 중 문제 경험 / GT 편지"
+ },
+ "The noise prevents me from sleeping at night.": {
+  "ko": "소음 때문에 밤에 잠을 못 자요.",
+  "ctx": "GT 편지 · 소음 불만"
+ },
+ "New locks have been fitted to prevent anyone from entering.": {
+  "ko": "아무도 들어오지 못하게 새 자물쇠를 달았다.",
+  "ctx": "GT 편지 · 조치 결과 알리기"
+ },
+ "Illness prevented her from attending the interview.": {
+  "ko": "병 때문에 그녀는 면접에 가지 못했다.",
+  "ctx": "GT 편지 · 불참 사유 설명"
+ },
+ "Regular cleaning helps prevent mould from growing.": {
+  "ko": "정기적으로 청소하면 곰팡이가 자라는 것을 막는 데 도움이 된다.",
+  "ctx": "GT 편지 · 집 관리 / Reading 안내문"
+ },
+ "Nothing should prevent you from asking for help.": {
+  "ko": "도움을 청하는 데 망설일 이유는 없어요.",
+  "ctx": "Writing Task 2 · 정신 건강·도움 요청 에세이"
+ },
+ "Could you please confirm my booking by email?": {
+  "ko": "제 예약을 이메일로 확정해 주실 수 있나요?",
+  "ctx": "GT 편지 · 예약 확인 요청 / Listening Section 1"
+ },
+ "I am writing to confirm that I will attend the interview on Monday.": {
+  "ko": "월요일 면접에 참석하겠다는 것을 확인드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 참석 확인"
+ },
+ "Please confirm your attendance by Friday.": {
+  "ko": "금요일까지 참석 여부를 확인해 주세요.",
+  "ctx": "Reading GT 안내문 · 행사 초대"
+ },
+ "The hotel has confirmed the reservation in writing.": {
+  "ko": "호텔은 예약을 서면으로 확정해 주었다.",
+  "ctx": "Listening Section 1 · 숙박 예약"
+ },
+ "Could you confirm the date and time of the appointment?": {
+  "ko": "예약 날짜와 시간을 확인해 주실 수 있나요?",
+  "ctx": "Listening Section 1 · 예약 전화"
+ },
+ "We will send you a confirmation email within 24 hours.": {
+  "ko": "24시간 안에 확인 이메일을 보내 드립니다.",
+  "ctx": "Listening Section 1 · 예약 전화 끝맺음"
+ },
+ "Can you confirm whether the price includes delivery?": {
+  "ko": "가격에 배송비가 포함되는지 확인해 주실 수 있나요?",
+  "ctx": "GT 편지 · 구매 문의 / Listening Section 1"
+ },
+ "Dear Sir or Madam, I am writing to enquire about the evening courses at your college.": {
+  "ko": "담당자님께, 귀 대학의 저녁 강좌에 대해 문의드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 격식 문의 편지 첫 문장"
+ },
+ "Dear Sir or Madam, I am writing to complain about the service I received at your restaurant.": {
+  "ko": "담당자님께, 귀 식당에서 받은 서비스에 대해 불만을 말씀드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 격식 불만 편지 첫 문장"
+ },
+ "Dear Sir or Madam, I am writing regarding the advertisement in yesterday's newspaper.": {
+  "ko": "담당자님께, 어제 신문에 난 광고와 관련하여 편지를 씁니다.",
+  "ctx": "GT 편지 · 광고 문의 첫 문장"
+ },
+ "Dear Sir or Madam, I would like to apply for the position of receptionist.": {
+  "ko": "담당자님께, 접수 담당자 자리에 지원하고 싶습니다.",
+  "ctx": "GT 편지 · 지원 편지 첫 문장"
+ },
+ "Dear Sir or Madam, I am writing to request information about your summer courses.": {
+  "ko": "담당자님께, 여름 강좌에 대한 정보를 요청드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 정보 요청 첫 문장"
+ },
+ "I am writing to complain about the broken heater in my apartment.": {
+  "ko": "제 아파트의 고장 난 난방기에 대해 불만을 말씀드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 집주인에게 불만"
+ },
+ "I am writing to complain about the poor service I received at your hotel.": {
+  "ko": "귀 호텔에서 받은 형편없는 서비스에 대해 불만을 말씀드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 호텔 불만"
+ },
+ "I am writing to complain about the noise from the flat above mine.": {
+  "ko": "위층 집의 소음에 대해 불만을 말씀드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 소음 불만"
+ },
+ "I am writing to complain about a delay in the delivery of my order.": {
+  "ko": "주문한 물건의 배송 지연에 대해 불만을 말씀드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 배송 불만"
+ },
+ "I am writing to complain about the condition of the hire car.": {
+  "ko": "렌터카의 상태에 대해 불만을 말씀드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 렌터카 불만"
+ },
+ "I am writing to complain about the rude behaviour of one of your staff.": {
+  "ko": "직원 한 분의 무례한 행동에 대해 불만을 말씀드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 직원 태도 불만"
+ },
+ "I am writing to enquire about the part-time position advertised on your website.": {
+  "ko": "웹사이트에 공고된 시간제 일자리에 대해 문의드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 일자리 문의"
+ },
+ "I am writing to enquire about the cost of hiring the community hall.": {
+  "ko": "주민 회관 대여 비용에 대해 문의드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 시설 대여 문의"
+ },
+ "I am writing to enquire about evening classes at your college.": {
+  "ko": "귀 대학의 저녁 강좌에 대해 문의드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 강좌 문의"
+ },
+ "I am writing to enquire about the availability of rooms in July.": {
+  "ko": "7월에 방이 있는지 문의드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 숙박 문의"
+ },
+ "I am writing to enquire about volunteering opportunities at your museum.": {
+  "ko": "귀 박물관의 자원봉사 기회에 대해 문의드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 자원봉사 문의"
+ },
+ "I am writing to enquire about the opening hours of the library.": {
+  "ko": "도서관 운영 시간에 대해 문의드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 시설 문의"
+ },
+ "I am writing to request a refund for the faulty printer I bought last week.": {
+  "ko": "지난주에 산 고장 난 프린터의 환불을 요청드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 환불 요청"
+ },
+ "I am writing to request further information about the course.": {
+  "ko": "강좌에 대한 추가 정보를 요청드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 정보 요청"
+ },
+ "I am writing to request a change to my working hours.": {
+  "ko": "근무 시간 변경을 요청드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 상사에게 요청"
+ },
+ "I am writing to request a copy of my contract.": {
+  "ko": "제 계약서 사본을 요청드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 서류 요청"
+ },
+ "I am writing to request a meeting to discuss the problem.": {
+  "ko": "문제를 논의할 회의를 요청드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 만남 요청"
+ },
+ "I am writing to request a replacement for the damaged item.": {
+  "ko": "파손된 물건의 교환을 요청드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 교환 요청"
+ },
+ "I am writing regarding the noise from the building site next to my house.": {
+  "ko": "우리 집 옆 공사장 소음과 관련하여 편지를 씁니다.",
+  "ctx": "GT 편지 · 시의회에 불만"
+ },
+ "I am writing regarding my recent stay at your hotel.": {
+  "ko": "최근 귀 호텔에 묵은 일과 관련하여 편지를 씁니다.",
+  "ctx": "GT 편지 · 숙박 후기·불만"
+ },
+ "I am writing regarding the job advertised in the local newspaper.": {
+  "ko": "지역 신문에 난 채용 공고와 관련하여 편지를 씁니다.",
+  "ctx": "GT 편지 · 지원 편지"
+ },
+ "I am writing regarding the parking arrangements for residents.": {
+  "ko": "주민 주차 방식과 관련하여 편지를 씁니다.",
+  "ctx": "GT 편지 · 시의회에 의견"
+ },
+ "I am writing regarding an error on my latest bill.": {
+  "ko": "최근 청구서의 오류와 관련하여 편지를 씁니다.",
+  "ctx": "GT 편지 · 요금 오류 정정 요청"
+ },
+ "I am writing regarding the community event planned for next month.": {
+  "ko": "다음 달 예정된 지역 행사와 관련하여 편지를 씁니다.",
+  "ctx": "GT 편지 · 행사 제안·문의"
+ },
+ "Dear Tom, Thanks for your letter. It was great to hear from you.": {
+  "ko": "톰에게, 편지 고마워. 연락 줘서 정말 반가웠어.",
+  "ctx": "GT 편지 · 친구에게 쓰는 비격식 편지 첫 문장"
+ },
+ "Hi Sarah, Thanks for your email. It was great to hear from you.": {
+  "ko": "사라에게, 이메일 고마워. 연락 줘서 정말 반가웠어.",
+  "ctx": "GT 편지 · 친구 편지 첫 문장"
+ },
+ "Dear Mike, It was great to hear from you after such a long time.": {
+  "ko": "마이크에게, 오랜만에 연락 줘서 정말 반가웠어.",
+  "ctx": "GT 편지 · 친구 편지 첫 문장"
+ },
+ "Dear Anna, It was great to hear from you and to know that you're settling in well.": {
+  "ko": "애나에게, 연락 줘서 반가웠고 잘 적응하고 있다니 다행이야.",
+  "ctx": "GT 편지 · 친구 편지 첫 문장"
+ },
+ "I would be grateful if you could repair the heater as soon as possible.": {
+  "ko": "난방기를 가능한 한 빨리 고쳐 주시면 감사하겠습니다.",
+  "ctx": "GT 편지 · 수리 요청 마무리"
+ },
+ "I would be grateful if you could send me a copy of the timetable.": {
+  "ko": "시간표 사본을 보내 주시면 감사하겠습니다.",
+  "ctx": "GT 편지 · 정보 요청 마무리"
+ },
+ "I would be grateful if you could reply by the end of the week.": {
+  "ko": "이번 주 안에 답장 주시면 감사하겠습니다.",
+  "ctx": "GT 편지 · 마무리 문장"
+ },
+ "I would be grateful if you could look into this matter.": {
+  "ko": "이 문제를 살펴봐 주시면 감사하겠습니다.",
+  "ctx": "GT 편지 · 불만 편지 마무리"
+ },
+ "I would be grateful if you could arrange a refund.": {
+  "ko": "환불을 처리해 주시면 감사하겠습니다.",
+  "ctx": "GT 편지 · 환불 요청 마무리"
+ },
+ "I would be grateful if you could let me know the cost.": {
+  "ko": "비용을 알려 주시면 감사하겠습니다.",
+  "ctx": "GT 편지 · 문의 편지 마무리"
+ },
+ "If you need any further information, please do not hesitate to contact me.": {
+  "ko": "추가 정보가 필요하시면 언제든 연락 주세요.",
+  "ctx": "GT 편지 · 격식 편지 마무리"
+ },
+ "Please do not hesitate to contact me if you have any questions.": {
+  "ko": "궁금한 점이 있으시면 언제든 연락 주세요.",
+  "ctx": "GT 편지 · 격식 편지 마무리"
+ },
+ "If anything is unclear, please do not hesitate to contact me.": {
+  "ko": "불분명한 점이 있으면 언제든 연락 주세요.",
+  "ctx": "GT 편지 · 격식 편지 마무리"
+ },
+ "Please do not hesitate to contact me by phone or email.": {
+  "ko": "전화나 이메일로 언제든 연락 주세요.",
+  "ctx": "GT 편지 · 격식 편지 마무리"
+ },
+ "Please do not hesitate to contact me at any time.": {
+  "ko": "언제든 편하게 연락 주세요.",
+  "ctx": "GT 편지 · 격식 편지 마무리"
+ },
+ "Thank you for your help. I look forward to hearing from you.": {
+  "ko": "도와주셔서 감사합니다. 답장 기다리겠습니다.",
+  "ctx": "GT 편지 · 격식 편지 마지막 문장"
+ },
+ "Thank you for considering my application. I look forward to hearing from you.": {
+  "ko": "제 지원서를 검토해 주셔서 감사합니다. 답장 기다리겠습니다.",
+  "ctx": "GT 편지 · 지원 편지 마지막 문장"
+ },
+ "I hope the problem can be solved quickly. I look forward to hearing from you.": {
+  "ko": "문제가 빨리 해결되길 바랍니다. 답장 기다리겠습니다.",
+  "ctx": "GT 편지 · 불만 편지 마지막 문장"
+ },
+ "I look forward to hearing from you at your earliest convenience.": {
+  "ko": "편하실 때 되도록 빨리 답장 주시길 기다리겠습니다.",
+  "ctx": "GT 편지 · 격식 편지 마지막 문장"
+ },
+ "I look forward to hearing from you. Yours faithfully, Alex Kim": {
+  "ko": "답장 기다리겠습니다. 알렉스 김 올림",
+  "ctx": "GT 편지 · 받는 사람 이름을 모르는 격식 편지 끝맺음"
+ },
+ "Thank you for your attention to this matter. Yours faithfully, Jordan Lee": {
+  "ko": "이 문제에 신경 써 주셔서 감사합니다. 조던 리 올림",
+  "ctx": "GT 편지 · 이름 모르는 격식 편지 끝맺음"
+ },
+ "I would be grateful for a prompt reply. Yours faithfully, Sam Park": {
+  "ko": "빠른 답장 주시면 감사하겠습니다. 샘 박 올림",
+  "ctx": "GT 편지 · 이름 모르는 격식 편지 끝맺음"
+ },
+ "Thank you for your time. Yours sincerely, Alex Kim": {
+  "ko": "시간 내 주셔서 감사합니다. 알렉스 김 올림",
+  "ctx": "GT 편지 · 이름을 아는 격식 편지 끝맺음"
+ },
+ "I look forward to meeting you next week. Yours sincerely, Jordan Lee": {
+  "ko": "다음 주에 뵙기를 기대합니다. 조던 리 올림",
+  "ctx": "GT 편지 · 이름을 아는 격식 편지 끝맺음"
+ },
+ "Thank you again for your help with my application. Yours sincerely, Sam Park": {
+  "ko": "제 지원을 도와주셔서 다시 한번 감사합니다. 샘 박 올림",
+  "ctx": "GT 편지 · 이름을 아는 격식 편지 끝맺음"
+ },
+ "I can't wait to see you next month. Best wishes, Alex": {
+  "ko": "다음 달에 빨리 보고 싶어. 잘 지내, 알렉스가",
+  "ctx": "GT 편지 · 친구 편지 끝맺음"
+ },
+ "Say hello to your family for me. Best wishes, Alex": {
+  "ko": "가족들한테 안부 전해 줘. 잘 지내, 알렉스가",
+  "ctx": "GT 편지 · 친구 편지 끝맺음"
+ },
+ "Let me know when you're free. Best wishes, Jo": {
+  "ko": "시간 될 때 알려 줘. 잘 지내, 조가",
+  "ctx": "GT 편지 · 친구 편지 끝맺음"
+ },
+ "I am writing to notify you that I will be moving out of the flat on 30 June.": {
+  "ko": "6월 30일에 집에서 나간다는 것을 알려 드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 집주인에게 퇴거 알림"
+ },
+ "We regret to notify you that the course has been cancelled.": {
+  "ko": "유감스럽게도 강좌가 취소되었음을 알려 드립니다.",
+  "ctx": "Reading GT 안내문 · 취소 공지"
+ },
+ "I was notified that my application had been successful.": {
+  "ko": "나는 지원에 합격했다는 통보를 받았다.",
+  "ctx": "스피킹 Part 2 · 좋은 소식을 들은 경험"
+ },
+ "I am writing to notify you that my contact number has changed.": {
+  "ko": "제 연락처가 바뀌었음을 알려 드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 정보 변경 알림"
+ },
+ "Tenants were notified that the water would be turned off on Monday.": {
+  "ko": "세입자들은 월요일에 물이 끊긴다는 통보를 받았다.",
+  "ctx": "Reading GT Section 1 · 건물 공지"
+ },
+ "There's a damp patch on the bedroom ceiling.": {
+  "ko": "침실 천장에 습기 얼룩이 있어요.",
+  "ctx": "GT 편지 · 집주인에게 수리 요청"
+ },
+ "We have damp walls in the bathroom.": {
+  "ko": "욕실 벽이 축축해요.",
+  "ctx": "GT 편지 · 집 문제 설명"
+ },
+ "Don't leave damp towels on the floor.": {
+  "ko": "축축한 수건을 바닥에 두지 마세요.",
+  "ctx": "Reading GT Section 1 · 숙소 이용 안내"
+ },
+ "The flat suffers from damp in the winter months.": {
+  "ko": "그 집은 겨울이면 습기가 차서 고생한다.",
+  "ctx": "GT 편지 · 집 문제 설명"
+ },
+ "A large damp patch has appeared near the window.": {
+  "ko": "창문 근처에 큰 습기 얼룩이 생겼어요.",
+  "ctx": "GT 편지 · 집주인에게 수리 요청"
+ },
+ "My clothes are still damp because there is nowhere to dry them.": {
+  "ko": "말릴 곳이 없어서 옷이 아직 축축해요.",
+  "ctx": "GT 편지 · 집 문제 설명 / 스피킹 Part 1 · 집"
+ },
+ "There is some black mould on the bathroom wall.": {
+  "ko": "욕실 벽에 검은 곰팡이가 좀 있어요.",
+  "ctx": "GT 편지 · 집주인에게 수리 요청"
+ },
+ "Mould grows quickly in damp rooms.": {
+  "ko": "곰팡이는 습한 방에서 빨리 자란다.",
+  "ctx": "GT 편지 · 문제의 원인 설명"
+ },
+ "The landlord promised to remove the mould from the kitchen ceiling.": {
+  "ko": "집주인이 부엌 천장의 곰팡이를 없애 주겠다고 약속했다.",
+  "ctx": "GT 편지 · 지난 약속 상기시키기"
+ },
+ "Black mould can cause health problems.": {
+  "ko": "검은 곰팡이는 건강 문제를 일으킬 수 있다.",
+  "ctx": "GT 편지 · 문제의 심각성 강조"
+ },
+ "I noticed mould on the inside of the wardrobe.": {
+  "ko": "옷장 안쪽에 곰팡이가 핀 걸 봤어요.",
+  "ctx": "GT 편지 · 집 문제 설명"
+ },
+ "Poor ventilation has caused mould to spread across the ceiling.": {
+  "ko": "환기가 잘 안 돼서 곰팡이가 천장 전체로 퍼졌어요.",
+  "ctx": "GT 편지 · 원인과 피해 설명"
+ },
+ "The kitchen has a dripping tap that keeps me awake.": {
+  "ko": "부엌 수도꼭지에서 물이 똑똑 떨어져서 잠을 못 자요.",
+  "ctx": "GT 편지 · 집주인에게 수리 요청"
+ },
+ "Could you send someone to fix the dripping tap in the bathroom?": {
+  "ko": "욕실의 물 새는 수도꼭지를 고칠 사람을 보내 주실 수 있나요?",
+  "ctx": "GT 편지 · 수리 요청"
+ },
+ "Water is dripping from the ceiling in the hall.": {
+  "ko": "복도 천장에서 물이 떨어지고 있어요.",
+  "ctx": "GT 편지 · 긴급 수리 요청"
+ },
+ "The shower has been dripping for days.": {
+  "ko": "샤워기에서 며칠째 물이 떨어지고 있어요.",
+  "ctx": "GT 편지 · 수리 요청"
+ },
+ "I can hear water dripping through the ceiling.": {
+  "ko": "천장으로 물이 떨어지는 소리가 들려요.",
+  "ctx": "GT 편지 · 집 문제 설명"
+ },
+ "There is a leaking pipe under the sink.": {
+  "ko": "싱크대 밑에 물이 새는 배관이 있어요.",
+  "ctx": "GT 편지 · 수리 요청 / Listening Section 1"
+ },
+ "The drain is blocked, so the water won't go down.": {
+  "ko": "배수구가 막혀서 물이 안 내려가요.",
+  "ctx": "GT 편지 · 수리 요청"
+ },
+ "We have a blocked drain in the kitchen.": {
+  "ko": "부엌 배수구가 막혔어요.",
+  "ctx": "GT 편지 · 수리 요청 / Listening Section 1"
+ },
+ "Please don't pour cooking oil down the drain.": {
+  "ko": "식용유를 배수구에 붓지 마세요.",
+  "ctx": "Reading GT Section 1 · 숙소 이용 안내"
+ },
+ "The water drains away very slowly in the shower.": {
+  "ko": "샤워실에서 물이 아주 천천히 빠져요.",
+  "ctx": "GT 편지 · 수리 요청"
+ },
+ "A plumber came to unblock the drain.": {
+  "ko": "배관공이 와서 배수구를 뚫었다.",
+  "ctx": "GT 편지 · 이전 조치 설명"
+ },
+ "Hair often blocks the shower drain.": {
+  "ko": "머리카락 때문에 샤워실 배수구가 자주 막힌다.",
+  "ctx": "Reading GT Section 1 · 숙소 이용 안내"
+ },
+ "We need an electrician to fix a faulty socket.": {
+  "ko": "고장 난 콘센트를 고칠 전기 기사가 필요해요.",
+  "ctx": "GT 편지 · 수리 요청"
+ },
+ "I am writing to request a refund for a faulty printer.": {
+  "ko": "고장 난 프린터의 환불을 요청드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 환불 요청"
+ },
+ "The fire was caused by faulty wiring.": {
+  "ko": "화재는 결함 있는 배선 때문에 일어났다.",
+  "ctx": "Listening Section 2 · 안전 안내 / Reading 지문"
+ },
+ "The heater turned out to be faulty.": {
+  "ko": "그 난방기는 결국 고장 난 것으로 드러났다.",
+  "ctx": "GT 편지 · 구매 후 문제 설명"
+ },
+ "Please return any faulty goods within 30 days.": {
+  "ko": "결함 있는 상품은 30일 안에 반품해 주세요.",
+  "ctx": "Reading GT Section 1 · 환불 규정"
+ },
+ "The lift has been out of order because of a faulty part.": {
+  "ko": "부품 결함 때문에 엘리베이터가 고장 나 있었다.",
+  "ctx": "GT 편지 · 건물 문제 불만"
+ },
+ "The socket next to the bed is not working.": {
+  "ko": "침대 옆 콘센트가 작동하지 않아요.",
+  "ctx": "GT 편지 · 수리 요청 / 호텔 불만"
+ },
+ "Please plug the charger into the socket by the desk.": {
+  "ko": "충전기를 책상 옆 콘센트에 꽂아 주세요.",
+  "ctx": "Listening Section 1 · 숙소 안내"
+ },
+ "The kitchen socket is not working.": {
+  "ko": "부엌 콘센트가 작동하지 않아요.",
+  "ctx": "GT 편지 · 수리 요청"
+ },
+ "There is a loose socket in the living room that could be dangerous.": {
+  "ko": "거실에 헐거운 콘센트가 있어서 위험할 수 있어요.",
+  "ctx": "GT 편지 · 안전 문제 알리기"
+ },
+ "Never plug too many devices into one socket.": {
+  "ko": "콘센트 하나에 기기를 너무 많이 꽂지 마세요.",
+  "ctx": "Reading GT Section 1 · 안전 수칙"
+ },
+ "Is there a spare socket near the bed?": {
+  "ko": "침대 근처에 남는 콘센트가 있나요?",
+  "ctx": "Listening Section 1 · 숙소 문의"
+ },
+ "The agency will send a plumber on Saturday morning.": {
+  "ko": "중개업체가 토요일 아침에 배관공을 보내 줄 거예요.",
+  "ctx": "Listening Section 1 · 집 수리 일정 통화 / GT 편지"
+ },
+ "We had to call a plumber to fix the leaking pipe.": {
+  "ko": "물 새는 배관을 고치려고 배관공을 불러야 했다.",
+  "ctx": "GT 편지 · 이전 수리 경과 설명"
+ },
+ "Could you arrange for a plumber to visit this week?": {
+  "ko": "이번 주에 배관공이 방문하도록 조치해 주실 수 있나요?",
+  "ctx": "GT 편지 · 수리 요청"
+ },
+ "I have been waiting for a plumber for three days.": {
+  "ko": "배관공을 3일째 기다리고 있어요.",
+  "ctx": "GT 편지 · 처리 지연 불만"
+ },
+ "A qualified plumber should check the gas boiler.": {
+  "ko": "자격을 갖춘 배관공이 가스 보일러를 점검해야 한다.",
+  "ctx": "Reading GT Section 1 · 임대 안전 규정"
+ },
+ "You need to sign the lease before you move in.": {
+  "ko": "이사 들어오기 전에 임대 계약서에 서명해야 해요.",
+  "ctx": "Listening Section 1 · 집 구하기 통화"
+ },
+ "My lease ends at the end of June.": {
+  "ko": "제 임대 계약은 6월 말에 끝나요.",
+  "ctx": "GT 편지 · 집주인에게 계약 관련 문의"
+ },
+ "I would like to renew the lease for another year.": {
+  "ko": "임대 계약을 1년 더 연장하고 싶어요.",
+  "ctx": "GT 편지 · 계약 연장 요청"
+ },
+ "Under the terms of the lease, tenants cannot keep pets.": {
+  "ko": "임대 계약 조건에 따라 세입자는 반려동물을 키울 수 없다.",
+  "ctx": "Reading GT Section 1 · 임대 규정"
+ },
+ "We signed a twelve-month lease on the flat.": {
+  "ko": "우리는 그 집에 12개월 임대 계약을 맺었다.",
+  "ctx": "Listening Section 1 · 집 이야기 / 스피킹 Part 1"
+ },
+ "I am writing to ask whether I can end my lease early.": {
+  "ko": "임대 계약을 일찍 끝낼 수 있는지 여쭤보려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 조기 해지 문의"
+ },
+ "Poor ventilation can cause damp and mould.": {
+  "ko": "환기가 잘 안 되면 습기와 곰팡이가 생길 수 있다.",
+  "ctx": "GT 편지 · 집 문제 원인 설명"
+ },
+ "The bathroom has no window, so ventilation is very poor.": {
+  "ko": "욕실에 창문이 없어서 환기가 아주 안 돼요.",
+  "ctx": "GT 편지 · 집주인에게 개선 요청"
+ },
+ "Good ventilation is important in kitchens.": {
+  "ko": "부엌에서는 환기가 잘되는 것이 중요하다.",
+  "ctx": "Reading GT Section 1 · 생활 안내문"
+ },
+ "The landlord has agreed to improve the ventilation in the bedroom.": {
+  "ko": "집주인이 침실 환기를 개선해 주기로 했다.",
+  "ctx": "GT 편지 · 합의 내용 상기시키기"
+ },
+ "The room is well ventilated, with two large windows.": {
+  "ko": "그 방은 큰 창문이 두 개 있어서 환기가 잘된다.",
+  "ctx": "Listening Section 1 · 집 보러 가기 / 스피킹 Part 2 · 집 묘사"
+ },
+ "A fan was installed to provide better ventilation.": {
+  "ko": "환기를 더 잘하려고 환풍기를 설치했다.",
+  "ctx": "GT 편지 · 조치 결과 설명"
+ },
+ "My address is Flat 12B, Waterside Gardens.": {
+  "ko": "제 주소는 워터사이드 가든스 12B호입니다.",
+  "ctx": "Listening Section 1 · 주소 받아 적기"
+ },
+ "I live in a two-bedroom flat on the third floor.": {
+  "ko": "저는 3층에 있는 방 두 개짜리 집에 살아요.",
+  "ctx": "스피킹 Part 1 · 사는 곳 / Listening Section 1"
+ },
+ "We are looking for a flat to rent near the city centre.": {
+  "ko": "시내 근처에 세 얻을 집을 찾고 있어요.",
+  "ctx": "Listening Section 1 · 부동산 통화"
+ },
+ "I am moving out of the flat at the end of the month.": {
+  "ko": "이번 달 말에 이 집에서 나가요.",
+  "ctx": "GT 편지 · 퇴거 알림"
+ },
+ "The rent for the flat includes water and heating.": {
+  "ko": "그 집 월세에는 수도와 난방비가 포함되어 있다.",
+  "ctx": "Listening Section 1 · 집 조건 문의"
+ },
+ "Please send the letter to Flat 4, 27 Park Road.": {
+  "ko": "편지는 파크 로드 27번지 4호로 보내 주세요.",
+  "ctx": "Listening Section 1 · 주소 받아 적기"
+ },
+ "The engineer can come any time after half past eight.": {
+  "ko": "기사는 8시 30분 이후 아무 때나 올 수 있어요.",
+  "ctx": "Listening Section 1 · 방문 시간 정하기"
+ },
+ "The museum opens at half past nine.": {
+  "ko": "박물관은 9시 30분에 문을 연다.",
+  "ctx": "Listening Section 2 · 관광지 안내"
+ },
+ "I finish work at half past five.": {
+  "ko": "저는 5시 30분에 일이 끝나요.",
+  "ctx": "스피킹 Part 1 · 일·하루 일과 / Listening Section 1"
+ },
+ "Lunch will be served at half past twelve.": {
+  "ko": "점심은 12시 30분에 제공됩니다.",
+  "ctx": "Listening Section 2 · 일정 안내"
+ },
+ "The last train leaves at half past eleven.": {
+  "ko": "마지막 열차는 11시 30분에 떠난다.",
+  "ctx": "Listening Section 1·2 · 교통 안내"
+ },
+ "The bus leaves at quarter past eight.": {
+  "ko": "버스는 8시 15분에 출발한다.",
+  "ctx": "Listening Section 1·2 · 교통 시간 받아 적기"
+ },
+ "The class begins at quarter past ten.": {
+  "ko": "수업은 10시 15분에 시작한다.",
+  "ctx": "Listening Section 1 · 강좌 문의"
+ },
+ "Please arrive at a quarter past seven.": {
+  "ko": "7시 15분에 도착해 주세요.",
+  "ctx": "Listening Section 2 · 행사 안내"
+ },
+ "The film starts at quarter past six.": {
+  "ko": "영화는 6시 15분에 시작한다.",
+  "ctx": "Listening Section 1 · 약속 시간 정하기"
+ },
+ "Please arrive by quarter to eight.": {
+  "ko": "7시 45분까지 도착해 주세요.",
+  "ctx": "Listening Section 2 · 행사·여행 안내"
+ },
+ "The shop closes at quarter to six.": {
+  "ko": "그 가게는 5시 45분에 문을 닫는다.",
+  "ctx": "Listening Section 1 · 영업시간 문의"
+ },
+ "We should leave at a quarter to nine.": {
+  "ko": "우리는 8시 45분에 출발해야 해.",
+  "ctx": "Listening Section 1 · 약속 시간 정하기"
+ },
+ "The doctor can see you at quarter to four.": {
+  "ko": "의사 선생님은 3시 45분에 진료해 드릴 수 있어요.",
+  "ctx": "Listening Section 1 · 병원 예약 전화"
+ },
+ "The meeting starts at ten past eight.": {
+  "ko": "회의는 8시 10분에 시작한다.",
+  "ctx": "Listening Section 1·2 · 시간 받아 적기"
+ },
+ "The bus arrives at ten past three.": {
+  "ko": "버스는 3시 10분에 도착한다.",
+  "ctx": "Listening Section 1·2 · 교통 안내"
+ },
+ "The talk begins at twenty past seven.": {
+  "ko": "강연은 7시 20분에 시작한다.",
+  "ctx": "Listening Section 2 · 행사 일정 안내"
+ },
+ "The tour starts at five past ten.": {
+  "ko": "투어는 10시 5분에 시작한다.",
+  "ctx": "Listening Section 2 · 관광 안내"
+ },
+ "The office closes at twenty to nine on Fridays.": {
+  "ko": "사무실은 금요일에 8시 40분에 문을 닫는다.",
+  "ctx": "Listening Section 1 · 운영 시간 문의"
+ },
+ "The train leaves at twenty to six.": {
+  "ko": "열차는 5시 40분에 떠난다.",
+  "ctx": "Listening Section 1·2 · 교통 안내"
+ },
+ "Please call me back at ten to four.": {
+  "ko": "3시 50분에 다시 전화 주세요.",
+  "ctx": "Listening Section 1 · 통화 약속"
+ },
+ "The meeting ends at five to twelve.": {
+  "ko": "회의는 11시 55분에 끝난다.",
+  "ctx": "Listening Section 1·2 · 시간 받아 적기"
+ },
+ "Regular feedback can help us improve our work.": {
+  "ko": "꾸준한 피드백은 우리가 일을 개선하는 데 도움이 된다.",
+  "ctx": "Writing Task 2 · 직장·교육 에세이 / 스피킹 Part 3"
+ },
+ "Exercise helps me relax after work.": {
+  "ko": "운동은 퇴근 후 긴장을 푸는 데 도움이 돼요.",
+  "ctx": "스피킹 Part 1 · 운동·휴식"
+ },
+ "This app helps students learn new words.": {
+  "ko": "이 앱은 학생들이 새 단어를 익히도록 돕는다.",
+  "ctx": "스피킹 Part 1·2 · 앱·기술 이야기"
+ },
+ "Could you help me carry these boxes?": {
+  "ko": "이 상자들 옮기는 것 좀 도와줄래요?",
+  "ctx": "스피킹 · 일상 대화 / Listening Section 1"
+ },
+ "Working from home helps people save time.": {
+  "ko": "재택근무는 사람들이 시간을 아끼도록 돕는다.",
+  "ctx": "Writing Task 2 · 재택근무 장점"
+ },
+ "A shared calendar helps families avoid missing important events.": {
+  "ko": "공유 달력은 가족이 중요한 일정을 놓치지 않도록 돕는다.",
+  "ctx": "Writing Task 2 · 기술과 가족 생활 에세이"
+ },
+ "The more you practise, the better you get.": {
+  "ko": "연습을 많이 할수록 더 잘하게 된다.",
+  "ctx": "스피킹 Part 1·3 · 배움·실력 향상"
+ },
+ "The more we meet, the happier we get.": {
+  "ko": "자주 만날수록 우리는 더 행복해진다.",
+  "ctx": "스피킹 Part 2 · 친구·가족 이야기"
+ },
+ "The earlier you leave, the easier it is to find a seat.": {
+  "ko": "일찍 출발할수록 자리 잡기가 쉽다.",
+  "ctx": "스피킹 Part 1 · 출퇴근·교통"
+ },
+ "The more I read, the more I understand.": {
+  "ko": "많이 읽을수록 더 많이 이해하게 된다.",
+  "ctx": "스피킹 Part 1 · 독서"
+ },
+ "The older I get, the more I enjoy quiet weekends.": {
+  "ko": "나이가 들수록 조용한 주말이 더 좋아진다.",
+  "ctx": "스피킹 Part 1 · 주말·취향 변화"
+ },
+ "The busier the road is, the longer the trip takes.": {
+  "ko": "도로가 붐빌수록 이동 시간이 길어진다.",
+  "ctx": "Writing Task 2 · 교통 에세이 / 스피킹 Part 3"
+ },
+ "Working from home lets people spend more time doing things they enjoy.": {
+  "ko": "재택근무를 하면 좋아하는 일을 하는 데 시간을 더 쓸 수 있다.",
+  "ctx": "Writing Task 2 · 재택근무 장점"
+ },
+ "I spend about an hour cooking every evening.": {
+  "ko": "저는 매일 저녁 요리하는 데 한 시간쯤 써요.",
+  "ctx": "스피킹 Part 1 · 요리·하루 일과"
+ },
+ "Children spend too much time playing games online.": {
+  "ko": "아이들은 온라인 게임을 하는 데 시간을 너무 많이 쓴다.",
+  "ctx": "Writing Task 2 · 아이와 기술 에세이"
+ },
+ "I spent the whole weekend studying for the exam.": {
+  "ko": "시험공부를 하느라 주말 내내 보냈어요.",
+  "ctx": "스피킹 Part 1·2 · 공부 경험"
+ },
+ "Online shopping helps us save time and spend it on our hobbies.": {
+  "ko": "온라인 쇼핑은 시간을 아껴 취미에 쓸 수 있게 해 준다.",
+  "ctx": "Writing Task 2 · 온라인 쇼핑 장점"
+ },
+ "We wasted a lot of time waiting for the bus.": {
+  "ko": "버스를 기다리느라 시간을 많이 낭비했다.",
+  "ctx": "스피킹 Part 1 · 교통 / Part 2 · 경험"
+ },
+ "Online shopping allows us to focus on our work.": {
+  "ko": "온라인 쇼핑 덕분에 우리는 일에 집중할 수 있다.",
+  "ctx": "Writing Task 2 · 온라인 쇼핑 장점"
+ },
+ "Flexible hours allow parents to spend more time with their children.": {
+  "ko": "유연한 근무 시간 덕분에 부모는 아이들과 더 많은 시간을 보낼 수 있다.",
+  "ctx": "Writing Task 2 · 일과 가정 에세이"
+ },
+ "The new system allows customers to book online.": {
+  "ko": "새 시스템으로 고객이 온라인 예약을 할 수 있다.",
+  "ctx": "Listening Section 2 · 서비스 안내"
+ },
+ "Technology allows people to work from anywhere.": {
+  "ko": "기술 덕분에 사람들은 어디서든 일할 수 있다.",
+  "ctx": "Writing Task 2 · 기술·재택근무 에세이"
+ },
+ "Pets are not allowed in the building.": {
+  "ko": "건물 안에는 반려동물을 데려올 수 없다.",
+  "ctx": "Reading GT Section 1 · 건물 규정"
+ },
+ "Staff are not allowed to park in front of the entrance.": {
+  "ko": "직원은 입구 앞에 주차할 수 없다.",
+  "ctx": "Reading GT Section 2 · 직장 규정"
+ },
+ "I highly recommend working out during your lunch break.": {
+  "ko": "점심시간에 운동하는 걸 강력히 추천해요.",
+  "ctx": "스피킹 Part 1·3 · 운동·건강 조언"
+ },
+ "I'd recommend booking a table in advance.": {
+  "ko": "미리 테이블을 예약하는 걸 추천해요.",
+  "ctx": "스피킹 Part 2 · 식당 추천 / Listening Section 1"
+ },
+ "Doctors recommend drinking plenty of water.": {
+  "ko": "의사들은 물을 많이 마시라고 권한다.",
+  "ctx": "스피킹 Part 3 · 건강 / Writing Task 2"
+ },
+ "I wouldn't recommend taking a taxi at that time of day.": {
+  "ko": "그 시간대에는 택시 타는 걸 추천하지 않아요.",
+  "ctx": "Listening Section 1·2 · 교통 조언"
+ },
+ "I recommend that you arrive early.": {
+  "ko": "일찍 도착하시길 권해요.",
+  "ctx": "Listening Section 2 · 행사 안내"
+ },
+ "Can you recommend a good restaurant near here?": {
+  "ko": "이 근처에 좋은 식당 추천해 주실 수 있나요?",
+  "ctx": "Listening Section 1 · 여행 문의 / 스피킹 일상"
+ },
+ "Patients often thank the nurse for taking such good care of them.": {
+  "ko": "환자들은 자주 간호사에게 잘 돌봐 줘서 고맙다고 한다.",
+  "ctx": "스피킹 Part 2 · 일·도움을 준 경험"
+ },
+ "Thank you for helping me with my homework.": {
+  "ko": "숙제 도와줘서 고마워.",
+  "ctx": "스피킹 · 일상 대화 / GT 친구 편지"
+ },
+ "I'd like to thank you for replying so quickly.": {
+  "ko": "빨리 답장해 주셔서 감사드립니다.",
+  "ctx": "GT 편지 · 답장 편지 첫 문장"
+ },
+ "She thanked us for coming to the party.": {
+  "ko": "그녀는 파티에 와 줘서 우리에게 고맙다고 했다.",
+  "ctx": "스피킹 Part 2 · 파티·행사 경험"
+ },
+ "Thank you for your help last week.": {
+  "ko": "지난주에 도와줘서 고마워.",
+  "ctx": "GT 친구 편지 · 감사 인사"
+ },
+ "We thanked the volunteers for giving up their weekend.": {
+  "ko": "우리는 주말을 내준 자원봉사자들에게 감사를 전했다.",
+  "ctx": "Listening Section 2 · 행사 연설 / GT 감사 편지"
+ },
+ "I sometimes exercise during my working hours.": {
+  "ko": "저는 가끔 근무 시간 중에 운동해요.",
+  "ctx": "스피킹 Part 1 · 운동·일"
+ },
+ "I fell asleep during the film.": {
+  "ko": "영화 보다가 잠들었어요.",
+  "ctx": "스피킹 Part 1 · 영화"
+ },
+ "Please turn off your phone during the exam.": {
+  "ko": "시험 중에는 휴대폰을 꺼 주세요.",
+  "ctx": "Listening Section 2 · 시험 안내"
+ },
+ "I usually listen to podcasts while I'm driving.": {
+  "ko": "저는 보통 운전하면서 팟캐스트를 들어요.",
+  "ctx": "스피킹 Part 1 · 출퇴근·취미"
+ },
+ "The power went out while we were having dinner.": {
+  "ko": "우리가 저녁을 먹는 동안 정전이 됐다.",
+  "ctx": "스피킹 Part 2 · 기억나는 사건"
+ },
+ "Many shops close during the holidays.": {
+  "ko": "휴일 동안 많은 가게가 문을 닫는다.",
+  "ctx": "스피킹 Part 1 · 휴일 / Listening Section 2"
+ },
+ "The weather has a strong effect on my mood.": {
+  "ko": "날씨는 제 기분에 큰 영향을 줘요.",
+  "ctx": "스피킹 Part 1 · 날씨"
+ },
+ "Lack of sleep can have a negative effect on your health.": {
+  "ko": "잠이 부족하면 건강에 나쁜 영향을 줄 수 있다.",
+  "ctx": "Writing Task 2 · 건강 에세이"
+ },
+ "Regular exercise has a positive effect on concentration.": {
+  "ko": "규칙적인 운동은 집중력에 좋은 영향을 준다.",
+  "ctx": "Writing Task 2 · 건강·학업 에세이 / 스피킹 Part 3"
+ },
+ "The new law had little effect on prices.": {
+  "ko": "새 법은 물가에 거의 영향을 주지 못했다.",
+  "ctx": "Writing Task 2 · 정부 정책 에세이 / Task 1 해석"
+ },
+ "Short breaks have a refreshing effect on workers.": {
+  "ko": "짧은 휴식은 노동자에게 기분 전환 효과가 있다.",
+  "ctx": "Writing Task 2 · 직장 환경 에세이"
+ },
+ "Noise can affect how well people sleep.": {
+  "ko": "소음은 사람들이 얼마나 잘 자는지에 영향을 줄 수 있다.",
+  "ctx": "Writing Task 2 · 도시 소음 에세이"
+ },
+ "I prefer exercising alone because other people distract me.": {
+  "ko": "저는 다른 사람들이 신경 쓰여서 혼자 운동하는 걸 좋아해요.",
+  "ctx": "스피킹 Part 1 · 운동"
+ },
+ "Please don't distract the driver.": {
+  "ko": "운전자의 주의를 흩뜨리지 마세요.",
+  "ctx": "Reading GT Section 1 · 버스 안내문"
+ },
+ "Phones can distract you from your studies.": {
+  "ko": "휴대폰은 공부에 방해가 될 수 있다.",
+  "ctx": "Writing Task 2 · 기술·교육 에세이"
+ },
+ "I was distracted by the noise outside.": {
+  "ko": "밖의 소음 때문에 집중이 안 됐어요.",
+  "ctx": "스피킹 Part 1·2 · 공부·집 환경"
+ },
+ "Social media is a big distraction for young people.": {
+  "ko": "소셜 미디어는 젊은 사람들에게 큰 방해 요소다.",
+  "ctx": "Writing Task 2 · 소셜 미디어 에세이"
+ },
+ "Music helps me focus, but TV distracts me.": {
+  "ko": "음악은 집중하는 데 도움이 되지만 TV는 방해가 돼요.",
+  "ctx": "스피킹 Part 1 · 음악·공부"
+ },
+ "I've read research showing that regular exercise during breaks improves concentration.": {
+  "ko": "쉬는 시간에 규칙적으로 운동하면 집중력이 좋아진다는 연구를 읽었어요.",
+  "ctx": "스피킹 Part 3 · 근거 들어 의견 말하기"
+ },
+ "Research shows that people who sleep well are more productive.": {
+  "ko": "연구에 따르면 잘 자는 사람이 더 생산적이다.",
+  "ctx": "Writing Task 2 · 근거 문장"
+ },
+ "Studies have shown that reading to children improves their vocabulary.": {
+  "ko": "연구들은 아이에게 책을 읽어 주면 어휘가 늘어난다는 것을 보여 주었다.",
+  "ctx": "Writing Task 2 · 교육 에세이 근거"
+ },
+ "According to recent research, more people are working from home.": {
+  "ko": "최근 연구에 따르면 재택근무하는 사람이 늘고 있다.",
+  "ctx": "Writing Task 2 · 재택근무 에세이 근거"
+ },
+ "There is evidence that green spaces reduce stress.": {
+  "ko": "녹지 공간이 스트레스를 줄인다는 증거가 있다.",
+  "ctx": "Writing Task 2 · 도시 환경 에세이 근거"
+ },
+ "Research suggests that short breaks help workers stay focused.": {
+  "ko": "연구에 따르면 짧은 휴식이 노동자의 집중 유지에 도움이 된다.",
+  "ctx": "Writing Task 2 · 직장 환경 에세이 근거"
+ },
+ "A local bank agreed to sponsor the football tournament.": {
+  "ko": "지역 은행이 축구 대회를 후원하기로 했다.",
+  "ctx": "Listening Section 2 · 지역 행사 안내"
+ },
+ "The concert was sponsored by a mobile phone company.": {
+  "ko": "그 콘서트는 휴대폰 회사가 후원했다.",
+  "ctx": "Listening Section 2 · 행사 안내"
+ },
+ "We're looking for a company to sponsor our charity run.": {
+  "ko": "자선 달리기를 후원해 줄 회사를 찾고 있어요.",
+  "ctx": "Listening Section 1 · 행사 준비 통화 / GT 편지"
+ },
+ "The study is sponsored by the city council.": {
+  "ko": "이 연구는 시의회가 후원한다.",
+  "ctx": "Listening Section 3 · 연구 프로젝트 토론"
+ },
+ "Several local shops have offered to sponsor the event.": {
+  "ko": "지역 가게 여러 곳이 행사를 후원하겠다고 했다.",
+  "ctx": "Listening Section 2 · 행사 안내"
+ },
+ "I noticed an advert for the course in the local paper.": {
+  "ko": "지역 신문에서 그 강좌 광고를 봤어요.",
+  "ctx": "GT 편지 · 광고 보고 문의 / Listening Section 1"
+ },
+ "Did you notice the sign on the door?": {
+  "ko": "문에 붙은 안내 봤어요?",
+  "ctx": "Listening Section 1 · 일상 대화"
+ },
+ "She noticed a mistake in the report.": {
+  "ko": "그녀는 보고서에서 실수를 발견했다.",
+  "ctx": "Listening Section 3 · 과제 토론"
+ },
+ "I noticed that the shop was closed.": {
+  "ko": "가게가 문을 닫은 걸 알게 됐어요.",
+  "ctx": "스피킹 Part 2 · 경험 말하기"
+ },
+ "I first noticed the article on the department website.": {
+  "ko": "학과 웹사이트에서 그 기사를 처음 봤어요.",
+  "ctx": "Listening Section 3 · 연구 자료 토론"
+ },
+ "All subjects completed the questionnaire on a computer.": {
+  "ko": "모든 참가자가 컴퓨터로 설문을 작성했다.",
+  "ctx": "Listening Section 3 · 연구 방법 설명 / Reading Academic"
+ },
+ "The subjects were asked to rate their sleep each morning.": {
+  "ko": "참가자들은 매일 아침 수면 상태를 평가하라는 요청을 받았다.",
+  "ctx": "Reading Academic · 실험 지문 / Listening Section 3·4"
+ },
+ "Half of the subjects were over sixty.": {
+  "ko": "참가자의 절반은 60세 이상이었다.",
+  "ctx": "Reading Academic · 연구 지문 / Writing Task 1"
+ },
+ "We recruited forty subjects from the local area.": {
+  "ko": "우리는 지역에서 참가자 40명을 모집했다.",
+  "ctx": "Listening Section 3 · 연구 프로젝트 토론"
+ },
+ "Each of the research subjects received a small payment.": {
+  "ko": "각 연구 참가자는 소액의 사례비를 받았다.",
+  "ctx": "Listening Section 3·4 · 연구 설명"
+ },
+ "My supervisor will give you feedback on your first draft.": {
+  "ko": "지도 교수님이 당신의 첫 초안에 대해 의견을 주실 거예요.",
+  "ctx": "Listening Section 3 · 과제 상담"
+ },
+ "Can you give me feedback on my presentation?": {
+  "ko": "제 발표에 대해 의견 좀 주실 수 있나요?",
+  "ctx": "Listening Section 3 · 학생 간 대화"
+ },
+ "I got some useful feedback from my tutor.": {
+  "ko": "지도 교수님께 유용한 조언을 받았어요.",
+  "ctx": "Listening Section 3 · 과제 진행 토론"
+ },
+ "The teacher gave us detailed feedback on our essays.": {
+  "ko": "선생님이 우리 에세이에 자세한 피드백을 주셨다.",
+  "ctx": "스피킹 Part 2 · 선생님 묘사 / Listening Section 3"
+ },
+ "We'd like to get feedback from customers.": {
+  "ko": "저희는 고객 의견을 받고 싶습니다.",
+  "ctx": "Listening Section 2 · 서비스 안내"
+ },
+ "Several faculty members attended the student conference.": {
+  "ko": "여러 교수진이 학생 학회에 참석했다.",
+  "ctx": "Listening Section 3·4 · 대학 생활"
+ },
+ "The faculty voted to change the exam rules.": {
+  "ko": "교수진은 시험 규정을 바꾸기로 표결했다.",
+  "ctx": "Listening Section 3 · 대학 소식"
+ },
+ "She joined the faculty of medicine last year.": {
+  "ko": "그녀는 작년에 의대 교수진에 합류했다.",
+  "ctx": "Listening Section 4 · 강연자 소개"
+ },
+ "Two faculty members will judge the competition.": {
+  "ko": "교수 두 명이 대회를 심사할 것이다.",
+  "ctx": "Listening Section 2·3 · 대회 안내"
+ },
+ "The new library is open to students and faculty.": {
+  "ko": "새 도서관은 학생과 교수진 모두에게 열려 있다.",
+  "ctx": "Listening Section 2 · 캠퍼스 안내"
+ },
+ "Participants can remain anonymous if they prefer.": {
+  "ko": "원하면 참가자는 익명으로 남을 수 있다.",
+  "ctx": "Listening Section 3 · 설문·연구 윤리 토론"
+ },
+ "The donor wished to remain anonymous.": {
+  "ko": "기부자는 이름을 밝히지 않기를 원했다.",
+  "ctx": "Listening Section 2 · 행사 안내 / Reading"
+ },
+ "All answers in this anonymous survey are confidential.": {
+  "ko": "이 익명 설문의 모든 답변은 비밀이 보장된다.",
+  "ctx": "Reading GT Section 2 · 직장 설문 안내"
+ },
+ "We changed the names to protect their anonymity.": {
+  "ko": "그들의 익명성을 지키려고 이름을 바꿨다.",
+  "ctx": "Listening Section 3 · 연구 보고서 토론"
+ },
+ "Staff can stay anonymous when they report a problem.": {
+  "ko": "직원은 문제를 신고할 때 익명으로 할 수 있다.",
+  "ctx": "Reading GT Section 2 · 직장 규정"
+ },
+ "I called around to find a garage that could fix it today.": {
+  "ko": "오늘 고쳐 줄 수 있는 정비소를 찾으려고 여기저기 전화했어요.",
+  "ctx": "Listening Section 1 · 일상 문제 해결 / 스피킹 Part 2"
+ },
+ "We called around a few hotels, but they were all full.": {
+  "ko": "호텔 몇 곳에 전화해 봤는데 다 꽉 찼었어요.",
+  "ctx": "스피킹 Part 2 · 여행 경험 / Listening Section 1"
+ },
+ "It's worth calling around for a better price.": {
+  "ko": "더 싼 가격을 찾으려면 여기저기 전화해 볼 만하다.",
+  "ctx": "Listening Section 1 · 조언 대화"
+ },
+ "She called around to see if anyone had found her bag.": {
+  "ko": "그녀는 누가 가방을 찾았는지 알아보려고 여기저기 전화했다.",
+  "ctx": "스피킹 Part 2 · 물건을 잃어버린 경험"
+ },
+ "I'll call around and let you know what I find.": {
+  "ko": "여기저기 전화해 보고 알아낸 걸 알려 줄게요.",
+  "ctx": "Listening Section 1·3 · 할 일 나누기"
+ },
+ "Please leave your room key at reception when you check out.": {
+  "ko": "체크아웃할 때 방 열쇠를 안내 데스크에 맡겨 주세요.",
+  "ctx": "Listening Section 1 · 숙소 안내"
+ },
+ "Visitors must sign in at the reception desk.": {
+  "ko": "방문객은 안내 데스크에서 방문 기록을 해야 한다.",
+  "ctx": "Reading GT Section 2 · 출입 규정"
+ },
+ "You can collect your parcel from reception after 2 p.m.": {
+  "ko": "오후 2시 이후에 안내 데스크에서 소포를 찾아가실 수 있어요.",
+  "ctx": "Listening Section 1 · 안내 통화"
+ },
+ "Please wait in the reception area until your name is called.": {
+  "ko": "이름이 불릴 때까지 접수 구역에서 기다려 주세요.",
+  "ctx": "Listening Section 1·2 · 병원·관공서 안내"
+ },
+ "I couldn't call you because there was poor reception in the mountains.": {
+  "ko": "산에서 수신 상태가 안 좋아서 전화를 못 했어요.",
+  "ctx": "스피킹 Part 2 · 여행 경험 (reception의 다른 뜻 = 수신 상태)"
+ },
+ "I was going to email the participants today, but I'll leave that till Friday.": {
+  "ko": "오늘 참가자들에게 이메일을 보내려고 했는데 금요일로 미룰게요.",
+  "ctx": "Listening Section 3 · 할 일 정리 대화 (먼저 나온 '오늘'이 오답)"
+ },
+ "We could book the room now, but let's put it off until we know the numbers.": {
+  "ko": "지금 방을 예약할 수도 있지만 인원이 정해질 때까지 미루자.",
+  "ctx": "Listening Section 3 · 계획 토론"
+ },
+ "Have you contacted the museum yet? Not yet. I'll do it after the meeting.": {
+  "ko": "박물관에 벌써 연락했어요? 아직요. 회의 끝나고 할게요.",
+  "ctx": "Listening Section 3 · 진행 상황 확인"
+ },
+ "I was going to take the train, but in the end I drove.": {
+  "ko": "기차를 타려고 했는데 결국 차를 몰고 갔다.",
+  "ctx": "Listening Section 1·2 · 앞말이 오답이 되는 함정"
+ },
+ "Let's hold off on ordering the equipment until next month.": {
+  "ko": "장비 주문은 다음 달까지 보류하자.",
+  "ctx": "Listening Section 3 · 계획 토론"
+ },
+ "Let's scrap the second survey. There isn't enough time.": {
+  "ko": "두 번째 설문은 없애자. 시간이 부족해.",
+  "ctx": "Listening Section 3 · 연구 계획 수정"
+ },
+ "The field trip has been called off because of the weather.": {
+  "ko": "현장 학습이 날씨 때문에 취소되었다.",
+  "ctx": "Listening Section 2 · 일정 변경 안내"
+ },
+ "Before anything else, I'd better get Doctor Lee to look it over.": {
+  "ko": "무엇보다 먼저, 이 박사님께 검토를 받는 게 좋겠어요.",
+  "ctx": "Listening Section 3 · 다음 할 일 문제"
+ },
+ "First of all, you need to register at reception.": {
+  "ko": "우선 안내 데스크에서 등록해야 합니다.",
+  "ctx": "Listening Section 2 · 절차 안내"
+ },
+ "The first thing we need to do is choose a topic.": {
+  "ko": "우리가 가장 먼저 해야 할 일은 주제를 고르는 거야.",
+  "ctx": "Listening Section 3 · 과제 계획"
+ },
+ "Before that, could you check the dates with the tutor?": {
+  "ko": "그 전에 지도 교수님께 날짜 좀 확인해 줄래?",
+  "ctx": "Listening Section 3 · 할 일 순서"
+ },
+ "Once we've done the interviews, we can start writing the report.": {
+  "ko": "인터뷰를 마치고 나면 보고서를 쓰기 시작할 수 있어.",
+  "ctx": "Listening Section 3 · 과제 순서"
+ },
+ "After that, we'll have lunch in the main hall.": {
+  "ko": "그다음에는 본관 홀에서 점심을 먹겠습니다.",
+  "ctx": "Listening Section 2 · 일정 안내"
+ },
+ "Finally, don't forget to hand in your forms.": {
+  "ko": "마지막으로 신청서 제출하는 거 잊지 마세요.",
+  "ctx": "Listening Section 2 · 안내 끝맺음"
+ },
+ "I'd better get Doctor Lee to look it over.": {
+  "ko": "이 박사님께 검토를 받는 게 좋겠어요.",
+  "ctx": "Listening Section 3 · 최종 결정 문제"
+ },
+ "I think I'll go with the cheaper option.": {
+  "ko": "저는 더 싼 쪽으로 할게요.",
+  "ctx": "Listening Section 1 · 선택지 고르기 문제"
+ },
+ "We've decided to focus on young drivers.": {
+  "ko": "우리는 젊은 운전자에게 초점을 맞추기로 했다.",
+  "ctx": "Listening Section 3 · 연구 주제 결정"
+ },
+ "Let's go for the Saturday session, then.": {
+  "ko": "그럼 토요일 수업으로 하죠.",
+  "ctx": "Listening Section 1 · 일정 결정"
+ },
+ "So that's settled. We'll meet in the library.": {
+  "ko": "그럼 정해졌네. 도서관에서 만나자.",
+  "ctx": "Listening Section 3 · 장소 결정"
+ },
+ "In the end, we chose the smaller hall.": {
+  "ko": "결국 우리는 더 작은 홀을 골랐다.",
+  "ctx": "Listening Section 1·3 · 최종 선택"
+ },
+ "Right, I'll sort that out this afternoon.": {
+  "ko": "좋아요, 오늘 오후에 그거 처리할게요.",
+  "ctx": "Listening Section 3 · 할 일 맡기"
+ },
+ "It's not the time that worries me. It's just that drivers chat to hundreds of passengers a day.": {
+  "ko": "걱정되는 건 시간이 아니에요. 그냥 운전기사들이 하루에 승객 수백 명과 이야기한다는 거죠.",
+  "ctx": "Listening Section 3 · 진짜 이유 찾기 문제"
+ },
+ "The questionnaire looks fine. Actually, there's one problem with question five.": {
+  "ko": "설문지는 괜찮아 보여요. 그런데 사실 5번 문항에 문제가 하나 있어요.",
+  "ctx": "Listening Section 3 · 의견 반전"
+ },
+ "The thing is, most people won't answer that many questions.": {
+  "ko": "문제는 대부분 사람들이 그렇게 많은 질문에 답하지 않으려 한다는 거야.",
+  "ctx": "Listening Section 3 · 진짜 문제 지적"
+ },
+ "To be honest, I didn't find the lecture very useful.": {
+  "ko": "솔직히 그 강의는 별로 도움이 안 됐어.",
+  "ctx": "Listening Section 3 · 의견 문제"
+ },
+ "The idea sounds good, but in practice it's hard to organise.": {
+  "ko": "아이디어는 좋아 보이지만 실제로는 준비하기 어려워.",
+  "ctx": "Listening Section 3 · 계획에 대한 진짜 의견"
+ },
+ "I thought the course would be expensive, but it turned out to be quite cheap.": {
+  "ko": "그 강좌가 비쌀 줄 알았는데 알고 보니 꽤 쌌다.",
+  "ctx": "Listening Section 1 · 예상과 다른 실제 상황 (앞말이 오답)"
+ },
+ "The bus is cheaper. Mind you, it takes twice as long.": {
+  "ko": "버스가 더 싸. 그래도 시간이 두 배나 걸려.",
+  "ctx": "Listening Section 1 · 선택지 비교 함정"
+ },
+ "We meet on Tuesday. Sorry, I mean Thursday.": {
+  "ko": "화요일에 만나요. 아, 죄송해요, 목요일이요.",
+  "ctx": "Listening Section 1 · 날짜 받아 적기 (고친 말이 정답)"
+ },
+ "It's on the second floor. No, wait, it's the third.": {
+  "ko": "2층이에요. 아니, 잠깐만요, 3층이에요.",
+  "ctx": "Listening Section 1·2 · 위치 받아 적기"
+ },
+ "There were about fifty, or rather fifty-five, students.": {
+  "ko": "학생이 50명쯤, 아니 정확히는 55명 있었어요.",
+  "ctx": "Listening Section 1·3 · 숫자 받아 적기"
+ },
+ "The fee is thirty pounds. Oh, hang on, it went up to thirty-five last month.": {
+  "ko": "요금은 30파운드예요. 아, 잠깐만요, 지난달에 35파운드로 올랐어요.",
+  "ctx": "Listening Section 1 · 가격 받아 적기"
+ },
+ "Did I say Monday? I meant Wednesday.": {
+  "ko": "제가 월요일이라고 했나요? 수요일 말한 거예요.",
+  "ctx": "Listening Section 1 · 날짜 정정"
+ },
+ "Let me correct that: the deadline is the fifteenth, not the thirteenth.": {
+  "ko": "정정할게요. 마감은 13일이 아니라 15일입니다.",
+  "ctx": "Listening Section 2·3 · 마감일 정정"
+ },
+ "That was the plan originally, but the date has changed.": {
+  "ko": "원래 계획은 그랬는데 날짜가 바뀌었어요.",
+  "ctx": "Listening Section 1·2 · 변경된 정보"
+ },
+ "I'm not so sure about that. Interviews take a lot of time.": {
+  "ko": "글쎄요, 잘 모르겠어요. 인터뷰는 시간이 많이 걸려요.",
+  "ctx": "Listening Section 3 · 누가 반대하는지 묻는 문제"
+ },
+ "I see your point, but the survey is still too long.": {
+  "ko": "무슨 말인지는 알겠지만 설문이 여전히 너무 길어요.",
+  "ctx": "Listening Section 3 · 반대 의견"
+ },
+ "That's true, but we also need to think about the cost.": {
+  "ko": "맞아요, 하지만 비용도 생각해야 해요.",
+  "ctx": "Listening Section 3 · 반대 의견"
+ },
+ "I'm not convinced that online classes are better.": {
+  "ko": "온라인 수업이 더 낫다는 데는 확신이 안 서요.",
+  "ctx": "Listening Section 3 · 반대 의견"
+ },
+ "Do you really think so? Most students I know prefer printed books.": {
+  "ko": "정말 그렇게 생각해? 내가 아는 학생들은 대부분 종이책을 더 좋아해.",
+  "ctx": "Listening Section 3 · 반대 의견"
+ },
+ "Maybe, but I don't think the tutor would agree.": {
+  "ko": "그럴 수도 있지만 지도 교수님은 동의하지 않으실 것 같아.",
+  "ctx": "Listening Section 3 · 반대 의견"
+ },
+ "Hmm, I'm not sure that would work in a small group.": {
+  "ko": "음, 소규모 그룹에서는 그게 통할지 잘 모르겠어.",
+  "ctx": "Listening Section 3 · 반대 의견"
+ },
+ "If the repairs are not done by Friday, I will make a formal complaint to the relevant authorities.": {
+  "ko": "금요일까지 수리가 안 되면 관련 당국에 정식으로 신고하겠습니다.",
+  "ctx": "GT 편지 · 불만 편지 마지막 경고"
+ },
+ "If the noise continues, I will make a formal complaint to the relevant authorities.": {
+  "ko": "소음이 계속되면 관련 당국에 정식으로 신고하겠습니다.",
+  "ctx": "GT 편지 · 소음 불만 경고"
+ },
+ "I made a formal complaint to the council about the broken streetlights.": {
+  "ko": "나는 고장 난 가로등에 대해 시의회에 정식으로 민원을 넣었다.",
+  "ctx": "GT 편지 · 이전 조치 설명"
+ },
+ "Several residents have made complaints about the smell from the factory.": {
+  "ko": "주민 여러 명이 공장 냄새에 대해 민원을 넣었다.",
+  "ctx": "GT 편지 · 지역 문제 불만 / Listening Section 2"
+ },
+ "The incident was reported to the relevant authorities.": {
+  "ko": "그 사건은 관련 당국에 신고되었다.",
+  "ctx": "Reading GT Section 2 · 사고 보고 안내"
+ },
+ "If I do not hear from you within a week, I will have no choice but to take this matter further.": {
+  "ko": "일주일 안에 답이 없으면 이 문제를 더 높은 곳으로 가져갈 수밖에 없습니다.",
+  "ctx": "GT 편지 · 불만 편지 마지막 경고"
+ },
+ "Please give me a full refund by the end of this month.": {
+  "ko": "이번 달 말까지 전액 환불해 주세요.",
+  "ctx": "GT 편지 · 환불 요구"
+ },
+ "Please give me a full refund by next Friday.": {
+  "ko": "다음 주 금요일까지 전액 환불해 주세요.",
+  "ctx": "GT 편지 · 환불 요구"
+ },
+ "I would like to get a full refund for the faulty heater.": {
+  "ko": "고장 난 난방기에 대해 전액 환불을 받고 싶습니다.",
+  "ctx": "GT 편지 · 환불 요구"
+ },
+ "The airline agreed to give all passengers a full refund.": {
+  "ko": "항공사는 모든 승객에게 전액 환불해 주기로 했다.",
+  "ctx": "Listening Section 2 · 여행 안내 / 스피킹 Part 2"
+ },
+ "Please reply within seven days.": {
+  "ko": "7일 안에 답장해 주세요.",
+  "ctx": "GT 편지 · 기한을 정한 요구"
+ },
+ "If you do not pay me back by then, I will take further action.": {
+  "ko": "그때까지 돈을 돌려주지 않으시면 추가 조치를 하겠습니다.",
+  "ctx": "GT 편지 · 불만 편지 경고"
+ },
+ "I am very disappointed that this happened.": {
+  "ko": "이런 일이 생겨서 매우 실망스럽습니다.",
+  "ctx": "GT 편지 · 불만 표현"
+ },
+ "I was disappointed that the room had not been cleaned.": {
+  "ko": "방이 청소되어 있지 않아서 실망스러웠습니다.",
+  "ctx": "GT 편지 · 호텔 불만"
+ },
+ "We were disappointed that nobody had told us about the change.": {
+  "ko": "아무도 변경 사항을 알려 주지 않아서 실망스러웠습니다.",
+  "ctx": "GT 편지 · 서비스 불만"
+ },
+ "I am disappointed with the quality of the service.": {
+  "ko": "서비스 질에 실망했습니다.",
+  "ctx": "GT 편지 · 불만 표현"
+ },
+ "I was disappointed to find that the course had been cancelled.": {
+  "ko": "강좌가 취소된 것을 알게 되어 실망스러웠습니다.",
+  "ctx": "GT 편지 · 강좌 불만"
+ },
+ "Many customers are disappointed with the new opening hours.": {
+  "ko": "많은 고객이 새 영업시간에 실망하고 있다.",
+  "ctx": "GT 편지 · 의견 전달 / Listening Section 2"
+ },
+ "All children deserve equal access to education.": {
+  "ko": "모든 아이는 교육을 공평하게 받을 자격이 있다.",
+  "ctx": "Writing Task 2 · 교육 기회 평등 에세이"
+ },
+ "Everyone should have equal access to healthcare.": {
+  "ko": "모든 사람은 의료 서비스를 공평하게 이용할 수 있어야 한다.",
+  "ctx": "Writing Task 2 · 공공 의료 에세이"
+ },
+ "Long working hours can have a negative impact on family life.": {
+  "ko": "긴 근무 시간은 가정생활에 나쁜 영향을 미칠 수 있다.",
+  "ctx": "Writing Task 2 · 일과 가정 균형 에세이"
+ },
+ "Lack of sleep may have a negative impact on concentration.": {
+  "ko": "잠이 부족하면 집중력에 나쁜 영향을 줄 수 있다.",
+  "ctx": "Writing Task 2 · 건강 에세이"
+ },
+ "Regular breaks can reduce the risk of injury.": {
+  "ko": "규칙적으로 쉬면 부상 위험을 줄일 수 있다.",
+  "ctx": "Writing Task 2 · 직장 건강 에세이"
+ },
+ "Better ventilation may reduce the risk of mould growth.": {
+  "ko": "환기를 더 잘하면 곰팡이가 생길 위험을 줄일 수 있다.",
+  "ctx": "GT 편지 · 해결책 제안"
+ },
+ "Parents often struggle to strike a balance between work and family life.": {
+  "ko": "부모들은 일과 가정생활 사이에서 균형을 잡는 데 자주 애를 먹는다.",
+  "ctx": "Writing Task 2 · 일과 가정 균형 에세이"
+ },
+ "Cities must strike a balance between growth and environmental protection.": {
+  "ko": "도시는 성장과 환경 보호 사이에서 균형을 잡아야 한다.",
+  "ctx": "Writing Task 2 · 개발 vs 환경 에세이"
+ },
+ "Employers should take responsibility for staff training.": {
+  "ko": "고용주는 직원 교육에 책임을 져야 한다.",
+  "ctx": "Writing Task 2 · 책임 주체 에세이 (정부 vs 기업)"
+ },
+ "Students need to take responsibility for their own learning.": {
+  "ko": "학생은 자기 학습에 스스로 책임을 져야 한다.",
+  "ctx": "Writing Task 2 · 교육 에세이"
+ },
+ "Some commuters have difficulty finding a seat during rush hour.": {
+  "ko": "어떤 통근자들은 출퇴근 시간에 자리 잡는 데 어려움을 겪는다.",
+  "ctx": "Writing Task 2 · 교통 에세이 / 스피킹 Part 1"
+ },
+ "Many learners have difficulty understanding unfamiliar accents.": {
+  "ko": "많은 학습자가 낯선 억양을 알아듣는 데 어려움을 겪는다.",
+  "ctx": "스피킹 Part 1·3 · 언어 학습"
+ },
+ "Video calls help me keep in touch with my friends overseas.": {
+  "ko": "영상 통화 덕분에 외국에 있는 친구들과 연락을 유지해요.",
+  "ctx": "스피킹 Part 1 · 기술·친구"
+ },
+ "I use a group chat to keep in touch with my former colleagues.": {
+  "ko": "단체 채팅방으로 예전 동료들과 연락을 유지해요.",
+  "ctx": "스피킹 Part 1 · 연락·인간관계"
+ },
+ "Rising rents can put pressure on low-income families.": {
+  "ko": "오르는 월세는 저소득 가정에 부담을 줄 수 있다.",
+  "ctx": "Writing Task 2 · 주거비 에세이"
+ },
+ "Staff shortages often put pressure on hospital workers.": {
+  "ko": "인력 부족은 병원 직원들에게 자주 압박을 준다.",
+  "ctx": "Writing Task 2 · 의료·직장 에세이"
+ },
+ "I am writing to request a full refund for the faulty laptop.": {
+  "ko": "고장 난 노트북의 전액 환불을 요청드리려고 편지를 씁니다.",
+  "ctx": "GT 편지 · 환불 요청 첫 문장"
+ },
+ "I would like to request a full refund for the cancelled course.": {
+  "ko": "취소된 강좌의 전액 환불을 요청드리고 싶습니다.",
+  "ctx": "GT 편지 · 환불 요청"
+ },
+ "Schools can raise awareness of online privacy.": {
+  "ko": "학교는 온라인 개인정보 보호에 대한 인식을 높일 수 있다.",
+  "ctx": "Writing Task 2 · 해결책 제시 문장"
+ },
+ "Public campaigns can raise awareness of the benefits of exercise.": {
+  "ko": "공공 캠페인은 운동의 이점에 대한 인식을 높일 수 있다.",
+  "ctx": "Writing Task 2 · 건강 정책 해결책"
+ },
+ "It took me a month to get used to working night shifts.": {
+  "ko": "야간 근무에 익숙해지는 데 한 달이 걸렸어요.",
+  "ctx": "스피킹 Part 1·2 · 일·변화 경험"
+ },
+ "New staff need time to get used to using the booking system.": {
+  "ko": "신입 직원은 예약 시스템 사용에 익숙해질 시간이 필요하다.",
+  "ctx": "Reading GT Section 2 · 직장 안내 / 스피킹 Part 3"
+ },
+ "I would appreciate it if you could send me a replacement.": {
+  "ko": "교환품을 보내 주시면 감사하겠습니다.",
+  "ctx": "GT 편지 · 교환 요청 마무리"
+ },
+ "I would appreciate it if you could confirm the new date.": {
+  "ko": "새 날짜를 확정해 주시면 감사하겠습니다.",
+  "ctx": "GT 편지 · 일정 확인 요청"
+ },
+ "I have been working here since 2020.": {
+  "ko": "저는 2020년부터 여기서 일해 오고 있어요.",
+  "ctx": "스피킹 Part 1 · 일 / GT 편지 · 자기소개"
+ },
+ "I have been working here since last September.": {
+  "ko": "저는 지난 9월부터 여기서 일해 오고 있어요.",
+  "ctx": "스피킹 Part 1 · 일 / GT 편지 · 자기소개"
+ },
+ "Many nurses are under pressure to work extra shifts.": {
+  "ko": "많은 간호사가 추가 근무를 하라는 압박을 받고 있다.",
+  "ctx": "Writing Task 2 · 의료·직장 에세이"
+ },
+ "Students are under pressure to get high grades.": {
+  "ko": "학생들은 높은 성적을 받으라는 압박을 받고 있다.",
+  "ctx": "Writing Task 2 · 학업 스트레스 에세이"
+ },
+ "Older patients often have trouble using mobile apps.": {
+  "ko": "나이 든 환자들은 모바일 앱을 쓰는 데 자주 애를 먹는다.",
+  "ctx": "Writing Task 2 · 기술과 노인 에세이 / 스피킹 Part 3"
+ },
+ "I sometimes have trouble understanding fast speakers.": {
+  "ko": "저는 말이 빠른 사람을 알아듣는 데 가끔 애먹어요.",
+  "ctx": "스피킹 Part 1 · 언어 학습"
+ },
+ "Parents are responsible for their children's safety.": {
+  "ko": "부모는 아이의 안전을 책임진다.",
+  "ctx": "Writing Task 2 · 책임 주체 에세이"
+ },
+ "I am responsible for checking the X-ray equipment every morning.": {
+  "ko": "저는 매일 아침 엑스레이 장비 점검을 맡고 있어요.",
+  "ctx": "스피킹 Part 1 · 일 (내 직업 소개)"
+ },
+ "People who sit all day are at risk of back problems.": {
+  "ko": "하루 종일 앉아 있는 사람은 허리 문제가 생길 위험이 있다.",
+  "ctx": "Writing Task 2 · 건강·생활 습관 에세이"
+ },
+ "Small shops are at risk of closing because of online shopping.": {
+  "ko": "작은 가게들은 온라인 쇼핑 때문에 문을 닫을 위험이 있다.",
+  "ctx": "Writing Task 2 · 온라인 쇼핑 단점 에세이"
+ },
+ "Rural residents do not have access to good hospitals.": {
+  "ko": "농촌 주민은 좋은 병원을 이용하지 못한다.",
+  "ctx": "Writing Task 2 · 도시와 농촌 격차 에세이"
+ },
+ "All students should have access to the internet at school.": {
+  "ko": "모든 학생이 학교에서 인터넷을 쓸 수 있어야 한다.",
+  "ctx": "Writing Task 2 · 교육과 기술 에세이"
+ },
+ "Please get in touch with me if you have any questions.": {
+  "ko": "궁금한 점이 있으면 저에게 연락 주세요.",
+  "ctx": "GT 편지 · 마무리 문장"
+ },
+ "I will get in touch with the manager tomorrow.": {
+  "ko": "내일 매니저에게 연락할게요.",
+  "ctx": "Listening Section 1·3 · 할 일 정하기"
+ },
+ "Many people are not aware of the risks of smoking.": {
+  "ko": "많은 사람이 흡연의 위험을 잘 모른다.",
+  "ctx": "Writing Task 2 · 건강 에세이"
+ },
+ "Young people should be aware of online scams.": {
+  "ko": "젊은 사람들은 온라인 사기를 알고 조심해야 한다.",
+  "ctx": "Writing Task 2 · 인터넷 안전 에세이"
+ },
+ "It took me a few weeks to adjust to the new schedule.": {
+  "ko": "새 일정에 적응하는 데 몇 주가 걸렸어요.",
+  "ctx": "스피킹 Part 1·2 · 변화 경험"
+ },
+ "International students need time to adjust to a new culture.": {
+  "ko": "유학생은 새로운 문화에 적응할 시간이 필요하다.",
+  "ctx": "Writing Task 2 · 유학 에세이 / 스피킹 Part 3"
+ },
+ "Historic buildings should be preserved for future generations.": {
+  "ko": "역사적인 건물은 다음 세대를 위해 보존되어야 한다.",
+  "ctx": "Writing Task 2 · 역사 건물 보존 에세이"
+ },
+ "In winter, condensation forms on the inside of our windows.": {
+  "ko": "겨울에는 우리 집 창문 안쪽에 결로가 생겨요.",
+  "ctx": "GT 편지 · 집주인에게 습기 문제 설명"
+ },
+ "When the bathroom gets steamy, condensation forms on the tiles.": {
+  "ko": "욕실에 김이 차면 타일에 결로가 생겨요.",
+  "ctx": "GT 편지 · 습기 문제 설명"
+ },
+ "Poor ventilation often causes condensation on cold walls.": {
+  "ko": "환기가 잘 안 되면 차가운 벽에 결로가 자주 생긴다.",
+  "ctx": "GT 편지 · 문제의 원인 설명"
+ },
+ "The steam from the shower causes condensation on the mirror.": {
+  "ko": "샤워할 때 나오는 김 때문에 거울에 결로가 생긴다.",
+  "ctx": "GT 편지 · 문제의 원인 설명"
+ },
+ "A fan can help reduce condensation in the bathroom.": {
+  "ko": "환풍기는 욕실 결로를 줄이는 데 도움이 된다.",
+  "ctx": "GT 편지 · 해결책 제안"
+ },
+ "Better ventilation can reduce condensation on the windows.": {
+  "ko": "환기를 더 잘하면 창문 결로를 줄일 수 있다.",
+  "ctx": "GT 편지 · 해결책 제안"
+ },
+ "I noticed condensation on the bedroom window this morning.": {
+  "ko": "오늘 아침 침실 창문에 결로가 생긴 걸 봤어요.",
+  "ctx": "GT 편지 · 집 문제 설명"
+ },
+ "There was condensation on the glass after my shower.": {
+  "ko": "샤워하고 나니 유리에 결로가 맺혀 있었어요.",
+  "ctx": "GT 편지 · 집 문제 설명"
+ }
+}
