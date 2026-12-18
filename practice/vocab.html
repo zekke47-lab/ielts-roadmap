@@ -598,6 +598,7 @@
 
   let data;
   try { data = await (await fetch('vocab.json', { cache: 'no-store' })).json(); } catch (e) { $('card').textContent = '단어장을 불러오지 못했습니다.'; return; }
+  data.words = data.words.filter((w) => !w.tideOnly);   // 핵심 청크·필수 연어는 Tide 전용 카드
 
   // ---- 저장된 상태 ----
   let srs = load('srs2', null);           // id -> { reps, ivl, ease, lapses, due, last, failDay, cleared }
