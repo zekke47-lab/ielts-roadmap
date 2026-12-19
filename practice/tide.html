@@ -191,6 +191,7 @@
   #groupBar button { min-height: 35px; border-radius: 6px; padding-inline: 9px; }
   #writeBar { margin-top: 13px; padding-top: 13px; border-top: 1px solid var(--panel-line); }
   #writeBar button { min-height: 36px; font-size: 12px; }
+  .knownQuick { display: block; width: 100%; margin-top: 10px; min-height: 32px; font-size: 12px; opacity: .8; }
   #knownBar button { width: 100%; min-height: 36px; font-size: 12px; }
   #knownBar { margin-top: 13px; padding-top: 13px; border-top: 1px solid var(--panel-line); }
   .form .knownBtn { float: right; min-height: 28px; font-size: 12px; padding: 0 10px; margin-left: 8px; }
@@ -997,7 +998,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
       <label class="limit" id="perRow" style="display:none">카드 한 번에 문장 <select id="sayPer"><option value="1">1</option><option value="3">3</option><option value="5">5</option></select> 개</label>
       <details class="sub">
         <summary>사용 방법</summary>
-        <div id="subText">여러 예문 중 놓친 표현은 다시(1)를 누르면 따로 복습합니다. 당일 재도전(10분 뒤) → 다음 날 → 3일 뒤 순서입니다. 어렵게 맞히면 다음 날 다시 확인합니다. 핵심 청크와 문법 틀에서 대체 정답을 쓰면 정답으로 인정하고 목표 표현만 내일 다시 냅니다. 미등록 답은 뜻과 문법을 직접 판단하세요. 오늘의 새 카드는 문제를 풀기 전에 '새 카드 미리 보기'로 청크·뜻·예문을 먼저 모두 보여 줍니다(Enter 다음, ← 이전, L 예문 듣기).</div>
+        <div id="subText">여러 예문 중 놓친 표현은 다시(1)를 누르면 따로 복습합니다. 당일 재도전(남은 카드 맨 뒤) → 다음 날 → 3일 뒤 순서입니다. 어렵게 맞히면 다음 날 다시 확인합니다. 핵심 청크와 문법 틀에서 대체 정답을 쓰면 정답으로 인정하고 목표 표현만 내일 다시 냅니다. 미등록 답은 뜻과 문법을 직접 판단하세요. 오늘의 새 카드는 문제를 풀기 전에 '새 카드 미리 보기'로 청크·뜻·예문을 먼저 모두 보여 줍니다(Enter 다음, ← 이전, L 예문 듣기).</div>
       </details>
     </div>
     <div class="bar">
@@ -1589,7 +1590,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
     return { ...r, reps: r.reps + 1, ivl, ease: Math.max(1.3, ease), due: addDays(ivl), last: today };
   };
   const label = (c, g) => {
-    if (g === 1) return '10분 뒤 한 번 더';
+    if (g === 1) return '남은 카드 맨 뒤에';
     if(c.kind==='word'&&typing&&mode==='write'&&producing(c)&&priority(c)&&verdict(c,typed)==='alt')return '목표 표현 내일';
     if(c.kind==='retry'){const p=retryPlan(c,g);return !p.stage?'집중 복습 완료':p.ivl===1?'내일':'3일 뒤';}
     const r = rec(c.id);
@@ -1599,8 +1600,6 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
   };
 
   // ---- 오늘 묶음: 복습 → 새 카드 → 오늘 틀린 카드 ----
-  const LEARN_GAP = 10 * 60 * 1000;   // '다시' 카드가 다시 나오기까지 최소 10분
-  let waiting = [], learnAhead = false, waitTimer = null;
   let lastMiss=null; let queue = [], cur = null, open = false, typed = '', hinted = false;
   // 질문 카드는 그 질문의 청크를 말하기 카드에서 모두 한 번 이상 연습해야 열림 (모르는 청크를 고르라고 하지 않기 위해)
   const unlocked = (c) => c.kind !== 'ask' || c.targets.every((id) => !!rec(id));
@@ -1635,21 +1634,16 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
     const pick=[];if(!reviewOnly)for(const c of orderedFresh(mix(cards.filter((c) => isNew(c) && c.kind !== 'fix')))){if(pick.length>=newLeft)break;if(!held(c))pick.push(c);}
     const fresh = reviewOnly ? [] : [...cards.filter((c) => isNew(c) && c.kind === 'fix'), ...pick];
     $('sNew').textContent = fresh.length; $('sLearn').textContent = learn.length; $('sRev').textContent = revQ.length;
-    // '다시'를 누른 카드는 방금 본 기억이 빠지도록 LEARN_GAP(10분)이 지나야 다시 나옴. 그 전에는 기다리는 줄(waiting)에 둠
-    const readyAt = (c) => (rec(c.id)?.at || 0) + LEARN_GAP, nowMs = Date.now();
-    const learnSorted = learn.sort((a,b)=>readyAt(a)-readyAt(b));
-    const ready = learnSorted.filter((c) => readyAt(c) <= nowMs);
-    waiting = learnSorted.filter((c) => readyAt(c) > nowMs);
-    queue = [...ready, ...revQ, ...fresh];
-    if (learnAhead && !queue.length && waiting.length) queue = [waiting.shift()];   // '지금 바로 보기'를 누른 경우만 기다리는 카드를 앞당김
+    // '다시'를 누른 카드는 방금 본 기억으로 맞히지 않도록 남은 카드 맨 뒤로 보냄 (먼저 틀린 카드가 먼저, 방금 틀린 카드가 가장 마지막)
+    queue = [...revQ, ...fresh, ...learn.sort((a,b)=>rec(a.id).at-rec(b.id).at)];
     const studied=pool.filter(c=>inGroup(c)&&rec(c.id)?.last===today);
     const uniqueCount=rows=>new Set(rows.map(c=>c.id)).size;
     $('dayNew').textContent=uniqueCount([...studied.filter(c=>newDay.ids.includes(c.id)),...pick]);
-    $('dayTotal').textContent=uniqueCount([...studied,...queue,...waiting]);
-    $('dayLeft').textContent=uniqueCount([...queue,...waiting]);
+    $('dayTotal').textContent=uniqueCount([...studied,...queue]);
+    $('dayLeft').textContent=uniqueCount(queue);
     if(learn.length===1 && queue.length>1 && queue[0].id===lastMiss) queue.splice(1,0,queue.shift());
   };
-  const next = () => { purgeResets(srs); today=addDays(0); if(newDay.date!==today)newDay={date:today,ids:[]}; stopAll(); clearTimeout(waitTimer); build(); learnAhead = false; cur = queue[0] || null; run = null;
+  const next = () => { purgeResets(srs); today=addDays(0); if(newDay.date!==today)newDay={date:today,ids:[]}; stopAll(); build(); cur = queue[0] || null; run = null;
     if (week) cur = week.ids.length ? allCards().find((c) => c.id === week.ids[0]) || null : null;
     if (cur && modeOf(cur) === 'say' && cur.kind === 'word') {
       const n = exList(cur).length, base = exIdx(cur), idxs = [];
@@ -1823,16 +1817,6 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
 
     showWeekBtn();
     if (!cur && week) { if (week.total) weekSummary(); else { renderCard(`<div class="ko">최근 7일 안에 추가된 청크의 질문 카드가 없습니다</div><div class="hint">말하기 카드에서 새 청크를 한 번 연습하면 그 청크의 질문 카드가 열리고, 여기에 모입니다.</div>`); $('actions').innerHTML = `<div class="row2"><button class="show" id="weekEnd" style="grid-column:1/-1">점검 닫기</button></div>`; $('weekEnd').onclick = () => { week = null; next(); }; } return; }
-    if (!cur && waiting.length) {
-      const ms = Math.max(0, (rec(waiting[0].id)?.at || 0) + LEARN_GAP - Date.now()), min = Math.max(1, Math.ceil(ms / 60000));
-      renderCard(`<div class="ko">'다시'를 누른 카드 ${waiting.length}장이 기다리는 중입니다.</div>`
-        + `<div class="hint">방금 본 기억으로 맞히지 않도록, '다시' 카드는 누른 뒤 10분이 지나야 나옵니다.</div>`
-        + `<div class="hint">가장 빠른 카드는 약 ${min}분 뒤에 나옵니다. 이 화면을 열어 두면 그때 자동으로 넘어갑니다.</div>`);
-      $('actions').innerHTML = `<div class="row2"><button id="learnNow" style="grid-column:1/-1">기다리지 않고 지금 보기</button></div>`;
-      $('learnNow').onclick = () => { learnAhead = true; next(); };
-      clearTimeout(waitTimer); waitTimer = setTimeout(() => { if (!cur) next(); }, ms + 500);
-      return;
-    }
     if (!cur) {
       const later = allCards().filter(inGroup).filter((c) => rec(c.id) && rec(c.id).due > today).map((c) => rec(c.id).due).sort()[0];
       const locked = !reviewOnly && mode === 'ask' ? allCards().filter((c) => c.kind === 'ask' && (group === '전체' || c.group === group) && !unlocked(c)).length : 0;
@@ -1893,7 +1877,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
       const wr = ['partial', 'unknown', 'agreement'].includes(wv) ? { g: 2, why: '부분 일치' } : wv === 'typo' ? { g: 1, why: '철자 실수' } : null;
       $('actions').innerHTML = (wr ? `<div class="recg">추천: <b>${names[wr.g - 1]}</b> — ${wr.why}</div>` : '') + `<div class="grade">${names.map((n, k) => `<button class="g${k + 1}${wr && wr.g === k + 1 ? ' pick' : ''}" data-g="${k + 1}">${n} (${k + 1})<small>${label(c, k + 1)}</small></button>`).join('')}</div>`
         + (c.kind === 'fix' ? `<div style="text-align:right;margin-top:8px"><button id="delBtn" style="font-size:12px;padding:4px 8px">이 카드 삭제</button></div>` : '');
-      $('actions').querySelectorAll('.grade button').forEach((b) => { b.onclick = () => grade(+b.dataset.g); });
+      $('actions').querySelectorAll('.grade button').forEach((b) => { b.onclick = () => grade(+b.dataset.g); }); addKnownBtn();
       if ($('delBtn')) $('delBtn').onclick = () => { if (confirm('이 내 실수 카드를 지울까요? 되돌릴 수 없습니다.')) { mine = mine.filter((m) => m.id !== c.id); delete srs[c.id]; save('mine', mine); save('srs2', srs); next(); } };
     }
   };
@@ -2327,7 +2311,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
         + gradeHtml(c);
       $('mineBtn').onclick = playMine; $('modelBtn').onclick = () => speakQ(dr.en);
       $('againBtn').onclick = () => reSay();
-      $('actions').querySelectorAll('.grade button').forEach((b) => { b.onclick = () => (mid ? gradeInRun(+b.dataset.g) : grade(+b.dataset.g)); });
+      $('actions').querySelectorAll('.grade button').forEach((b) => { b.onclick = () => (mid ? gradeInRun(+b.dataset.g) : grade(+b.dataset.g)); }); addKnownBtn();
     }
   };
 
@@ -2432,7 +2416,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
       if ($('weekNext')) $('weekNext').onclick = weekNext;
       $('mineBtn').onclick = playMine; $('modelBtn').onclick = () => speakQ(c.model);
       if ($('retryBtn')) $('retryBtn').onclick = retryAsk;
-      $('actions').querySelectorAll('.grade button').forEach((b) => { b.onclick = () => grade(+b.dataset.g); });
+      $('actions').querySelectorAll('.grade button').forEach((b) => { b.onclick = () => grade(+b.dataset.g); }); addKnownBtn();
     }
   };
 
@@ -2680,6 +2664,17 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
         + `<div class="sgc">${ownMark(c)}<b>${esc(title)}</b><span>${esc(sub || '')}</span><span class="hl h${k ? '0' : 'n'}">${k ? '뺀 카드' : esc(knownState(c))} · ${esc(c.group)}</span></div></div>`;
     }).join('') : '<div class="sgs" style="margin-top:10px">해당하는 카드가 없습니다.</div>';
     $('knownList').querySelectorAll('.knownBtn').forEach((b) => { b.onclick = () => { setKnown(b.dataset.id, b.dataset.on === '1'); renderKnown(); }; });
+  };
+  // 정답 화면의 '이미 아는 카드 · 빼기': 실수로 누르지 않게 두 번 눌러야 빠짐. 따로 떼어진 문장이면 그 청크 전체를 뺌
+  const addKnownBtn = () => {
+    if (!cur || week || !$('actions')) return;
+    const id = cur.parent || cur.id, b = document.createElement('button');
+    b.className = 'knownQuick'; b.textContent = '이미 아는 카드 · 빼기';
+    b.onclick = () => {
+      if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = '한 번 더 누르면 뺍니다 (카드 목록에서 다시 넣을 수 있음)'; return; }
+      setKnown(id, true); next();
+    };
+    $('actions').appendChild(b);
   };
   const openKnown = () => { stopAll(); renderKnown(); $('knownPanel').hidden = false; $('knownPanel').scrollTop = 0; $('knownClose').focus({ preventScroll: true }); };
   const closeKnown = () => { $('knownPanel').hidden = true; next(); };
