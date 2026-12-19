@@ -191,6 +191,10 @@
   #groupBar button { min-height: 35px; border-radius: 6px; padding-inline: 9px; }
   #writeBar { margin-top: 13px; padding-top: 13px; border-top: 1px solid var(--panel-line); }
   #writeBar button { min-height: 36px; font-size: 12px; }
+  #knownBar button { width: 100%; min-height: 36px; font-size: 12px; }
+  #knownBar { margin-top: 13px; padding-top: 13px; border-top: 1px solid var(--panel-line); }
+  .form .knownBtn { float: right; min-height: 28px; font-size: 12px; padding: 0 10px; margin-left: 8px; }
+  .form .sg.isKnown .sgc b { color: var(--muted); text-decoration: line-through; }
   #sayBar, #askBar { margin-top: 13px; padding-top: 13px; border-top: 1px solid var(--panel-line); }
   #sayBar button, #askBar button { width: 100%; min-height: 36px; font-size: 12px; }
   .form .sg { margin-top: 12px; padding-top: 9px; border-top: 1px solid var(--line); }
@@ -931,6 +935,9 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
       <button id="dirBtn"></button>
       <button id="typeBtn"></button>
     </div>
+    <div class="bar" id="knownBar" role="group" aria-label="카드 목록">
+      <button id="knownBtn">카드 목록 · 아는 카드 빼기</button>
+    </div>
     <div class="bar" id="sayBar" role="group" aria-label="말하기 카드 도구">
       <button id="chunkBtn">청크 목록 보기</button>
     </div>
@@ -967,6 +974,13 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
       <div id="chunkList"></div>
       <div class="bar"><button id="chunkClose">닫기 (Esc)</button></div>
     </div>
+    <div class="form" id="knownPanel" hidden>
+      <b id="knownTitle">카드 목록</b> <span class="privacy">이미 아는 카드는 '알아요'를 누르면 학습에서 빠집니다. 기록은 지우지 않으므로 '다시 넣기'를 누르면 원래 복습 일정에서 이어집니다.</span>
+      <label style="margin-top:8px">찾기<input type="text" id="knownFind" placeholder="영어나 한국어 뜻 일부"></label>
+      <div class="bar" id="knownTabs" style="margin-top:8px"></div>
+      <div id="knownList"></div>
+      <div class="bar"><button id="knownClose">닫기 (Esc)</button></div>
+    </div>
     <div class="form" id="sigPanel" hidden>
       <b>질문 신호 모아 보기</b> <span class="privacy">질문에서 어떤 말이 들리면 어떤 청크를 꺼낼지 한눈에 봅니다. 시험 직전 훑어보기용.</span>
       <div id="sigList"></div>
@@ -983,7 +997,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
       <label class="limit" id="perRow" style="display:none">카드 한 번에 문장 <select id="sayPer"><option value="1">1</option><option value="3">3</option><option value="5">5</option></select> 개</label>
       <details class="sub">
         <summary>사용 방법</summary>
-        <div id="subText">여러 예문 중 놓친 표현은 다시(1)를 누르면 따로 복습합니다. 당일 재도전 → 다음 날 → 3일 뒤 순서입니다. 어렵게 맞히면 다음 날 다시 확인합니다. 핵심 청크와 문법 틀에서 대체 정답을 쓰면 정답으로 인정하고 목표 표현만 내일 다시 냅니다. 미등록 답은 뜻과 문법을 직접 판단하세요. 오늘의 새 카드는 문제를 풀기 전에 '새 카드 미리 보기'로 청크·뜻·예문을 먼저 모두 보여 줍니다(Enter 다음, ← 이전, L 예문 듣기).</div>
+        <div id="subText">여러 예문 중 놓친 표현은 다시(1)를 누르면 따로 복습합니다. 당일 재도전(10분 뒤) → 다음 날 → 3일 뒤 순서입니다. 어렵게 맞히면 다음 날 다시 확인합니다. 핵심 청크와 문법 틀에서 대체 정답을 쓰면 정답으로 인정하고 목표 표현만 내일 다시 냅니다. 미등록 답은 뜻과 문법을 직접 판단하세요. 오늘의 새 카드는 문제를 풀기 전에 '새 카드 미리 보기'로 청크·뜻·예문을 먼저 모두 보여 줍니다(Enter 다음, ← 이전, L 예문 듣기).</div>
       </details>
     </div>
     <div class="bar">
@@ -1035,7 +1049,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
   const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
   const load = (k, d) => { try { const v = localStorage.getItem('ieltsTide:v1:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   let queueSync = () => {};
-  const SYNCED = ['srs2', 'exSeen', 'mine', 'newDay', 'newLimit', 'legacyIds', 'legacyOrder', 'resets'];
+  const SYNCED = ['srs2', 'exSeen', 'mine', 'newDay', 'newLimit', 'legacyIds', 'legacyOrder', 'resets', 'known'];
   const save = (k, v) => { try { localStorage.setItem('ieltsTide:v1:' + k, JSON.stringify(v)); } catch (e) {} if (SYNCED.includes(k)) queueSync(); };
   const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
@@ -1528,7 +1542,10 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
   let legacyOrder=load('legacyOrder',false);
   let reviewOnly=load('reviewOnly',true)!==false;
   let legacyIds=new Set(load('legacyIds',[])||[]);
-  const eligible=c=>!reviewOnly || (!!rec(c.id) && legacyIds.has(c.parent||c.id));
+  // 이미 아는 카드: 목록에서 '알아요'로 뺀 카드. 기록은 지우지 않고 학습에서만 뺌 → '다시 넣기'로 원래 일정에서 이어감
+  let knownCards = load('known', {});   // id -> { on: true/false, t: 바꾼 시각 } (기기 간 합칠 때 나중에 바꾼 쪽이 이김)
+  const isKnown = (c) => !!knownCards[c.parent || c.id]?.on;
+  const eligible=c=>!isKnown(c) && (!reviewOnly || (!!rec(c.id) && legacyIds.has(c.parent||c.id)));
   let exSeen = load('exSeen', {});           // id -> 지금까지 채점한 횟수 (볼 때마다 다음 예문으로 넘어감)
   let dir = load('dir2', 'ko'), typing = load('typing', true), group = load('group', '전체');
   let mode = load('mode', 'write');          // write: 뜻 보고 쓰기 / say: 한국어 문장 보고 청크 넣어 말하기 / ask: 영어 질문 듣고 알맞은 청크를 골라 대답하기
@@ -1572,7 +1589,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
     return { ...r, reps: r.reps + 1, ivl, ease: Math.max(1.3, ease), due: addDays(ivl), last: today };
   };
   const label = (c, g) => {
-    if (g === 1) return '오늘 한 번 더';
+    if (g === 1) return '10분 뒤 한 번 더';
     if(c.kind==='word'&&typing&&mode==='write'&&producing(c)&&priority(c)&&verdict(c,typed)==='alt')return '목표 표현 내일';
     if(c.kind==='retry'){const p=retryPlan(c,g);return !p.stage?'집중 복습 완료':p.ivl===1?'내일':'3일 뒤';}
     const r = rec(c.id);
@@ -1582,6 +1599,8 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
   };
 
   // ---- 오늘 묶음: 복습 → 새 카드 → 오늘 틀린 카드 ----
+  const LEARN_GAP = 10 * 60 * 1000;   // '다시' 카드가 다시 나오기까지 최소 10분
+  let waiting = [], learnAhead = false, waitTimer = null;
   let lastMiss=null; let queue = [], cur = null, open = false, typed = '', hinted = false;
   // 질문 카드는 그 질문의 청크를 말하기 카드에서 모두 한 번 이상 연습해야 열림 (모르는 청크를 고르라고 하지 않기 위해)
   const unlocked = (c) => c.kind !== 'ask' || c.targets.every((id) => !!rec(id));
@@ -1616,15 +1635,21 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
     const pick=[];if(!reviewOnly)for(const c of orderedFresh(mix(cards.filter((c) => isNew(c) && c.kind !== 'fix')))){if(pick.length>=newLeft)break;if(!held(c))pick.push(c);}
     const fresh = reviewOnly ? [] : [...cards.filter((c) => isNew(c) && c.kind === 'fix'), ...pick];
     $('sNew').textContent = fresh.length; $('sLearn').textContent = learn.length; $('sRev').textContent = revQ.length;
-    queue = [...learn.sort((a,b)=>rec(a.id).at-rec(b.id).at), ...revQ, ...fresh];
+    // '다시'를 누른 카드는 방금 본 기억이 빠지도록 LEARN_GAP(10분)이 지나야 다시 나옴. 그 전에는 기다리는 줄(waiting)에 둠
+    const readyAt = (c) => (rec(c.id)?.at || 0) + LEARN_GAP, nowMs = Date.now();
+    const learnSorted = learn.sort((a,b)=>readyAt(a)-readyAt(b));
+    const ready = learnSorted.filter((c) => readyAt(c) <= nowMs);
+    waiting = learnSorted.filter((c) => readyAt(c) > nowMs);
+    queue = [...ready, ...revQ, ...fresh];
+    if (learnAhead && !queue.length && waiting.length) queue = [waiting.shift()];   // '지금 바로 보기'를 누른 경우만 기다리는 카드를 앞당김
     const studied=pool.filter(c=>inGroup(c)&&rec(c.id)?.last===today);
     const uniqueCount=rows=>new Set(rows.map(c=>c.id)).size;
     $('dayNew').textContent=uniqueCount([...studied.filter(c=>newDay.ids.includes(c.id)),...pick]);
-    $('dayTotal').textContent=uniqueCount([...studied,...queue]);
-    $('dayLeft').textContent=uniqueCount(queue);
+    $('dayTotal').textContent=uniqueCount([...studied,...queue,...waiting]);
+    $('dayLeft').textContent=uniqueCount([...queue,...waiting]);
     if(learn.length===1 && queue.length>1 && queue[0].id===lastMiss) queue.splice(1,0,queue.shift());
   };
-  const next = () => { purgeResets(srs); today=addDays(0); if(newDay.date!==today)newDay={date:today,ids:[]}; stopAll(); build(); cur = queue[0] || null; run = null;
+  const next = () => { purgeResets(srs); today=addDays(0); if(newDay.date!==today)newDay={date:today,ids:[]}; stopAll(); clearTimeout(waitTimer); build(); learnAhead = false; cur = queue[0] || null; run = null;
     if (week) cur = week.ids.length ? allCards().find((c) => c.id === week.ids[0]) || null : null;
     if (cur && modeOf(cur) === 'say' && cur.kind === 'word') {
       const n = exList(cur).length, base = exIdx(cur), idxs = [];
@@ -1798,6 +1823,16 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
 
     showWeekBtn();
     if (!cur && week) { if (week.total) weekSummary(); else { renderCard(`<div class="ko">최근 7일 안에 추가된 청크의 질문 카드가 없습니다</div><div class="hint">말하기 카드에서 새 청크를 한 번 연습하면 그 청크의 질문 카드가 열리고, 여기에 모입니다.</div>`); $('actions').innerHTML = `<div class="row2"><button class="show" id="weekEnd" style="grid-column:1/-1">점검 닫기</button></div>`; $('weekEnd').onclick = () => { week = null; next(); }; } return; }
+    if (!cur && waiting.length) {
+      const ms = Math.max(0, (rec(waiting[0].id)?.at || 0) + LEARN_GAP - Date.now()), min = Math.max(1, Math.ceil(ms / 60000));
+      renderCard(`<div class="ko">'다시'를 누른 카드 ${waiting.length}장이 기다리는 중입니다.</div>`
+        + `<div class="hint">방금 본 기억으로 맞히지 않도록, '다시' 카드는 누른 뒤 10분이 지나야 나옵니다.</div>`
+        + `<div class="hint">가장 빠른 카드는 약 ${min}분 뒤에 나옵니다. 이 화면을 열어 두면 그때 자동으로 넘어갑니다.</div>`);
+      $('actions').innerHTML = `<div class="row2"><button id="learnNow" style="grid-column:1/-1">기다리지 않고 지금 보기</button></div>`;
+      $('learnNow').onclick = () => { learnAhead = true; next(); };
+      clearTimeout(waitTimer); waitTimer = setTimeout(() => { if (!cur) next(); }, ms + 500);
+      return;
+    }
     if (!cur) {
       const later = allCards().filter(inGroup).filter((c) => rec(c.id) && rec(c.id).due > today).map((c) => rec(c.id).due).sort()[0];
       const locked = !reviewOnly && mode === 'ask' ? allCards().filter((c) => c.kind === 'ask' && (group === '전체' || c.group === group) && !unlocked(c)).length : 0;
@@ -2624,6 +2659,31 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
     save('resets', resets); save('srs2', srs); save('exSeen', exSeen); save('newDay', newDay);
   };
   const closeChunks = () => { $('chunkPanel').hidden = true; show(); };
+  // ---- 카드 목록 · 아는 카드 빼기 (지금 모드의 카드 전체) ----
+  let knownTab = 'all';
+  const MODE_NAME = { write: '쓰기', say: '말하기', ask: '질문' };
+  const setKnown = (id, on) => { knownCards[id] = { on, t: Date.now() }; save('known', knownCards); };
+  const knownState = (c) => { const r = rec(c.id); if (!r) return '아직 안 배움'; if (inLearning(c)) return '오늘 다시'; if (r.due <= today) return '오늘 복습'; return `다음 복습 ${r.due.slice(5).replace('-', '/')}`; };
+  const renderKnown = () => {
+    const all = allCards().filter((c) => c.kind !== 'retry' && modeOf(c) === mode);
+    const q = norm($('knownFind').value || '');
+    const hidden = all.filter(isKnown).length;
+    const tabs = [['all', `전체 ${all.length}`], ['in', `학습 중 ${all.length - hidden}`], ['out', `뺀 카드 ${hidden}`]];
+    $('knownTitle').textContent = `${MODE_NAME[mode]} 카드 목록`;
+    $('knownTabs').innerHTML = tabs.map(([k, t]) => `<button data-k="${k}" aria-pressed="${knownTab === k}" class="${knownTab === k ? 'on' : ''}">${t}</button>`).join('');
+    $('knownTabs').querySelectorAll('button').forEach((b) => { b.onclick = () => { knownTab = b.dataset.k; renderKnown(); }; });
+    const rows = all.filter((c) => knownTab === 'all' || (knownTab === 'out') === isKnown(c))
+      .filter((c) => !q || norm([c.word, c.ko, c.q, c.wrong, c.right].filter(Boolean).join(' ')).includes(q));
+    $('knownList').innerHTML = rows.length ? rows.map((c) => {
+      const k = isKnown(c), title = c.kind === 'fix' ? c.right : c.word, sub = c.kind === 'ask' ? (c.ko || '') : c.kind === 'fix' ? '내 실수: ' + c.wrong : c.ko;
+      return `<div class="sg${k ? ' isKnown' : ''}"><button class="knownBtn" data-id="${esc(c.id)}" data-on="${k ? '0' : '1'}">${k ? '다시 넣기' : '알아요 · 빼기'}</button>`
+        + `<div class="sgc">${ownMark(c)}<b>${esc(title)}</b><span>${esc(sub || '')}</span><span class="hl h${k ? '0' : 'n'}">${k ? '뺀 카드' : esc(knownState(c))} · ${esc(c.group)}</span></div></div>`;
+    }).join('') : '<div class="sgs" style="margin-top:10px">해당하는 카드가 없습니다.</div>';
+    $('knownList').querySelectorAll('.knownBtn').forEach((b) => { b.onclick = () => { setKnown(b.dataset.id, b.dataset.on === '1'); renderKnown(); }; });
+  };
+  const openKnown = () => { stopAll(); renderKnown(); $('knownPanel').hidden = false; $('knownPanel').scrollTop = 0; $('knownClose').focus({ preventScroll: true }); };
+  const closeKnown = () => { $('knownPanel').hidden = true; next(); };
+  $('knownBtn').onclick = openKnown; $('knownClose').onclick = closeKnown; $('knownFind').oninput = renderKnown;
   $('chunkBtn').onclick = openChunks; $('chunkClose').onclick = closeChunks;
   $('sigBtn').onclick = openSig; $('sigClose').onclick = closeSig;
   $('noahBtn').onclick = () => {
@@ -2637,6 +2697,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
     if(e.target===$('smallSettings')||inbox.open||$('transfer').open||$('rankPanel').open||e.target===$('openBox')||e.target?.closest?.('.deckNav'))return;
     if (!$('sigPanel').hidden) { if (e.key === 'Escape') { e.preventDefault(); closeSig(); } return; }
     if (!$('chunkPanel').hidden) { if (e.key === 'Escape') { e.preventDefault(); closeChunks(); } return; }
+    if (!$('knownPanel').hidden) { if (e.key === 'Escape') { e.preventDefault(); closeKnown(); } return; }
     // K: 예문의 '한글 뜻' 펼치기/접기. 빈칸 입력칸에 글자를 쓰는 중에는 Alt+K(맥은 Option+K)
     if (e.code === 'KeyK' && !e.ctrlKey && !e.metaKey && !e.shiftKey && (e.altKey || !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName))) {
       const boxes=[...cardEl.querySelectorAll('details.exko')];
@@ -2752,7 +2813,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
   if(legacyIds.size)save('legacyIds',[...legacyIds]);
   const present=o=>Object.keys(o.srs2||{}).length||Object.keys(o.exSeen||{}).length||o.mine?.length;
   const transfer=$('transfer');
-  const summary=()=>({deck:'tide1',legacyIds:[...legacyIds],srs2:srs,exSeen,mine,newDay,newLimit,mode,legacyOrder,resets,inbox:readBox(),boxGone});
+  const summary=()=>({deck:'tide1',legacyIds:[...legacyIds],srs2:srs,exSeen,mine,newDay,newLimit,mode,legacyOrder,resets,known:knownCards,inbox:readBox(),boxGone});
   const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   const localKey='ieltsTide:v1:';
   const mergeProgress=(o,auto=false)=>{
@@ -2764,6 +2825,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
     let added=0,replaced=0,progress=0,order=legacyOrder,fixes=0;
     const before=summary();
     if(o.resets&&typeof o.resets==='object')for(const [id,t] of Object.entries(o.resets))if(Number.isFinite(t)&&t>(resets[id]||0))resets[id]=t;
+    if(o.known&&typeof o.known==='object')for(const [id,x] of Object.entries(o.known))if(x&&Number.isFinite(x.t)&&x.t>(knownCards[id]?.t||0))knownCards[id]={on:!!x.on,t:x.t};
     for(const m of o.mine||[]){
       if(!/^m\d+$/.test(m?.id)||typeof m.wrong!=='string'||typeof m.right!=='string')throw Error('실수 카드 형식을 확인하세요.');
       if(!known.has(m.id)){mistakes.push(m);known.add(m.id);fixes++}
@@ -2800,7 +2862,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
     }
     const box=[...bm.values()].filter(x=>!((gone[x.key]||0)>=(x.t||0)&&gone[x.key])).sort((a,b)=>(b.t||0)-(a.t||0)||String(b.date||'').localeCompare(String(a.date||'')));
     const result='추가 '+added+'장 · 일정 갱신 '+replaced+'장 · 예문 진도 반영 '+progress+'장 · 실수 추가 '+fixes+'장';
-    const resultData={srs2:records,exSeen:seen,newDay:day,mine:mistakes,newLimit:limits,legacyOrder:order,resets,inbox:box,boxGone:gone};
+    const resultData={srs2:records,exSeen:seen,newDay:day,mine:mistakes,newLimit:limits,legacyOrder:order,resets,known:knownCards,inbox:box,boxGone:gone};
     const sourceIds=old?Object.keys(o.srs2):Array.isArray(o.legacyIds)?o.legacyIds:[];
     resultData.legacyIds=[...new Set([...legacyIds,...sourceIds.filter(id=>known.has(id)&&records[id])])];
     if(old&&!added&&!replaced&&!progress&&!fixes&&!Object.keys(o.srs2).some(id=>known.has(id))&&!o.mine?.length)throw Error('현재 단어장과 일치하는 기록이 없습니다.');
