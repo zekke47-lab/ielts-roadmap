@@ -1782,7 +1782,10 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
     if (!pvNeed(cur)) return false;
     const ids = queue.filter(pvNeed).map((c) => c.id);
     if (!ids.length) return false;
-    if (!pv || pv.ids.join() !== ids.join()) pv = { ids, k: 0 };
+    if (!pv || pv.ids.join() !== ids.join()) {   // 카드를 뺐거나 새 카드가 들어와도 보던 자리를 유지
+      const at = pv ? pv.ids[pv.k] : null, k0 = pv ? pv.k : 0;
+      pv = { ids, k: ids.includes(at) ? ids.indexOf(at) : k0 };
+    }
     pv.k = Math.min(pv.k, ids.length - 1); return true;
   };
   const pvCard = () => pv && allCards().find((x) => x.id === pv.ids[pv.k]);
@@ -1801,6 +1804,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
     renderCard(h, null);
     $('actions').innerHTML = `<div class="row2"><button id="pvPrev"${pv.k ? '' : ' disabled'}>← 이전</button><button id="pvListen">예문 듣기 (L)</button></div><div class="row2"><button class="show" id="pvNext" style="grid-column:1/-1">${last ? '다 봤습니다 · 문제 풀기 (Enter)' : '다음 (Enter)'}</button></div>`;
     $('pvPrev').onclick = () => pvGo(-1); $('pvNext').onclick = () => pvGo(1); $('pvListen').onclick = () => speakQ(e.en);
+    addKnownBtn(c.id);
   };
   const show = () => {
     if($('smallSettings').getAttribute?.('aria-expanded')!=='true')compactSettings(false);
@@ -2259,6 +2263,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
     renderCard(h, null);
     $('actions').innerHTML = `<div class="row2"><button id="introListen">예문 듣기 (L)</button><button class="show" id="introGo">연습 시작 (Enter)</button></div>`;
     $('introListen').onclick = () => speakQ(ex.en); $('introGo').onclick = startPractice;
+    addKnownBtn();
   };
   const showSay = () => {
     if (introOn()) { showIntro(); return; }
@@ -2666,9 +2671,9 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
     $('knownList').querySelectorAll('.knownBtn').forEach((b) => { b.onclick = () => { setKnown(b.dataset.id, b.dataset.on === '1'); renderKnown(); }; });
   };
   // 정답 화면의 '이미 아는 카드 · 빼기': 실수로 누르지 않게 두 번 눌러야 빠짐. 따로 떼어진 문장이면 그 청크 전체를 뺌
-  const addKnownBtn = () => {
-    if (!cur || week || !$('actions')) return;
-    const id = cur.parent || cur.id, b = document.createElement('button');
+  const addKnownBtn = (pick) => {   // pick: 미리 보기처럼 지금 화면의 카드가 cur와 다를 때 그 카드 id
+    if ((!cur && !pick) || week || !$('actions')) return;
+    const id = pick || cur.parent || cur.id, b = document.createElement('button');
     b.className = 'knownQuick'; b.textContent = '이미 아는 카드 · 빼기';
     b.onclick = () => {
       if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = '한 번 더 누르면 뺍니다 (카드 목록에서 다시 넣을 수 있음)'; return; }
