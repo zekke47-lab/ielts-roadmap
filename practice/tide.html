@@ -916,6 +916,33 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
  margin:0;color:#d9d6ee;font-size:clamp(15px,1.55vw,20px);font-weight:600;
  line-height:1.35;overflow-wrap:anywhere
 }
+
+/* 새 카드 미리 보기·청크 소개: 스크롤 없이 한 화면에 들어가도록 촘촘하게 */
+.card.pv-card{justify-content:center;padding:10px clamp(14px,3vw,30px)}
+.card.pv-card .tag{margin-bottom:6px}
+.card.pv-card .w{font-size:clamp(24px,2.6vw,32px)!important;line-height:1.25}
+.card.pv-card .w + .ko{font-size:16px!important;margin-top:2px!important}
+.card.pv-card .hint{margin-top:4px}
+.card.pv-card hr{margin:8px 0 6px}
+.card.pv-card .small{margin-top:4px}
+.card.pv-card .ex,.card.pv-card .model{margin-top:2px;font-size:clamp(18px,1.9vw,23px)!important;line-height:1.35}
+.card.pv-card .exko-ctx{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin-top:6px}
+.card.pv-card details.exko{margin-top:4px}
+.card.pv-card .pair{margin-top:6px}
+.card.pv-card .box.chunks{margin-top:8px;padding:6px 10px;font-size:13px;line-height:1.45;max-width:40em}
+.card.pv-card .box.chunks .t{font-size:11px;margin-bottom:1px}
+
+.card.pv-card.pv1 > .small:last-child{display:none}
+.card.pv-card.pv1 .ex,.card.pv-card.pv1 .model{font-size:clamp(16px,1.7vw,20px)!important}
+.card.pv-card.pv1 .box.chunks{max-width:none;column-count:2;column-gap:18px}
+.card.pv-card.pv2{padding-block:6px}
+.card.pv-card.pv2 .w{font-size:22px!important}
+.card.pv-card.pv2 .w + .ko{font-size:14px!important}
+.card.pv-card.pv2 hr{margin:4px 0}
+.card.pv-card.pv2 .pair,.card.pv-card.pv2 .hint{font-size:12px;line-height:1.35}
+.card.pv-card.pv3 .box.chunks{font-size:12px;line-height:1.3}
+.card.pv-card.pv3 .ex,.card.pv-card.pv3 .model{font-size:15px!important}
+.card.pv-card.pv3 .tag{margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -1754,10 +1781,19 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
     }
   };
 
+  // 미리 보기 카드가 넘치면 한 단계씩 더 촘촘하게 (pv1 → pv2 → pv3)
+  const fitPv = (again = true) => {
+    if (!cardEl.classList.contains('pv-card')) { if (!again) return; cardEl.classList.add('pv-card'); }
+    cardEl.classList.remove('pv1', 'pv2', 'pv3');
+    const over = () => cardEl.scrollHeight > cardEl.clientHeight + 1;
+    for (const k of ['pv1', 'pv2', 'pv3']) { if (!over()) break; cardEl.classList.add(k); }
+    if (again) { requestAnimationFrame(() => fitPv(false)); document.fonts?.ready.then(() => fitPv(false)); }   // 글꼴·화면 배치가 끝난 뒤 한 번 더 맞춤
+  };
+  addEventListener('resize', () => fitPv(false));
   const renderCard = (main, extra = null) => {
     const revealed = extra !== null;
     answerPage = 0;
-    cardEl.classList.toggle('answer-card', revealed);
+    cardEl.classList.toggle('answer-card', revealed); cardEl.classList.remove('pv-card', 'pv1', 'pv2', 'pv3');
     cardEl.classList.remove('is-paged');
     cardEl.innerHTML = revealed ? `<div class="answer-viewport"><div class="answer-sheet"><div class="answer-main">${main}</div>${extra ? `<div class="answer-extra">${extra}</div>` : ''}</div></div><div class="answer-pages" role="group" aria-label="정답 페이지" hidden><button type="button" aria-label="이전 페이지" aria-keyshortcuts="ArrowLeft" title="이전 페이지 (←)">← 이전</button><output aria-live="polite"></output><button type="button" aria-label="다음 페이지" aria-keyshortcuts="ArrowRight" title="다음 페이지 (→)">다음 →</button></div>` : main;
     cardEl.scrollTop = 0;
@@ -1804,8 +1840,9 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
       + `<hr><div class="small">예문</div><div class="ex">${exampleHtml({ word: c.word, example: e.en, blank: e.blank || c.blank }, false)}</div>` + koBox(e.en)
       + (e.ko && e.ko !== c.exampleKo && e.ko !== c.ko ? `<div class="ko" style="font-size:15px">${esc(e.ko)}</div>` : '')
       + (c.pair ? `<div class="pair">${esc(c.pair)}</div>` : '')
-      + `<div class="small" style="margin-top:12px">오늘 새 카드 ${pv.ids.length}개를 먼저 모두 보고 나서 문제를 풉니다. 이 예문은 이번 문제로 나오지 않습니다.</div>`;
-    renderCard(h, null);
+      + showLinks(c)
+      + `<div class="small">새 카드 ${pv.ids.length}개를 먼저 모두 본 뒤 문제를 풉니다. 이 예문은 문제로 나오지 않습니다.</div>`;
+    renderCard(h, null); fitPv();
     $('actions').innerHTML = `<div class="row2"><button id="pvPrev"${pv.k ? '' : ' disabled'}>← 이전</button><button id="pvListen">예문 듣기 (L)</button></div><div class="row2"><button class="show" id="pvNext" style="grid-column:1/-1">${last ? '다 봤습니다 · 문제 풀기 (Enter)' : '다음 (Enter)'}</button></div>`;
     $('pvPrev').onclick = () => pvGo(-1); $('pvNext').onclick = () => pvGo(1); $('pvListen').onclick = () => speakQ(e.en);
     addKnownBtn(c.id);
@@ -2264,7 +2301,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
       + (c.chunks?.length ? `<div class="small" style="margin-top:10px">${c.chunks.map(esc).join(' · ')}</div>` : '')
       + `<hr><div class="small">예문</div><div class="model">${markChunk(ex.en, c)}</div><div class="ko" style="font-size:15px">${esc(ex.ko || '')}</div>`
       + `<div class="small" style="margin-top:12px">예문을 듣고 소리 내어 두 번 따라 말한 뒤 연습을 시작하세요. 이 예문은 이번 연습 문제로 나오지 않습니다.</div>`;
-    renderCard(h, null);
+    renderCard(h, null); fitPv();
     $('actions').innerHTML = `<div class="row2"><button id="introListen">예문 듣기 (L)</button><button class="show" id="introGo">연습 시작 (Enter)</button></div>`;
     $('introListen').onclick = () => speakQ(ex.en); $('introGo').onclick = startPractice;
     addKnownBtn();
