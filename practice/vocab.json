@@ -2953,7 +2953,7 @@
    "group": "스피킹 틀",
    "word": "I'd like to talk about ~",
    "blank": "I'd like to talk about",
-   "ko": "~에 대해 말씀드릴게요 (Part 2 첫 문장)",
+   "ko": "~에 대해 말씀드리고 싶어요 (Part 2 첫 문장)",
    "example": "I'd like to talk about a park near my house.",
    "added": "2026-12-12",
    "cue": "Part 2 시작 · 무엇을 말할지 첫 문장에서 밝히기",
@@ -2992,23 +2992,23 @@
    "check": "(i'?d|i would) like to (talk|tell you) about|i'?m going to talk about",
    "drills": [
     {
-     "ko": "제 고향 근처에 있는 바닷가에 대해 말씀드릴게요.",
+     "ko": "제 고향 근처에 있는 바닷가에 대해 말씀드리고 싶어요.",
      "en": "I'd like to talk about a beach near my hometown."
     },
     {
-     "ko": "제가 가장 좋아하는 선생님에 대해 말씀드릴게요.",
+     "ko": "제가 가장 좋아하는 선생님에 대해 말씀드리고 싶어요.",
      "en": "I'd like to talk about my favourite teacher."
     },
     {
-     "ko": "제가 작년에 산 자전거에 대해 말씀드릴게요.",
+     "ko": "제가 작년에 산 자전거에 대해 말씀드리고 싶어요.",
      "en": "I'd like to talk about a bike I bought last year."
     },
     {
-     "ko": "제가 친구를 도와준 때에 대해 말씀드릴게요.",
+     "ko": "제가 친구를 도와준 때에 대해 말씀드리고 싶어요.",
      "en": "I'd like to talk about a time when I helped a friend."
     },
     {
-     "ko": "제가 자주 가는 카페에 대해 말씀드릴게요.",
+     "ko": "제가 자주 가는 카페에 대해 말씀드리고 싶어요.",
      "en": "I'd like to talk about a café I often go to."
     }
    ],
