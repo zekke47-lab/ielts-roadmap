@@ -880,6 +880,8 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
 .card.answer-card .box.related-chunks .t{color:#edc994;margin-bottom:4px}
 .card .answer-extra>.pair,.card .answer-extra>.syn{break-inside:avoid-column;margin-top:5px;padding:6px 10px}
 .card .answer-extra>.related-chunks{break-inside:avoid-column}
+.card .answer-extra>.answer-tips .tip-line+.tip-line{margin-top:4px;padding-top:4px;border-top:1px solid #8880c744}
+.card .answer-extra>.answer-tips{font-size:13px;line-height:1.4}
 .card .box.seen{background:transparent;border:0;padding:0;margin-top:13px}
 .card .seen .t{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#d5dfef;padding-bottom:6px;border-bottom:1px solid #435060}
 .card .seen .t small{font:400 10px/1.4 system-ui;color:#a3b3cb}
@@ -1208,6 +1210,10 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
     w.level=ratings[w.id].startsWith('1')?1:2;
   }
   const tier=c=>c.level||(['필수 연어','핵심 청크'].includes(c.group)?1:2);
+  const answerTips=c=>{
+    const points=[c.pair,c.examTip].filter(Boolean);
+    return points.length?'<div class="pair answer-tips">'+points.map(t=>'<div class="tip-line">'+esc(t)+'</div>').join('')+'</div>':'';
+  };
   const showLinks=c=>{
     const lines=[...(c.chunks||[]).map(t=>[c.levels?.[t]||tier(c),t]),...(c.moreLinks||[]).map(t=>[1,t])];
     if(!lines.length)return '';
@@ -1969,14 +1975,14 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
       if(producing(c) && norm(c.word)!==norm(answerOf(c))) extra+='<div class="baseword"><span class="baseword-label">기본 표현</span><div class="baseword-text">'+esc(c.word)+'</div></div>';
       extra+=showLinks(c);
       if (c.syn) extra += `<div class="syn">같은 뜻(알아보기용): ${esc(c.syn)}</div>`;
-      if (c.pair) extra += `<div class="pair">${esc(c.pair)}</div>`;
+      extra += answerTips(c);
       const seenN = Math.min(list.length, (exSeen[cur.id] || 0) + 1), now = exIdx(cur);
       const before = list.slice(0, seenN).map((e, k) => ({ e, k })).filter((o) => o.k !== now);
       if (before.length) extra += `<div class="box seen"><div class="t">앞서 본 예문 <small>Alt+K · 전체 뜻 보기 / 접기</small></div>${before.map((o,i) => `<div class="answer-item"><small>예문 ${i+1}</small> ${exampleHtml({ word: c.word, example: o.e.en, blank: o.e.blank }, false)}${listenButton(o.e.en)}${koBox(o.e.en)}</div>`).join('')}</div>`;
     }
     if (open && c.kind === 'fix') {
       if (c.syn) extra += `<div class="syn">같은 뜻(알아보기용): ${esc(c.syn)}</div>`;
-      if (c.pair) extra += `<div class="pair">${esc(c.pair)}</div>`;
+      extra += answerTips(c);
     }
     renderCard(h, open ? extra : null);
 
@@ -2420,7 +2426,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
       extra+=showLinks(c);
       const seenN = Math.min(list.length, (exSeen[cur.id] || 0) + 1), now = exIdx(cur);
       const before = list.slice(0, seenN).map((e, k) => ({ e, k })).filter((o) => o.k !== now);
-      if (c.pair) extra += `<div class="pair">${esc(c.pair)}</div>`;
+      extra += answerTips(c);
       if (before.length) extra += `<div class="box seen"><div class="t">앞서 연습한 문장</div>${before.map((o) => `<div class="answer-item">● ${markChunk(o.e.en, c)}</div>`).join('')}</div>`;
       if (c.swap?.length) extra += `<div class="box seen"><div class="t">바꿔 써도 되는 말</div>${c.swap.map((x) => `<div class="answer-item">● ${esc(x)}</div>`).join('')}</div>`;   // 부사·꾸미는 말 대안 (청크 자체는 그대로)
       extra = timingHtml('녹음 시작 후 첫 소리까지') + extra;
@@ -2526,6 +2532,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
       extra += timingHtml(c.part === 2 ? '녹음 시작 후 첫 소리까지' : '질문이 끝나고 대답 시작까지');
       extra += `<div class="box"><div class="t">이 질문의 신호</div><div class="answer-item">${esc(c.signal)}</div></div>`;
       extra += `<div class="box chunks"><div class="t">이 질문에 맞는 청크</div>${targets.map((w) => `<div class="answer-item">▸ <b>${esc(w.word)}</b> — ${esc(w.ko)}</div>`).join('')}</div>`;
+      extra += answerTips(c);
     }
     renderCard(h, open ? extra : null);
     bindJumps();
