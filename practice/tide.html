@@ -435,11 +435,8 @@
   .card .box .good { color: var(--success); } .card .box .slow { color: var(--warm); } .card .box .late { color: var(--danger); }
   #actions .recg { color: var(--muted); font-size: 12px; line-height: 1.45; }
   #actions .recg b { color: var(--accent); }
-  /* 말하기 카드 판정 기준 (2026-12-21, 사용자 요청) */
-  #actions .rubric { width: 100%; max-width: 40em; margin: 0 auto 8px; border-collapse: collapse; font-size: 12px; line-height: 1.45; color: var(--muted); }
-  #actions .rubric td { padding: 3px 8px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
-  #actions .rubric td:first-child { white-space: nowrap; font-weight: 600; color: inherit; }
-  #actions .rubric caption { caption-side: top; text-align: left; padding: 0 8px 4px; font-weight: 600; color: var(--muted); }
+  /* 말하기 카드 판정 기준: 각 판정 버튼 아래에 한 줄 (2026-12-21, 사용자 요청) */
+  .grade small.crit { margin-top: 3px; font-size: 11px; font-weight: 400; line-height: 1.35; opacity: .85; white-space: normal; word-break: keep-all; }
   .grade button.pick { box-shadow: inset 0 0 0 2px currentColor; }
   #actions .row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   #actions .row3 button { min-height: 44px; }
@@ -2380,20 +2377,19 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     return { g: 3, why: `대답 시작 ${f.toFixed(1)}초, 멈춤 없음. 아주 쉽게 나왔다면 쉬움을 눌러도 됩니다.` };
   };
   // 말하기 카드 판정 기준: 청크 자리에서 막혔는지로 판정 (시작 시간·문장 전체 유창함은 질문 카드·모의고사에서 판정)
-  const SAY_RUBRIC = '<table class="rubric"><caption>말하기 카드 판정 기준 — 청크 자리에서 막혔는지로 판정</caption>'
-    + [['다시 (1)', '청크가 안 나왔거나 모양이 틀림 (to 뒤에 -ing를 붙이는 등)'],
-       ['어려움 (2)', '청크는 맞았지만, 청크 자리에서 모양을 떠올리느라 멈춤'],
-       ['알맞음 (3)', '청크는 바로 나옴. 다른 단어를 찾느라 멈춘 것은 괜찮음'],
-       ['쉬움 (4)', '청크도 문장 전체도 막힘없이 나옴']].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('') + '</table>';
+  const SAY_CRIT = ['청크가 안 나왔거나 모양이 틀림 (to 뒤에 -ing를 붙이는 등)',
+    '청크는 맞았지만, 청크 자리에서 모양을 떠올리느라 멈춤',
+    '청크는 바로 나옴. 다른 단어를 찾느라 멈춘 것은 괜찮음',
+    '청크도 문장 전체도 막힘없이 나옴'];
   const gradeHtml = (c) => {
     let r = recommend();
-    const rubric = modeOf(c) === 'say' ? SAY_RUBRIC : '';
+    const crit = (k) => modeOf(c) === 'say' ? `<small class="crit">${SAY_CRIT[k]}</small>` : '';
     if (runOn(c) && run.idxs.length > 1 && modeOf(c) === 'say') {
       const last = run.k >= run.idxs.length - 1;
       const sm = ['이 문장만 내일 다시', '', '', ''];
-      return rubric + `<div class="recg">이번에는 문장 ${run.idxs.length}개를 이어서 말합니다(${PER_WHY[srs[c.id]?.lastG || 0]}). 문장마다 1~4로 판정하세요. '다시'를 누른 문장은 그 문장만 내일 따로 나옵니다.${last ? ' 카드의 다음 복습 날짜는 이번 문장들 중 가장 낮은 판정으로 정해집니다.' : ''}</div>`
+      return `<div class="recg">이번에는 문장 ${run.idxs.length}개를 이어서 말합니다(${PER_WHY[srs[c.id]?.lastG || 0]}). 문장마다 1~4로 판정하세요. '다시'를 누른 문장은 그 문장만 내일 따로 나옵니다.${last ? ' 카드의 다음 복습 날짜는 이번 문장들 중 가장 낮은 판정으로 정해집니다.' : ''}</div>`
         + (r ? `<div class="recg">추천: <b>${GNAMES[r.g - 1]}</b> — ${esc(r.why)}</div>` : '')
-        + `<div class="grade">${GNAMES.map((n, k) => `<button class="g${k + 1}${r && r.g === k + 1 ? ' pick' : ''}" data-g="${k + 1}">${n} (${k + 1})<small>${sm[k]}</small></button>`).join('')}</div>`;
+        + `<div class="grade">${GNAMES.map((n, k) => `<button class="g${k + 1}${r && r.g === k + 1 ? ' pick' : ''}" data-g="${k + 1}">${n} (${k + 1})<small>${sm[k]}</small>${crit(k)}</button>`).join('')}</div>`;
     }
     // 질문 카드: 힌트를 열었으면 추천 판정을 낮춤 (뜻을 봤으면 어려움, 청크를 봤거나 다시 대답했으면 다시)
     if (modeOf(c) === 'ask') {
@@ -2402,8 +2398,8 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
       else if (lv === 2) r = { g: 1, why: qRetry ? '처음 대답에서 청크가 나오지 않아 정답을 보고 다시 대답했으므로 다시가 맞습니다. 다시는 오늘 한 번 더, 내일 또 나옵니다.' : '청크를 보고 대답했으므로 혼자 떠올린 것이 아닙니다. 다시를 누르세요.' };
       else if (lv === 1 && (!r || r.g > 2)) r = { g: 2, why: '한국어 뜻을 보고 떠올렸으므로 어려움이 맞습니다.' + (r ? ' (' + r.why.split('.')[0] + ')' : '') };
     }
-    return rubric + (r ? `<div class="recg">추천: <b>${GNAMES[r.g - 1]}</b> — ${esc(r.why)}</div>` : '')
-      + `<div class="grade">${GNAMES.map((n, k) => `<button class="g${k + 1}${r && r.g === k + 1 ? ' pick' : ''}" data-g="${k + 1}">${n} (${k + 1})<small>${label(c, k + 1)}</small></button>`).join('')}</div>`;
+    return (r ? `<div class="recg">추천: <b>${GNAMES[r.g - 1]}</b> — ${esc(r.why)}</div>` : '')
+      + `<div class="grade">${GNAMES.map((n, k) => `<button class="g${k + 1}${r && r.g === k + 1 ? ' pick' : ''}" data-g="${k + 1}">${n} (${k + 1})<small>${label(c, k + 1)}</small>${crit(k)}</button>`).join('')}</div>`;
   };
   // ---- 녹음: 마이크 준비(누른 순간에 해야 권한 창이 뜸) → 녹음 시작 ----
   const ensureMic = async () => {
