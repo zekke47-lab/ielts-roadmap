@@ -1292,19 +1292,48 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     return exKoMap = m; };
   const koOpen = new Set();   // 이번 접속에서 펼쳐 둔 예문 — 화면을 다시 그려도 펼친 상태 유지
   // Keep each exam skill and its situation separate, including multi-skill contexts.
+  // Normalize the displayed IELTS labels; retain the original source metadata.
+  const examBadge = (skill, numbers = '') => {
+    const names = {reading:'Reading', listening:'Listening', writing:'Writing', speaking:'Speaking'};
+    const units = {reading:'Section', listening:'Part', writing:'Task', speaking:'Part'};
+    const limit = {reading:3,listening:4,writing:2,speaking:3};
+    const nums = [...new Set(String(numbers).split(/[^0-9]+/).filter(Boolean).map(Number).filter(n=>n>=1&&n<=limit[skill]))].sort((a,b)=>a-b);
+    const label = names[skill] + (nums.length ? ' '+units[skill]+' '+nums.join('·') : '');
+    return '<span class="ctx-badge '+skill+'">'+esc(label)+'</span>';
+  };
+  const normalizeContext = (raw) => {
+    const [head='',...tail] = String(raw||'').trim().split(/\s+·\s+/);
+    let type='',numbers='',remainder='',match;
+    const rules = [
+      ['reading', /^(?:Reading|리딩)(?:\s+(?:GT|Academic|General Training))?(?:\s+(?:Section|Part)\s*(\d+(?:\s*[·,–-]\s*\d+)*))?(?=\s|$)/i],
+      ['listening', /^(?:Listening|리스닝)(?:\s+(?:Section|Part)\s*(\d+(?:\s*[·,–-]\s*\d+)*))?(?=\s|$)/i],
+      ['writing', /^(?:Writing|라이팅)(?:\s+(?:GT|Academic|General Training))?(?:\s+Task\s*(\d+(?:\s*[·,–-]\s*\d+)*))?(?=\s|$)/i],
+      ['speaking', /^(?:Speaking|스피킹)(?:\s+Part\s*(\d+(?:\s*[·,–-]\s*\d+)*))?(?=\s|$)/i],
+      ['writing', /^Task\s*(\d+(?:\s*[·,–-]\s*\d+)*)(?=\s|$)/i],
+      ['speaking', /^Part\s*(\d+(?:\s*[·,–-]\s*\d+)*)(?=\s|$)/i],
+    ];
+    for(const [skill,rx] of rules) if((match=head.match(rx))){type=skill;numbers=match[1]||'';remainder=head.slice(match[0].length).trim();break;}
+    if(!type && (match=head.match(/^(?:GT|General Training)\s+(.*?)편지(?=\s|$)/i))){
+      type='writing';numbers='1';remainder=[match[1].trim()?match[1].trim()+' 편지':'',head.slice(match[0].length).trim()].filter(Boolean).join(' · ');
+    }
+    // A bare topic is not sufficient evidence for an exam part.
+    if(!type)return {type:'',numbers:'',topic:[head,...tail].filter(Boolean).join(' · ')};
+    return {type,numbers,topic:[remainder,...tail].filter(Boolean).join(' · ')};
+  };
   const contextHtml=(ctx)=>{
-    const rows=String(ctx||'').split(/\s+\/\s+/).map(raw=>{
-      const parts=raw.trim().split(/\s+·\s+/);
-      let head=parts.shift()||'', detail=parts.join(' · '), type='';
-      const prefix=head.match(/^(Reading(?: GT| Academic)?(?: Section \d+(?:·\d+)*)?|Listening(?: Section \d+(?:·\d+)*)?|Writing(?: Task \d+(?:·\d+)*)?|스피킹(?: Part \d+(?:·\d+)*)?|GT(?:\s+\S+)?\s+편지|Task \d+(?:·\d+)*|Part \d+(?:·\d+)*)(?=\s|$)/i);
-      if(prefix){
-        const label=prefix[0], remainder=head.slice(label.length).trim();
-        type=/^Reading/i.test(label)?'reading':/^Listening/i.test(label)?'listening':/^(Writing|GT|Task)/i.test(label)?'writing':/^(스피킹|Part)/i.test(label)?'speaking':'';
-        return '<div class="ctx-row"><span class="ctx-badge '+type+'">'+esc(label)+'</span>'+([remainder,detail].filter(Boolean).length?'<span class="ctx-topic">'+esc([remainder,detail].filter(Boolean).join(' · '))+'</span>':'')+'</div>';
-      }
-      return '<div class="ctx-row"><span class="ctx-topic">'+esc([head,detail].filter(Boolean).join(' · '))+'</span></div>';
-    });
-    return '<div class="exko-ctx" aria-label="IELTS 시험 상황">'+rows.join('')+'</div>';
+    const rows=String(ctx||'').split(/\s+\/\s+/).map(normalizeContext);
+    // A bare topic after a labeled context (e.g. hotel complaint) belongs to that situation.
+    const merged=[];
+    for (const row of rows) {
+      const last=merged[merged.length-1];
+      if(!row.type && last?.type && row.topic) last.topic=[last.topic,row.topic].filter(Boolean).join(' · ');
+      else if(row.type||row.topic) merged.push({...row});
+    }
+    return '<div class="exko-ctx" aria-label="IELTS 시험 상황">'+merged.map(({type,numbers,topic})=>'<div class="ctx-row">'+(type?examBadge(type,numbers):'')+(topic?'<span class="ctx-topic">'+esc(topic)+'</span>':'')+'</div>').join('')+'</div>';
+  };
+  const speakingBadge = (cue) => {
+    const n=[...String(cue||'').matchAll(/\bPart\s*([1-3](?:\s*[·,]\s*[1-3])*)/gi)].map(m=>m[1]).join('·');
+    return examBadge('speaking',n);
   };
   const koBox = (en) => { const k = String(en || '').trim(), x = exKo()[k]; if (!x) return '';
     return `${x.ctx ? contextHtml(x.ctx) : ''}<details class="exko" data-en="${esc(k)}"${koOpen.has(k) ? ' open' : ''}><summary title="단축키 K · 입력칸에서는 Alt+K">한글 뜻 (K)</summary><div class="exko-ko">${esc(x.ko)}</div></details>`; };
@@ -2525,7 +2554,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
   const startPractice = () => { if (!introOn()) return; introSeen.add(cur.id); stopAll(); showSay(); };
   const showIntro = () => {
     const c = view(cur), ex = introEx();
-    let h = `<div class="tag">${ownMark(c)}${esc(c.group)} · 말하기 · 처음 보는 청크</div>`
+    let h = `<div class="tag">${ownMark(c)}${speakingBadge(c.cue)} · 처음 보는 청크</div>`
       + `<div class="w" style="font-size:30px">${esc(c.word)}</div><div class="ko" style="font-size:19px;margin-top:6px">${esc(c.ko)}</div>`
       + (c.cue ? `<div class="hint" style="margin-top:12px">언제 쓰나요: ${esc(c.cue)}</div>` : '')
       + (c.chunks?.length ? `<div class="small" style="margin-top:10px">${c.chunks.map(esc).join(' · ')}</div>` : '')
@@ -2540,7 +2569,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     if (introOn()) { showIntro(); return; }
     const c = view(cur), r = rec(c.id), list = exList(cur), dr = c.drill;
     const state = isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
-    let h = `<div class="tag">${ownMark(c)}${c.kind==="fix"?"":rankMark(tier(c))}${esc(c.group)} · 말하기 · ${state}${list.length > 1 ? ` · 문장 ${exIdx(cur) + 1}/${list.length}` : ''}${runOn(cur) && run.idxs.length > 1 ? ` · 이번 묶음 ${run.k + 1}/${run.idxs.length}` : ''}</div>`;
+    let h = `<div class="tag">${ownMark(c)}${c.kind==="fix"?"":rankMark(tier(c))}${speakingBadge(c.cue)} · ${state}${list.length > 1 ? ` · 문장 ${exIdx(cur) + 1}/${list.length}` : ''}${runOn(cur) && run.idxs.length > 1 ? ` · 이번 묶음 ${run.k + 1}/${run.idxs.length}` : ''}</div>`;
     let extra = '';
     h += `<div class="ko">${esc(dr.ko)}</div>`;
     if (!open) {
@@ -2634,7 +2663,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
   const showAsk = () => {
     const c = cur, r = rec(c.id);
     const state = isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
-    let h = `<div class="tag">${ownMark(c)}${week ? `7일 점검 ${week.total - week.ids.length + 1}/${week.total} · ` : ''}${c.kind==="fix"?"":rankMark(tier(c))}${esc(c.group)} · 질문 · ${state}${lastHint(c.id) ? ` · 지난번: ${hintText(lastHint(c.id))}` : ''}</div>`, extra = '';
+    let h = `<div class="tag">${ownMark(c)}${week ? `7일 점검 ${week.total - week.ids.length + 1}/${week.total} · ` : ''}${c.kind==="fix"?"":rankMark(tier(c))}${examBadge("speaking",c.part)} · 질문 · ${state}${lastHint(c.id) ? ` · 지난번: ${hintText(lastHint(c.id))}` : ''}</div>`, extra = '';
     const targets = c.targets.map(byId).filter(Boolean);
     const hintBox = () => (qHint >= 1 ? `<div class="box qhint"><div class="t">힌트 1 · 질문의 신호와 뜻</div><div class="answer-item">${esc(c.signal)}</div>${targets.map((w) => `<div class="answer-item">▸ ${esc(w.ko)}</div>`).join('')}</div>` : '')
       + (qHint >= 2 ? `<div class="box qhint"><div class="t">힌트 2 · 청크</div>${targets.map((w) => `<div class="answer-item">▸ <b>${esc(w.word)}</b></div>`).join('')}</div>` : '');
@@ -2881,7 +2910,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
       const last = logs[logs.length - 1];
       const lvl = !last ? 'n' : (last.s || last.r || last.h === 2) ? '2' : last.h === 1 ? '1' : '0';
       return `<div class="sg"><div class="sgc">${w.own ? '<span class="own">내 문장</span>' : ''}<b>${esc(w.word)}</b><span>${esc(w.ko)}</span><span class="hl h${lvl}">최근 질문 카드: ${esc(hintText(last))}${last ? ' · ' + esc(last.d) : ''}</span></div>`
-        + mine.map((q) => `<div class="sgq"><span class="pt">P${q.part}</span>${esc(q.q)}<div class="sgs">${esc(q.signal)}${lastHint(q.id) ? ' · 지난번: ' + esc(hintText(lastHint(q.id))) : ''}</div></div>`).join('') + `</div>`;
+        + mine.map((q) => `<div class="sgq">${examBadge("speaking",q.part)} ${esc(q.q)}<div class="sgs">${esc(q.signal)}${lastHint(q.id) ? ' · 지난번: ' + esc(hintText(lastHint(q.id))) : ''}</div></div>`).join('') + `</div>`;
     }).join('');
     $('sigPanel').hidden = false; $('sigPanel').scrollTop = 0; $('sigClose').focus({ preventScroll: true });
   };
