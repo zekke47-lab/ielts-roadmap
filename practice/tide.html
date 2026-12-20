@@ -2001,6 +2001,15 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     cardEl.innerHTML = revealed ? `<div class="answer-viewport"><div class="answer-sheet"><div class="answer-main"><div class="answer-section-label">정답 확인</div>${main}</div>${extra ? `<div class="answer-extra"><div class="answer-section-label">관련 표현 · 학습 자료</div>${extra}</div>` : ''}</div></div><div class="answer-pages" role="group" aria-label="정답 페이지" hidden><button type="button" aria-label="이전 페이지" aria-keyshortcuts="ArrowLeft" title="이전 페이지 (←)">← 이전</button><output aria-live="polite"></output><button type="button" aria-label="다음 페이지" aria-keyshortcuts="ArrowRight" title="다음 페이지 (→)">다음 →</button></div>` : main;
     cardEl.scrollTop = 0;
     if (!revealed) return;
+    // Put the actual answer before the example, especially on narrow screens.
+    const mainPanel = cardEl.querySelector('.answer-main');
+    const comparison = mainPanel?.querySelector('.comparison');
+    const example = mainPanel?.querySelector('.tideExample');
+    if (comparison && example) {
+      const verdictNode = mainPanel.querySelector('.verdict');
+      if (verdictNode) mainPanel.insertBefore(verdictNode, example);
+      mainPanel.insertBefore(comparison, example);
+    }
     const pager = cardEl.querySelector('.answer-pages');
     pager.firstElementChild.onclick = () => { answerPage--; fitAnswer(); };
     pager.lastElementChild.onclick = () => { answerPage++; fitAnswer(); };
