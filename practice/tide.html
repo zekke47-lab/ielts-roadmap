@@ -2381,8 +2381,21 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     '청크는 맞았지만, 청크 자리에서 모양을 떠올리느라 멈춤',
     '청크는 바로 나옴. 다른 단어를 찾느라 멈춘 것은 괜찮음',
     '청크도 문장 전체도 막힘없이 나옴'];
+  // 말하기 카드 추천 (2026-12-21): 버튼 아래 판정 기준과 같게 — 청크 자리에서 막혔는지가 기준.
+  // 시작 시간은 한국어 문장을 읽는 시간이 섞이므로 판정을 내리지 않고 확인할 점으로만 알림. 멈춘 위치가 청크인지는 시간으로 알 수 없어 사용자가 녹음을 듣고 고름.
+  const sayRecommend = (c) => {
+    if (hinted) return { g: 1, why: '청크 힌트(H)를 보고 말했으므로 청크가 스스로 나온 것이 아닙니다. 다시가 맞습니다.' };
+    if (!recUrl && !said) return null;
+    if (SR && said && !findChunk(said, c)) return { g: 1, why: '받아쓰기에서 청크가 보이지 않습니다. 내 녹음을 들어 보고 청크가 맞게 나왔다면, 받아쓰기 오류이니 아래 기준대로 다른 판정을 고르세요.' };
+    const pre = SR && said ? '청크가 들어갔습니다. ' : '청크가 맞게 나왔는지 녹음을 듣고 확인하세요. ';
+    if (!vad || vad.first === null) return { g: 3, why: pre + '말하기 시간을 재지 못했습니다. 문장 전체가 막힘없이 나왔다면 쉬움을 누르세요.' };
+    const f = vad.first, n = vad.pauses.length;
+    if (n) return { g: 3, why: pre + `${PAUSE}초 넘게 멈춘 곳 ${n}번. 멈춘 곳 줄을 눌러 들어 보고, 청크 자리에서 모양을 떠올리느라 멈췄다면 어려움, 다른 단어를 찾느라 멈췄다면 알맞음입니다.` };
+    if (f > 4) return { g: 3, why: pre + `멈춤은 없지만 시작까지 ${f.toFixed(1)}초 걸렸습니다. 청크 모양이 안 떠올라 늦었다면 어려움, 한국어 문장을 읽고 내용을 정하느라 늦었다면 쉬움을 눌러도 됩니다.` };
+    return { g: 4, why: pre + `시작 ${f.toFixed(1)}초, 멈춤 없음. 문장 전체가 막힘없이 나왔으므로 쉬움입니다.` };
+  };
   const gradeHtml = (c) => {
-    let r = recommend();
+    let r = modeOf(c) === 'say' ? sayRecommend(c) : recommend();
     const crit = (k) => modeOf(c) === 'say' ? `<small class="crit">${SAY_CRIT[k]}</small>` : '';
     if (runOn(c) && run.idxs.length > 1 && modeOf(c) === 'say') {
       const last = run.k >= run.idxs.length - 1;
