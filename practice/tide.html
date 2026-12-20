@@ -1012,6 +1012,133 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
   .study-layout:has(.controls:not(.expanded)) .stats > span:nth-child(n+4) { display: none; }
 }
 </style>
+
+<style id="tide-clean-study">
+/* Calm, full-width study workspace. Keep the learning controls and data intact. */
+body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
+.masthead{background:#111819;border-color:#283537}
+.deckNav,#groupLabel,#groupBar,#dueModes{display:none!important}
+.study-layout{gap:12px 22px}
+.controls,.foot,.stats,.card{box-shadow:none}
+.controls,.foot{background:#171f21;border-color:#344143;border-radius:12px}
+.controls{padding:14px}
+.controls .control-label{font-size:11px;color:#91a5a5;margin-bottom:9px}
+.controls .modebar{gap:5px}
+.controls .modebar button{min-height:40px;padding:8px 11px;border-radius:7px;font-size:14px}
+.controls .modebar button.on,.controls .modebar button.on:hover{background:#243e36;border-color:#527a6b;box-shadow:inset 3px 0 #8ce9ca}
+.controls :is(#writeBar,#knownBar,#sayBar,#askBar){margin-top:12px;padding-top:12px;border-top:1px solid #354143;gap:5px}
+.controls :is(#writeBar,#knownBar,#sayBar,#askBar) button{min-height:33px;border-radius:6px;border-color:#354346}
+.controls #writeBar button{flex:1 1 auto}
+.foot{padding:12px;gap:10px}
+.foot .utility-top{gap:8px}
+.foot .utility-top .limit{font-size:12px}
+.foot .bar{gap:6px}
+.foot .bar button{min-height:35px;font-size:12px}
+#syncMini{opacity:.85}
+.stats{background:#161f21;border:1px solid #364345;border-radius:11px;margin-bottom:10px;padding:0}
+.stats>span{min-height:34px}
+.stats>span:nth-child(n+4){margin-top:0;padding-block:4px;min-height:27px}
+.stats>span:nth-child(3){background:#1c2e29}
+.card,.card.answer-card{background:#1a2425;border:1px solid #455653;border-radius:15px}
+.card::before,.card::after{display:none}
+.card:not(.answer-card){background:radial-gradient(ellipse at 50% 10%,#20322e,#192324 70%)}
+.card .tag{background:transparent;border:0;color:#a6b9b6;border-radius:0;padding:0;font-size:12px}
+.card .tag .rank{opacity:.9}
+.card .tideExample .ex{color:#f3f7f5}
+.card .tideExample .ex b,.answer-card .model b{color:#a1ead2}
+.card.answer-card{padding:clamp(13px,2vh,24px) clamp(16px,2vw,30px);text-align:left}
+.answer-sheet{gap:20px;line-height:1.5}
+.answer-main,.answer-extra{min-width:0}
+.answer-main>*,.answer-extra>*{break-inside:avoid-column}
+.answer-main>.answer-section-label,.answer-extra>.answer-section-label{display:block;font-size:12px;line-height:1.4;font-weight:650;color:#a6b8b7;letter-spacing:.01em;margin:0 0 11px;padding:0 0 8px;border-bottom:1px solid #445451;break-after:avoid-column}
+.answer-card .tag{margin:0 0 10px;color:#a8b8b6;font-size:11px}
+.answer-card .ko,.answer-card .cue{font-size:clamp(18px,1.45vw,23px);color:#e7efed;line-height:1.4}
+.answer-card .model,.answer-card .ex{font-size:clamp(20px,1.6vw,26px);line-height:1.45}
+.answer-card .model{padding:12px 15px;margin-top:8px;background:#202e2d;border:1px solid #3b5650;border-radius:9px;color:#eef5f2}
+.answer-card .said{padding:11px 13px;background:#22292c;border:1px solid #3b484a;border-radius:8px;margin-top:12px;color:#dbe5e4;line-height:1.55;font-size:15px}
+.answer-card .small,.answer-card .hint,.answer-card .ok,.answer-card .no{margin-top:8px;line-height:1.5}
+.answer-card .tideExample{border:1px solid #3b5750;background:#1c2b29;border-radius:9px;margin:12px 0;padding:12px 15px}
+.answer-card hr{border-color:#435250;margin:14px 0}
+.answer-card .comparison{gap:7px;margin:10px 0}
+.answer-card .comparison>div{border-radius:8px;padding:10px 13px;border:1px solid #404a4e;background:#242a2d;grid-template-columns:80px minmax(0,1fr);font-size:clamp(19px,1.6vw,25px)}
+.answer-card .comparison>div+div,.answer-card .comparison>div+div:has(mark){background:#21382f;border-color:#507b68}
+.answer-card .comparison>div:has(mark):first-child{border-color:#88514f;background:#302628}
+.answer-card .comparison small{color:#a8b9bc;font-size:12px}
+.answer-card .comparison>div+div small{color:#a4dcc7}
+.answer-card .verdict{margin:0 0 4px}
+.answer-card .box,.answer-card .box.seen,.answer-card .box.chunks,.answer-card .box.related-chunks{background:#20292b;border:1px solid #3b484b;border-radius:9px;margin:0 0 12px;padding:12px 14px;font-size:14px;line-height:1.55;color:#d9e3e2}
+.answer-card .box .t,.answer-card .box.seen .t{color:#c5d5d3;font-size:12px;font-weight:700;margin-bottom:7px;padding:0 0 6px;border-bottom:1px solid #3a484a}
+.answer-card .box.related-chunks,.answer-card .box.chunks{border-color:#5d503e;background:#272922}
+.answer-card .box.related-chunks .t,.answer-card .box.chunks .t{color:#e6c699;border-color:#544b3c}
+.answer-card .box.chunks b{color:#edcf9f}
+.answer-card .box .answer-item+.answer-item{margin-top:5px}
+.answer-card .box.seen .answer-item{background:transparent;border:0;border-radius:0;margin:0;padding:8px 0;border-bottom:1px solid #364346}
+.answer-card .box.seen .answer-item:last-child{border-bottom:0;padding-bottom:0}
+.answer-card .answer-extra>.pair,.answer-card .answer-extra>.syn{border:1px solid #514b6a;background:#232331;color:#dcd4f2;border-radius:9px;padding:11px 14px;margin:0 0 12px;font-size:14px;line-height:1.55}
+.answer-card .answer-extra>.answer-tips .tip-line+.tip-line{margin-top:7px;padding-top:7px}
+.answer-card .answer-tips .tip-heading{font-size:12px;font-weight:700;color:#c8bcec;margin-bottom:7px}
+.answer-card .baseword{padding:0 0 11px;margin:0 0 13px;border-bottom:1px solid #455250}
+.answer-card .baseword-label{background:transparent;color:#c2b6e4;border:0;padding:0;margin:0 0 4px}
+.answer-card .baseword-text{color:#e1dced;font-size:19px}
+.answer-card .syn:not(.answer-extra>.syn){margin-top:10px;color:#bccbce}
+.answer-pages{border-top:1px solid #344345;padding-top:7px}
+#actions:not(:empty){gap:7px;margin-top:9px}
+#actions .grade{gap:8px}
+#actions .grade button{min-height:48px;border-radius:8px}
+#actions :is(.row2,.row3) button{min-height:35px}
+#actions .knownQuick{min-height:27px;margin:0}
+@container (min-width: 670px){
+ .answer-sheet:has(.answer-extra){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px}
+ .answer-extra{border-left:1px solid #445451;padding-left:24px}
+ .is-paged .answer-sheet{column-count:2;column-gap:26px}
+ .is-paged .answer-extra{border-left:0;padding-left:0}
+}
+@media(min-width:741px){
+ .wrap{width:min(100% - 48px,1720px)}
+ .study-layout{grid-template-columns:minmax(205px,245px) minmax(0,1fr);padding-block:12px}
+ .masthead .wrap{min-height:48px}
+ .study-sidebar{gap:10px}
+ .review{min-height:0}
+}
+@media(min-width:741px) and (max-height:780px){
+ .study-layout{padding-block:7px}
+ .masthead .wrap{min-height:40px}
+ .stats>span{min-height:27px}
+ .stats>span:nth-child(n+4){min-height:22px;padding-block:2px}
+ .card.answer-card{padding-block:12px}
+ .answer-card .box,.answer-card .box.seen,.answer-card .box.chunks,.answer-card .box.related-chunks{padding:9px 11px;margin-bottom:9px}
+ .answer-card .tideExample,.answer-card .model{padding:9px 12px}
+ #actions:not(:empty){margin-top:6px;gap:5px}
+ #actions .grade button{min-height:44px}
+}
+@media(max-width:740px){
+ .wrap{width:calc(100% - 20px)}
+ .masthead .wrap{min-height:37px}
+ .study-layout{gap:6px;padding-block:6px}
+ .controls{padding:6px}
+ .controls .modebar button{min-height:32px;font-size:12px;padding:4px 2px}
+ #smallSettings{min-height:24px;margin:3px 0 0;padding:2px 7px;background:transparent;color:#b2c4c1;border:0;font-size:11px}
+ .study-layout:has(.controls:not(.expanded)) .foot{display:none}
+ .study-layout:has(.controls:not(.expanded)){grid-template-rows:auto minmax(0,1fr)}
+ .study-layout:has(.controls:not(.expanded)) .stats>span:nth-child(n+4){display:flex}
+ .stats{margin-bottom:6px}
+ .stats>span{min-height:25px;padding:2px 5px}
+ .stats>span:nth-child(n+4){min-height:20px;padding:2px 5px}
+ .controls :is(#writeBar,#knownBar,#askBar,#sayBar){margin-top:5px;padding-top:5px}
+ .foot{padding:6px;gap:5px}
+ .card.answer-card{padding:10px}
+ .answer-sheet{gap:10px}
+ .answer-main>.answer-section-label,.answer-extra>.answer-section-label{margin-bottom:7px;padding-bottom:5px}
+ .answer-card .comparison>div{grid-template-columns:55px minmax(0,1fr);padding:8px;font-size:19px}
+ .answer-card .box,.answer-card .box.seen,.answer-card .box.chunks,.answer-card .box.related-chunks,.answer-card .answer-extra>.pair,.answer-card .answer-extra>.syn{padding:8px 10px;margin-bottom:8px;font-size:13px}
+ .answer-card .tideExample,.answer-card .model,.answer-card .said{padding:8px 10px}
+ .answer-card .model,.answer-card .ex{font-size:19px}
+ #actions:not(:empty){margin-top:5px;gap:5px}
+ #actions .grade button{min-height:42px;font-size:13px}
+ #actions :is(.row2,.row3) button{min-height:31px;font-size:12px}
+}
+</style>
+
 </head>
 <body>
 <header class="masthead">
@@ -1026,7 +1153,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
   <section class="controls" aria-label="학습 설정">
     <div class="control-label" id="modeLabel">학습 모드</div>
     <div class="bar modebar" id="modeBar" role="group" aria-labelledby="modeLabel"></div>
-    <button type="button" id="smallSettings" aria-expanded="false" aria-controls="groupBar writeBar knownBar sayBar askBar studyStats">카드 유형 · 설정</button><div class="control-label filter-label" id="groupLabel">카드 유형</div>
+    <button type="button" id="smallSettings" aria-expanded="false" aria-controls="groupBar writeBar knownBar sayBar askBar studyStats">학습 설정 ▾</button><div class="control-label filter-label" id="groupLabel">카드 유형</div>
     <div class="bar" id="groupBar" role="group" aria-labelledby="groupLabel"></div>
     <div class="bar" id="writeBar" role="group" aria-label="쓰기 설정">
       <button id="dirBtn"></button>
@@ -1212,7 +1339,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
   const tier=c=>c.level||(['필수 연어','핵심 청크'].includes(c.group)?1:2);
   const answerTips=c=>{
     const points=[c.pair,c.examTip].filter(Boolean);
-    return points.length?'<div class="pair answer-tips">'+points.map(t=>'<div class="tip-line">'+esc(t)+'</div>').join('')+'</div>':'';
+    return points.length?'<div class="pair answer-tips"><div class="tip-heading">학습 팁</div>'+points.map(t=>'<div class="tip-line">'+esc(t)+'</div>').join('')+'</div>':'';
   };
   const showLinks=c=>{
     const lines=[...(c.chunks||[]).map(t=>[c.levels?.[t]||tier(c),t]),...(c.moreLinks||[]).map(t=>[1,t])];
@@ -1654,7 +1781,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
   const isKnown = (c) => !!knownCards[c.parent || c.id]?.on;
   const eligible=c=>!isKnown(c) && (!reviewOnly || (!!rec(c.id) && legacyIds.has(c.parent||c.id)));
   let exSeen = load('exSeen', {});           // id -> 지금까지 채점한 횟수 (볼 때마다 다음 예문으로 넘어감)
-  let dir = load('dir2', 'ko'), typing = load('typing', true), group = load('group', '전체');
+  let dir = load('dir2', 'ko'), typing = load('typing', true), group = '전체';
   let mode = load('mode', 'write');          // write: 뜻 보고 쓰기 / say: 한국어 문장 보고 청크 넣어 말하기 / ask: 영어 질문 듣고 알맞은 청크를 골라 대답하기
   const modeOf = (c) => c.kind === 'ask' ? 'ask' : (c.mode === 'say' && c.kind !== 'fix') ? 'say' : 'write';
   const SUB = {
@@ -1871,7 +1998,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
     answerPage = 0;
     cardEl.classList.toggle('answer-card', revealed); cardEl.classList.remove('pv-card', 'pv1', 'pv2', 'pv3');
     cardEl.classList.remove('is-paged');
-    cardEl.innerHTML = revealed ? `<div class="answer-viewport"><div class="answer-sheet"><div class="answer-main">${main}</div>${extra ? `<div class="answer-extra">${extra}</div>` : ''}</div></div><div class="answer-pages" role="group" aria-label="정답 페이지" hidden><button type="button" aria-label="이전 페이지" aria-keyshortcuts="ArrowLeft" title="이전 페이지 (←)">← 이전</button><output aria-live="polite"></output><button type="button" aria-label="다음 페이지" aria-keyshortcuts="ArrowRight" title="다음 페이지 (→)">다음 →</button></div>` : main;
+    cardEl.innerHTML = revealed ? `<div class="answer-viewport"><div class="answer-sheet"><div class="answer-main"><div class="answer-section-label">정답 확인</div>${main}</div>${extra ? `<div class="answer-extra"><div class="answer-section-label">관련 표현 · 학습 자료</div>${extra}</div>` : ''}</div></div><div class="answer-pages" role="group" aria-label="정답 페이지" hidden><button type="button" aria-label="이전 페이지" aria-keyshortcuts="ArrowLeft" title="이전 페이지 (←)">← 이전</button><output aria-live="polite"></output><button type="button" aria-label="다음 페이지" aria-keyshortcuts="ArrowRight" title="다음 페이지 (→)">다음 →</button></div>` : main;
     cardEl.scrollTop = 0;
     if (!revealed) return;
     const pager = cardEl.querySelector('.answer-pages');
@@ -1888,7 +2015,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
   const compactSettings=(expanded)=>{
     $('smallSettings').setAttribute('aria-expanded',expanded?'true':'false');
     $('smallSettings').parentElement?.classList.toggle('expanded',expanded);
-    $('smallSettings').textContent=expanded?'설정 접기 ▴':group+' · 카드 유형 및 설정 ▾';
+    $('smallSettings').textContent=expanded?'학습 설정 접기 ▴':'학습 설정 ▾';
   };
   $('smallSettings').onclick=()=>compactSettings($('smallSettings').getAttribute('aria-expanded')!=='true');
   // ---- 쓰기 새 카드 미리 보기 ----
