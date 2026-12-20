@@ -203,6 +203,13 @@ main>section,.grid>section,.grid>aside{
 #undoGrade,#allRows,#dailyUndo{font-size:12px;padding:5px 6px}
 .grid>aside>.row{flex-wrap:wrap;gap:4px}
 #count{font-size:clamp(14px,1.3vw,20px)}
+ .todayMeta{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none;white-space:nowrap;font-size:11px}
+ .todayBadge{font-size:11px;font-weight:700;color:#e6cfa5;line-height:1.2}
+ [data-today=done] .todayBadge,#dailyList [data-today=done] small{color:#86d2a8}
+ [data-today=retry] .todayBadge,#dailyList [data-today=retry] small{color:#ff8580}
+ [data-today=pending] .todayBadge,#dailyList [data-today=pending] small{color:#e6cfa5}
+ #dailyList [data-today=done]{opacity:.82}
+ @media(max-width:560px){.todayBadge,.todayMeta{font-size:10px}}
 @media(max-width:540px){#dailyList button{grid-template-columns:46px 1fr;gap:3px}#dailyList small{grid-column:2}#daily{padding:12px}}
 </style></head><body>
 <main>
@@ -338,7 +345,11 @@ const paint=r=>!r.included?'#626872':colors[r.grade];
 
 // One review catalog across this browser's audio library.
 const dueNow=r=>r.included&&(due(r)<=today()||again(r));
-const reviewOrder=(a,b)=>(again(a)?a.retryAt:0)-(again(b)?b.retryAt:0);
+const doneToday=r=>r.included&&r.srs?.last===today()&&!dueNow(r);
+ const inToday=r=>dueNow(r)||doneToday(r);
+ const reviewOrder=(a,b)=>Number(doneToday(a))-Number(doneToday(b))||(again(a)?a.retryAt:0)-(again(b)?b.retryAt:0);
+ const todayState=r=>again(r)&&r.included?'retry':doneToday(r)?'done':dueNow(r)?'pending':'';
+ const todayLabel=r=>({retry:'↻ 다시 필요',done:'✓ 오늘 완료',pending:'오늘 미완료'})[todayState(r)]||'';
 const undoKey='drill-ui:gradeUndo';
 let undoStack=[],dailySeq=0;
 try{undoStack=JSON.parse(sessionStorage.getItem(undoKey)||'[]').filter(u=>u.day===today())}catch{}
@@ -379,7 +390,7 @@ function undoGrade(){
  if(here){if(!save()){restoreGrade(r,u.after);return dailyMessage('저장 공간을 확인해 주세요.')}}
  else localStorage.setItem(u.k,JSON.stringify(data));
  undoStack.pop();syncUndo();
- if(here){if(!dueNow(r))filter=false;choose(r);center(r.s);if($("daily").open)$("daily").close()}
+ if(here){if(!inToday(r))filter=false;choose(r);center(r.s);if($("daily").open)$("daily").close()}
  if($('daily').open||!here)openDaily('등급 취소 · '+u.title+' · '+fmt(u.s));
  else say('등급 취소 · '+fmt(u.s)+' · '+gradeName(r))
  }catch{dailyMessage('기록을 읽거나 저장하지 못했습니다.')}
@@ -388,7 +399,7 @@ function dailyMessage(msg){if($('daily').open)$('dailyInfo').textContent=msg;els
 function dailyRows(list){
  const all=list.map(r=>({...r,...migrate(r),marked:!!r.marked})).sort((a,b)=>a.s-b.s);
  const labels=markLabels(all);
- return all.map((r,index)=>({...r,index,label:labels.get(r)})).filter(dueNow).sort(reviewOrder)
+ return all.map((r,index)=>({...r,index,label:labels.get(r)})).filter(inToday).sort(reviewOrder)
 }
 async function openDaily(msg=''){
  stop();syncUndo();
@@ -397,28 +408,29 @@ async function openDaily(msg=''){
  box.replaceChildren();$('dailyInfo').textContent='전체 음원 확인 중…';
  const entries=await audioEntries();
  if(seq!==dailySeq||!d.open)return;
- let files=0,total=0,skipped=0;
+ let files=0,total=0,completed=0,skipped=0;
  for(const entry of entries){
   const {k,name,file,stored}=entry;
   let items;
   try{items=dailyRows(k===key?rows:JSON.parse(localStorage.getItem(k))?.segments||[])}
   catch{skipped++;continue}
   if(!items.length)continue;
-  files++;total+=items.length;
+  files++;const done=items.filter(doneToday).length;completed+=done;total+=items.length-done;
   const group=document.createElement('section'),head=document.createElement('h3');
   const need=file&&!stored&&k!==key;
-  head.textContent=name+' · '+items.length+'개'+(need?' · 원본 연결 필요':'');
+  head.textContent=name+' · 남음 '+(items.length-done)+' · 완료 '+done+(need?' · 원본 연결 필요':'');
   group.append(head);
   for(const r of items){
    const b=document.createElement('button'),label=document.createElement('strong'),time=document.createElement('span'),detail=document.createElement('small');
    label.textContent=r.label;
    time.textContent=fmt(r.s)+' – '+fmt(r.e);
-   detail.textContent=[again(r)?'오늘 다시':due(r)<today()?'밀린 복습':r.grade?'오늘 예정':'미평가',r.note].filter(Boolean).join(' · ');
+   detail.textContent=[todayLabel(r),doneToday(r)?gradeName(r):due(r)<today()?'밀린 복습':gradeName(r),r.note].filter(Boolean).join(' · ');
+    b.dataset.today=todayState(r);
    b.append(label,time,detail);b.onclick=()=>goDaily(entry,r,seq);group.append(b);
   }
   box.append(group)
  }
- $('dailyInfo').textContent=[msg,total?files+'개 음원 · 남은 구간 '+total+'개':'오늘 복습할 구간이 없습니다.',skipped?'확인 불가 '+skipped+'개':''].filter(Boolean).join('　');
+ $('dailyInfo').textContent=[msg,total||completed?files+'개 음원 · 남음 '+total+'개 · 완료 '+completed+'개':'오늘 복습할 구간이 없습니다.',skipped?'확인 불가 '+skipped+'개':''].filter(Boolean).join('　');
  box.scrollTop=0
 }
 async function goDaily(entry,r,seq,original){
@@ -444,7 +456,7 @@ async function goDaily(entry,r,seq,original){
   }
   if(key!==k)throw Error();
   const row=rows[r.index];
-  if(!row||row.s!==r.s||Math.abs(row.e-r.e)>.5||row.marked!==r.marked||!dueNow(row))return openDaily('목록이 바뀌어 갱신했습니다.');
+  if(!row||row.s!==r.s||Math.abs(row.e-r.e)>.5||row.marked!==r.marked||!inToday(row))return openDaily('목록이 바뀌어 갱신했습니다.');
   d.close();filter=true;choose(row);center(row.s);
   $('items').querySelector('.active')?.scrollIntoView({block:'nearest'})
  }catch{dailyMessage('음원을 열 수 없습니다. 음원 목록에서 원본을 다시 연결해 주세요.')}
@@ -456,7 +468,7 @@ syncUndo();
 
 function visible(){
  if(!filter)return rows;
- return rows.filter(dueNow).sort(reviewOrder)
+ return rows.filter(inToday).sort(reviewOrder)
 }
 function attempt(r){
  if(r.session?.date!==today())r.session={date:today(),count:0,rates:[],first:null,graded:false};
@@ -492,7 +504,7 @@ function reviewUI(){
  $('review').hidden=!cur;if(!cur)return;
  let t=attempt(cur),f=t.first,can=canGrade(cur,t);
  $('member').textContent=cur.included?'5 목록 빼기':'5 목록 넣기';press('member',cur.included);
- $('reviewText').textContent=gradeName(cur)+(cur.included?' · '+due(cur):'')+(again(cur)&&cur.included?' · 오늘 다시':'')+
+ $('reviewText').textContent=gradeName(cur)+(cur.included?' · 다음 복습 '+due(cur):'')+(todayLabel(cur)?' · '+todayLabel(cur):'')+
  (f?' · 첫 '+f.count+'회 · '+(f.rates.map(n=>n+'×').join('/')||'재생 없음')+(t.graded?'':' · 추천 '+grades[f.rec]):dict?' · 재생 '+t.count+'회':'');
  for(let i=1;i<=4;i++){
  let b=$('g'+i);b.disabled=!can;
@@ -517,8 +529,8 @@ function grade(g){
  reviewUI();list();draw();
  say(grades[g]+' · '+(g===1?'오늘 목록 맨 뒤 · ':'')+'다음 복습 '+due(cur));
  if(filter){
- let v=visible();if(v.length&&v[0]!==cur)choose(v[0]);
- else if(!v.length){filter=false;render();openDaily('이 음원 복습 완료')}
+ let v=visible().filter(dueNow);if(v.length&&v[0]!==cur)choose(v[0]);
+ else if(!v.length)openDaily('이 음원 복습 완료')
  }
 }
 
@@ -530,7 +542,7 @@ function markLabels(sourceRows=rows){
 }
 function list(){
  const marks=markLabels();
- let v=visible(),box=$('items'),old=box.scrollTop;box.replaceChildren();$('count').textContent=(filter?'복습 · ':'문장 목록 · ')+v.length;
+ let v=visible(),box=$('items'),old=box.scrollTop;box.replaceChildren();$('count').textContent=filter?'복습 · 남음 '+v.filter(dueNow).length+' / 완료 '+v.filter(doneToday).length:'문장 목록 · '+v.length;
  if(!v.includes(expanded))expanded=null;
  if(!v.length)box.textContent=filter?'오늘 복습할 문장이 없습니다.':'저장한 문장이 여기에 표시됩니다.';
 
@@ -540,7 +552,8 @@ function list(){
  b.innerHTML='<i class="dot"></i><span class="time"></span><span class="grow cut"></span><span class="sub"></span>';
  b.style.setProperty('--color',paint(r));b.children[1].textContent=fmt(r.s);
  let part=r.marked&&contextFor(r);b.children[2].textContent=r.marked&&(part||dict||!r.text)?'~ '+fmt(r.e):dict?'문장 '+(rows.indexOf(r)+1):r.text||'대본 없음';let done=r.included&&due(r)>=addDays(30);entry.classList.toggle('finished',done);
- b.lastChild.textContent=done?'거의 끝남':gradeName(r);b.children[0].title=gradeName(r);
+ b.lastChild.textContent=done&&!todayState(r)?'거의 끝남':gradeName(r);b.children[0].title=gradeName(r);
+  const state=todayState(r);if(state){const label=document.createElement('strong');label.className='todayBadge';label.textContent=todayLabel(r);b.dataset.today=state;b.lastChild.classList.add('todayMeta');b.lastChild.prepend(label);}
  if(marks.has(r)){
  const badge=document.createElement('span');
  badge.className='markBadge';badge.textContent=marks.get(r);
