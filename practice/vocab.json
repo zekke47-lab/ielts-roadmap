@@ -2875,78 +2875,79 @@
   {
    "id": "v046",
    "group": "스피킹 틀",
-   "word": "~ has made it + (much / far / a lot) + 비교급 + to ~",
-   "blank": "has made it much easier to",
+   "word": "~ has made + -ing + (much / far / a lot) + 비교급",
+   "blank": "has made paying bills much easier",
    "ko": "~ 덕분에 …하기가 훨씬 ~해졌어요 (변화 설명)",
-   "example": "Online banking has made it much easier to pay bills.",
-   "pair": "강조부사는 much / far / a lot (very는 비교급 앞에 못 씀) · it 빠뜨리지 않기 · 주어가 복수면 have made",
+   "example": "Online banking has made paying bills much easier.",
+   "pair": "made 바로 뒤에 -ing 덩어리(무엇을 하는 일), 그 뒤에 비교급 · 강조부사는 much / far / a lot (very는 비교급 앞에 못 씀) · 주어가 복수면 have made",
    "added": "2026-12-12",
    "cue": "Part 3 · 기술·변화 덕분에 무엇이 쉬워졌는지 의견 첫 문장으로 말하기",
    "chunks": [
-    "A has made it + much / far / a lot + 비교급 + to 동사원형",
-    "A has made it + 비교급 + for + 사람 + to ~",
-    "A has made it possible to ~"
+    "A has made + -ing ~ + much / far / a lot + 비교급",
+    "A has made + -ing ~ + 비교급 + for + 사람 (~에게 더 …해졌다)",
+    "A has made + -ing ~ + possible (~하는 것을 가능하게 했다)",
+    "같은 뜻: A has made it + 비교급 + to ~ (가주어 it을 쓰는 형태)"
    ],
    "examples": [
     {
-     "en": "The internet has made it much easier to stay in touch with friends abroad.",
-     "blank": "has made it much easier to"
+     "en": "The internet has made staying in touch with friends abroad much easier.",
+     "blank": "has made staying in touch with friends abroad much easier"
     },
     {
-     "en": "Smartphones have made it far easier to find information.",
-     "blank": "have made it far easier to"
+     "en": "Smartphones have made finding information far easier.",
+     "blank": "have made finding information far easier"
     },
     {
-     "en": "Online shopping has made it much easier for older people to get what they need.",
-     "blank": "has made it much easier for older people to"
+     "en": "Online shopping has made getting what they need much easier for older people.",
+     "blank": "has made getting what they need much easier"
     },
     {
-     "en": "The new bus route has made it a lot quicker to get to the city centre.",
-     "blank": "has made it a lot quicker to"
+     "en": "The new bus route has made getting to the city centre a lot quicker.",
+     "blank": "has made getting to the city centre a lot quicker"
     },
     {
-     "en": "Social media has made it harder for young people to concentrate.",
-     "blank": "has made it harder for young people to"
+     "en": "Social media has made concentrating harder for young people.",
+     "blank": "has made concentrating harder"
     },
     {
-     "en": "Video calls have made it possible to work from anywhere.",
-     "blank": "have made it possible to"
+     "en": "Video calls have made working from anywhere possible.",
+     "blank": "have made working from anywhere possible"
     }
    ],
    "mode": "say",
    "sayCue": "무엇 덕분에 어떤 일이 훨씬 쉬워졌는지 말하기",
-   "check": "(has|have|'s|'ve) made it ((much|far|a lot|way|even|a bit|a little) )?((more|less) [a-z]+|[a-z]+er)\\b",
+   "check": "(has|have|'s|'ve) made (it|\\w+ing\\b[^.,]*?) ((much|far|a lot|way|even|a bit|a little) )?((more|less) [a-z]+|[a-z]+er|possible)\\b",
    "drills": [
     {
      "ko": "스마트폰 덕분에 길 찾기가 훨씬 쉬워졌어요.",
-     "en": "Smartphones have made it much easier to find directions."
+     "en": "Smartphones have made finding directions much easier."
     },
     {
      "ko": "인터넷 덕분에 외국어 배우기가 훨씬 저렴해졌어요.",
-     "en": "The internet has made it far cheaper to learn foreign languages."
+     "en": "The internet has made learning foreign languages far cheaper."
     },
     {
      "ko": "온라인 뱅킹 덕분에 돈 보내기가 훨씬 빨라졌어요.",
-     "en": "Online banking has made it a lot faster to send money."
+     "en": "Online banking has made sending money a lot faster."
     },
     {
      "ko": "새 지하철 노선 덕분에 출근하기가 훨씬 편해졌어요.",
-     "en": "The new subway line has made it much more convenient to get to work."
+     "en": "The new subway line has made getting to work much more convenient."
     },
     {
      "ko": "영상 통화 덕분에 해외에 있는 가족과 연락하기가 훨씬 쉬워졌어요.",
-     "en": "Video calls have made it far easier to keep in touch with family abroad."
+     "en": "Video calls have made keeping in touch with family abroad far easier."
     },
     {
      "ko": "배달 앱 덕분에 늦은 밤에 음식 주문하기가 훨씬 간단해졌어요.",
-     "en": "Delivery apps have made it a lot simpler to order food late at night."
+     "en": "Delivery apps have made ordering food late at night a lot simpler."
     },
     {
      "ko": "재택근무 때문에 일과 생활을 나누기가 훨씬 어려워졌어요.",
-     "en": "Working from home has made it much harder to separate work and personal life."
+     "en": "Working from home has made separating work and personal life much harder."
     }
    ],
-   "examTip": "it 없이: has made learning easier · it 사용: has made it easier to learn"
+   "examTip": "it 없이: has made learning easier · it 사용: has made it easier to learn (둘 다 맞는 영어, 이 카드는 it 없는 형태로 연습)"
   },
   {
    "id": "v047",
@@ -6415,7 +6416,7 @@
     "v046"
    ],
    "signal": "기술이 무엇을 바꿨는지 묻는 Part 3 질문입니다. 덕분에 무엇이 쉬워졌는지 첫 문장에서 의견으로 말하는 자리입니다.",
-   "model": "I think technology has made it much easier to work from anywhere. For example, a lot of meetings happen online now.",
+   "model": "I think technology has made working from anywhere much easier. For example, a lot of meetings happen online now.",
    "examTip": "과거 vs 현재 · 긍정 또는 부정 변화의 실제 예시"
   },
   {
@@ -6450,8 +6451,8 @@
    "targets": [
     "v046"
    ],
-   "signal": "무엇이 쉬워졌는지 묻는 질문입니다. 질문의 made it easier를 그대로 받아 내 의견으로 말하는 자리입니다.",
-   "model": "Yes, definitely. The internet has made it much easier to learn almost anything for free.",
+   "signal": "무엇이 쉬워졌는지 묻는 질문입니다. 질문의 표현을 받아, 무엇을 하는 일이 쉬워졌는지 내 의견으로 말하는 자리입니다.",
+   "model": "Yes, definitely. The internet has made learning almost anything much easier, and a lot of it is free.",
    "examTip": "Yes/No → 구체적 예시 → 접근성 등 한계"
   },
   {
