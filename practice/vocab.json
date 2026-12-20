@@ -33,6 +33,20 @@
      "blank": "play a key role in",
      "trans": "공공 도서관은 성인 학습자를 돕는 데 핵심적인 역할을 한다.",
      "ctx": "Writing Task 2 · 공공시설·평생교육 에세이"
+    },
+    {
+     "ko": "~에 핵심적인 역할을 해 왔다",
+     "en": "Technology has played a key role in making remote work possible.",
+     "blank": "has played a key role in",
+     "trans": "기술은 원격 근무를 가능하게 하는 데 핵심적인 역할을 해 왔다.",
+     "ctx": "Writing Task 2 · 기술·직장 에세이"
+    },
+    {
+     "ko": "~에 핵심적인 역할을 하다",
+     "en": "Volunteers play a key role in the daily running of the community centre.",
+     "blank": "play a key role in",
+     "trans": "자원봉사자들은 주민 센터의 일상 운영에 핵심적인 역할을 한다.",
+     "ctx": "Reading GT Section 2 · 지역 센터 소개문"
     }
    ],
    "pair": "in 뒤에는 명사나 동명사를 씁니다.",
@@ -123,6 +137,20 @@
      "blank": "have access to",
      "trans": "재택근무 직원은 같은 장비를 쓰지 못할 수도 있다.",
      "ctx": "Writing Task 2 · 재택근무 장단점 에세이"
+    },
+    {
+     "ko": "~을 이용할 수 있다",
+     "en": "Residents of the building have access to a shared garden and a bicycle store.",
+     "blank": "have access to",
+     "trans": "건물 입주민은 공용 정원과 자전거 보관소를 이용할 수 있습니다.",
+     "ctx": "Reading GT Section 1 · 입주민 안내문"
+    },
+    {
+     "ko": "~을 이용할 수 있는 것",
+     "en": "Having access to a computer at home gives children a clear advantage at school.",
+     "blank": "Having access to",
+     "trans": "집에서 컴퓨터를 쓸 수 있으면 아이들은 학교에서 분명히 유리하다.",
+     "ctx": "Writing Task 2 · 교육·기술 에세이"
     }
    ],
    "pair": "to 뒤에 이용할 수 있는 자원이나 서비스를 붙입니다.",
@@ -219,6 +247,20 @@
      "blank": "make it difficult for commuters to",
      "trans": "잦은 지연 때문에 통근자들이 제시간에 도착하기 어렵다.",
      "ctx": "Writing Task 2 · 교통 문제 에세이 / GT 불만 편지"
+    },
+    {
+     "ko": "손님들이 ~하기 어렵게 만들었다",
+     "en": "The lack of parking has made it difficult for customers to reach the shop.",
+     "blank": "has made it difficult for customers to",
+     "trans": "주차 공간이 부족해서 손님들이 가게에 오기가 어려워졌습니다.",
+     "ctx": "GT 편지 · 시설 불편 신고"
+    },
+    {
+     "ko": "버스들이 ~하기 어렵게 만들었다",
+     "en": "Heavy snow made it difficult for buses to run on time.",
+     "blank": "made it difficult for buses to",
+     "trans": "폭설 때문에 버스들이 제시간에 운행하기 어려웠다.",
+     "ctx": "Listening Section 2 · 교통 안내"
     }
    ],
    "pair": "for 뒤에는 어려움을 겪는 사람, to 뒤에는 동사원형을 씁니다.",
@@ -311,6 +353,20 @@
      "blank": "take local demand into account",
      "trans": "새 버스 노선을 계획할 때 지역 수요를 고려해야 한다.",
      "ctx": "Writing Task 2 · 교통 정책 에세이"
+    },
+    {
+     "ko": "고려되다",
+     "en": "All applications will be taken into account before a final decision is made.",
+     "blank": "taken into account",
+     "trans": "모든 지원서는 최종 결정을 내리기 전에 고려됩니다.",
+     "ctx": "Reading GT Section 2 · 채용 안내문"
+    },
+    {
+     "ko": "~을 고려하다",
+     "en": "When choosing a school, parents should take into account how far it is from home.",
+     "blank": "take into account",
+     "trans": "학교를 고를 때 부모는 집에서 얼마나 먼지도 고려해야 한다.",
+     "ctx": "Writing Task 2 · 교육 선택 에세이"
     }
    ],
    "pair": "목적어가 길면 take into account 뒤로 보낼 수도 있습니다.",
@@ -405,6 +461,20 @@
      "blank": "are more likely to",
      "trans": "근무 시간이 유연한 직원은 회사에 계속 남을 가능성이 더 높다.",
      "ctx": "Writing Task 2 · 직장·근무 형태 에세이"
+    },
+    {
+     "ko": "~할 가능성이 더 높다",
+     "en": "A child who sleeps well is more likely to concentrate in class.",
+     "blank": "is more likely to",
+     "trans": "잠을 잘 자는 아이는 수업에 집중할 가능성이 더 높다.",
+     "ctx": "Writing Task 2 · 수면·학업 에세이"
+    },
+    {
+     "ko": "~할 가능성이 더 높았다",
+     "en": "In the survey, people aged over sixty were more likely to prefer printed books.",
+     "blank": "were more likely to",
+     "trans": "설문에서 60세가 넘는 사람들은 종이책을 선호할 가능성이 더 높았다.",
+     "ctx": "Writing Task 1 · 설문 결과 비교"
     }
    ],
    "pair": "확정하기 어려운 경향을 설명할 때 씁니다.",
@@ -496,6 +566,20 @@
      "blank": "at the expense of",
      "trans": "녹지를 희생하며 도로를 넓히면 도시의 매력이 떨어질 수 있다.",
      "ctx": "Writing Task 2 · 도시 개발 에세이"
+    },
+    {
+     "ko": "~을 희생하면서",
+     "en": "The company increased its profits at the expense of its employees.",
+     "blank": "at the expense of",
+     "trans": "그 회사는 직원들을 희생시켜 이익을 늘렸다.",
+     "ctx": "Writing Task 2 · 기업·노동 에세이"
+    },
+    {
+     "ko": "~을 희생하면서",
+     "en": "Quality should not be reduced at the expense of speed in the packing department.",
+     "blank": "at the expense of",
+     "trans": "포장 부서에서는 속도를 위해 품질을 희생해서는 안 됩니다.",
+     "ctx": "Reading GT Section 2 · 직장 업무 지침"
     }
    ],
    "pair": "한쪽의 이익 때문에 다른 쪽에 손해가 생기는 상황입니다.",
@@ -600,6 +684,20 @@
      "blank": "arrange for a plumber to",
      "trans": "배관공이 누수를 고치도록 조치해 주실 수 있나요?",
      "ctx": "GT 편지 · 집주인에게 수리 요청"
+    },
+    {
+     "ko": "택시가 ~하도록 조치하다",
+     "en": "The hotel will arrange for a taxi to take you to the airport.",
+     "blank": "arrange for a taxi to",
+     "trans": "호텔에서 택시가 공항까지 모셔다 드리도록 준비해 드립니다.",
+     "ctx": "Listening Section 1 · 숙소 안내 통화"
+    },
+    {
+     "ko": "소포가 ~되도록 조치했다",
+     "en": "I have arranged for the parcel to be delivered to my neighbour.",
+     "blank": "arranged for the parcel to",
+     "trans": "소포는 이웃집으로 배달되도록 조치해 두었습니다.",
+     "ctx": "GT 편지 · 배송 처리 안내"
     }
    ],
    "pair": "직접 행동할 사람을 for 뒤에 넣습니다.",
@@ -692,6 +790,20 @@
      "blank": "reimburse us for",
      "trans": "항공사는 우리 호텔 비용을 돌려주기로 했다.",
      "ctx": "GT 편지 · 여행 문제 설명 / 스피킹 Part 2"
+    },
+    {
+     "ko": "~에 쓴 비용을 돌려받다",
+     "en": "Employees will be reimbursed for travel expenses if they keep their receipts.",
+     "blank": "reimbursed for",
+     "trans": "직원은 영수증을 보관하면 출장 경비를 돌려받을 수 있습니다.",
+     "ctx": "Reading GT Section 2 · 직장 경비 규정"
+    },
+    {
+     "ko": "그에게 ~에 쓴 비용을 돌려주었다",
+     "en": "The company reimbursed him for the cost of the damaged luggage.",
+     "blank": "reimbursed him for",
+     "trans": "회사는 그에게 손상된 짐 비용을 돌려주었다.",
+     "ctx": "스피킹 Part 2 · 여행 중 문제"
     }
    ],
    "pair": "제품값 환불은 refund, 대신 지출한 비용의 보전은 reimburse가 적절합니다.",
@@ -1664,11 +1776,11 @@
      "ctx": "GT 편지 · 집 문제 설명"
     },
     {
-     "en": "A large damp patch has appeared near the window.",
-     "blank": "damp patch",
-     "ko": "습기 얼룩",
-     "trans": "창문 근처에 큰 습기 얼룩이 생겼어요.",
-     "ctx": "GT 편지 · 집주인에게 수리 요청"
+     "ko": "살짝 젖은 천",
+     "en": "Please clean the table with a damp cloth.",
+     "blank": "damp cloth",
+     "trans": "살짝 젖은 천으로 탁자를 닦아 주세요.",
+     "ctx": "Reading GT Section 1 · 숙소 이용 안내"
     },
     {
      "en": "My clothes are still damp because there is nowhere to dry them.",
@@ -1930,11 +2042,11 @@
      "ctx": "Listening Section 1 · 숙소 안내"
     },
     {
-     "en": "The kitchen socket is not working.",
-     "blank": "socket",
      "ko": "콘센트",
-     "trans": "부엌 콘센트가 작동하지 않아요.",
-     "ctx": "GT 편지 · 수리 요청"
+     "en": "Several sockets in the lounge are old and should be replaced.",
+     "blank": "sockets",
+     "trans": "휴게실의 콘센트 몇 개가 낡아서 교체해야 합니다.",
+     "ctx": "GT 편지 · 시설 교체 요청"
     },
     {
      "en": "There is a loose socket in the living room that could be dangerous.",
@@ -5047,11 +5159,11 @@
    ],
    "examples": [
     {
-     "en": "If the noise continues, I will make a formal complaint to the relevant authorities.",
-     "blank": "make a formal complaint to the relevant authorities",
      "ko": "관련 당국에 정식으로 신고하다",
-     "trans": "소음이 계속되면 관련 당국에 정식으로 신고하겠습니다.",
-     "ctx": "GT 편지 · 소음 불만 경고"
+     "en": "Tenants have the right to make a formal complaint to the relevant authorities if repairs are ignored.",
+     "blank": "make a formal complaint to the relevant authorities",
+     "trans": "수리가 계속 무시되면 세입자는 관련 당국에 정식으로 신고할 권리가 있습니다.",
+     "ctx": "Reading GT Section 2 · 세입자 안내문"
     },
     {
      "en": "I made a formal complaint to the council about the broken streetlights.",
@@ -5108,10 +5220,10 @@
    ],
    "examples": [
     {
-     "en": "Please give me a full refund by next Friday.",
-     "blank": "give me a full refund by",
      "ko": "~까지 저에게 전액 환불해 주다",
-     "trans": "다음 주 금요일까지 전액 환불해 주세요.",
+     "en": "I would be grateful if you could give me a full refund by 30 June.",
+     "blank": "give me a full refund by",
+     "trans": "6월 30일까지 전액 환불해 주시면 감사하겠습니다.",
      "ctx": "GT 편지 · 환불 요구"
     },
     {
@@ -5650,13 +5762,13 @@
    "blank": "I have been working here since",
    "examples": [
     {
-     "en": "I have been working here since last September.",
+     "en": "I have been working here since I graduated.",
      "blank": "I have been working here since",
      "ko": "특정 시점부터 여기서 일해 오고 있습니다",
      "accept": [
       "I've been working here since"
      ],
-     "trans": "저는 지난 9월부터 여기서 일해 오고 있어요.",
+     "trans": "저는 졸업한 뒤로 여기서 일해 오고 있어요.",
      "ctx": "스피킹 Part 1 · 일 / GT 편지 · 자기소개"
     }
    ],
