@@ -52,7 +52,8 @@
    "pair": "in 뒤에는 명사나 동명사를 씁니다.",
    "exampleTrans": "부모는 아이들의 식습관을 만드는 데 핵심적인 역할을 한다.",
    "exampleCtx": "Writing Task 2 · 아이 건강·교육 에세이에서 책임 주체 말하기",
-   "tideOnly": true
+   "tideOnly": true,
+   "examTip": "역할 크기: play a major/minor role in · role 앞 a 필수"
   },
   {
    "id": "v001",
@@ -113,7 +114,8 @@
    ],
    "exampleKo": "(~을 위해) 따로 잡아 둔",
    "exampleTrans": "주차 공간 10곳은 이른 근무조 직원용으로 따로 잡혀 있다.",
-   "exampleCtx": "Reading GT Section 2 · 직장 안내문 / Listening Section 2 · 시설 안내"
+   "exampleCtx": "Reading GT Section 2 · 직장 안내문 / Listening Section 2 · 시설 안내",
+   "examTip": "예약 완료: fully booked / 시간·좌석 지정: reserved"
   },
   {
    "id": "focus02",
@@ -160,7 +162,8 @@
    "chunks": [
     "have access to · ~을 이용할 수 있다",
     "equal access to · ~을 공평하게 이용할 기회"
-   ]
+   ],
+   "examTip": "access(명사, 불가산) · access the internet(동사, to 없음)"
   },
   {
    "id": "v002",
@@ -223,7 +226,8 @@
    ],
    "exampleKo": "후손을 위해 보존되는",
    "exampleTrans": "소장품이 다음 세대를 위해 보존되도록 자원봉사자들이 교육을 받는다.",
-   "exampleCtx": "Reading GT Section 2 · 박물관·도서관 자원봉사 안내문"
+   "exampleCtx": "Reading GT Section 2 · 박물관·도서관 자원봉사 안내문",
+   "examTip": "preserve 문화·환경 / conserve 에너지·자원(절약)"
   },
   {
    "id": "focus03",
@@ -266,7 +270,8 @@
    "pair": "for 뒤에는 어려움을 겪는 사람, to 뒤에는 동사원형을 씁니다.",
    "exampleTrans": "높은 월세 때문에 젊은 사람들이 돈을 모으기 어렵다.",
    "exampleCtx": "Writing Task 2 · 주거비·청년 문제 에세이",
-   "tideOnly": true
+   "tideOnly": true,
+   "examTip": "A 없는 형태: make it difficult to + 동사 · it은 가목적어"
   },
   {
    "id": "v003",
@@ -329,7 +334,8 @@
    ],
    "exampleKo": "오직 ~에게만",
    "exampleTrans": "예약 시스템 접근 권한은 두 단계를 모두 마친 자원봉사자에게만 주어진다.",
-   "exampleCtx": "Reading GT Section 2 · 자원봉사 규정 안내문"
+   "exampleCtx": "Reading GT Section 2 · 자원봉사 규정 안내문",
+   "examTip": "위치 주의: exclusively for staff(직원만) · not exclusively(전용은 아님)"
   },
   {
    "id": "focus04",
@@ -372,7 +378,8 @@
    "pair": "목적어가 길면 take into account 뒤로 보낼 수도 있습니다.",
    "exampleTrans": "고용주는 근무표를 짤 때 이동 시간을 고려해야 한다.",
    "exampleCtx": "Writing Task 2 · 직장 환경 에세이",
-   "tideOnly": true
+   "tideOnly": true,
+   "examTip": "take it into account ✓ / take into account it ✗"
   },
   {
    "id": "v004",
@@ -437,7 +444,8 @@
    ],
    "exampleKo": "갈등 해결",
    "exampleTrans": "모든 안내 데스크 직원은 갈등 해결 교육을 받는다.",
-   "exampleCtx": "Reading GT Section 2 · 직원 교육 안내문"
+   "exampleCtx": "Reading GT Section 2 · 직원 교육 안내문",
+   "examTip": "resolve(해결하다) → resolution(해결) · resolution of a dispute"
   },
   {
    "id": "focus05",
@@ -480,7 +488,8 @@
    "pair": "확정하기 어려운 경향을 설명할 때 씁니다.",
    "exampleTrans": "공원 근처에 사는 사람은 멀리 사는 사람보다 야외 운동을 할 가능성이 더 높다.",
    "exampleCtx": "Writing Task 2 · 도시 녹지·건강 에세이 / Task 1 비교",
-   "tideOnly": true
+   "tideOnly": true,
+   "examTip": "비교: more likely than A · less likely to(가능성이 더 낮음)"
   },
   {
    "id": "v005",
@@ -542,7 +551,8 @@
    ],
    "exampleKo": "~라는 조건으로",
    "exampleTrans": "영수증을 한 달 안에 내면 교통비를 청구할 수 있다.",
-   "exampleCtx": "Reading GT Section 2 · 회사 경비 규정"
+   "exampleCtx": "Reading GT Section 2 · 회사 경비 규정",
+   "examTip": "provided that(조건부 허용) ↔ only if(필수 조건) · provided for(지원·준비)"
   },
   {
    "id": "focus06",
@@ -585,7 +595,8 @@
    "pair": "한쪽의 이익 때문에 다른 쪽에 손해가 생기는 상황입니다.",
    "exampleTrans": "생산성이 높아진다고 해서 노동자의 건강이 희생되어서는 안 된다.",
    "exampleCtx": "Writing Task 2 · 일과 건강 에세이",
-   "tideOnly": true
+   "tideOnly": true,
+   "examTip": "대조: benefit A at the expense of B · A 이익 / B 손해"
   },
   {
    "id": "v006",
@@ -660,7 +671,8 @@
     "In exceptional circumstances"
    ],
    "exampleTrans": "갑작스러운 질병 같은 예외적인 상황에서는 자원봉사자가 당직 사서에게 전화할 수 있다.",
-   "exampleCtx": "Reading GT Section 2 · 자원봉사 규정 안내문"
+   "exampleCtx": "Reading GT Section 2 · 자원봉사 규정 안내문",
+   "examTip": "예외 신호: under exceptional circumstances ↔ under normal circumstances"
   },
   {
    "id": "focus07",
@@ -703,7 +715,8 @@
    "pair": "직접 행동할 사람을 for 뒤에 넣습니다.",
    "exampleTrans": "기술자가 난방 시스템을 점검하도록 조치해 주실 수 있나요?",
    "exampleCtx": "GT 편지 · 집주인·관리인에게 수리 요청",
-   "tideOnly": true
+   "tideOnly": true,
+   "examTip": "arrange to do(내가 함) ↔ arrange for A to do(A가 함)"
   },
   {
    "id": "v007",
@@ -766,7 +779,8 @@
    ],
    "exampleKo": "~에게서 승인을 받다",
    "exampleTrans": "직원은 근무를 시작하기 전에 당직 매니저의 승인을 받아야 한다.",
-   "exampleCtx": "Reading GT Section 2 · 직장 규정"
+   "exampleCtx": "Reading GT Section 2 · 직장 규정",
+   "examTip": "격식: obtain information / get information · obtain from + 출처"
   },
   {
    "id": "focus08",
@@ -809,7 +823,8 @@
    "pair": "제품값 환불은 refund, 대신 지출한 비용의 보전은 reimburse가 적절합니다.",
    "exampleTrans": "수리 비용을 돌려주실 수 있나요?",
    "exampleCtx": "GT 편지 · 비용 청구",
-   "tideOnly": true
+   "tideOnly": true,
+   "examTip": "reimburse + 비용 지출한 사람 / refund + 금액 또는 구매자"
   },
   {
    "id": "v008",
@@ -872,7 +887,8 @@
    ],
    "exampleKo": "시간을 좀 따로 내다",
    "exampleTrans": "다음 주에 이 문제를 논의할 시간을 따로 내 주실 수 있나요?",
-   "exampleCtx": "GT 편지 · 만남 요청"
+   "exampleCtx": "GT 편지 · 만남 요청",
+   "examTip": "set–set–set(과거·과거분사 동일) · set it aside(대명사 중간)"
   },
   {
    "id": "v009",
@@ -935,7 +951,8 @@
    ],
    "exampleKo": "진심 어린 사과",
    "exampleTrans": "불편을 드린 점 진심으로 사과드립니다.",
-   "exampleCtx": "GT 편지 · 사과 편지"
+   "exampleCtx": "GT 편지 · 사과 편지",
+   "examTip": "sincerely(부사) / sincerity(명사) · sincere tone(진정성 있는 말투)"
   },
   {
    "id": "v010",
@@ -998,7 +1015,8 @@
    ],
    "exampleKo": "우리에게 ~을 알리다",
    "exampleTrans": "연락처가 바뀌면 저희에게 알려 주세요.",
-   "exampleCtx": "Reading GT Section 1 · 신청서·안내문"
+   "exampleCtx": "Reading GT Section 1 · 신청서·안내문",
+   "examTip": "notify me of any changes · notify(통지, 격식) ↔ tell(일상)"
   },
   {
    "id": "v011",
@@ -1063,7 +1081,8 @@
    "exampleCtx": "GT 편지 · 불만 편지 요구 사항",
    "moreLinks": [
     "reduce the risk of · ~의 위험을 줄이다"
-   ]
+   ],
+   "examTip": "prevent(발생 방지) ↔ avoid(피하다) · avoid -ing"
   },
   {
    "id": "v012",
@@ -1127,7 +1146,8 @@
    ],
    "exampleKo": "내 예약을 확정해 주다",
    "exampleTrans": "제 예약을 이메일로 확정해 주실 수 있나요?",
-   "exampleCtx": "GT 편지 · 예약 확인 요청 / Listening Section 1"
+   "exampleCtx": "GT 편지 · 예약 확인 요청 / Listening Section 1",
+   "examTip": "간접 질문: confirm whether the booking is valid ✓ (의문문 어순 X)"
   },
   {
    "id": "v013",
@@ -1173,7 +1193,8 @@
     }
    ],
    "exampleTrans": "담당자님께, 귀 대학의 저녁 강좌에 대해 문의드리려고 편지를 씁니다.",
-   "exampleCtx": "GT 편지 · 격식 문의 편지 첫 문장"
+   "exampleCtx": "GT 편지 · 격식 문의 편지 첫 문장",
+   "examTip": "편지 첫머리: 쉼표 뒤 줄바꿈 · 이름을 임의로 만들 필요 없음"
   },
   {
    "id": "v014",
@@ -1226,7 +1247,8 @@
     }
    ],
    "exampleTrans": "제 아파트의 고장 난 난방기에 대해 불만을 말씀드리려고 편지를 씁니다.",
-   "exampleCtx": "GT 편지 · 집주인에게 불만"
+   "exampleCtx": "GT 편지 · 집주인에게 불만",
+   "examTip": "불만 대상 about / 수신자 to · 목적 → 문제 → 원하는 해결"
   },
   {
    "id": "v015",
@@ -1281,7 +1303,8 @@
     }
    ],
    "exampleTrans": "웹사이트에 공고된 시간제 일자리에 대해 문의드리려고 편지를 씁니다.",
-   "exampleCtx": "GT 편지 · 일자리 문의"
+   "exampleCtx": "GT 편지 · 일자리 문의",
+   "examTip": "enquiry(명사) ↔ enquire(동사) · 간접 질문은 평서문 어순"
   },
   {
    "id": "v016",
@@ -1337,7 +1360,8 @@
    "exampleCtx": "GT 편지 · 환불 요청",
    "moreLinks": [
     "request a full refund · 전액 환불을 요청하다"
-   ]
+   ],
+   "examTip": "정중한 구체화: request a replacement / written confirmation"
   },
   {
    "id": "v017",
@@ -1391,7 +1415,8 @@
     }
    ],
    "exampleTrans": "우리 집 옆 공사장 소음과 관련하여 편지를 씁니다.",
-   "exampleCtx": "GT 편지 · 시의회에 불만"
+   "exampleCtx": "GT 편지 · 시의회에 불만",
+   "examTip": "regarding(관련하여) ↔ regardless of(~와 관계없이)"
   },
   {
    "id": "v018",
@@ -1433,7 +1458,8 @@
    "exampleCtx": "GT 편지 · 친구에게 쓰는 비격식 편지 첫 문장",
    "moreLinks": [
     "keep in touch with · ~와 연락을 유지하다"
-   ]
+   ],
+   "examTip": "hear from(연락) ↔ hear about(소식) · 친구 편지에 축약형 OK"
   },
   {
    "id": "v019",
@@ -1509,7 +1535,8 @@
     }
    ],
    "exampleTrans": "난방기를 가능한 한 빨리 고쳐 주시면 감사하겠습니다.",
-   "exampleCtx": "GT 편지 · 수리 요청 마무리"
+   "exampleCtx": "GT 편지 · 수리 요청 마무리",
+   "examTip": "if절: 과거형 could(정중함) · 감사 표현 뒤 구체적인 행동"
   },
   {
    "id": "v020",
@@ -1553,7 +1580,8 @@
     }
    ],
    "exampleTrans": "추가 정보가 필요하시면 언제든 연락 주세요.",
-   "exampleCtx": "GT 편지 · 격식 편지 마무리"
+   "exampleCtx": "GT 편지 · 격식 편지 마무리",
+   "examTip": "contact + 사람(동사, to 없음) · get in touch with + 사람"
   },
   {
    "id": "v021",
@@ -1594,7 +1622,8 @@
     }
    ],
    "exampleTrans": "도와주셔서 감사합니다. 답장 기다리겠습니다.",
-   "exampleCtx": "GT 편지 · 격식 편지 마지막 문장"
+   "exampleCtx": "GT 편지 · 격식 편지 마지막 문장",
+   "examTip": "hear from(상대의 연락) ↔ hear about(소식) · reply(명사/동사)"
   },
   {
    "id": "v022",
@@ -1624,7 +1653,8 @@
     }
    ],
    "exampleTrans": "답장 기다리겠습니다. 알렉스 김 올림",
-   "exampleCtx": "GT 편지 · 받는 사람 이름을 모르는 격식 편지 끝맺음"
+   "exampleCtx": "GT 편지 · 받는 사람 이름을 모르는 격식 편지 끝맺음",
+   "examTip": "마지막 인사 뒤 쉼표 + 줄바꿈 + 내 이름"
   },
   {
    "id": "v023",
@@ -1654,7 +1684,8 @@
     }
    ],
    "exampleTrans": "시간 내 주셔서 감사합니다. 알렉스 김 올림",
-   "exampleCtx": "GT 편지 · 이름을 아는 격식 편지 끝맺음"
+   "exampleCtx": "GT 편지 · 이름을 아는 격식 편지 끝맺음",
+   "examTip": "sincerely 철자: sincere + ly · 이름을 아는 격식 편지"
   },
   {
    "id": "v024",
@@ -1687,7 +1718,8 @@
     }
    ],
    "exampleTrans": "다음 달에 빨리 보고 싶어. 잘 지내, 알렉스가",
-   "exampleCtx": "GT 편지 · 친구 편지 끝맺음"
+   "exampleCtx": "GT 편지 · 친구 편지 끝맺음",
+   "examTip": "친근한 말투 유지: Hi/Dear + 이름 → Best wishes"
   },
   {
    "id": "v025",
@@ -1736,7 +1768,8 @@
    ],
    "exampleKo": "당신에게 ~라고 알리다",
    "exampleTrans": "6월 30일에 집에서 나간다는 것을 알려 드리려고 편지를 씁니다.",
-   "exampleCtx": "GT 편지 · 집주인에게 퇴거 알림"
+   "exampleCtx": "GT 편지 · 집주인에게 퇴거 알림",
+   "examTip": "통지 대상과 내용 순서 고정 · notify that ... 대신 notify A that ..."
   },
   {
    "id": "v026",
@@ -1792,7 +1825,8 @@
    ],
    "exampleKo": "습기 얼룩",
    "exampleTrans": "침실 천장에 습기 얼룩이 있어요.",
-   "exampleCtx": "GT 편지 · 집주인에게 수리 요청"
+   "exampleCtx": "GT 편지 · 집주인에게 수리 요청",
+   "examTip": "damp(약간 축축) ↔ wet(젖음) · moisture(습기, 불가산)"
   },
   {
    "id": "v027",
@@ -1848,7 +1882,8 @@
    ],
    "exampleKo": "검은 곰팡이",
    "exampleTrans": "욕실 벽에 검은 곰팡이가 좀 있어요.",
-   "exampleCtx": "GT 편지 · 집주인에게 수리 요청"
+   "exampleCtx": "GT 편지 · 집주인에게 수리 요청",
+   "examTip": "곰팡이 뜻일 때 보통 불가산 · mouldy(곰팡이 핀)"
   },
   {
    "id": "v028",
@@ -1904,7 +1939,8 @@
    ],
    "exampleKo": "물이 새는 수도꼭지",
    "exampleTrans": "부엌 수도꼭지에서 물이 똑똑 떨어져서 잠을 못 자요.",
-   "exampleCtx": "GT 편지 · 집주인에게 수리 요청"
+   "exampleCtx": "GT 편지 · 집주인에게 수리 요청",
+   "examTip": "drip–dripped–dripping(p 두 번) · leak(액체·기체가 새다)"
   },
   {
    "id": "v029",
@@ -1960,7 +1996,8 @@
    ],
    "exampleKo": "배수구가 막혔다",
    "exampleTrans": "배수구가 막혀서 물이 안 내려가요.",
-   "exampleCtx": "GT 편지 · 수리 요청"
+   "exampleCtx": "GT 편지 · 수리 요청",
+   "examTip": "drain(배수구) ↔ drainage(배수, 배수 시설)"
   },
   {
    "id": "v030",
@@ -2016,7 +2053,8 @@
    ],
    "exampleKo": "고장 난 콘센트",
    "exampleTrans": "고장 난 콘센트를 고칠 전기 기사가 필요해요.",
-   "exampleCtx": "GT 편지 · 수리 요청"
+   "exampleCtx": "GT 편지 · 수리 요청",
+   "examTip": "faulty(결함) ↔ out of order(작동 불가) · fault(결함, 명사)"
   },
   {
    "id": "v031",
@@ -2072,7 +2110,8 @@
    ],
    "exampleKo": "콘센트",
    "exampleTrans": "침대 옆 콘센트가 작동하지 않아요.",
-   "exampleCtx": "GT 편지 · 수리 요청 / 호텔 불만"
+   "exampleCtx": "GT 편지 · 수리 요청 / 호텔 불만",
+   "examTip": "plug(플러그) ↔ socket(콘센트) · unplug(플러그 뽑다)"
   },
   {
    "id": "v032",
@@ -2120,7 +2159,8 @@
    ],
    "exampleKo": "배관공을 보내다",
    "exampleTrans": "중개업체가 토요일 아침에 배관공을 보내 줄 거예요.",
-   "exampleCtx": "Listening Section 1 · 집 수리 일정 통화 / GT 편지"
+   "exampleCtx": "Listening Section 1 · 집 수리 일정 통화 / GT 편지",
+   "examTip": "a plumber(가산 직업명) · plumbing(배관 시설/작업, 불가산)"
   },
   {
    "id": "v033",
@@ -2177,7 +2217,8 @@
    ],
    "exampleKo": "임대 계약서에 서명하다",
    "exampleTrans": "이사 들어오기 전에 임대 계약서에 서명해야 해요.",
-   "exampleCtx": "Listening Section 1 · 집 구하기 통화"
+   "exampleCtx": "Listening Section 1 · 집 구하기 통화",
+   "examTip": "lease(계약·임대하다) ↔ rent(임대료·빌리다) · monthly rent"
   },
   {
    "id": "v034",
@@ -2218,7 +2259,8 @@
    ],
    "exampleKo": "결로",
    "exampleTrans": "겨울에는 창문에 결로가 많이 생겨요.",
-   "exampleCtx": "GT 편지 · 집주인에게 집 문제 알리기 / 스피킹 Part 1 · 집 이야기"
+   "exampleCtx": "GT 편지 · 집주인에게 집 문제 알리기 / 스피킹 Part 1 · 집 이야기",
+   "examTip": "불가산: condensation · condense(응결하다)"
   },
   {
    "id": "v035",
@@ -2274,7 +2316,8 @@
    ],
    "exampleKo": "환기가 잘 안 됨",
    "exampleTrans": "환기가 잘 안 되면 습기와 곰팡이가 생길 수 있다.",
-   "exampleCtx": "GT 편지 · 집 문제 원인 설명"
+   "exampleCtx": "GT 편지 · 집 문제 원인 설명",
+   "examTip": "ventilation(불가산) ↔ ventilate(환기하다) · ventilator(장치)"
   },
   {
    "id": "v036",
@@ -2331,7 +2374,8 @@
    ],
    "exampleKo": "(주소) ~호 아파트",
    "exampleTrans": "제 주소는 워터사이드 가든스 12B호입니다.",
-   "exampleCtx": "Listening Section 1 · 주소 받아 적기"
+   "exampleCtx": "Listening Section 1 · 주소 받아 적기",
+   "examTip": "flat(주거지) ↔ flat rate(정액 요금) · 문맥으로 구분"
   },
   {
    "id": "v037",
@@ -2378,7 +2422,8 @@
    ],
    "exampleKo": "8시 반, 8시 30분",
    "exampleTrans": "기사는 8시 30분 이후 아무 때나 올 수 있어요.",
-   "exampleCtx": "Listening Section 1 · 방문 시간 정하기"
+   "exampleCtx": "Listening Section 1 · 방문 시간 정하기",
+   "examTip": "시계 읽기: half past + 시 · half to eight ✗"
   },
   {
    "id": "v038",
@@ -2427,7 +2472,8 @@
    ],
    "exampleKo": "8시 15분",
    "exampleTrans": "버스는 8시 15분에 출발한다.",
-   "exampleCtx": "Listening Section 1·2 · 교통 시간 받아 적기"
+   "exampleCtx": "Listening Section 1·2 · 교통 시간 받아 적기",
+   "examTip": "a quarter past eight = 8:15 · quarter는 1/4시간"
   },
   {
    "id": "v039",
@@ -2476,7 +2522,8 @@
    ],
    "exampleKo": "8시 15분 전 = 7시 45분",
    "exampleTrans": "7시 45분까지 도착해 주세요.",
-   "exampleCtx": "Listening Section 2 · 행사·여행 안내"
+   "exampleCtx": "Listening Section 2 · 행사·여행 안내",
+   "examTip": "7:45 ↔ quarter past seven(7:15) · to/past 구분"
   },
   {
    "id": "v040",
@@ -2516,7 +2563,8 @@
    ],
    "exampleKo": "8시 10분",
    "exampleTrans": "회의는 8시 10분에 시작한다.",
-   "exampleCtx": "Listening Section 1·2 · 시간 받아 적기"
+   "exampleCtx": "Listening Section 1·2 · 시간 받아 적기",
+   "examTip": "ten past eight = 8:10 · ten to eight = 7:50"
   },
   {
    "id": "v041",
@@ -2556,7 +2604,8 @@
    ],
    "exampleKo": "9시 20분 전 = 8시 40분",
    "exampleTrans": "사무실은 금요일에 8시 40분에 문을 닫는다.",
-   "exampleCtx": "Listening Section 1 · 운영 시간 문의"
+   "exampleCtx": "Listening Section 1 · 운영 시간 문의",
+   "examTip": "20분 전 ↔ 20분 후 · twenty past nine = 9:20"
   },
   {
    "id": "v042",
@@ -2621,7 +2670,8 @@
      "ko": "저는 집에서 요리하는 걸 더 좋아해요. 가장 큰 이유는 더 건강하기 때문이에요.",
      "en": "I prefer cooking at home. The main reason is that it's healthier."
     }
-   ]
+   ],
+   "examTip": "답변 순서: 선택·의견 → reason → 구체적 예시"
   },
   {
    "id": "v043",
@@ -2684,7 +2734,8 @@
      "ko": "그 경험에서 얻은 건 작은 습관이 큰 차이를 만든다는 거예요.",
      "en": "What I got from the experience is that small habits make a big difference."
     }
-   ]
+   ],
+   "examTip": "What I like most is ... · 뒤에 명사 또는 that절 가능"
   },
   {
    "id": "v044",
@@ -2755,7 +2806,8 @@
    ],
    "moreLinks": [
     "have difficulty · ~하는 데 어려움을 겪다"
-   ]
+   ],
+   "examTip": "hard time 앞 a · have difficulty -ing(불가산 difficulty)"
   },
   {
    "id": "v045",
@@ -2817,7 +2869,8 @@
      "ko": "우리 가족은 강아지 없는 삶을 상상할 수 없어요.",
      "en": "My family can't imagine life without our dog."
     }
-   ]
+   ],
+   "examTip": "가정 확장: Without it, I would ... · can't imagine + 명사도 가능"
   },
   {
    "id": "v046",
@@ -2892,7 +2945,8 @@
      "ko": "재택근무 때문에 일과 생활을 나누기가 훨씬 어려워졌어요.",
      "en": "Working from home has made it much harder to separate work and personal life."
     }
-   ]
+   ],
+   "examTip": "it 없이: has made learning easier · it 사용: has made it easier to learn"
   },
   {
    "id": "v047",
@@ -2957,7 +3011,8 @@
      "ko": "제가 자주 가는 카페에 대해 말씀드릴게요.",
      "en": "I'd like to talk about a café I often go to."
     }
-   ]
+   ],
+   "examTip": "Part 2: 도입 1문장 → 언제·어디서·이유 등 구체 내용"
   },
   {
    "id": "v048",
@@ -3047,7 +3102,8 @@
     "would와 'd는 같은 뜻 (말할 때는 I'd가 더 자연스러움)",
     "확신 정도: would → might(~할지도 몰라요), would probably(아마 ~할 거예요), couldn't(~할 수 없을 거예요)",
     "끼워 넣어도 되는 말: probably(아마), honestly(솔직히), definitely(분명히), even(심지어) — 예: I'd definitely feel lost."
-   ]
+   ],
+   "examTip": "would 대신 could(가능) / might(가능성) · if절의 were도 가능"
   },
   {
    "id": "v049",
@@ -3137,7 +3193,8 @@
     "for + 기간: for three years → for over three years(3년 넘게), for almost three years(거의 3년), for a while now(꽤 오래)",
     "since + 시점: since college → ever since college(그때부터 쭉)",
     "끼워 넣어도 되는 말: actually(사실), still(여전히), consistently(꾸준히), on and off(띄엄띄엄) — 예: I've actually been working out for three years."
-   ]
+   ],
+   "examTip": "how long 질문: for/since 포함 · still/now(현재 지속)"
   },
   {
    "id": "v050",
@@ -3227,7 +3284,8 @@
     "꽤: pretty → quite(같은 세기), fairly(그럭저럭), reasonably(무난하게, 겸손하게)",
     "못하다: not that good at → not very good at, not great at",
     "끼워 넣어도 되는 말: naturally(원래, 타고나길), surprisingly(의외로), actually(사실), always(늘) — 예: I'm surprisingly good at cooking."
-   ]
+   ],
+   "examTip": "good at(실력) ↔ good for(도움) ↔ good with(사람·물건 다룸)"
   },
   {
    "id": "v051",
@@ -3286,7 +3344,8 @@
    ],
    "exampleKo": "우리가 개선하도록 돕다",
    "exampleTrans": "꾸준한 피드백은 우리가 일을 개선하는 데 도움이 된다.",
-   "exampleCtx": "Writing Task 2 · 직장·교육 에세이 / 스피킹 Part 3"
+   "exampleCtx": "Writing Task 2 · 직장·교육 에세이 / 스피킹 Part 3",
+   "examTip": "수동태: be helped to + 동사 · help with + 일"
   },
   {
    "id": "v052",
@@ -3342,7 +3401,8 @@
    ],
    "exampleKo": "연습할수록 더 잘하게 된다",
    "exampleTrans": "연습을 많이 할수록 더 잘하게 된다.",
-   "exampleCtx": "스피킹 Part 1·3 · 배움·실력 향상"
+   "exampleCtx": "스피킹 Part 1·3 · 배움·실력 향상",
+   "examTip": "비교급 반복: more and more(점점 더)와 구별"
   },
   {
    "id": "v053",
@@ -3398,7 +3458,8 @@
    ],
    "exampleKo": "~하는 데 더 많은 시간을 쓰다",
    "exampleTrans": "재택근무를 하면 좋아하는 일을 하는 데 시간을 더 쓸 수 있다.",
-   "exampleCtx": "Writing Task 2 · 재택근무 장점"
+   "exampleCtx": "Writing Task 2 · 재택근무 장점",
+   "examTip": "spend 돈 on + 명사 · spend 시간 with + 사람"
   },
   {
    "id": "v054",
@@ -3455,7 +3516,8 @@
    ],
    "exampleKo": "우리가 ~에 집중할 수 있게 해 주다",
    "exampleTrans": "온라인 쇼핑 덕분에 우리는 일에 집중할 수 있다.",
-   "exampleCtx": "Writing Task 2 · 온라인 쇼핑 장점"
+   "exampleCtx": "Writing Task 2 · 온라인 쇼핑 장점",
+   "examTip": "목적어 없는 허용: allow smoking(흡연 허용) · enable A to(가능하게)"
   },
   {
    "id": "v055",
@@ -3512,7 +3574,8 @@
    ],
    "exampleKo": "운동하는 걸 추천하다",
    "exampleTrans": "점심시간에 운동하는 걸 강력히 추천해요.",
-   "exampleCtx": "스피킹 Part 1·3 · 운동·건강 조언"
+   "exampleCtx": "스피킹 Part 1·3 · 운동·건강 조언",
+   "examTip": "recommendation(명사) · suggest -ing도 같은 구조"
   },
   {
    "id": "v056",
@@ -3568,7 +3631,8 @@
    ],
    "exampleKo": "간호사에게 돌봐 줘서 고맙다고 하다",
    "exampleTrans": "환자들은 자주 간호사에게 잘 돌봐 줘서 고맙다고 한다.",
-   "exampleCtx": "스피킹 Part 2 · 일·도움을 준 경험"
+   "exampleCtx": "스피킹 Part 2 · 일·도움을 준 경험",
+   "examTip": "Thanks for ... (친근) ↔ Thank you for ... (일반·정중)"
   },
   {
    "id": "v057",
@@ -3631,7 +3695,8 @@
      "ko": "저는 아직 영어로 말하는 데 익숙하지 않아요.",
      "en": "I'm not used to speaking English yet."
     }
-   ]
+   ],
+   "examTip": "get used to(적응 과정) · was used to(당시 익숙했던 상태)"
   },
   {
    "id": "v058",
@@ -3694,7 +3759,8 @@
      "ko": "그 영화를 보고 나니 행복한 기분이 들었어요.",
      "en": "The film made me feel happy."
     }
-   ]
+   ],
+   "examTip": "과거 made me feel · 수동태 be made to + 동사(강요)"
   },
   {
    "id": "v059",
@@ -3758,7 +3824,8 @@
      "ko": "제 아버지는 휴대폰을 거의 안 쓰세요.",
      "en": "My father barely uses his phone."
     }
-   ]
+   ],
+   "examTip": "현재 단수: He barely sleeps · barely = almost not"
   },
   {
    "id": "v060",
@@ -3827,7 +3894,8 @@
      "ko": "표가 공짜니까 그냥 가 보는 게 낫겠어요.",
      "en": "The tickets are free, so we might as well go."
     }
-   ]
+   ],
+   "examTip": "might as well(다른 대안 없음) ↔ had better(주의·강한 조언)"
   },
   {
    "id": "v061",
@@ -3883,7 +3951,8 @@
    ],
    "exampleKo": "근무 시간 동안",
    "exampleTrans": "저는 가끔 근무 시간 중에 운동해요.",
-   "exampleCtx": "스피킹 Part 1 · 운동·일"
+   "exampleCtx": "스피킹 Part 1 · 운동·일",
+   "examTip": "while -ing 가능(주어 동일) · during + 특정 행사/기간"
   },
   {
    "id": "v062",
@@ -3947,7 +4016,8 @@
    "moreLinks": [
     "have a negative impact on · ~에 부정적인 영향을 미치다"
    ],
-   "mergedInto": "plus-impact"
+   "mergedInto": "plus-impact",
+   "examTip": "effect on(영향) ↔ impact on(영향) · affect(동사)"
   },
   {
    "id": "v063",
@@ -4011,7 +4081,8 @@
      "ko": "저는 주로 온라인으로 옷을 사요.",
      "en": "I mostly buy clothes online."
     }
-   ]
+   ],
+   "examTip": "mostly(주로) ↔ almost(거의) · most of the + 복수명사"
   },
   {
    "id": "v064",
@@ -4074,7 +4145,8 @@
      "ko": "저는 사흘에 한 번 달리기를 해요.",
      "en": "I go running once every three days."
     }
-   ]
+   ],
+   "examTip": "every other week(격주) · how often 질문에는 횟수 먼저"
   },
   {
    "id": "v065",
@@ -4130,7 +4202,8 @@
    ],
    "exampleKo": "나를 방해하다",
    "exampleTrans": "저는 다른 사람들이 신경 쓰여서 혼자 운동하는 걸 좋아해요.",
-   "exampleCtx": "스피킹 Part 1 · 운동"
+   "exampleCtx": "스피킹 Part 1 · 운동",
+   "examTip": "distracting(주의를 흐트러뜨리는) / distracted(집중이 흐트러진)"
   },
   {
    "id": "v066",
@@ -4190,7 +4263,8 @@
    ],
    "exampleKo": "~라는 것을 보여 주는 연구",
    "exampleTrans": "쉬는 시간에 규칙적으로 운동하면 집중력이 좋아진다는 연구를 읽었어요.",
-   "exampleCtx": "스피킹 Part 3 · 근거 들어 의견 말하기"
+   "exampleCtx": "스피킹 Part 3 · 근거 들어 의견 말하기",
+   "examTip": "Research suggests ... (조심스러운 주장) · 연구 결과·수치 임의 생성 X"
   },
   {
    "id": "v067",
@@ -4231,7 +4305,8 @@
      "ko": "가장 중요한 건 자기 자신과 남을 비교하지 않는 거예요.",
      "en": "The most important thing is not to compare yourself with others."
     }
-   ]
+   ],
+   "examTip": "조언 뒤 이유·실행 예시 · important for A to + 동사"
   },
   {
    "id": "v068",
@@ -4272,7 +4347,8 @@
      "ko": "네 조언이 큰 도움이 됐다고 말해 주고 싶었어.",
      "en": "I wanted to tell you that your advice really helped me."
     }
-   ]
+   ],
+   "examTip": "tell A about B(주제) ↔ tell A that(내용) · say to A 가능"
   },
   {
    "id": "v069",
@@ -4313,7 +4389,8 @@
      "ko": "예전엔 늦게 자곤 했는데, 지금은 열한 시 전에 자요.",
      "en": "I used to stay up late, but now I go to bed before eleven."
     }
-   ]
+   ],
+   "examTip": "의문문: Did you use to ...? · would는 반복 행동 중심"
   },
   {
    "id": "v070",
@@ -4354,7 +4431,8 @@
      "ko": "그건 돈이 얼마나 드느냐에 따라 달라요.",
      "en": "It depends on how much it costs."
     }
-   ]
+   ],
+   "examTip": "It depends on whether ... (여부) → 두 상황 대비"
   },
   {
    "id": "v071",
@@ -4404,7 +4482,8 @@
     }
    ],
    "exampleTrans": "지역 은행이 축구 대회를 후원하기로 했다.",
-   "exampleCtx": "Listening Section 2 · 지역 행사 안내"
+   "exampleCtx": "Listening Section 2 · 지역 행사 안내",
+   "examTip": "sponsorship(후원, 명사) ↔ sponsor(후원자·후원하다)"
   },
   {
    "id": "v072",
@@ -4453,7 +4532,8 @@
     }
    ],
    "exampleTrans": "지역 신문에서 그 강좌 광고를 봤어요.",
-   "exampleCtx": "GT 편지 · 광고 보고 문의 / Listening Section 1"
+   "exampleCtx": "GT 편지 · 광고 보고 문의 / Listening Section 1",
+   "examTip": "notice + A + -ing(진행 중인 행동) · notice(공지, 명사)"
   },
   {
    "id": "v073",
@@ -4502,7 +4582,8 @@
     }
    ],
    "exampleTrans": "모든 참가자가 컴퓨터로 설문을 작성했다.",
-   "exampleCtx": "Listening Section 3 · 연구 방법 설명 / Reading Academic"
+   "exampleCtx": "Listening Section 3 · 연구 방법 설명 / Reading Academic",
+   "examTip": "subject(대상) ↔ researcher(연구자) · 복수형 -s 듣기"
   },
   {
    "id": "v074",
@@ -4555,7 +4636,8 @@
     }
    ],
    "exampleTrans": "지도 교수님이 당신의 첫 초안에 대해 의견을 주실 거예요.",
-   "exampleCtx": "Listening Section 3 · 과제 상담"
+   "exampleCtx": "Listening Section 3 · 과제 상담",
+   "examTip": "a piece of feedback(의견 하나) · feedback to A(수신자)"
   },
   {
    "id": "v075",
@@ -4604,7 +4686,8 @@
     }
    ],
    "exampleTrans": "여러 교수진이 학생 학회에 참석했다.",
-   "exampleCtx": "Listening Section 3·4 · 대학 생활"
+   "exampleCtx": "Listening Section 3·4 · 대학 생활",
+   "examTip": "faculty member(교수진 한 명) · staff(교수 외 직원도 포함)"
   },
   {
    "id": "v076",
@@ -4654,7 +4737,8 @@
     }
    ],
    "exampleTrans": "원하면 참가자는 익명으로 남을 수 있다.",
-   "exampleCtx": "Listening Section 3 · 설문·연구 윤리 토론"
+   "exampleCtx": "Listening Section 3 · 설문·연구 윤리 토론",
+   "examTip": "anonymous(신원 비공개) ↔ confidential(정보 비공개)"
   },
   {
    "id": "v077",
@@ -4703,7 +4787,8 @@
     }
    ],
    "exampleTrans": "오늘 고쳐 줄 수 있는 정비소를 찾으려고 여기저기 전화했어요.",
-   "exampleCtx": "Listening Section 1 · 일상 문제 해결 / 스피킹 Part 2"
+   "exampleCtx": "Listening Section 1 · 일상 문제 해결 / 스피킹 Part 2",
+   "examTip": "call off(취소) ↔ call back(재통화) ↔ call around(여러 곳)"
   },
   {
    "id": "v078",
@@ -4753,7 +4838,8 @@
     }
    ],
    "exampleTrans": "체크아웃할 때 방 열쇠를 안내 데스크에 맡겨 주세요.",
-   "exampleCtx": "Listening Section 1 · 숙소 안내"
+   "exampleCtx": "Listening Section 1 · 숙소 안내",
+   "examTip": "receipt의 p 묵음 · receive(받다)와 철자 구분"
   },
   {
    "id": "v079",
@@ -4817,7 +4903,8 @@
     }
    ],
    "exampleTrans": "오늘 참가자들에게 이메일을 보내려고 했는데 금요일로 미룰게요.",
-   "exampleCtx": "Listening Section 3 · 할 일 정리 대화 (먼저 나온 '오늘'이 오답)"
+   "exampleCtx": "Listening Section 3 · 할 일 정리 대화 (먼저 나온 '오늘'이 오답)",
+   "examTip": "취소 vs 연기: cancelled(없어짐) / postponed(나중으로)"
   },
   {
    "id": "v080",
@@ -4881,7 +4968,8 @@
     }
    ],
    "exampleTrans": "무엇보다 먼저, 이 박사님께 검토를 받는 게 좋겠어요.",
-   "exampleCtx": "Listening Section 3 · 다음 할 일 문제"
+   "exampleCtx": "Listening Section 3 · 다음 할 일 문제",
+   "examTip": "next vs first 구분 · 조건 once/until 뒤 실제 순서 확인"
   },
   {
    "id": "v081",
@@ -4945,7 +5033,8 @@
     }
    ],
    "exampleTrans": "이 박사님께 검토를 받는 게 좋겠어요.",
-   "exampleCtx": "Listening Section 3 · 최종 결정 문제"
+   "exampleCtx": "Listening Section 3 · 최종 결정 문제",
+   "examTip": "maybe / considering(후보) ↔ definitely / decided(결정)"
   },
   {
    "id": "v082",
@@ -5009,7 +5098,8 @@
     }
    ],
    "exampleTrans": "걱정되는 건 시간이 아니에요. 그냥 운전기사들이 하루에 승객 수백 명과 이야기한다는 거죠.",
-   "exampleCtx": "Listening Section 3 · 진짜 이유 찾기 문제"
+   "exampleCtx": "Listening Section 3 · 진짜 이유 찾기 문제",
+   "examTip": "반전 뒤에도 추가 정정 가능 · 문장 끝·최종 근거까지 듣기"
   },
   {
    "id": "v083",
@@ -5073,7 +5163,8 @@
     }
    ],
    "exampleTrans": "화요일에 만나요. 아, 죄송해요, 목요일이요.",
-   "exampleCtx": "Listening Section 1 · 날짜 받아 적기 (고친 말이 정답)"
+   "exampleCtx": "Listening Section 1 · 날짜 받아 적기 (고친 말이 정답)",
+   "examTip": "정정 후 단위·복수형까지 확인 · 숫자 전체 다시 확인"
   },
   {
    "id": "v084",
@@ -5137,7 +5228,8 @@
     }
    ],
    "exampleTrans": "글쎄요, 잘 모르겠어요. 인터뷰는 시간이 많이 걸려요.",
-   "exampleCtx": "Listening Section 3 · 누가 반대하는지 묻는 문제"
+   "exampleCtx": "Listening Section 3 · 누가 반대하는지 묻는 문제",
+   "examTip": "동의 표지 뒤 but 주의 · 화자별 최종 의견 표시"
   },
   {
    "id": "v085",
@@ -5195,7 +5287,8 @@
     }
    ],
    "exampleTrans": "금요일까지 수리가 안 되면 관련 당국에 정식으로 신고하겠습니다.",
-   "exampleCtx": "GT 편지 · 불만 편지 마지막 경고"
+   "exampleCtx": "GT 편지 · 불만 편지 마지막 경고",
+   "examTip": "complain to(기관) ↔ report an issue to(문제 신고) · 위협적 어조 주의"
   },
   {
    "id": "v086",
@@ -5256,7 +5349,8 @@
     }
    ],
    "exampleTrans": "이번 달 말까지 전액 환불해 주세요.",
-   "exampleCtx": "GT 편지 · 환불 요구"
+   "exampleCtx": "GT 편지 · 환불 요구",
+   "examTip": "refund(상품 대금) ↔ reimbursement(대신 지출한 비용) · full/partial"
   },
   {
    "id": "v087",
@@ -5312,7 +5406,8 @@
     }
    ],
    "exampleTrans": "이런 일이 생겨서 매우 실망스럽습니다.",
-   "exampleCtx": "GT 편지 · 불만 표현"
+   "exampleCtx": "GT 편지 · 불만 표현",
+   "examTip": "disappointed(느끼는 사람) ↔ disappointing(실망스러운 대상)"
   },
   {
    "id": "plus-access",
@@ -5347,7 +5442,8 @@
    "partner": "focus02",
    "tideOnly": true,
    "exampleTrans": "모든 아이는 교육을 공평하게 받을 자격이 있다.",
-   "exampleCtx": "Writing Task 2 · 교육 기회 평등 에세이"
+   "exampleCtx": "Writing Task 2 · 교육 기회 평등 에세이",
+   "examTip": "equal(동등한 기회) ↔ easy(편리한 접근) · access 불가산"
   },
   {
    "id": "plus-impact",
@@ -5390,7 +5486,8 @@
    "sourceId": "v062",
    "tideOnly": true,
    "exampleTrans": "긴 근무 시간은 가정생활에 나쁜 영향을 미칠 수 있다.",
-   "exampleCtx": "Writing Task 2 · 일과 가정 균형 에세이"
+   "exampleCtx": "Writing Task 2 · 일과 가정 균형 에세이",
+   "examTip": "impact(명사) 앞 a positive/negative · impact(동사) 뒤 목적어 바로"
   },
   {
    "id": "plus-risk",
@@ -5425,7 +5522,8 @@
    "partner": "plus-at-risk",
    "tideOnly": true,
    "exampleTrans": "규칙적으로 쉬면 부상 위험을 줄일 수 있다.",
-   "exampleCtx": "Writing Task 2 · 직장 건강 에세이"
+   "exampleCtx": "Writing Task 2 · 직장 건강 에세이",
+   "examTip": "risk of -ing(위험) ↔ risk doing(위험을 감수하고 하다)"
   },
   {
    "id": "plus-balance",
@@ -5459,7 +5557,8 @@
    "sourceId": "v053",
    "tideOnly": true,
    "exampleTrans": "부모들은 일과 가정생활 사이에서 균형을 잡는 데 자주 애를 먹는다.",
-   "exampleCtx": "Writing Task 2 · 일과 가정 균형 에세이"
+   "exampleCtx": "Writing Task 2 · 일과 가정 균형 에세이",
+   "examTip": "balance A with B(동사) · keep A and B in balance"
   },
   {
    "id": "plus-responsibility",
@@ -5494,7 +5593,8 @@
    "partner": "plus-responsible-for",
    "tideOnly": true,
    "exampleTrans": "고용주는 직원 교육에 책임을 져야 한다.",
-   "exampleCtx": "Writing Task 2 · 책임 주체 에세이 (정부 vs 기업)"
+   "exampleCtx": "Writing Task 2 · 책임 주체 에세이 (정부 vs 기업)",
+   "examTip": "responsibility(책임) ↔ blame(잘못 탓) · shared responsibility"
   },
   {
    "id": "plus-difficulty",
@@ -5538,7 +5638,8 @@
    "sourceId": "v044",
    "tideOnly": true,
    "exampleTrans": "어떤 통근자들은 출퇴근 시간에 자리 잡는 데 어려움을 겪는다.",
-   "exampleCtx": "Writing Task 2 · 교통 에세이 / 스피킹 Part 1"
+   "exampleCtx": "Writing Task 2 · 교통 에세이 / 스피킹 Part 1",
+   "examTip": "have difficulty -ing / have difficulty with + 명사 · difficulty 불가산(일반)"
   },
   {
    "id": "plus-touch",
@@ -5573,7 +5674,8 @@
    "partner": "plus-get-in-touch",
    "tideOnly": true,
    "exampleTrans": "영상 통화 덕분에 외국에 있는 친구들과 연락을 유지해요.",
-   "exampleCtx": "스피킹 Part 1 · 기술·친구"
+   "exampleCtx": "스피킹 Part 1 · 기술·친구",
+   "examTip": "stay in touch with = 연락 유지 · touch base with(짧게 연락)"
   },
   {
    "id": "plus-pressure",
@@ -5608,7 +5710,8 @@
    "partner": "plus-under-pressure",
    "tideOnly": true,
    "exampleTrans": "오르는 월세는 저소득 가정에 부담을 줄 수 있다.",
-   "exampleCtx": "Writing Task 2 · 주거비 에세이"
+   "exampleCtx": "Writing Task 2 · 주거비 에세이",
+   "examTip": "pressure(압박) 불가산 · put excessive pressure on(과도한 압박)"
   },
   {
    "id": "plus-refund",
@@ -5642,7 +5745,8 @@
    "sourceId": "v016",
    "tideOnly": true,
    "exampleTrans": "고장 난 노트북의 전액 환불을 요청드리려고 편지를 씁니다.",
-   "exampleCtx": "GT 편지 · 환불 요청 첫 문장"
+   "exampleCtx": "GT 편지 · 환불 요청 첫 문장",
+   "examTip": "refund(명사) 가산: a refund · refund the cost(비용 환불, 동사)"
   },
   {
    "id": "plus-awareness",
@@ -5681,7 +5785,8 @@
    "partner": "plus-be-aware",
    "tideOnly": true,
    "exampleTrans": "학교는 온라인 개인정보 보호에 대한 인식을 높일 수 있다.",
-   "exampleCtx": "Writing Task 2 · 해결책 제시 문장"
+   "exampleCtx": "Writing Task 2 · 해결책 제시 문장",
+   "examTip": "awareness(인지·인식) 일반적으로 불가산 · raise ≠ rise"
   },
   {
    "id": "plus-adjust",
@@ -5716,7 +5821,8 @@
    "partner": "plus-adjust-to",
    "tideOnly": true,
    "exampleTrans": "야간 근무에 익숙해지는 데 한 달이 걸렸어요.",
-   "exampleCtx": "스피킹 Part 1·2 · 일·변화 경험"
+   "exampleCtx": "스피킹 Part 1·2 · 일·변화 경험",
+   "examTip": "get used to + -ing(익숙해지는 중) ↔ used to + 동사(예전 습관)"
   },
   {
    "id": "plus-appreciate",
@@ -5751,7 +5857,8 @@
    "tideOnly": true,
    "exampleTrans": "교환품을 보내 주시면 감사하겠습니다.",
    "exampleCtx": "GT 편지 · 교환 요청 마무리",
-   "mergedInto": "v019"
+   "mergedInto": "v019",
+   "examTip": "appreciate + 명사/-ing · appreciate it if + 문장"
   },
   {
    "id": "plus-since",
@@ -5789,7 +5896,8 @@
    "sourceId": "v049",
    "tideOnly": true,
    "exampleTrans": "저는 2020년부터 여기서 일해 오고 있어요.",
-   "exampleCtx": "스피킹 Part 1 · 일 / GT 편지 · 자기소개"
+   "exampleCtx": "스피킹 Part 1 · 일 / GT 편지 · 자기소개",
+   "examTip": "since + 과거 사건도 가능: since I started · 현재 지속 확인"
   },
   {
    "id": "plus-under-pressure",
@@ -5822,7 +5930,8 @@
    "partner": "plus-pressure",
    "tideOnly": true,
    "exampleTrans": "많은 간호사가 추가 근무를 하라는 압박을 받고 있다.",
-   "exampleCtx": "Writing Task 2 · 의료·직장 에세이"
+   "exampleCtx": "Writing Task 2 · 의료·직장 에세이",
+   "examTip": "under pressure(상태) ↔ put pressure on(행동) · deadline(기한)"
   },
   {
    "id": "plus-have-trouble",
@@ -5862,7 +5971,8 @@
    "tideOnly": true,
    "exampleTrans": "나이 든 환자들은 모바일 앱을 쓰는 데 자주 애를 먹는다.",
    "exampleCtx": "Writing Task 2 · 기술과 노인 에세이 / 스피킹 Part 3",
-   "mergedInto": "plus-difficulty"
+   "mergedInto": "plus-difficulty",
+   "examTip": "trouble 일반적으로 불가산 · trouble with + 명사"
   },
   {
    "id": "plus-responsible-for",
@@ -5895,7 +6005,8 @@
    "partner": "plus-responsibility",
    "tideOnly": true,
    "exampleTrans": "부모는 아이의 안전을 책임진다.",
-   "exampleCtx": "Writing Task 2 · 책임 주체 에세이"
+   "exampleCtx": "Writing Task 2 · 책임 주체 에세이",
+   "examTip": "be responsible for(담당·원인) ↔ responsible to(보고하는 상급자)"
   },
   {
    "id": "plus-at-risk",
@@ -5928,7 +6039,8 @@
    "partner": "plus-risk",
    "tideOnly": true,
    "exampleTrans": "하루 종일 앉아 있는 사람은 허리 문제가 생길 위험이 있다.",
-   "exampleCtx": "Writing Task 2 · 건강·생활 습관 에세이"
+   "exampleCtx": "Writing Task 2 · 건강·생활 습관 에세이",
+   "examTip": "at high risk of + 명사/-ing · put A at risk(A를 위험에 빠뜨리다)"
   },
   {
    "id": "plus-have-access",
@@ -5962,7 +6074,8 @@
    "tideOnly": true,
    "exampleTrans": "농촌 주민은 좋은 병원을 이용하지 못한다.",
    "exampleCtx": "Writing Task 2 · 도시와 농촌 격차 에세이",
-   "mergedInto": "focus02"
+   "mergedInto": "focus02",
+   "examTip": "accessible(형용사) ↔ access(명사/동사) · access to services"
   },
   {
    "id": "plus-get-in-touch",
@@ -5999,7 +6112,8 @@
    "partner": "plus-touch",
    "tideOnly": true,
    "exampleTrans": "궁금한 점이 있으면 저에게 연락 주세요.",
-   "exampleCtx": "GT 편지 · 마무리 문장"
+   "exampleCtx": "GT 편지 · 마무리 문장",
+   "examTip": "contact A(동사, with 없음) · get in touch with A"
   },
   {
    "id": "plus-be-aware",
@@ -6032,7 +6146,8 @@
    "partner": "plus-awareness",
    "tideOnly": true,
    "exampleTrans": "많은 사람이 흡연의 위험을 잘 모른다.",
-   "exampleCtx": "Writing Task 2 · 건강 에세이"
+   "exampleCtx": "Writing Task 2 · 건강 에세이",
+   "examTip": "aware of + 명사 ↔ aware that + 문장 · unaware of(모르는)"
   },
   {
    "id": "plus-adjust-to",
@@ -6069,7 +6184,8 @@
    "partner": "plus-adjust",
    "tideOnly": true,
    "exampleTrans": "새 일정에 적응하는 데 몇 주가 걸렸어요.",
-   "exampleCtx": "스피킹 Part 1·2 · 변화 경험"
+   "exampleCtx": "스피킹 Part 1·2 · 변화 경험",
+   "examTip": "adjust oneself to(~에 적응) · adjust the setting(설정 조정)"
   }
  ],
  "questions": [
@@ -6082,7 +6198,8 @@
     "v042"
    ],
    "signal": "'A가 좋아요, B가 좋아요?'라고 고르게 하는 질문입니다. 하나를 고른 바로 다음 문장이 이유를 붙이는 자리입니다.",
-   "model": "I prefer working out in the evening. The main reason is that I'm too tired after work to do anything else."
+   "model": "I prefer working out in the evening. The main reason is that I'm too tired after work to do anything else.",
+   "examTip": "선호 먼저 → 이유 → 아침/저녁의 실제 차이"
   },
   {
    "id": "q002",
@@ -6093,7 +6210,8 @@
     "v064"
    ],
    "signal": "How often으로 묻는 질문입니다. '~에 한 번'처럼 횟수로 답하는 자리입니다.",
-   "model": "Not very often. I go hiking about once every two months, usually with friends."
+   "model": "Not very often. I go hiking about once every two months, usually with friends.",
+   "examTip": "횟수 + 보통 언제/누구와 · every other week(격주)"
   },
   {
    "id": "q003",
@@ -6104,7 +6222,8 @@
     "v063"
    ],
    "signal": "usually(보통)로 습관을 묻는 질문입니다. 대부분 그렇다고 말하는 '주로'가 들어가는 자리입니다.",
-   "model": "I mostly go to the gym or study English. On weekends, I sometimes watch American dramas."
+   "model": "I mostly go to the gym or study English. On weekends, I sometimes watch American dramas.",
+   "examTip": "현재 시제 · 주 활동 1개 + 이유 또는 예외"
   },
   {
    "id": "q004",
@@ -6115,7 +6234,8 @@
     "v059"
    ],
    "signal": "'~를 많이 하세요?'라고 묻는 질문입니다. 거의 안 한다고 답하는 자리입니다.",
-   "model": "Not really. These days, I barely watch TV, because I watch everything on my phone."
+   "model": "Not really. These days, I barely watch TV, because I watch everything on my phone.",
+   "examTip": "많이 안 봄 → 대신 하는 활동 · barely / rarely"
   },
   {
    "id": "q005",
@@ -6126,7 +6246,8 @@
     "v058"
    ],
    "signal": "affect your mood(기분에 영향)를 묻는 질문입니다. 무엇이 내 기분을 어떻게 만드는지 말하는 자리입니다.",
-   "model": "Sunny days make me feel more energetic. But when it rains, I just want to stay in bed."
+   "model": "Sunny days make me feel more energetic. But when it rains, I just want to stay in bed.",
+   "examTip": "날씨별 비교 · 감정 + 실제 행동 변화"
   },
   {
    "id": "q006",
@@ -6137,7 +6258,8 @@
     "v050"
    ],
    "signal": "잘하는 것을 묻는 질문입니다. at 뒤에 -ing를 붙여 무엇을 잘하는지 말하는 자리입니다.",
-   "model": "I think I'm good at explaining things simply, because I explain procedures to patients every day."
+   "model": "I think I'm good at explaining things simply, because I explain procedures to patients every day.",
+   "examTip": "능력 1개 → 언제 배웠는지 또는 구체적 예시"
   },
   {
    "id": "q007",
@@ -6148,7 +6270,8 @@
     "v049"
    ],
    "signal": "How long have you been으로 묻는 질문입니다. 예전에 시작해서 지금도 하는 일과 그 기간을 말하는 자리입니다.",
-   "model": "I've been studying English for about a year now, mostly with American TV dramas."
+   "model": "I've been studying English for about a year now, mostly with American TV dramas.",
+   "examTip": "기간(for)/시작점(since) → 지금 하는 이유"
   },
   {
    "id": "q008",
@@ -6159,7 +6282,8 @@
     "v043"
    ],
    "signal": "What do you like about ~로 좋은 점을 묻는 질문입니다. 좋은 점을 한 문장 핵심으로 말하는 자리입니다.",
-   "model": "What I like about my job is that I can actually help people. Patients often thank me after their scans."
+   "model": "What I like about my job is that I can actually help people. Patients often thank me after their scans.",
+   "examTip": "직업 장점 1개 + 구체적 업무 상황"
   },
   {
    "id": "q009",
@@ -6170,7 +6294,8 @@
     "v060"
    ],
    "signal": "밖에 나갈 수 없는 상황을 묻는 질문입니다. 다른 선택이 없으니 '그냥 ~하는 게 낫다'고 말하는 자리입니다.",
-   "model": "If it rains all weekend, I might as well stay home and catch up on my English study."
+   "model": "If it rains all weekend, I might as well stay home and catch up on my English study.",
+   "examTip": "상황 → 대안 → 이유 · might as well은 대안이 없을 때"
   },
   {
    "id": "q010",
@@ -6182,7 +6307,8 @@
     "v057"
    ],
    "signal": "처음에 어려웠는지 묻는 질문입니다. '처음엔 애를 먹었다'와 '지금은 익숙하다'를 이어 말하는 자리입니다.",
-   "model": "Yes, at first I had a hard time remembering all the procedures. But now I'm used to working fast."
+   "model": "Yes, at first I had a hard time remembering all the procedures. But now I'm used to working fast.",
+   "examTip": "과거 어려움 → 적응 과정 → 현재 상태"
   },
   {
    "id": "q011",
@@ -6193,7 +6319,8 @@
     "v057"
    ],
    "signal": "아침에 일찍 일어나는지 묻는 질문입니다. 오래 해 와서 이제는 익숙하다고 말하는 자리입니다.",
-   "model": "Yes, I think so. I'm used to getting up early, because I start work at eight."
+   "model": "Yes, I think so. I'm used to getting up early, because I start work at eight.",
+   "examTip": "Yes/No 먼저 · 일상 루틴으로 구체화"
   },
   {
    "id": "q012",
@@ -6205,7 +6332,8 @@
     "v063"
    ],
    "signal": "좋아하는지 묻는 질문이지만, 잘 못한다고 답할 수도 있는 자리입니다. 잘 못하니 주로 어떻게 하는지도 이어 말할 수 있습니다.",
-   "model": "Not really. I'm not very good at cooking, so I mostly eat out or order food."
+   "model": "Not really. I'm not very good at cooking, so I mostly eat out or order food.",
+   "examTip": "좋아함과 잘함은 다름 · 빈도 또는 이유 보충"
   },
   {
    "id": "q013",
@@ -6216,7 +6344,8 @@
     "v042"
    ],
    "signal": "예/아니오로 의견을 묻는 질문입니다. 답한 바로 다음 문장이 이유를 붙이는 자리입니다.",
-   "model": "Yes, I'd like to move to Canada. The main reason is that I want a better work-life balance."
+   "model": "Yes, I'd like to move to Canada. The main reason is that I want a better work-life balance.",
+   "examTip": "가능성 표현: probably / might · 계획과 확정 구분"
   },
   {
    "id": "q014",
@@ -6235,7 +6364,8 @@
     "v043"
    ],
    "signal": "Part 2 카드는 줄마다 쓸 틀이 정해져 있습니다. 첫 문장은 무엇을 말할지 밝히고, 'difficult' 줄은 애먹은 점을, 'what you learned' 줄은 배운 점을 한 문장 핵심으로 말합니다.",
-   "model": "I'd like to talk about swimming, which I learned last year. At first, I had a hard time breathing properly. What I learned from it is that small progress every day really adds up."
+   "model": "I'd like to talk about swimming, which I learned last year. At first, I had a hard time breathing properly. What I learned from it is that small progress every day really adds up.",
+   "examTip": "시작 계기 → 어려움 → 해결 과정 → 현재 느낀 점"
   },
   {
    "id": "q015",
@@ -6254,7 +6384,8 @@
     "v048"
    ],
    "signal": "'how your life would be different without it' 줄이 핵심입니다. 그게 없으면 안 된다고 강조하고, 없다고 가정하면 어떻게 될지 말하는 자리입니다.",
-   "model": "I'd like to talk about my smartphone. I honestly can't imagine my life without it. If I didn't have it, I would get lost all the time."
+   "model": "I'd like to talk about my smartphone. I honestly can't imagine my life without it. If I didn't have it, I would get lost all the time.",
+   "examTip": "기능 → 실제 활용 → 없어질 경우의 변화"
   },
   {
    "id": "q016",
@@ -6272,7 +6403,8 @@
     "v064"
    ],
    "signal": "'when you started'와 'how often' 줄이 있습니다. 지금도 하는 일의 기간과 횟수를 말하는 자리입니다.",
-   "model": "I've been working out for about five years. I usually go to the gym, and I go for a long run once every two weeks."
+   "model": "I've been working out for about five years. I usually go to the gym, and I go for a long run once every two weeks.",
+   "examTip": "시작 계기 + 기간/빈도 + 지금 지속 이유"
   },
   {
    "id": "q017",
@@ -6283,7 +6415,8 @@
     "v046"
    ],
    "signal": "기술이 무엇을 바꿨는지 묻는 Part 3 질문입니다. 덕분에 무엇이 쉬워졌는지 첫 문장에서 의견으로 말하는 자리입니다.",
-   "model": "I think technology has made it much easier to work from anywhere. For example, a lot of meetings happen online now."
+   "model": "I think technology has made it much easier to work from anywhere. For example, a lot of meetings happen online now.",
+   "examTip": "과거 vs 현재 · 긍정 또는 부정 변화의 실제 예시"
   },
   {
    "id": "q018",
@@ -6294,7 +6427,8 @@
     "v042"
    ],
    "signal": "Why로 이유를 묻는 질문입니다. 첫 문장부터 가장 큰 이유를 꺼내는 자리입니다.",
-   "model": "I think the main reason is that there are more jobs in big cities. Salaries are usually higher there too."
+   "model": "I think the main reason is that there are more jobs in big cities. Salaries are usually higher there too.",
+   "examTip": "일자리/교육/생활비 등 구체적 이유 · 일반화 주의"
   },
   {
    "id": "q019",
@@ -6305,7 +6439,8 @@
     "v048"
    ],
    "signal": "without(~이 없으면)으로 가정을 묻는 질문입니다. 지금 없는 상황을 가정해서 '그러면 ~할 것'이라고 말하는 자리입니다.",
-   "model": "If I didn't have the internet, I would feel really bored. I couldn't study English with dramas either."
+   "model": "If I didn't have the internet, I would feel really bored. I couldn't study English with dramas either.",
+   "examTip": "가정법: if + 과거형, would + 동사 · 결과 1~2개"
   },
   {
    "id": "q020",
@@ -6316,7 +6451,8 @@
     "v046"
    ],
    "signal": "무엇이 쉬워졌는지 묻는 질문입니다. 질문의 made it easier를 그대로 받아 내 의견으로 말하는 자리입니다.",
-   "model": "Yes, definitely. The internet has made it much easier to learn almost anything for free."
+   "model": "Yes, definitely. The internet has made it much easier to learn almost anything for free.",
+   "examTip": "Yes/No → 구체적 예시 → 접근성 등 한계"
   },
   {
    "id": "q021",
@@ -6327,7 +6463,8 @@
     "v067"
    ],
    "signal": "the most important thing을 묻는 질문입니다. 질문의 말을 그대로 받아 핵심 한 가지를 말하는 자리입니다.",
-   "model": "I think the most important thing is not to give up. Even ten minutes a day really helps."
+   "model": "I think the most important thing is not to give up. Even ten minutes a day really helps.",
+   "examTip": "핵심 습관 1개 → 왜 효과적인지 → 적용 사례"
   },
   {
    "id": "q022",
@@ -6338,7 +6475,8 @@
     "v067"
    ],
    "signal": "the key to(~의 비결)를 묻는 질문입니다. 비결을 '가장 중요한 건 ~'으로 바꿔 핵심 한 가지를 말하는 자리입니다.",
-   "model": "I'd say the most important thing is to get enough sleep. Exercise helps too, but sleep comes first."
+   "model": "I'd say the most important thing is to get enough sleep. Exercise helps too, but sleep comes first.",
+   "examTip": "핵심 습관 1개 → 지속 가능성·실천 예시"
   },
   {
    "id": "q023",
@@ -6356,7 +6494,8 @@
     "v068"
    ],
    "signal": "'what you said' 줄이 핵심입니다. 꼭 전하고 싶었던 말을 '~라고 말하고 싶었어요'로 옮기는 자리입니다.",
-   "model": "I'd like to talk about a time I apologised to an old friend. I called her and said, \"I really wanted to tell you that I'm sorry.\" After that, I felt much lighter."
+   "model": "I'd like to talk about a time I apologised to an old friend. I called her and said, \"I really wanted to tell you that I'm sorry.\" After that, I felt much lighter.",
+   "examTip": "상황 → 내가 한 말 → 상대 반응 → 배운 점"
   },
   {
    "id": "q024",
@@ -6374,7 +6513,8 @@
     "v068"
    ],
    "signal": "'what you said in it' 줄에서 메시지 내용을 '~라고 전하고 싶었어요'로 말하는 자리입니다.",
-   "model": "I'd like to talk about a text I sent to my old teacher. I wanted to tell her that her advice changed my life."
+   "model": "I'd like to talk about a text I sent to my old teacher. I wanted to tell her that her advice changed my life.",
+   "examTip": "메시지 목적 → 핵심 내용 → 보낸 뒤 결과"
   },
   {
    "id": "q025",
@@ -6385,7 +6525,8 @@
     "v069"
    ],
    "signal": "when you were younger로 예전 습관을 묻는 질문입니다. 예전엔 ~했고 지금은 다르다고 말하는 자리입니다.",
-   "model": "Yes, I used to eat out almost every day when I lived alone. These days, I cook more."
+   "model": "Yes, I used to eat out almost every day when I lived alone. These days, I cook more.",
+   "examTip": "과거 습관 → 지금과 비교 · used to + 동사"
   },
   {
    "id": "q026",
@@ -6396,7 +6537,8 @@
     "v069"
    ],
    "signal": "when you were a child로 어릴 때를 묻는 질문입니다. 지금은 안 하는 그때의 습관을 말하는 자리입니다.",
-   "model": "I used to play football with my friends after school. We played until it got dark."
+   "model": "I used to play football with my friends after school. We played until it got dark.",
+   "examTip": "게임 이름보다 함께한 사람·장소·즐긴 이유"
   },
   {
    "id": "q027",
@@ -6407,7 +6549,8 @@
     "v069"
    ],
    "signal": "before(~ 전에)로 옛날 모습을 묻는 질문입니다. 사람들이 예전엔 어떻게 하곤 했는지 말하는 자리입니다.",
-   "model": "People used to call each other at home or write letters. It took much longer to get a reply."
+   "model": "People used to call each other at home or write letters. It took much longer to get a reply.",
+   "examTip": "과거 방법(편지·전화 등) → 현재와 차이"
   },
   {
    "id": "q028",
@@ -6419,7 +6562,8 @@
     "v063"
    ],
    "signal": "'A가 좋아요, B가 좋아요?' 질문이지만 상황마다 다를 때는 기준부터 말하는 자리입니다. 그 뒤 주로 어떻게 하는지 이어 말할 수 있습니다.",
-   "model": "It depends on how busy I am. On weekdays I mostly eat out, but at weekends I cook at home."
+   "model": "It depends on how busy I am. On weekdays I mostly eat out, but at weekends I cook at home.",
+   "examTip": "상황별 기준(시간·비용) → 실제 선호"
   },
   {
    "id": "q029",
@@ -6430,7 +6574,8 @@
     "v070"
    ],
    "signal": "어느 쪽이 나은지 고르게 하는 Part 3 질문입니다. 딱 잘라 답하기 어려우니 무엇에 따라 다른지 기준부터 말하는 자리입니다.",
-   "model": "I think it depends on your age. Young people need jobs, so the city is better for them."
+   "model": "I think it depends on your age. Young people need jobs, so the city is better for them.",
+   "examTip": "기준 2개(편의·생활비 등) → 사람별 차이"
   },
   {
    "id": "q032",
@@ -6441,7 +6586,8 @@
     "v045"
    ],
    "signal": "without(~ 없이)을 묻는 질문입니다. 그게 없으면 안 된다고 강조하는 자리입니다.",
-   "model": "No way. I can't imagine my life without my phone. I use it for almost everything."
+   "model": "No way. I can't imagine my life without my phone. I use it for almost everything.",
+   "examTip": "가능/불가능 먼저 → 가장 불편할 점 · 과장 없이"
   },
   {
    "id": "q033",
@@ -6453,7 +6599,8 @@
     "v069"
    ],
    "signal": "조언을 구하는 질문입니다. 가장 중요한 한 가지를 말한 뒤, 예전 내 습관을 예로 붙일 수 있는 자리입니다.",
-   "model": "The most important thing is to stop buying things you don't need. I used to buy coffee every day, and it really added up."
+   "model": "The most important thing is to stop buying things you don't need. I used to buy coffee every day, and it really added up.",
+   "examTip": "구체적 조언 → 실행 예시 → 기대 효과"
   }
  ],
  "retryVariants": {
