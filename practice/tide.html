@@ -1204,6 +1204,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
       <span>다시 <b class="r" id="sLearn">0</b></span>
       <span>복습 남음 <b class="v" id="sRev">0</b></span>
     </div>
+    <div id="backlog" role="status" hidden style="margin:8px 0;padding:9px 14px;border:1px solid #c9a24a;border-radius:12px;font-size:13px;color:#e9cf8f;background:rgba(201,162,74,.08)"></div>
     <div class="card" id="card" tabindex="0" aria-label="학습 카드"></div>
     <div id="actions"></div>
 
@@ -1280,6 +1281,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
   const SYNCED = ['srs2', 'exSeen', 'mine', 'newDay', 'newLimit', 'legacyIds', 'legacyOrder', 'resets', 'known'];
   const save = (k, v) => { try { localStorage.setItem('ieltsTide:v1:' + k, JSON.stringify(v)); } catch (e) {} if (SYNCED.includes(k)) queueSync(); };
   const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const dayGap = (a, b) => Math.round((new Date(b + 'T00:00') - new Date(a + 'T00:00')) / 864e5);   // a에서 b까지 며칠
   const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
   let today = ymd(new Date());
   const norm = (s) => String(s || '').toLowerCase().replace(/[‘’]/g, "'").replace(/[.,!?;:]+$/g, '').replace(/\s+/g, ' ').trim();
@@ -1851,11 +1853,14 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     if (g === 1) return { ...r, ease: Math.max(1.3, r.ease - 0.2), ivl: 1, lapses: r.lapses + (r.reps ? 1 : 0), due: addDays(1), last: today, failDay: today, cleared: '' };
     if (r.failDay === today) return { ...r, cleared: today, due: addDays(1), last: today };   // 오늘 틀린 카드: 맞혀도 내일 다시
     let ivl, ease = r.ease;
+    // 늦게 본 카드 (2026-12-21): 예정일보다 늦게 와서도 기억했다면 실제로 버틴 날수를 반영해 간격을 늘림 (Anki 방식: 어려움 1/4, 알맞음 1/2, 쉬움 전부)
+    const late = r.due && r.reps >= 2 ? Math.max(0, dayGap(r.due, today)) : 0;
+    const base = r.ivl + Math.floor(late * (g === 2 ? 0.25 : g === 3 ? 0.5 : 1));
     if (r.reps === 0) ivl = g === 4 ? 4 : 1;
     else if (r.reps === 1 && g !== 4) ivl = g === 2 ? 2 : 3;
-    else if (g === 2) { ivl = Math.max(r.ivl + 1, Math.round(r.ivl * 1.2)); ease -= 0.15; }
-    else if (g === 3) ivl = Math.max(r.ivl + 1, Math.round(r.ivl * r.ease));
-    else { const good = r.reps === 1 ? 3 : Math.max(r.ivl + 1, Math.round(r.ivl * r.ease)); ivl = Math.max(r.ivl + 2, good + 1, Math.round(Math.max(r.ivl, 1) * r.ease * 1.3)); ease += 0.15; }
+    else if (g === 2) { ivl = Math.max(r.ivl + 1, Math.round(base * 1.2)); ease -= 0.15; }
+    else if (g === 3) ivl = Math.max(r.ivl + 1, Math.round(base * r.ease));
+    else { const good = r.reps === 1 ? 3 : Math.max(r.ivl + 1, Math.round(base * r.ease)); ivl = Math.max(r.ivl + 2, good + 1, Math.round(Math.max(base, 1) * r.ease * 1.3)); ease += 0.15; }
     ivl = Math.min(ivl, 365);
     return { ...r, reps: r.reps + 1, ivl, ease: Math.max(1.3, ease), due: addDays(ivl), last: today };
   };
@@ -1891,7 +1896,12 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     const learn = cards.filter(inLearning);
     const rev = cards.filter(isReview);
     const modeIds = new Set(allCards().filter((c) => modeOf(c) === mode).map((c) => c.id));
-    const newLeft = Math.max(0, limitOf(mode) - newDay.ids.filter((id) => modeIds.has(id) && rec(id)).length);   // 기록이 초기화된 카드는 오늘 본 새 카드 수에서 뺌   // 하루 새 카드 수는 모드마다 따로
+    // 밀린 복습 (2026-12-21): 예정일이 오늘보다 앞인 복습 카드. 2장마다 오늘 새 카드를 1장 줄여 밀린 것부터 정리하게 함.
+    // 밀린 카드를 풀면 그만큼 새 카드가 다시 늘어남. 밀린 카드의 날짜를 뒤로 미루지는 않음(잊어 가는 카드일수록 먼저 봐야 하므로).
+    const overdue = rev.filter((c) => rec(c.id).due < today);
+    const behind = overdue.length ? Math.max(...overdue.map((c) => dayGap(rec(c.id).due, today))) : 0;
+    const cut = reviewOnly ? 0 : Math.min(limitOf(mode), Math.ceil(overdue.length / 2));
+    const newLeft = Math.max(0, limitOf(mode) - cut - newDay.ids.filter((id) => modeIds.has(id) && rec(id)).length);   // 기록이 초기화된 카드는 오늘 본 새 카드 수에서 뺌   // 하루 새 카드 수는 모드마다 따로
     // 내 실수 카드는 하루 새 카드 수에 넣지 않고 바로 나옴 (가장 먼저 고쳐야 할 것이므로)
     // 질문 카드는 날마다 순서를 섞어서, 같은 청크가 줄지어 나오지 않게 함 (어떤 청크를 쓸지 직접 골라야 하므로)
     const hsh = (t) => { let h = 2166136261; for (const ch of t) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
@@ -1902,6 +1912,8 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     const revQ = mix(rev).sort((a,b)=>Number(!!rec(b.id)?.boost)-Number(!!rec(a.id)?.boost)||Number(b.kind==='retry')-Number(a.kind==='retry')).filter(c=>!held(c));
     const pick=[];if(!reviewOnly)for(const c of orderedFresh(mix(cards.filter((c) => isNew(c) && c.kind !== 'fix')))){if(pick.length>=newLeft)break;if(!held(c))pick.push(c);}
     const fresh = reviewOnly ? [] : [...cards.filter((c) => isNew(c) && c.kind === 'fix'), ...pick];
+    const bl = $('backlog'); bl.hidden = !overdue.length;
+    if (overdue.length) bl.textContent = `복습이 최대 ${behind}일 밀림 · 밀린 복습 ${overdue.length}장을 먼저 풉니다 · 오늘 새 카드 ${limitOf(mode)}장 → ${limitOf(mode) - cut}장` + (cut ? ' (밀린 복습 2장마다 1장 줄임, 밀린 것을 풀면 다시 늘어남)' : '');
     $('sNew').textContent = fresh.length; $('sLearn').textContent = learn.length; $('sRev').textContent = revQ.length;
     // '다시'를 누른 카드는 방금 본 기억으로 맞히지 않도록 남은 카드 맨 뒤로 보냄 (먼저 틀린 카드가 먼저, 방금 틀린 카드가 가장 마지막)
     queue = [...revQ, ...fresh, ...learn.sort((a,b)=>rec(a.id).at-rec(b.id).at)];
