@@ -235,7 +235,7 @@ main>section,.grid>section,.grid>aside{
 #causes button[aria-pressed=true]{background:var(--accent);color:#211b14}
 #causeTip{font-size:12px}
 #note{height:clamp(120px,22vh,380px)}
-.qBadge{flex:none;font-size:11px;font-weight:650;color:#ff9a94;background:#ff858018;border-radius:6px;padding:2px 6px}
+.qBadge{flex:none;font-size:11px;font-weight:650;color:#ff9a94;background:#ff858018;border-radius:6px;padding:2px 6px}.qBadge.guessed{color:#e8c886;background:#e8c88618}
 #full{font-size:inherit}
 body.full header{padding:6px 0}body.full canvas{height:clamp(110px,17vh,220px)}
 body.full #note{height:clamp(160px,30vh,520px)}
@@ -286,7 +286,7 @@ body.full #editor.hasQuiz #note{height:clamp(90px,16vh,300px)}
 <label for="note">메모</label><textarea id="note" rows="5" placeholder="원인 버튼으로 고른 뒤, 더 남길 내용(헷갈린 소리, 바꿔 말한 표현 등)을 적어 주세요."></textarea>
 <details id="history"><summary>받아쓰기 기록</summary><div id="attempts"></div></details>
 </div></section>
-<aside><div class="row"><h2 class="grow" id="count">문장 목록</h2><button id="wrongNext" hidden>틀린 문제</button><button id="undoGrade" hidden>↶ 등급 취소</button><button id="allRows" hidden>전체 문장</button><button id="filter" aria-haspopup="dialog">오늘 복습</button></div><div class="listHint">문장을 클릭한 뒤 Space를 눌러 재생하세요.　<span style="color:#ff8a85">━ 틀린 문제 근거</span>　<span style="color:#6fb4ff">━ 소리 연습</span></div><div id="items"></div></aside></div>
+<aside><div class="row"><h2 class="grow" id="count">문장 목록</h2><button id="wrongNext" hidden>틀린 문제</button><button id="undoGrade" hidden>↶ 등급 취소</button><button id="allRows" hidden>전체 문장</button><button id="filter" aria-haspopup="dialog">오늘 복습</button></div><div class="listHint">문장을 클릭한 뒤 Space를 눌러 재생하세요.　<span style="color:#ff8a85">━ 틀린 문제 근거</span>　<span style="color:#e8c886">━ 추측 정답</span>　<span style="color:#6fb4ff">━ 소리 연습</span></div><div id="items"></div></aside></div>
 </main>
 <footer><span><kbd>Space</kbd>재생</span><span><kbd>M</kbd>구간 저장</span><span><kbd>D</kbd>받아쓰기</span><span><kbd>F</kbd>오늘 복습</span><span><kbd>Q</kbd>틀린 문제</span><span class="optional"><kbd>G</kbd>전체화면</span><span><kbd>1–4</kbd>등급</span><span><kbd>5</kbd>목록 ±</span><span><kbd>A</kbd>자동 나누기</span><span class="optional"><kbd>[ ]</kbd>배속</span><span class="optional"><kbd>?</kbd>도움말</span></footer>
 <div id="toast" role="status" hidden></div>
@@ -599,7 +599,7 @@ function list(){
  b.style.setProperty('--color',paint(r));b.children[1].textContent=fmt(r.s);
  let part=r.marked&&contextFor(r);b.children[2].textContent=r.marked&&(part||dict||!r.text)?'~ '+fmt(r.e):dict?'문장 '+(rows.indexOf(r)+1):r.text||'대본 없음';let done=r.included&&due(r)>=addDays(30);entry.classList.toggle('finished',done);
  b.lastChild.textContent=done&&!todayState(r)?'거의 끝남':gradeName(r);b.children[0].title=gradeName(r);
-  if(test&&(r.marked||r.included)){const w=quizFor(r).filter(q=>q.wrong);if(w.length){const qb=document.createElement('span');qb.className='qBadge';qb.textContent=w.map(q=>'Q'+q.n).join('·')+' 오답';b.insertBefore(qb,b.lastChild)}}
+  if(test&&(r.marked||r.included)){const w=quizFor(r).filter(q=>q.wrong||q.guessed);if(w.length){const qb=document.createElement('span');qb.className='qBadge'+(w.every(q=>q.guessed)?' guessed':'');qb.textContent=w.map(q=>'Q'+q.n).join('·')+(w.every(q=>q.guessed)?' 추측 정답':' 오답');b.insertBefore(qb,b.lastChild)}}
   const state=todayState(r);if(state){const label=document.createElement('strong');label.className='todayBadge';label.textContent=todayLabel(r);b.dataset.today=state;b.lastChild.classList.add('todayMeta');b.lastChild.prepend(label);}
  if(marks.has(r)){
  const badge=document.createElement('span');
@@ -914,8 +914,8 @@ function draw(){
  if(z<0||x>w)continue;
  ctx.fillStyle=paint(r);ctx.fillRect(x,bar+1,Math.max(1,z-x-1),16);
  const kind=kindOf(r);
- if(kind){ctx.fillStyle=kind==='q'?'#ff6b66':'#6fb4ff';ctx.fillRect(x,bar-4,Math.max(1,z-x-1),4);
-  if(kind==='q'){const lab=quizFor(r).filter(q=>q.wrong).map(q=>'Q'+q.n).join('·')||'문제';ctx.save();ctx.font='bold 11px system-ui';if(ctx.measureText(lab).width+4<=Math.max(z-x,40)){ctx.fillStyle='#ff8a85';ctx.fillText(lab,(Math.max(0,x)+Math.min(w,z))/2,bar-12)}ctx.restore()}}
+ if(kind){ctx.fillStyle=kind==='q'?'#ff6b66':kind==='p'?'#e8c886':'#6fb4ff';ctx.fillRect(x,bar-4,Math.max(1,z-x-1),4);
+  if(kind==='q'||kind==='p'){const lab=quizFor(r).filter(q=>kind==='q'?q.wrong:q.guessed).map(q=>'Q'+q.n).join('·')||'문제';ctx.save();ctx.font='bold 11px system-ui';if(ctx.measureText(lab).width+4<=Math.max(z-x,40)){ctx.fillStyle=kind==='p'?'#e8c886':'#ff8a85';ctx.fillText(lab,(Math.max(0,x)+Math.min(w,z))/2,bar-12)}ctx.restore()}}
  if(!marks.has(r))continue;
  const l=Math.max(0,x),u=Math.min(w,z-1),space=u-l;
  let label=marks.get(r);
@@ -1260,7 +1260,8 @@ async function load(blob,k,name,initial,id,cacheFile=true){
  else if(rows.length)choose(rows[0]);else render();
  rememberAudio(blob,k,id,cacheFile);
  if(prior&&prior.schema!==4)save();
- await decoded
+ await decoded;
+ if(id===version&&k.startsWith('drill:file:'))loadExternalTest()
 }
 // MP3 Layer III side information supplies a quick gain envelope while PCM decodes.
 function preview(bytes){
@@ -1442,7 +1443,7 @@ function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className
 function quizStore(){try{return JSON.parse(localStorage.getItem('drill-ui:quiz:'+test.id))||{}}catch{return {}}}
 function quizSave(all){try{localStorage.setItem('drill-ui:quiz:'+test.id,JSON.stringify(all))}catch{say('문제 기록을 저장하지 못했습니다.')}}
 function lastTry(q){const l=quizStore()[q.n]||[];const t=l.at(-1);return t&&t.date===today()&&!quizOpen[q.n]?t:null}
-const lines=()=>rows.filter(r=>!r.marked&&r.text);
+const lines=()=>rows.filter(r=>(test?.external||!r.marked)&&r.text);
 function findEvidence(ev){
  const parts=String(ev||'').split(/\.\.\.|…/).map(qnorm).filter(x=>x.length>3),out=[];
  for(const p of parts){
@@ -1452,6 +1453,40 @@ function findEvidence(ev){
   if(best&&score>=.6&&!out.includes(best))out.push(best)
  }
  return out.map(r=>[r.s,r.e])
+}
+// Question metadata for IELTS-up Sample 11, Section 3. Prompts and options are
+// paraphrased; the actual evidence and historical outcomes stay in local rows.
+function loadExternalTest(){
+ const norm=r=>qnorm(r.text);
+ if(!rows.some(r=>norm(r).includes('relative feasibility of earning a living in brisbane'))||
+    !rows.some(r=>norm(r).includes('psychology club council meeting')))return;
+ const choiceInst='Select one answer: A, B or C.';
+ const matchInst='Match each survey item to its source. Select a letter A–F.';
+ const sources=['Radio station','Council meeting','TV','Newspaper','Academic journal','Internet'];
+ const defs=[
+  [21,'choice','Who is the intended survey population?',['Visitors staying at nearby hotels','Local residents','People living in the area'],'C','relative feasibility of earning a living in brisbane'],
+  [23,'choice','What is the purpose of submitting the research plan to the professor?',['Improve the grade','Obtain guidance','Receive strong praise'],'B','review and give you feedback'],
+  [25,'choice','What advice does Dani give about how respondents should approach the survey?',['Split into two groups to debate','Concentrate on interviewees’ opinions','Consider both perspectives'],'C','fully consider both sides of each issue'],
+  [26,'choice','Why does the research matter so much to John?',['Win the respect of departmental professors','Improve his marks','Make an impression on his professor'],'A','gain the respect of professors'],
+  [27,'match','Map',sources,'E','small psychology journal'],
+  [28,'match','Photograph',sources,'D','in the newspaper last year'],
+  [29,'match','Funding / budget',sources,'A','radio station agreed to sponsor the study'],
+  [30,'match','Comment / advice',sources,'B','psychology club council meeting']
+ ];
+ const qs=[];
+ for(const [n,type,text,options,answer,anchor] of defs){
+   // Prefer the user's own numbered evidence note, then its exact transcript anchor.
+   const r=rows.find(r=>new RegExp('(?:^|[^0-9])'+n+'번\\s*근거').test(r.note)&&norm(r).includes(anchor))||
+     rows.find(r=>norm(r).includes(anchor));
+   if(!r)continue;
+   const recorded=new RegExp('(?:^|[^0-9])'+n+'번\\s*근거').test(r.note);
+   const guessed=recorded&&/찍어서 맞힘/.test(r.note);
+   const wrong=recorded&&!guessed;
+   qs.push({n,type,text,group:type==='choice'?'Questions 21–26':'Questions 27–30',inst:type==='choice'?choiceInst:matchInst,
+     opts:options.map((text,i)=>({key:String.fromCharCode(65+i),text})),answer:[answer],evidence:r.text,ev:[[r.s,r.e]],mine:'',taken:recorded,wrong,guessed,
+     source:'https://ielts-up.com/listening/ielts-listening-sample-11.3.html',external:true});
+ }
+ test={id:'ielts-up-11-3:'+key,qs,external:true};wrongAt=-1;quizOpen={};render()
 }
 async function loadTest(name,id){
  test=null;wrongAt=-1;quizOpen={};
@@ -1489,7 +1524,8 @@ function quizView(){
  for(const q of here){
   const t=lastTry(q),card=el('div','qcard'),head=el('div','qhead');
   head.append(el('span',null,'Q'+q.n+' · '+q.group.replace(/^Questions?\s*/,'문제 ')));
-  if(q.taken)head.append(el('span',q.wrong?'ng':'ok',q.wrong?'시험에서 틀린 문제':'시험에서 맞힌 문제'));
+  if(q.taken)head.append(el('span',q.wrong?'ng':'ok',q.guessed?'추측 정답':q.external?'오답·근거 실패 기록':q.wrong?'시험에서 틀린 문제':'시험에서 맞힌 문제'));
+  if(q.source){const link=el('a','sub','원문 ↗');link.href=q.source;link.target='_blank';link.rel='noopener';link.title='원문 문항과 보기 (현재 카드는 의미를 유지해 재구성)';head.append(link)}
   const n=(quizStore()[q.n]||[]).length;if(n)head.append(el('span','sub','다시 푼 횟수 '+n+'회'));
   if(q.inst&&(!t||t.pick===undefined))card.append(el('div','qinst',q.inst+(q.maxWords?' (최대 '+q.maxWords+'단어)':'')));
   const qt=el('div','qtext');qt.append(el('b',null,q.n+'. '),document.createTextNode(q.text));card.append(qt);
@@ -1509,7 +1545,7 @@ function quizView(){
    const a2=el('div');a2.append(el('span',t.evOk?'ok':'ng',t.evOk?'● 근거 찾음':'● 근거 못 찾음'),document.createTextNode(t.evOk?'':' · 내가 고른 문장: '+(picked?picked.text:'없음')));
    res.append(a1,a2);
    const ev=el('div','qev');ev.append(el('b',null,'정답 근거'),el('span',null,q.ev.map(([s])=>lines().find(r=>r.s===s)?.text).filter(Boolean).join(' … ')||q.evidence));res.append(ev);
-   if(q.taken)res.append(el('div','sub','시험 때 내 답: '+optLabel(q,q.mine)));
+   if(q.taken&&!q.external)res.append(el('div','sub','시험 때 내 답: '+optLabel(q,q.mine)));
    if(q.skill)res.append(el('div','sub','이 문제가 노린 약점: '+q.skill));
    res.append(el('div','qstep',t.right&&t.evOk?'③ 맞았습니다. 아래 등급은 3 알맞음을 추천합니다.':'③ 아래에서 틀린 원인을 하나 고르세요. 등급은 1 다시를 추천합니다.'));
    const again=el('button','ghost','다시 풀기');again.onclick=()=>{quizOpen[q.n]=true;quizView();reviewUI()};res.append(again);
@@ -1527,11 +1563,11 @@ function quizView(){
 function quizCopy(){
  if(!test)return '';const all=quizStore(),out=[];
  for(const q of test.qs){const l=all[q.n]||[],t=l.at(-1);if(!t&&!q.wrong)continue;
-  out.push('Q'+q.n+(q.taken?' · 시험: '+(q.wrong?'틀림':'맞음')+'(내 답 '+optLabel(q,q.mine)+')':'')+(t?' · 다시 풀기 '+t.date+': 답 '+(t.right?'맞음':'틀림')+', 근거 '+(t.evOk?'찾음':'못 찾음')+' (총 '+l.length+'회)':' · 아직 다시 풀지 않음')+(q.skill?' · 노린 약점: '+q.skill:''))}
+  out.push('Q'+q.n+(q.taken?(q.external?' · 기존 기록: '+(q.guessed?'추측 정답':'오답·근거 실패'):' · 시험: '+(q.wrong?'틀림':'맞음')+'(내 답 '+optLabel(q,q.mine)+')'):'')+(t?' · 다시 풀기 '+t.date+': 답 '+(t.right?'맞음':'틀림')+', 근거 '+(t.evOk?'찾음':'못 찾음')+' (총 '+l.length+'회)':' · 아직 다시 풀지 않음')+(q.skill?' · 노린 약점: '+q.skill:''))}
  return out.length?'\n[문제 다시 풀기]\n'+out.join('\n'):''
 }
 // 구간 종류: 'q' = 틀린 문제의 근거 구간(또는 소리 외 원인), 's' = 소리 연습 구간
-function kindOf(r){if(!(r.marked||r.included))return '';const w=quizFor(r).filter(q=>q.wrong);if(w.length)return 'q';if(r.cause>1)return 'q';return 's'}
+function kindOf(r){if(!(r.marked||r.included))return '';const w=quizFor(r).filter(q=>q.wrong);if(w.length)return 'q';if(quizFor(r).some(q=>q.guessed))return 'p';if(r.cause>1)return 'q';return 's'}
 function press_(b,v){b.setAttribute('aria-pressed',String(v))}
 function nextWrong(){
  if(!test)return say('이 음원에 연결된 모의고사 문제가 없습니다.');
@@ -1541,9 +1577,9 @@ function nextWrong(){
  if(!q.ev.length)return say('Q'+q.n+'의 근거 문장을 대본에서 찾지 못했습니다.');
  const own=rows.filter(r=>(r.marked||r.included)&&hits(q,r.s,r.e));
  const r=own[0]||rows.find(r=>!r.marked&&hits(q,r.s,r.e));
- filter=false;dict=false;choose(r);center(r.s);say('Q'+q.n+(q.wrong?' · 시험에서 틀린 문제':'')+' ('+(wrongAt+1)+'/'+pool.length+')')
+ filter=false;dict=false;choose(r);center(r.s);say('Q'+q.n+(q.wrong?(q.external?' · 오답·근거 실패 기록':' · 시험에서 틀린 문제'):'')+' ('+(wrongAt+1)+'/'+pool.length+')')
 }
-function wrongLabel(){const b=$('wrongNext');b.hidden=!test;if(!test)return;const w=test.qs.filter(q=>q.wrong).length;b.textContent=w?'틀린 문제 ('+w+')':'문제 풀기 ('+test.qs.length+')';b.title=test.qs.some(q=>q.taken)?'시험에서 틀린 문제의 구간으로 차례로 이동합니다 (Q)':'모의고사 결과가 없어 모든 문제를 차례로 보여 줍니다 (Q)'}
+function wrongLabel(){const b=$('wrongNext');b.hidden=!test;if(!test)return;const w=test.qs.filter(q=>q.wrong).length;b.textContent=w?'틀린 문제 ('+w+')':'문제 풀기 ('+test.qs.length+')';b.title=test.external?'기존 오답·근거 파악 실패 구간으로 차례로 이동합니다 (Q)':test.qs.some(q=>q.taken)?'시험에서 틀린 문제의 구간으로 차례로 이동합니다 (Q)':'모의고사 결과가 없어 모든 문제를 차례로 보여 줍니다 (Q)'}
 function toggleFull(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>say('전체화면을 열 수 없습니다. F11을 눌러 주세요.'))}
 document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'전체화면 끄기':'전체화면';document.body.classList.toggle('full',!!document.fullscreenElement)});
 let buttons={
