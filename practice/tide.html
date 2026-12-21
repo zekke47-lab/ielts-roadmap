@@ -1231,6 +1231,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
       <span>다시 <b class="r" id="sLearn">0</b></span>
       <span>복습 남음 <b class="v" id="sRev">0</b></span>
     </div>
+    <div id="reminders" role="status" hidden style="margin:8px 0;padding:9px 14px;border:1px solid #5b8fd6;border-radius:12px;font-size:13px;line-height:1.6;color:#bcd4f5;background:rgba(91,143,214,.08)"></div>
     <div id="backlog" role="status" hidden style="margin:8px 0;padding:9px 14px;border:1px solid #c9a24a;border-radius:12px;font-size:13px;color:#e9cf8f;background:rgba(201,162,74,.08)"></div>
     <div class="card" id="card" tabindex="0" aria-label="학습 카드"></div>
     <div id="actions"></div>
@@ -1946,6 +1947,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     const revQ = mix(rev).sort((a,b)=>Number(!!rec(b.id)?.boost)-Number(!!rec(a.id)?.boost)||Number(b.kind==='retry')-Number(a.kind==='retry')).filter(c=>!held(c));
     const pick=[];if(!reviewOnly)for(const c of orderedFresh(mix(cards.filter((c) => isNew(c) && c.kind !== 'fix')))){if(pick.length>=newLeft)break;if(!held(c))pick.push(c);}
     const fresh = [...cards.filter((c) => isNew(c) && c.kind === 'fix').slice(0, mode === 'fix' ? newLeft : Infinity), ...(reviewOnly ? [] : pick)];   // 오답 카드도 하루 새 카드 수만큼만 (한꺼번에 많이 넣었을 때 몰리지 않게)   // 오답 카드는 '이전 단어장 복습만'이어도 나옴
+    remindersView();
     const bl = $('backlog'); bl.hidden = !overdue.length;
     if (overdue.length) bl.textContent = `복습이 최대 ${behind}일 밀림 · 밀린 복습 ${overdue.length}장을 먼저 풉니다 · 오늘 새 카드 ${limitOf(mode)}장 → ${limitOf(mode) - cut}장` + (cut ? ' (밀린 복습 2장마다 1장 줄임, 밀린 것을 풀면 다시 늘어남)' : '');
     $('sNew').textContent = fresh.length; $('sLearn').textContent = learn.length; $('sRev').textContent = revQ.length;
@@ -1958,6 +1960,18 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     $('dayLeft').textContent=uniqueCount(queue);
     if(learn.length===1 && queue.length>1 && queue[0].id===lastMiss) queue.splice(1,0,queue.shift());
   };
+  // 잊기 쉬운 할 일 알림 (2026-12-21): 내 문장이 더 필요한 말하기 카드, 오답 카드 열쇠, 쌓인 검토함
+  function remindersView() {
+    const el = $('reminders'); if (!el) return; const lines = [];
+    try {
+      const need = data.words.filter((w) => w.mode === 'say' && srs[w.id] && (w.drills || []).length < 10 && (exSeen[w.id] || 0) >= (w.drills || []).length);
+      if (need.length) lines.push(`▸ 내 문장을 더 넣어야 할 말하기 카드 ${need.length}장: ${need.map((w) => esc(w.word)).join(' / ')} → IELTS 프로젝트에서 <b>/eng-chunk-tide 청크</b>로 내 상황 문장 채우기`);
+      if (!load('fixKey', '')) lines.push("▸ 오답 카드 열쇠가 이 브라우저에 없습니다 → '오답 추가'에서 노션 지침의 열쇠를 한 번 넣기");
+      const wait = readBox().filter((x) => !x.sent).length;
+      if (wait >= 20) lines.push(`▸ 검토함에 AI 검토를 기다리는 답 ${wait}건 → 검토함에서 'AI 검토용 복사' 후 IELTS 프로젝트에 붙여 넣기`);
+    } catch (e) {}
+    el.innerHTML = lines.join('<br>'); el.hidden = !lines.length;
+  }
   const next = () => { purgeResets(srs); today=addDays(0); if(newDay.date!==today)newDay={date:today,ids:[]}; stopAll(); build(); cur = queue[0] || null; run = null;
     if (week) cur = week.ids.length ? allCards().find((c) => c.id === week.ids[0]) || null : null;
     if (cur && modeOf(cur) === 'say' && cur.kind === 'word') {
