@@ -1942,7 +1942,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     const held=c=>{if(c.partner&&usedToday.has(c.partner))return true;usedToday.add(c.id);return false;};
     const revQ = mix(rev).sort((a,b)=>Number(!!rec(b.id)?.boost)-Number(!!rec(a.id)?.boost)||Number(b.kind==='retry')-Number(a.kind==='retry')).filter(c=>!held(c));
     const pick=[];if(!reviewOnly)for(const c of orderedFresh(mix(cards.filter((c) => isNew(c) && c.kind !== 'fix')))){if(pick.length>=newLeft)break;if(!held(c))pick.push(c);}
-    const fresh = [...cards.filter((c) => isNew(c) && c.kind === 'fix'), ...(reviewOnly ? [] : pick)];   // 오답 카드는 '이전 단어장 복습만'이어도 나옴
+    const fresh = [...cards.filter((c) => isNew(c) && c.kind === 'fix').slice(0, mode === 'fix' ? newLeft : Infinity), ...(reviewOnly ? [] : pick)];   // 오답 카드도 하루 새 카드 수만큼만 (한꺼번에 많이 넣었을 때 몰리지 않게)   // 오답 카드는 '이전 단어장 복습만'이어도 나옴
     const bl = $('backlog'); bl.hidden = !overdue.length;
     if (overdue.length) bl.textContent = `복습이 최대 ${behind}일 밀림 · 밀린 복습 ${overdue.length}장을 먼저 풉니다 · 오늘 새 카드 ${limitOf(mode)}장 → ${limitOf(mode) - cut}장` + (cut ? ' (밀린 복습 2장마다 1장 줄임, 밀린 것을 풀면 다시 늘어남)' : '');
     $('sNew').textContent = fresh.length; $('sLearn').textContent = learn.length; $('sRev').textContent = revQ.length;
@@ -2971,7 +2971,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
       g = bundleGrade(run.gs); bundled = true;
     }
     if(today!==addDays(0)){today=addDays(0);newDay={date:today,ids:[]};}
-    if (isNew(cur) && cur.kind !== 'fix') { newDay.ids.push(cur.id); save('newDay', newDay); }
+    if (isNew(cur)) { newDay.ids.push(cur.id); save('newDay', newDay); }   // 오답 카드도 하루 새 카드 수에 셈 (2026-12-21)
     const now=Date.now(), list=exList(cur), idx=exIdx(cur), repeat=!!srs[cur.id]?.repeatLegacy, holdPosition=replayPrevious(cur);
     const prevHints=srs[cur.id]?.hints||[], askLog=modeOf(cur)==='ask'?{d:today,h:hintLevel(),r:qRetry?1:0,s:(skipped||(!recUrl&&!said&&!qRetry))?1:0,g}:null;
     lastMiss=null;
@@ -3000,7 +3000,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
   // ---- 버튼·단축키 ----
   $('dirBtn').onclick = () => { dir = dir === 'ko' ? 'en' : 'ko'; save('dir2', dir); open = false; show(); };
   $('typeBtn').onclick = () => { typing = !typing; save('typing', typing); open = false; show(); };
-  const showLimit = () => { $('legacyOnly').checked=reviewOnly; $('limitRow').style.display=reviewOnly?'none':'inline-flex'; $('newLimit').value = limitOf(mode); $('limitMode').textContent = mode === 'say' ? '말하기' : mode === 'fix' ? '오답 고치기' : '쓰기'; if (mode === 'fix') $('limitRow').style.display = 'none'; $('perRow').style.display = 'none'; $('sayPer').value = String(sayPer); };
+  const showLimit = () => { $('legacyOnly').checked=reviewOnly; $('limitRow').style.display=reviewOnly?'none':'inline-flex'; $('newLimit').value = limitOf(mode); $('limitMode').textContent = mode === 'say' ? '말하기' : mode === 'fix' ? '오답' : '쓰기'; if (mode === 'fix') $('limitRow').style.display = 'inline-flex'; $('perRow').style.display = 'none'; $('sayPer').value = String(sayPer); };
   showLimit();
   $('legacyOnly').onchange=()=>{reviewOnly=$('legacyOnly').checked; save('reviewOnly',reviewOnly);showLimit();next()};
   $('sayPer').onchange = () => { sayPer = +$('sayPer').value || 3; save('sayPer', sayPer); next(); };
