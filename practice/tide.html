@@ -1155,6 +1155,17 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     padding:8px 10px;margin-block:7px;font-size:13px;line-height:1.45
   }
 }
+/* Keep the answer and its tips together in shorter desktop viewports. */
+@media(min-width:741px) and (max-height:860px){
+ .answer-card .answer-main>.answer-section-label{margin-bottom:5px;padding-bottom:5px}
+ .answer-card .answer-main>.tag{margin-bottom:5px}
+ .answer-card .answer-main>.verdict{margin-bottom:1px;padding-block:2px}
+ .answer-card .comparison{margin:6px 0;gap:4px}
+ .answer-card .comparison>div{padding:6px 11px}
+ .answer-card .answer-main>.answer-tips{margin:5px 0 8px;padding:7px 10px;font-size:13px;line-height:1.45}
+ .answer-card .answer-main>.answer-tips .tip-heading{margin-bottom:4px}
+ .answer-card .answer-main>.answer-tips .tip-line+.tip-line{margin-top:4px;padding-top:4px}
+}
 </style>
 </head>
 <body>
