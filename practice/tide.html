@@ -1141,6 +1141,21 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
 }
 </style>
 
+
+<style id="tide-tips-below-target">
+.answer-card .answer-main>.answer-tips,.answer-card .answer-extra>.answer-tips{
+  border:1px solid #514b6a;background:#232331;color:#ded8f0;border-radius:9px;
+  padding:10px 13px;margin:9px 0 12px;font-size:14px;line-height:1.5;
+  break-inside:avoid-column;overflow-wrap:anywhere
+}
+.answer-card .answer-tips .tip-heading{color:#d4c8f4;margin-bottom:6px;font-size:12px;font-weight:700}
+.answer-card .answer-tips .tip-line+.tip-line{margin-top:7px;padding-top:7px;border-top:1px solid #514b6a}
+@media(max-width:740px){
+  .answer-card .answer-main>.answer-tips,.answer-card .answer-extra>.answer-tips{
+    padding:8px 10px;margin-block:7px;font-size:13px;line-height:1.45
+  }
+}
+</style>
 </head>
 <body>
 <header class="masthead">
@@ -2057,6 +2072,26 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
       const verdictNode = mainPanel.querySelector('.verdict');
       if (verdictNode) mainPanel.insertBefore(verdictNode, example);
       mainPanel.insertBefore(comparison, example);
+    }
+    // The purple tip follows the target answer instead of being separated from it.
+    const extras = cardEl.querySelector('.answer-extra');
+    const tips = extras?.querySelector(':scope > .answer-tips');
+    if (tips && mainPanel) {
+      // Question cards already place tips directly after the target-chunk box.
+      const questionTarget = extras.querySelector(':scope > .chunks:not(.related-chunks)');
+      if (questionTarget) questionTarget.after(tips);
+      else {
+        const words = [...mainPanel.querySelectorAll(':scope > .w')];
+        let anchor = comparison || words.at(-1) || mainPanel.querySelector(':scope > .model');
+        // On speaking cards, include the target expression's Korean meaning above the tip.
+        if (!comparison && anchor?.classList.contains('w') && anchor.nextElementSibling?.classList.contains('ko')) anchor = anchor.nextElementSibling;
+        else if (!comparison && !mainPanel.querySelector(':scope > .model') && anchor && mainPanel.querySelector(':scope > .ex')) {
+          anchor = [...mainPanel.querySelectorAll(':scope > .ko')].at(-1) || anchor;
+        }
+        if (anchor) anchor.after(tips);
+        else mainPanel.append(tips);
+        if (!extras.querySelector(':scope > :not(.answer-section-label)')) extras.remove();
+      }
     }
     const pager = cardEl.querySelector('.answer-pages');
     pager.firstElementChild.onclick = () => { answerPage--; fitAnswer(); };
