@@ -4846,26 +4846,25 @@
   {
    "id": "v085",
    "group": "편지 끝말",
-   "word": "make a formal complaint to the relevant authorities",
-   "blank": "make a formal complaint to the relevant authorities",
-   "ko": "관련 당국에 정식으로 신고하다 (요청이 지켜지지 않을 때의 경고)",
+   "word": "make a formal complaint",
+   "blank": "make a formal complaint",
+   "ko": "정식으로 항의하다·민원을 넣다 (make 자리에 do·give를 쓰지 않음)",
    "example": "If the repairs are not done by Friday, I will make a formal complaint to the relevant authorities.",
-   "exampleKo": "관련 당국에 정식으로 신고하다",
-   "cue": "요청을 안 들어주면 관련 기관에 정식으로 신고하겠다고 경고하기 (기관 이름 몰라도 됨)",
+   "exampleKo": "정식으로 항의하다",
+   "cue": "정식으로 항의하겠다고 밝히기 (동사는 make)",
    "syn": "take this matter further",
-   "pair": "공식 항의는 make a formal complaint라고 씁니다. declare는 선언·세관 신고의 뜻입니다.",
+   "pair": "공식 항의는 make a formal complaint(do·give 아님). declare는 선언·세관 신고의 뜻입니다. the relevant authorities(관련 당국)는 리딩에서 알아보기만 하면 됩니다.",
    "added": "2026-12-17",
    "chunks": [
     "make a formal complaint to + 기관 (~에 정식으로 신고·항의하다)",
     "make a complaint about + 문제 (~에 대해 항의하다)",
-    "the relevant authorities (관련 당국, 항상 the)",
     "take this matter further (이 일을 더 크게 문제 삼다)"
    ],
    "examples": [
     {
-     "ko": "관련 당국에 정식으로 신고하다",
+     "ko": "정식으로 항의하다",
      "en": "Tenants have the right to make a formal complaint to the relevant authorities if repairs are ignored.",
-     "blank": "make a formal complaint to the relevant authorities",
+     "blank": "make a formal complaint",
      "trans": "수리가 계속 무시되면 세입자는 관련 당국에 정식으로 신고할 권리가 있습니다.",
      "ctx": "Reading GT Section 2 · 세입자 안내문"
     },
@@ -4882,13 +4881,6 @@
      "ko": "~에 대해 항의했다",
      "trans": "주민 여러 명이 공장 냄새에 대해 민원을 넣었다.",
      "ctx": "GT 편지 · 지역 문제 불만 / Listening Section 2"
-    },
-    {
-     "en": "The incident was reported to the relevant authorities.",
-     "blank": "the relevant authorities",
-     "ko": "관련 당국",
-     "trans": "그 사건은 관련 당국에 신고되었다.",
-     "ctx": "Reading GT Section 2 · 사고 보고 안내"
     },
     {
      "en": "If I do not hear from you within a week, I will have no choice but to take this matter further.",
