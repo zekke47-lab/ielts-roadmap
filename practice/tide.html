@@ -2140,14 +2140,16 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
   const pvGo = (d) => { if (!pv) return; if (d > 0 && pv.k >= pv.ids.length - 1) { pvDone(); return; } pv.k = Math.max(0, pv.k + d); show(); };
   const showPreview = () => {
     const c = pvCard(), e = pvEx(c), last = pv.k === pv.ids.length - 1;
-    const h = `<div class="tag">${rankMark(tier(c))}${esc(c.group)} · 새 카드 미리 보기 ${pv.k + 1}/${pv.ids.length}</div>`
-      // 카드 이름이 한국어 분류명뿐인 카드(리스닝 신호 6장)는 이번 예문의 영어 표현을 제목으로 크게 보여 줌 (2026-12-21)
-      + (/[a-z]/i.test(c.word) ? `<div class="w" style="font-size:30px">${esc(c.word)}</div>` : `<div class="small">${esc(c.word)}</div><div class="w" style="font-size:30px">${esc(e.blank || c.blank)}</div>`)
-      + `<div class="ko" style="font-size:19px;margin-top:6px">${esc(c.ko)}</div>`
-      + (c.exampleKo && c.exampleKo !== c.ko ? `<div class="hint" style="margin-top:10px">언제 쓰나요: ${esc(c.exampleKo)}</div>` : '')
+    // 미리 보기 정리 (2026-12-21): 위에서부터 표현 → 뜻 → 예문 → 학습 팁 → 함께 쓰는 표현 순서로 한 번씩만 보여 줌.
+    // 같은 뜻을 여러 줄(뜻·언제 쓰나요·예문 아래 뜻)로 되풀이하지 않고, 팁은 정답 화면과 같은 '학습 팁' 상자에 모음.
+    const signal = !/[a-z]/i.test(c.word);   // 카드 이름이 한국어 분류명뿐인 카드(리스닝 신호): 이번 예문의 영어 표현이 제목
+    const meaning = signal ? String(e.ko || c.ko).replace(/^\([^)]*\)\s*/, '') : c.ko;
+    const tips = signal ? answerTips({ ...c, pair: c.ko, examTip: [c.pair, c.examTip].filter(Boolean).join(' ') }) : answerTips(c);
+    const h = `<div class="tag">${rankMark(tier(c))}${esc(c.group)}${signal ? ' · ' + esc(c.word) : ''} · 새 카드 미리 보기 ${pv.k + 1}/${pv.ids.length}</div>`
+      + `<div class="w" style="font-size:30px">${esc(signal ? (e.blank || c.blank) : c.word)}</div>`
+      + `<div class="ko" style="font-size:19px;margin-top:6px">${esc(meaning)}</div>`
       + `<hr><div class="small">예문</div><div class="ex">${exampleHtml({ word: c.word, example: e.en, blank: e.blank || c.blank }, false)}</div>` + koBox(e.en)
-      + (e.ko && e.ko !== c.exampleKo && e.ko !== c.ko ? `<div class="ko" style="font-size:15px">${esc(e.ko)}</div>` : '')
-      + (c.pair ? `<div class="pair">${esc(c.pair)}</div>` : '')
+      + tips
       + showLinks(c)
       + `<div class="small">새 카드 ${pv.ids.length}개를 먼저 모두 본 뒤 문제를 풉니다. 이 예문은 문제로 나오지 않습니다.</div>`;
     renderCard(h, null); fitPv();
@@ -2204,7 +2206,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
       }
     }
     if (open && c.kind !== 'fix') {
-      if(producing(c) && norm(c.word)!==norm(answerOf(c))) extra+='<div class="baseword"><span class="baseword-label">기본 표현</span><div class="baseword-text">'+esc(c.word)+'</div></div>';
+      if(producing(c) && norm(c.word)!==norm(answerOf(c))) extra+='<div class="baseword"><span class="baseword-label">'+(/[a-z]/i.test(c.word)?'기본 표현':'신호 종류')+'</span><div class="baseword-text">'+esc(c.word)+'</div></div>';
       extra+=showLinks(c);
       if (c.syn) extra += `<div class="syn">같은 뜻(알아보기용): ${esc(c.syn)}</div>`;
       extra += answerTips(c);
