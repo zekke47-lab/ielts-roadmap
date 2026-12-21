@@ -1235,7 +1235,9 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     <div id="actions"></div>
 
     <div class="form" id="form" hidden>
-      <b>오답 카드 추가</b> <span class="privacy">(이 브라우저와 내 비공개 Gist에만 저장, 공개 저장소에는 올라가지 않음)</span>
+      <b>오답 카드 추가</b> <span class="privacy">(카드는 이 브라우저와 내 비공개 Gist에 저장, 저장소에는 잠근 상태로만 올라감)</span>
+      <label>오답 카드 열쇠 (기기마다 처음 한 번만)<span style="display:flex;gap:6px;margin-top:5px"><input type="password" id="fKey" autocomplete="off" placeholder="노션 지침에 있는 열쇠" style="margin:0"><button id="fKeySave" type="button">열쇠 저장</button></span></label>
+      <div class="hint" id="fKeyMsg" style="margin-top:4px"></div>
       <label>IELTS 프로젝트가 준 오답 카드 코드 (붙여 넣으면 아래 칸은 숨겨지고 바로 '추가'만 누르면 됩니다)<textarea id="fBulk" rows="3" placeholder='[{"skill":"writing","wrong":"…","right":"…","why":"…","ko":"…","hint":"…"}]'></textarea></label>
       <label>과목<select id="fSkill"><option value="writing">라이팅</option><option value="speaking">스피킹</option></select></label>
       <label>내가 쓴(말한) 틀린 문장 전체<textarea id="fWrong" rows="2"></textarea></label>
@@ -2180,7 +2182,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
       const later = allCards().filter(inGroup).filter((c) => rec(c.id) && rec(c.id).due > today).map((c) => rec(c.id).due).sort()[0];
       const locked = !reviewOnly && mode === 'ask' ? allCards().filter((c) => c.kind === 'ask' && (group === '전체' || c.group === group) && !unlocked(c)).length : 0;
       renderCard(`<div class="ko">${reviewOnly&&!legacyIds.size?'이전 단어장 기록이 필요합니다.':'이 선택 범위에 남은 복습이 없습니다.'}</div>` + (later ? `<div class="hint">다음 복습: ${later}</div>` : '')
-        + (mode==='fix'&&!mine.length ? `<div class="hint">아직 오답 카드가 없습니다. IELTS 프로젝트에서 첨삭·스피킹 피드백 뒤 받은 '오답 카드' 코드를 위쪽 '오답 추가'에 붙여 넣으세요.</div>` : '') + (locked ? `<div class="hint">아직 잠긴 질문 카드 ${locked}개 — 그 질문에 쓰는 청크를 말하기 카드에서 한 번 연습하면 열립니다.</div>` : ''));
+        + (mode==='fix'&&!mine.length ? `<div class="hint">아직 오답 카드가 없습니다. '오답 추가'에서 열쇠를 한 번 넣으면, IELTS 프로젝트가 첨삭·스피킹 피드백 뒤 올린 오답 카드가 자동으로 들어옵니다.</div>` : '') + (locked ? `<div class="hint">아직 잠긴 질문 카드 ${locked}개 — 그 질문에 쓰는 청크를 말하기 카드에서 한 번 연습하면 열립니다.</div>` : ''));
       $('actions').innerHTML = reviewOnly ? `<div class="hint" style="text-align:center;margin:6px 0">'이전 단어장 복습만'이 켜져 있어서 새 카드는 나오지 않습니다.</div><div class="bar" style="justify-content:center"><button id="emptyNew">새 카드도 보기</button>${legacyIds.size?'':'<button id="emptyImport">기록 가져오기</button>'}</div>` : '';
       if ($('emptyNew')) $('emptyNew').onclick = () => { reviewOnly = false; save('reviewOnly', false); showLimit(); next(); };
       if ($('emptyImport')) $('emptyImport').onclick = () => $('progressBtn').click();
@@ -3183,10 +3185,47 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     if (open && ['1', '2', '3', '4'].includes(e.key)) { e.preventDefault(); grade(+e.key); }   // 숫자가 다음 카드 입력칸에 남지 않게
   });
   document.addEventListener('keyup', (e) => { if (e.code === 'Space' && cur && modeOf(cur) !== 'write' && !document.activeElement.matches('.answer-pages button')) e.preventDefault(); }, true);
-  $('addBtn').onclick = () => { $('form').hidden = false; $('fWrong').focus(); };
+  $('addBtn').onclick = () => { $('form').hidden = false; fixKeyStatus(); $('fBulk').focus(); };
   $('fCancel').onclick = () => { $('form').hidden = true; };
   // 코드 칸에 붙여 넣으면 아래 한 장씩 적는 칸은 쓰지 않으므로 숨김 (2026-12-21)
   $('fBulk').oninput = () => { const on = !!$('fBulk').value.trim(); for (const id of ['fSkill', 'fWrong', 'fRight', 'fWhy', 'fKo', 'fHint']) $(id).closest('label').hidden = on; };
+  // 오답 카드 넣기 (붙여넣기·잠근 파일 공통). 같은 틀린 문장은 건너뜀.
+  const addFixes = (items) => {
+    const clean = (v) => String(v || '').trim().slice(0, 600), have = new Set(mine.map((m) => norm(m.wrong)));
+    let n = 0; const t = Date.now();
+    for (const x of items || []) {
+      if (!x || !clean(x.wrong) || !clean(x.right) || have.has(norm(clean(x.wrong)))) continue; have.add(norm(clean(x.wrong)));
+      mine.push({ id: 'm' + (t + n), skill: x.skill === 'speaking' ? 'speaking' : 'writing', wrong: clean(x.wrong), right: clean(x.right), why: clean(x.why), ko: clean(x.ko), hint: clean(x.hint), added: today }); n++;
+    }
+    if (n) save('mine', mine);
+    return n;
+  };
+  // 잠근 오답 카드 (2026-12-21): AI가 fixes.enc.json에 AES-256-GCM으로 잠가 올린 묶음을, 이 브라우저에 넣어 둔 열쇠로 풀어 자동으로 넣음.
+  // 받은 묶음 id는 fixBatches에 남겨 다시 받지 않음(지운 카드가 되살아나지 않게).
+  const b64u8 = (t) => Uint8Array.from(atob(t), (ch) => ch.charCodeAt(0));
+  const pullFixes = async () => {
+    const key = load('fixKey', ''); if (!key) return { n: 0, need: true };
+    let file; try { const r = await fetch('fixes.enc.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return { n: 0 }; file = await r.json(); } catch { return { n: 0 }; }
+    let k; try { k = await crypto.subtle.importKey('raw', b64u8(key), 'AES-GCM', false, ['decrypt']); } catch { return { n: 0, bad: true }; }
+    const seen = new Set(load('fixBatches', [])); let n = 0, bad = 0;
+    for (const b of file.batches || []) {
+      if (seen.has(b.id)) continue;
+      try { const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64u8(b.iv) }, k, b64u8(b.ct)); n += addFixes(JSON.parse(new TextDecoder().decode(pt))); seen.add(b.id); }
+      catch { bad++; }
+    }
+    save('fixBatches', [...seen]);
+    if (n) { $('footNote').textContent = `새 오답 카드 ${n}장을 받았습니다.`; if (!cur || !open) next(); }
+    return { n, bad: bad > 0 };
+  };
+  const fixKeyStatus = () => { $('fKeyMsg').textContent = load('fixKey', '') ? '열쇠가 들어 있습니다. AI가 올린 오답 카드는 Tide를 열 때 자동으로 들어옵니다.' : '열쇠를 한 번 넣으면, AI가 올린 오답 카드가 자동으로 들어옵니다. 열쇠는 노션 IELTS 통합 강사 지침에 있습니다.'; };
+  $('fKeySave').onclick = async () => {
+    const v = $('fKey').value.trim(); if (!v) return;
+    try { if (b64u8(v).length !== 32) throw 0; } catch { $('fKeyMsg').textContent = '열쇠 모양이 맞지 않습니다. 노션의 열쇠를 그대로 복사해 주세요.'; return; }
+    save('fixKey', v); $('fKey').value = ''; save('fixBatches', []);
+    const r = await pullFixes();
+    $('fKeyMsg').textContent = r.bad ? '열쇠가 맞지 않아 카드를 풀지 못했습니다. 노션의 열쇠를 다시 확인해 주세요.' : `열쇠를 저장했습니다. 새 오답 카드 ${r.n}장을 받았습니다.`;
+  };
+  pullFixes();   // 페이지를 열 때 새 묶음 받기
   $('fSave').onclick = () => {
     const bulk = $('fBulk').value.trim(), clean = (v) => String(v || '').trim().slice(0, 600);
     let items;
@@ -3198,13 +3237,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
       items = [{ skill: $('fSkill').value, wrong: $('fWrong').value, right: $('fRight').value, why: $('fWhy').value, ko: $('fKo').value, hint: $('fHint').value }];
       if (!clean(items[0].wrong) || !clean(items[0].right)) { alert('틀린 문장과 고친 문장을 모두 써 주세요.'); return; }
     }
-    const have = new Set(mine.map((m) => norm(m.wrong)));
-    let n = 0, t = Date.now();
-    for (const x of items) {
-      if (have.has(norm(clean(x.wrong)))) continue; have.add(norm(clean(x.wrong)));
-      mine.push({ id: 'm' + (t + n), skill: x.skill === 'speaking' ? 'speaking' : 'writing', wrong: clean(x.wrong), right: clean(x.right), why: clean(x.why), ko: clean(x.ko), hint: clean(x.hint), added: today }); n++;
-    }
-    save('mine', mine); for (const id of ['fBulk', 'fWrong', 'fRight', 'fHint', 'fWhy', 'fKo']) $(id).value = '';
+    const n = addFixes(items); for (const id of ['fBulk', 'fWrong', 'fRight', 'fHint', 'fWhy', 'fKo']) $(id).value = '';
     if (n !== items.length) alert(`${items.length}장 중 ${items.length - n}장은 이미 있는 카드라 건너뛰었습니다.`);
     $('form').hidden = true; $('footNote').textContent = '오답 카드를 추가했습니다.'; week = null; mode = 'fix'; save('mode', mode); group = '전체'; save('group', group); showLimit(); next();
   };
