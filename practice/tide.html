@@ -1212,7 +1212,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
       </details>
     </div>
     <div class="bar">
-      <button id="openBox">검토함 (0)</button><button id="addBtn">내 실수 추가</button>
+      <button id="openBox">검토함 (0)</button><button id="addBtn">오답 추가</button>
       <button id="expBtn">기록 내보내기</button>
       <button id="impBtn">기록 가져오기</button>
     </div>
@@ -1235,9 +1235,13 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     <div id="actions"></div>
 
     <div class="form" id="form" hidden>
-      <b>내 실수 카드 추가</b> <span class="privacy">(이 브라우저에만 저장, 공개되지 않음)</span>
-      <label>내가 쓴 틀린 문장<textarea id="fWrong" rows="2"></textarea></label>
+      <b>오답 카드 추가</b> <span class="privacy">(이 브라우저와 내 비공개 Gist에만 저장, 공개 저장소에는 올라가지 않음)</span>
+      <label>IELTS 프로젝트가 준 오답 카드 코드 (여러 장 한꺼번에, 있으면 아래 칸은 비워 두세요)<textarea id="fBulk" rows="3" placeholder='[{"skill":"writing","wrong":"…","right":"…","why":"…","ko":"…","hint":"…"}]'></textarea></label>
+      <label>과목<select id="fSkill"><option value="writing">라이팅</option><option value="speaking">스피킹</option></select></label>
+      <label>내가 쓴(말한) 틀린 문장 전체<textarea id="fWrong" rows="2"></textarea></label>
       <label>고친 문장 (정답)<textarea id="fRight" rows="2"></textarea></label>
+      <label>틀린 이유 (정답 화면에만 보임)<input type="text" id="fWhy"></label>
+      <label>하려던 말 (선택, 한국어)<input type="text" id="fKo"></label>
       <label>힌트 (선택, 답을 다 알려 주지 않는 짧은 말)<input type="text" id="fHint"></label>
       <div class="bar"><button id="fSave">추가</button><button id="fCancel">닫기</button></div>
     </div>
@@ -1844,12 +1848,14 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
   // 이미 아는 카드: 목록에서 '알아요'로 뺀 카드. 기록은 지우지 않고 학습에서만 뺌 → '다시 넣기'로 원래 일정에서 이어감
   let knownCards = load('known', {});   // id -> { on: true/false, t: 바꾼 시각 } (기기 간 합칠 때 나중에 바꾼 쪽이 이김)
   const isKnown = (c) => !!knownCards[c.parent || c.id]?.on;
-  const eligible=c=>!isKnown(c) && (!reviewOnly || (!!rec(c.id) && legacyIds.has(c.parent||c.id)));
+  const eligible=c=>!isKnown(c) && (c.kind==='fix' || !reviewOnly || (!!rec(c.id) && legacyIds.has(c.parent||c.id)));
   let exSeen = load('exSeen', {});           // id -> 지금까지 채점한 횟수 (볼 때마다 다음 예문으로 넘어감)
   let dir = load('dir2', 'ko'), typing = load('typing', true), group = '전체';
-  let mode = load('mode', 'write');          // write: 뜻 보고 쓰기 / say: 한국어 문장 보고 청크 넣어 말하기 / ask: 영어 질문 듣고 알맞은 청크를 골라 대답하기
-  const modeOf = (c) => c.kind === 'ask' ? 'ask' : (c.mode === 'say' && c.kind !== 'fix') ? 'say' : 'write';
+  let mode = load('mode', 'write'); if (mode === 'ask') mode = 'fix';   // 질문 카드는 2026-12-21에 없애고 '오답 고치기'로 바꿈          // write: 뜻 보고 쓰기 / say: 한국어 문장 보고 청크 넣어 말하기 / ask: 영어 질문 듣고 알맞은 청크를 골라 대답하기
+  const modeOf = (c) => c.kind === 'fix' ? 'fix' : c.kind === 'ask' ? 'ask' : c.mode === 'say' ? 'say' : 'write';
+  const fixGroup = (m) => m.skill === 'speaking' ? '스피킹 오답' : '라이팅 오답';
   const SUB = {
+    fix: "라이팅 첨삭·스피킹 피드백에서 틀렸던 내 문장이 그대로 나옵니다. 어디가 틀렸는지는 표시하지 않으니, 직접 찾아 고친 문장 전체를 라이팅은 쓰고 스피킹은 소리 내어 말하세요. 그다음 정답과 틀린 이유를 확인하고 1~4로 판정합니다. 카드는 '오답 추가'로 넣으며 이 브라우저(와 동기화된 Gist)에만 저장되고 공개 저장소에는 올라가지 않습니다.",
     write: document.getElementById('subText').innerHTML,
     say: "카드 한 장이 나오면 그 청크의 문장 몇 개를 이어서 말합니다. 개수는 지난번 카드 판정으로 자동으로 정해집니다(처음 3개, 다시·어려움 4개, 알맞음 3개, 쉬움 2개). 문장마다 비교한 뒤 1~4로 판정합니다. '다시(1)'를 누른 문장은 그 문장만 내일 따로 나오고, 카드의 다음 복습 날짜는 그 묶음 문장들 중 가장 낮은 판정으로 정해집니다. '청크 목록 보기'에서 오늘 나올 말하기 카드와 전체 청크·문장을 미리 보고, 청크마다 기록을 초기화할 수 있습니다. 처음 보는 청크는 연습 전에 '청크 소개' 화면(뜻, 쓰는 때, 예문)이 먼저 나옵니다. 정답 화면에서 'R'을 누르면 정답을 보면서 다시 녹음하고, 멈추면 받아쓰기 확인 화면을 거쳐 '비교하기'로 다시 제출합니다(내가 말한 것과 추천 판정이 새 녹음 기준으로 바뀜). 정답 화면의 'E'(정확하게 다시 받아쓰기)는 지금 녹음을 일레븐랩스로 다시 받아 적어 추천 판정을 다시 계산합니다. 한국어 문장을 보고, 청크를 넣어 영어로 소리 내어 말합니다. 'R'로 녹음을 시작하고 다시 'R'로 멈추면, 먼저 받아 적힌 내 대답을 확인·수정한 뒤 'Enter'로 모범 문장과 비교합니다. 같은 카드가 다시 나올 때마다 청크는 그대로, 나머지 단어만 바뀐 새 문장이 나옵니다. 녹음을 시작한 뒤 첫 소리까지 걸린 시간과 2초 넘게 멈춘 곳도 보여 줍니다.",
     ask: "시험관 질문이 영어 소리로만 나옵니다. 어떤 청크를 쓸지는 알려 주지 않으니, 질문을 듣고 알맞은 청크를 직접 골라 대답하세요. 'R'을 누르면 질문이 나오고, 질문이 끝나는 순간 녹음과 시간 재기가 시작됩니다. 다시 'R'로 멈추면 받아 적힌 내 대답을 먼저 확인·수정하고, 'Enter'를 누르면 이 질문에 맞는 청크와 그 신호, 모범 답, 대답 시작까지 걸린 시간, 2초 넘게 멈춘 곳을 보여 줍니다. 'L'은 질문 다시 듣기, 'Q'는 질문 글자 보기입니다. 일레븐랩스 키가 있으면 질문과 모범 답은 IELTS 시험관 Noah 목소리(Eleven v4)로 나오고(문장마다 처음 한 번만 만들고 이 브라우저에 저장), 위쪽 '질문 목소리' 단추로 브라우저 기본 목소리로 바꿀 수 있습니다. 막히면 'H'로 힌트를 한 단계씩 엽니다(1단계: 질문의 신호와 청크의 한국어 뜻 / 2단계: 청크 영어). 비교한 뒤 맞는 청크가 안 나왔으면 'A'로 청크를 넣어 한 번 더 대답할 수 있습니다. 어느 단계까지 봤는지는 기록에 남고, '질문 신호 모아 보기'에서 청크마다 최근 결과를 볼 수 있습니다. '최근 7일 청크 점검'은 최근 7일 안에 추가된 청크의 질문 카드만 섞어서 풀고, 끝나면 청크별 결과를 보여 줍니다(복습 일정은 바뀌지 않음). '내 문장' 표시는 내 상황 문장으로 만든 카드입니다. Part 2는 실제 시험처럼 카드 글자가 보이고, 'R'로 바로 녹음을 시작합니다. 질문 카드는 그 질문에 쓰는 청크를 말하기 카드에서 모두 한 번 이상 연습해야 열립니다(모드 단추의 숫자는 열린 카드/전체 카드)."
@@ -1858,12 +1864,11 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
   const allCards = () => [
     ...data.words.map((w) => ({ ...w, group: w.group || '단어', kind: 'word' })),
     ...retryCards(),
-    ...mine.map((m) => ({ ...m, group: '내 실수', kind: 'fix' })),
-    ...(data.questions || []).map((q) => ({ ...q, group: 'Part ' + q.part, word: q.q, kind: 'ask' })),
+    ...mine.map((m) => ({ ...m, group: fixGroup(m), kind: 'fix' })),
   ];
   const groups = () => {
     const has = new Set(allCards().filter((c) => modeOf(c) === mode).map((c) => c.group));
-    return ['전체', ...(data.groups || []), 'Part 1', 'Part 2', 'Part 3', '내 실수'].filter((g) => g === '전체' || has.has(g));
+    return ['전체', ...(data.groups || []), '라이팅 오답', '스피킹 오답'].filter((g) => g === '전체' || has.has(g));
   };
 
 
@@ -1918,7 +1923,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     const pool=allCards();
     const cards=pool.filter(inGroup).filter(available);
     const due=pool.filter(c=>eligible(c)&&unlocked(c)&&(inLearning(c)||isReview(c))&&available(c));
-    $('dueModes').textContent=reviewOnly&&!legacyIds.size?'기존 기록을 먼저 가져오세요': '오늘 남은 복습 · '+['쓰기','말하기','질문'].map((name,i)=>name+' '+due.filter(c=>modeOf(c)===['write','say','ask'][i]).length).join(' / ');
+    $('dueModes').textContent=reviewOnly&&!legacyIds.size?'기존 기록을 먼저 가져오세요': '오늘 남은 복습 · '+['쓰기','말하기','오답 고치기'].map((name,i)=>name+' '+due.filter(c=>modeOf(c)===['write','say','fix'][i]).length).join(' / ');
     const learn = cards.filter(inLearning);
     const rev = cards.filter(isReview);
     const modeIds = new Set(allCards().filter((c) => modeOf(c) === mode).map((c) => c.id));
@@ -1937,7 +1942,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     const held=c=>{if(c.partner&&usedToday.has(c.partner))return true;usedToday.add(c.id);return false;};
     const revQ = mix(rev).sort((a,b)=>Number(!!rec(b.id)?.boost)-Number(!!rec(a.id)?.boost)||Number(b.kind==='retry')-Number(a.kind==='retry')).filter(c=>!held(c));
     const pick=[];if(!reviewOnly)for(const c of orderedFresh(mix(cards.filter((c) => isNew(c) && c.kind !== 'fix')))){if(pick.length>=newLeft)break;if(!held(c))pick.push(c);}
-    const fresh = reviewOnly ? [] : [...cards.filter((c) => isNew(c) && c.kind === 'fix'), ...pick];
+    const fresh = [...cards.filter((c) => isNew(c) && c.kind === 'fix'), ...(reviewOnly ? [] : pick)];   // 오답 카드는 '이전 단어장 복습만'이어도 나옴
     const bl = $('backlog'); bl.hidden = !overdue.length;
     if (overdue.length) bl.textContent = `복습이 최대 ${behind}일 밀림 · 밀린 복습 ${overdue.length}장을 먼저 풉니다 · 오늘 새 카드 ${limitOf(mode)}장 → ${limitOf(mode) - cut}장` + (cut ? ' (밀린 복습 2장마다 1장 줄임, 밀린 것을 풀면 다시 늘어남)' : '');
     $('sNew').textContent = fresh.length; $('sLearn').textContent = learn.length; $('sRev').textContent = revQ.length;
@@ -2159,7 +2164,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
   const show = () => {
     if($('smallSettings').getAttribute?.('aria-expanded')!=='true')compactSettings(false);
     const cnt = (m) => allCards().filter((c) => c.kind!=='retry'&&modeOf(c) === m).length;
-    $('modeBar').innerHTML = `<button data-m="write" aria-pressed="${mode === 'write'}" class="${mode === 'write' ? 'on' : ''}">쓰기 카드 (${cnt('write')})</button><button data-m="say" aria-pressed="${mode === 'say'}" class="${mode === 'say' ? 'on' : ''}">말하기 카드 (${cnt('say')})</button><button data-m="ask" aria-pressed="${mode === 'ask'}" class="${mode === 'ask' ? 'on' : ''}">질문 카드 (${allCards().filter((c) => c.kind === 'ask' && unlocked(c)).length}/${cnt('ask')})</button>`;
+    $('modeBar').innerHTML = `<button data-m="write" aria-pressed="${mode === 'write'}" class="${mode === 'write' ? 'on' : ''}">쓰기 카드 (${cnt('write')})</button><button data-m="say" aria-pressed="${mode === 'say'}" class="${mode === 'say' ? 'on' : ''}">말하기 카드 (${cnt('say')})</button><button data-m="fix" aria-pressed="${mode === 'fix'}" class="${mode === 'fix' ? 'on' : ''}">오답 고치기 (${cnt('fix')})</button>`;
     $('modeBar').querySelectorAll('button').forEach((b) => { b.onclick = () => { if (mode === b.dataset.m && !week) return; week = null; mode = b.dataset.m; save('mode', mode); showLimit(); group = '전체'; save('group', group); compactSettings(false); next(); }; });
     $('subText').innerHTML = SUB[mode];
     $('writeBar').style.display = mode === 'write' ? '' : 'none';
@@ -2175,7 +2180,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
       const later = allCards().filter(inGroup).filter((c) => rec(c.id) && rec(c.id).due > today).map((c) => rec(c.id).due).sort()[0];
       const locked = !reviewOnly && mode === 'ask' ? allCards().filter((c) => c.kind === 'ask' && (group === '전체' || c.group === group) && !unlocked(c)).length : 0;
       renderCard(`<div class="ko">${reviewOnly&&!legacyIds.size?'이전 단어장 기록이 필요합니다.':'이 선택 범위에 남은 복습이 없습니다.'}</div>` + (later ? `<div class="hint">다음 복습: ${later}</div>` : '')
-        + (locked ? `<div class="hint">아직 잠긴 질문 카드 ${locked}개 — 그 질문에 쓰는 청크를 말하기 카드에서 한 번 연습하면 열립니다.</div>` : ''));
+        + (mode==='fix'&&!mine.length ? `<div class="hint">아직 오답 카드가 없습니다. IELTS 프로젝트에서 첨삭·스피킹 피드백 뒤 받은 '오답 카드' 코드를 위쪽 '오답 추가'에 붙여 넣으세요.</div>` : '') + (locked ? `<div class="hint">아직 잠긴 질문 카드 ${locked}개 — 그 질문에 쓰는 청크를 말하기 카드에서 한 번 연습하면 열립니다.</div>` : ''));
       $('actions').innerHTML = reviewOnly ? `<div class="hint" style="text-align:center;margin:6px 0">'이전 단어장 복습만'이 켜져 있어서 새 카드는 나오지 않습니다.</div><div class="bar" style="justify-content:center"><button id="emptyNew">새 카드도 보기</button>${legacyIds.size?'':'<button id="emptyImport">기록 가져오기</button>'}</div>` : '';
       if ($('emptyNew')) $('emptyNew').onclick = () => { reviewOnly = false; save('reviewOnly', false); showLimit(); next(); };
       if ($('emptyImport')) $('emptyImport').onclick = () => $('progressBtn').click();
@@ -2189,8 +2194,9 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     let h = `<div class="tag">${c.kind==="fix"?"":rankMark(tier(c))}${esc(c.group)}${c.signal ? ' · ' + esc(c.signal) : ''} · ${state}${list.length > 1 ? ` · 예문 ${exIdx(cur) + 1}/${list.length}${exSeen[cur.id] ? ` · 누적 ${exSeen[cur.id]}회 채점` : ""}` : ''}</div>`;
     let extra = '';
     if (c.kind === 'fix') {
-      h += `<div class="wrong">${esc(c.wrong)}</div><div class="hint" style="margin-top:8px">이 문장을 바르게 고쳐 쓰세요${c.hint ? ' · 힌트: ' + esc(c.hint) : ''}</div>`;
-      if (open) h += `<hr>` + (typing ? compareRows(typed,c.right,norm(typed)===norm(c.right)) : '<div class="w">'+esc(c.right)+'</div>') + listenButton(c.right);
+      const spk = c.skill === 'speaking';
+      h += (c.ko ? `<div class="hint" style="margin-bottom:6px">하려던 말: ${esc(c.ko)}</div>` : '') + `<div class="wrong">${esc(c.wrong)}</div><div class="hint" style="margin-top:8px">${spk ? '틀린 곳을 찾아, 고친 문장 전체를 소리 내어 말한 뒤 스페이스로 정답을 확인하세요' : '틀린 곳을 찾아, 고친 문장 전체를 쓰세요'}${c.hint ? ' · 힌트: ' + esc(c.hint) : ''}</div>`;
+      if (open) h += `<hr>` + (typed.trim() ? compareRows(typed,c.right,norm(typed)===norm(c.right)) : '<div class="w">'+esc(c.right)+'</div>') + listenButton(c.right) + (c.why ? `<div class="pair" style="margin-top:8px">틀린 이유: ${esc(c.why)}</div>` : '');
     } else if (!producing(c)) {
       h += `<div class="w">${esc(c.word)}</div><div class="ex">${exampleHtml(c, false)}${listenButton(c.example)}</div>` + koBox(c.example);
       if (open) h += `<hr><div class="ko">${esc(c.ko)}</div>`;
@@ -2220,7 +2226,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     renderCard(h, open ? extra : null);
 
     if (!open) {
-      const box = typing && producing(c) ? `<input type="text" id="ans" placeholder="${c.kind === 'fix' ? '고친 문장을 쓰세요' : '빈칸에 들어갈 영어를 쓰세요'}" autocomplete="off" autocapitalize="off" spellcheck="false">` : '';
+      const box = typing && producing(c) && !(c.kind === 'fix' && c.skill === 'speaking') ? `<input type="text" id="ans" placeholder="${c.kind === 'fix' ? '고친 문장을 쓰세요' : '빈칸에 들어갈 영어를 쓰세요'}" autocomplete="off" autocapitalize="off" spellcheck="false">` : '';
       const hintBtn = producing(c) && !hinted ? `<button id="hintBtn">첫 글자 힌트 보기</button>` : '';
       $('actions').innerHTML = box + `<button class="show" id="showBtn">정답 보기 (${box ? 'Enter' : '스페이스'})</button>` + hintBtn;
       $('showBtn').onclick = reveal;
@@ -2994,7 +3000,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
   // ---- 버튼·단축키 ----
   $('dirBtn').onclick = () => { dir = dir === 'ko' ? 'en' : 'ko'; save('dir2', dir); open = false; show(); };
   $('typeBtn').onclick = () => { typing = !typing; save('typing', typing); open = false; show(); };
-  const showLimit = () => { $('legacyOnly').checked=reviewOnly; $('limitRow').style.display=reviewOnly?'none':'inline-flex'; $('newLimit').value = limitOf(mode); $('limitMode').textContent = mode === 'say' ? '말하기' : mode === 'ask' ? '질문' : '쓰기'; $('perRow').style.display = 'none'; $('sayPer').value = String(sayPer); };
+  const showLimit = () => { $('legacyOnly').checked=reviewOnly; $('limitRow').style.display=reviewOnly?'none':'inline-flex'; $('newLimit').value = limitOf(mode); $('limitMode').textContent = mode === 'say' ? '말하기' : mode === 'fix' ? '오답 고치기' : '쓰기'; if (mode === 'fix') $('limitRow').style.display = 'none'; $('perRow').style.display = 'none'; $('sayPer').value = String(sayPer); };
   showLimit();
   $('legacyOnly').onchange=()=>{reviewOnly=$('legacyOnly').checked; save('reviewOnly',reviewOnly);showLimit();next()};
   $('sayPer').onchange = () => { sayPer = +$('sayPer').value || 3; save('sayPer', sayPer); next(); };
@@ -3180,11 +3186,25 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
   $('addBtn').onclick = () => { $('form').hidden = false; $('fWrong').focus(); };
   $('fCancel').onclick = () => { $('form').hidden = true; };
   $('fSave').onclick = () => {
-    const wrong = $('fWrong').value.trim(), right = $('fRight').value.trim();
-    if (!wrong || !right) { alert('틀린 문장과 고친 문장을 모두 써 주세요.'); return; }
-    mine.push({ id: 'm' + Date.now(), wrong, right, hint: $('fHint').value.trim(), added: today });
-    save('mine', mine); $('fWrong').value = $('fRight').value = $('fHint').value = '';
-    $('form').hidden = true; $('footNote').textContent = '내 실수 카드를 추가했습니다.'; next();
+    const bulk = $('fBulk').value.trim(), clean = (v) => String(v || '').trim().slice(0, 600);
+    let items;
+    if (bulk) {
+      try { items = JSON.parse(bulk); if (!Array.isArray(items)) items = [items]; } catch { alert('오답 카드 코드를 읽지 못했습니다. IELTS 프로젝트가 준 코드를 그대로 붙여 넣어 주세요.'); return; }
+      items = items.filter((x) => x && clean(x.wrong) && clean(x.right));
+      if (!items.length) { alert('코드 안에 틀린 문장과 고친 문장이 있는 카드가 없습니다.'); return; }
+    } else {
+      items = [{ skill: $('fSkill').value, wrong: $('fWrong').value, right: $('fRight').value, why: $('fWhy').value, ko: $('fKo').value, hint: $('fHint').value }];
+      if (!clean(items[0].wrong) || !clean(items[0].right)) { alert('틀린 문장과 고친 문장을 모두 써 주세요.'); return; }
+    }
+    const have = new Set(mine.map((m) => norm(m.wrong)));
+    let n = 0, t = Date.now();
+    for (const x of items) {
+      if (have.has(norm(clean(x.wrong)))) continue; have.add(norm(clean(x.wrong)));
+      mine.push({ id: 'm' + (t + n), skill: x.skill === 'speaking' ? 'speaking' : 'writing', wrong: clean(x.wrong), right: clean(x.right), why: clean(x.why), ko: clean(x.ko), hint: clean(x.hint), added: today }); n++;
+    }
+    save('mine', mine); for (const id of ['fBulk', 'fWrong', 'fRight', 'fHint', 'fWhy', 'fKo']) $(id).value = '';
+    if (n !== items.length) alert(`${items.length}장 중 ${items.length - n}장은 이미 있는 카드라 건너뛰었습니다.`);
+    $('form').hidden = true; $('footNote').textContent = '오답 카드를 추가했습니다.'; week = null; mode = 'fix'; save('mode', mode); group = '전체'; save('group', group); showLimit(); next();
   };
   $('expBtn').onclick = async () => {
     const text = JSON.stringify(summary());
