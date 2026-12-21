@@ -4857,7 +4857,15 @@
    "exampleKo": "(미루기) 그건 ~까지 미뤄 둘게요",
    "exampleTrans": "오늘 참가자들에게 이메일을 보내려고 했는데 금요일로 미룰게요.",
    "exampleCtx": "Listening Section 3 · 할 일 정리 대화 (먼저 나온 '오늘'이 오답)",
-   "examples": [],
+   "examples": [
+    {
+     "en": "The poster's nearly done, so I'll leave that till tomorrow.",
+     "blank": "I'll leave that till",
+     "ko": "(미루기) 그건 ~까지 미뤄 둘게요",
+     "trans": "포스터는 거의 다 됐으니 그건 내일로 미뤄 둘게요.",
+     "ctx": "Listening Section 3 · 할 일 정리 대화"
+    }
+   ],
    "pair": "취소나 연기 신호가 나오면 기존 계획이 바뀌었는지 확인하세요.",
    "examTip": "cancelled는 없어진 것, postponed는 나중으로 미룬 것입니다. 최종 계획을 답으로 고르세요.",
    "chunks": [
@@ -4882,7 +4890,15 @@
    "exampleKo": "(미루기) 그걸 미루다",
    "exampleTrans": "지금 방을 예약할 수도 있지만 인원이 정해질 때까지 미루자.",
    "exampleCtx": "Listening Section 3 · 계획 토론",
-   "examples": [],
+   "examples": [
+    {
+     "en": "The meeting was meant to be today, but they've decided to put it off until March.",
+     "blank": "put it off",
+     "ko": "(미루기) 그걸 미루다",
+     "trans": "회의는 오늘이었는데 3월로 미루기로 했어요.",
+     "ctx": "Listening Section 2 · 일정 변경 안내"
+    }
+   ],
    "pair": "취소나 연기 신호가 나오면 기존 계획이 바뀌었는지 확인하세요.",
    "examTip": "cancelled는 없어진 것, postponed는 나중으로 미룬 것입니다. 최종 계획을 답으로 고르세요.",
    "chunks": [
@@ -4907,7 +4923,15 @@
    "exampleKo": "(아직 안 함) 아직이요",
    "exampleTrans": "박물관에 벌써 연락했어요? 아직요. 회의 끝나고 할게요.",
    "exampleCtx": "Listening Section 3 · 진행 상황 확인",
-   "examples": [],
+   "examples": [
+    {
+     "en": "Have you booked the coach? Not yet, I'm still waiting for the final numbers.",
+     "blank": "Not yet",
+     "ko": "(아직 안 함) 아직이요",
+     "trans": "버스 예약했어요? 아직이요, 최종 인원을 기다리고 있어요.",
+     "ctx": "Listening Section 1 · 진행 상황 확인"
+    }
+   ],
    "pair": "취소나 연기 신호가 나오면 기존 계획이 바뀌었는지 확인하세요.",
    "examTip": "cancelled는 없어진 것, postponed는 나중으로 미룬 것입니다. 최종 계획을 답으로 고르세요.",
    "chunks": [
@@ -4932,7 +4956,15 @@
    "exampleKo": "(계획이 바뀜) ~하려고 했었다",
    "exampleTrans": "기차를 타려고 했는데 결국 차를 몰고 갔다.",
    "exampleCtx": "Listening Section 1·2 · 앞말이 오답이 되는 함정",
-   "examples": [],
+   "examples": [
+    {
+     "en": "I was going to choose the history course, but I signed up for art instead.",
+     "blank": "I was going to",
+     "ko": "(계획이 바뀜) ~하려고 했었다",
+     "trans": "역사 수업을 고르려고 했는데 대신 미술 수업에 등록했어요.",
+     "ctx": "Listening Section 1 · 앞말이 오답이 되는 함정"
+    }
+   ],
    "pair": "취소나 연기 신호가 나오면 기존 계획이 바뀌었는지 확인하세요.",
    "examTip": "cancelled는 없어진 것, postponed는 나중으로 미룬 것입니다. 최종 계획을 답으로 고르세요.",
    "chunks": [
@@ -4957,7 +4989,15 @@
    "exampleKo": "(미루기) ~을 보류하다",
    "exampleTrans": "장비 주문은 다음 달까지 보류하자.",
    "exampleCtx": "Listening Section 3 · 계획 토론",
-   "examples": [],
+   "examples": [
+    {
+     "en": "We should hold off on printing the leaflets until the dates are confirmed.",
+     "blank": "hold off on",
+     "ko": "(미루기) ~을 보류하다",
+     "trans": "날짜가 확정될 때까지 전단지 인쇄는 보류해야 해요.",
+     "ctx": "Listening Section 3 · 계획 토론"
+    }
+   ],
    "pair": "취소나 연기 신호가 나오면 기존 계획이 바뀌었는지 확인하세요.",
    "examTip": "cancelled는 없어진 것, postponed는 나중으로 미룬 것입니다. 최종 계획을 답으로 고르세요.",
    "chunks": [
@@ -4982,7 +5022,15 @@
    "exampleKo": "(취소) 없애다, 그만두다",
    "exampleTrans": "두 번째 설문은 없애자. 시간이 부족해.",
    "exampleCtx": "Listening Section 3 · 연구 계획 수정",
-   "examples": [],
+   "examples": [
+    {
+     "en": "They decided to scrap the evening tour because so few people signed up.",
+     "blank": "scrap",
+     "ko": "(취소) 없애다, 그만두다",
+     "trans": "신청자가 너무 적어서 저녁 투어를 없애기로 했어요.",
+     "ctx": "Listening Section 2 · 일정 변경 안내"
+    }
+   ],
    "pair": "취소나 연기 신호가 나오면 기존 계획이 바뀌었는지 확인하세요.",
    "examTip": "cancelled는 없어진 것, postponed는 나중으로 미룬 것입니다. 최종 계획을 답으로 고르세요.",
    "chunks": [
@@ -5007,7 +5055,15 @@
    "exampleKo": "(취소) 취소되다",
    "exampleTrans": "현장 학습이 날씨 때문에 취소되었다.",
    "exampleCtx": "Listening Section 2 · 일정 변경 안내",
-   "examples": [],
+   "examples": [
+    {
+     "en": "Saturday's football match was called off, so the club is meeting on Sunday instead.",
+     "blank": "called off",
+     "ko": "(취소) 취소되다",
+     "trans": "토요일 축구 경기가 취소돼서 클럽은 대신 일요일에 모여요.",
+     "ctx": "Listening Section 2 · 일정 변경 안내"
+    }
+   ],
    "pair": "취소나 연기 신호가 나오면 기존 계획이 바뀌었는지 확인하세요.",
    "examTip": "cancelled는 없어진 것, postponed는 나중으로 미룬 것입니다. 최종 계획을 답으로 고르세요.",
    "chunks": [
@@ -5032,7 +5088,15 @@
    "exampleKo": "(순서) 무엇보다 먼저",
    "exampleTrans": "무엇보다 먼저, 이 박사님께 검토를 받는 게 좋겠어요.",
    "exampleCtx": "Listening Section 3 · 다음 할 일 문제",
-   "examples": [],
+   "examples": [
+    {
+     "en": "Before anything else, please switch off your mobile phones.",
+     "blank": "Before anything else",
+     "ko": "(순서) 무엇보다 먼저",
+     "trans": "무엇보다 먼저 휴대전화를 꺼 주세요.",
+     "ctx": "Listening Section 2 · 안내 시작"
+    }
+   ],
    "pair": "first of all은 가장 먼저 할 일을 알려주는 신호입니다. next는 그다음 순서입니다.",
    "examTip": "once/until 뒤에 조건이나 시간이 나올 수 있으니 실제 행동 순서를 끝까지 확인하세요.",
    "chunks": [
@@ -5057,7 +5121,15 @@
    "exampleKo": "(순서) 우선 첫째로",
    "exampleTrans": "우선 안내 데스크에서 등록해야 합니다.",
    "exampleCtx": "Listening Section 2 · 절차 안내",
-   "examples": [],
+   "examples": [
+    {
+     "en": "First of all, let's look at the results from the questionnaire.",
+     "blank": "First of all",
+     "ko": "(순서) 우선 첫째로",
+     "trans": "우선 설문 결과부터 살펴봅시다.",
+     "ctx": "Listening Section 3 · 과제 계획"
+    }
+   ],
    "pair": "first of all은 가장 먼저 할 일을 알려주는 신호입니다. next는 그다음 순서입니다.",
    "examTip": "once/until 뒤에 조건이나 시간이 나올 수 있으니 실제 행동 순서를 끝까지 확인하세요.",
    "chunks": [
@@ -5082,7 +5154,15 @@
    "exampleKo": "(순서) 우리가 가장 먼저 할 일은",
    "exampleTrans": "우리가 가장 먼저 해야 할 일은 주제를 고르는 거야.",
    "exampleCtx": "Listening Section 3 · 과제 계획",
-   "examples": [],
+   "examples": [
+    {
+     "en": "The first thing we need to do is find out how many people are coming.",
+     "blank": "The first thing we need to do is",
+     "ko": "(순서) 우리가 가장 먼저 할 일은",
+     "trans": "우리가 가장 먼저 할 일은 몇 명이 오는지 알아보는 거예요.",
+     "ctx": "Listening Section 3 · 행사 계획"
+    }
+   ],
    "pair": "first of all은 가장 먼저 할 일을 알려주는 신호입니다. next는 그다음 순서입니다.",
    "examTip": "once/until 뒤에 조건이나 시간이 나올 수 있으니 실제 행동 순서를 끝까지 확인하세요.",
    "chunks": [
@@ -5107,7 +5187,15 @@
    "exampleKo": "(순서) 그 전에",
    "exampleTrans": "그 전에 지도 교수님께 날짜 좀 확인해 줄래?",
    "exampleCtx": "Listening Section 3 · 할 일 순서",
-   "examples": [],
+   "examples": [
+    {
+     "en": "We'll visit the gallery after lunch. Before that, there's a short talk in the hall.",
+     "blank": "Before that",
+     "ko": "(순서) 그 전에",
+     "trans": "점심 뒤에 미술관에 가요. 그 전에 강당에서 짧은 강연이 있어요.",
+     "ctx": "Listening Section 2 · 일정 안내"
+    }
+   ],
    "pair": "first of all은 가장 먼저 할 일을 알려주는 신호입니다. next는 그다음 순서입니다.",
    "examTip": "once/until 뒤에 조건이나 시간이 나올 수 있으니 실제 행동 순서를 끝까지 확인하세요.",
    "chunks": [
@@ -5132,7 +5220,15 @@
    "exampleKo": "(순서) ~을 끝내고 나면",
    "exampleTrans": "인터뷰를 마치고 나면 보고서를 쓰기 시작할 수 있어.",
    "exampleCtx": "Listening Section 3 · 과제 순서",
-   "examples": [],
+   "examples": [
+    {
+     "en": "Once we've done the reading, we can decide on our research question.",
+     "blank": "Once we've done",
+     "ko": "(순서) ~을 끝내고 나면",
+     "trans": "자료 읽기를 끝내고 나면 연구 질문을 정할 수 있어요.",
+     "ctx": "Listening Section 3 · 과제 순서"
+    }
+   ],
    "pair": "first of all은 가장 먼저 할 일을 알려주는 신호입니다. next는 그다음 순서입니다.",
    "examTip": "once/until 뒤에 조건이나 시간이 나올 수 있으니 실제 행동 순서를 끝까지 확인하세요.",
    "chunks": [
@@ -5157,7 +5253,15 @@
    "exampleKo": "(순서) 그다음에",
    "exampleTrans": "그다음에는 본관 홀에서 점심을 먹겠습니다.",
    "exampleCtx": "Listening Section 2 · 일정 안내",
-   "examples": [],
+   "examples": [
+    {
+     "en": "You'll fill in a short form. After that, a member of staff will show you around.",
+     "blank": "After that",
+     "ko": "(순서) 그다음에",
+     "trans": "간단한 서류를 작성합니다. 그다음에 직원이 안내해 드릴 거예요.",
+     "ctx": "Listening Section 2 · 절차 안내"
+    }
+   ],
    "pair": "first of all은 가장 먼저 할 일을 알려주는 신호입니다. next는 그다음 순서입니다.",
    "examTip": "once/until 뒤에 조건이나 시간이 나올 수 있으니 실제 행동 순서를 끝까지 확인하세요.",
    "chunks": [
@@ -5182,7 +5286,15 @@
    "exampleKo": "(순서) 마지막으로",
    "exampleTrans": "마지막으로 신청서 제출하는 거 잊지 마세요.",
    "exampleCtx": "Listening Section 2 · 안내 끝맺음",
-   "examples": [],
+   "examples": [
+    {
+     "en": "Finally, I'd like to thank all the volunteers for their help.",
+     "blank": "Finally",
+     "ko": "(순서) 마지막으로",
+     "trans": "마지막으로 도와주신 모든 자원봉사자께 감사드립니다.",
+     "ctx": "Listening Section 2 · 안내 끝맺음"
+    }
+   ],
    "pair": "first of all은 가장 먼저 할 일을 알려주는 신호입니다. next는 그다음 순서입니다.",
    "examTip": "once/until 뒤에 조건이나 시간이 나올 수 있으니 실제 행동 순서를 끝까지 확인하세요.",
    "chunks": [
@@ -5207,7 +5319,15 @@
    "exampleKo": "(결정) ~하는 게 좋겠다",
    "exampleTrans": "이 박사님께 검토를 받는 게 좋겠어요.",
    "exampleCtx": "Listening Section 3 · 최종 결정 문제",
-   "examples": [],
+   "examples": [
+    {
+     "en": "It's getting late. I'd better book the tickets online tonight.",
+     "blank": "I'd better",
+     "ko": "(결정) ~하는 게 좋겠다",
+     "trans": "늦어지네요. 오늘 밤에 온라인으로 표를 예매하는 게 좋겠어요.",
+     "ctx": "Listening Section 1 · 최종 결정"
+    }
+   ],
    "pair": "maybe, considering은 아직 후보라는 뜻입니다.",
    "examTip": "definitely, decided처럼 결정을 나타내는 말 뒤의 최종 선택을 확인하세요.",
    "chunks": [
@@ -5232,7 +5352,15 @@
    "exampleKo": "(선택) ~으로 할게요",
    "exampleTrans": "저는 더 싼 쪽으로 할게요.",
    "exampleCtx": "Listening Section 1 · 선택지 고르기 문제",
-   "examples": [],
+   "examples": [
+    {
+     "en": "Both rooms are nice, but I'll go with the one facing the garden.",
+     "blank": "I'll go with",
+     "ko": "(선택) ~으로 할게요",
+     "trans": "두 방 다 좋지만 정원 쪽 방으로 할게요.",
+     "ctx": "Listening Section 1 · 선택지 고르기 문제"
+    }
+   ],
    "pair": "maybe, considering은 아직 후보라는 뜻입니다.",
    "examTip": "definitely, decided처럼 결정을 나타내는 말 뒤의 최종 선택을 확인하세요.",
    "chunks": [
@@ -5257,7 +5385,15 @@
    "exampleKo": "(결정) ~하기로 했다",
    "exampleTrans": "우리는 젊은 운전자에게 초점을 맞추기로 했다.",
    "exampleCtx": "Listening Section 3 · 연구 주제 결정",
-   "examples": [],
+   "examples": [
+    {
+     "en": "We've decided to interview students rather than send out a survey.",
+     "blank": "We've decided to",
+     "ko": "(결정) ~하기로 했다",
+     "trans": "설문을 보내는 대신 학생들을 인터뷰하기로 했어요.",
+     "ctx": "Listening Section 3 · 연구 방법 결정"
+    }
+   ],
    "pair": "maybe, considering은 아직 후보라는 뜻입니다.",
    "examTip": "definitely, decided처럼 결정을 나타내는 말 뒤의 최종 선택을 확인하세요.",
    "chunks": [
@@ -5282,7 +5418,15 @@
    "exampleKo": "(선택) ~으로 하자",
    "exampleTrans": "그럼 토요일 수업으로 하죠.",
    "exampleCtx": "Listening Section 1 · 일정 결정",
-   "examples": [],
+   "examples": [
+    {
+     "en": "The large size is only a little more expensive. Let's go for that one.",
+     "blank": "Let's go for",
+     "ko": "(선택) ~으로 하자",
+     "trans": "큰 사이즈가 조금밖에 안 비싸요. 그걸로 하자.",
+     "ctx": "Listening Section 1 · 선택 결정"
+    }
+   ],
    "pair": "maybe, considering은 아직 후보라는 뜻입니다.",
    "examTip": "definitely, decided처럼 결정을 나타내는 말 뒤의 최종 선택을 확인하세요.",
    "chunks": [
@@ -5307,7 +5451,15 @@
    "exampleKo": "(확정) 그건 정해졌다",
    "exampleTrans": "그럼 정해졌네. 도서관에서 만나자.",
    "exampleCtx": "Listening Section 3 · 장소 결정",
-   "examples": [],
+   "examples": [
+    {
+     "en": "Ten o'clock on Friday, then. Good, that's settled.",
+     "blank": "that's settled",
+     "ko": "(확정) 그건 정해졌다",
+     "trans": "그럼 금요일 10시요. 좋아요, 그건 정해졌네요.",
+     "ctx": "Listening Section 1 · 일정 확정"
+    }
+   ],
    "pair": "maybe, considering은 아직 후보라는 뜻입니다.",
    "examTip": "definitely, decided처럼 결정을 나타내는 말 뒤의 최종 선택을 확인하세요.",
    "chunks": [
@@ -5332,7 +5484,15 @@
    "exampleKo": "(최종) 결국",
    "exampleTrans": "결국 우리는 더 작은 홀을 골랐다.",
    "exampleCtx": "Listening Section 1·3 · 최종 선택",
-   "examples": [],
+   "examples": [
+    {
+     "en": "We looked at three different venues. In the end, we booked the town hall.",
+     "blank": "In the end",
+     "ko": "(최종) 결국",
+     "trans": "장소 세 곳을 봤어요. 결국 시청을 예약했어요.",
+     "ctx": "Listening Section 1·3 · 최종 선택"
+    }
+   ],
    "pair": "maybe, considering은 아직 후보라는 뜻입니다.",
    "examTip": "definitely, decided처럼 결정을 나타내는 말 뒤의 최종 선택을 확인하세요.",
    "chunks": [
@@ -5357,7 +5517,15 @@
    "exampleKo": "(맡음) 그건 제가 처리할게요",
    "exampleTrans": "좋아요, 오늘 오후에 그거 처리할게요.",
    "exampleCtx": "Listening Section 3 · 할 일 맡기",
-   "examples": [],
+   "examples": [
+    {
+     "en": "Don't worry about the projector. I'll sort that out before the talk.",
+     "blank": "I'll sort that out",
+     "ko": "(맡음) 그건 제가 처리할게요",
+     "trans": "프로젝터는 걱정 마세요. 발표 전에 제가 처리할게요.",
+     "ctx": "Listening Section 3 · 할 일 맡기"
+    }
+   ],
    "pair": "maybe, considering은 아직 후보라는 뜻입니다.",
    "examTip": "definitely, decided처럼 결정을 나타내는 말 뒤의 최종 선택을 확인하세요.",
    "chunks": [
@@ -5382,7 +5550,15 @@
    "exampleKo": "(진짜 이유) 다만 ~라서 그래요",
    "exampleTrans": "걱정되는 건 시간이 아니에요. 그냥 운전기사들이 하루에 승객 수백 명과 이야기한다는 거죠.",
    "exampleCtx": "Listening Section 3 · 진짜 이유 찾기 문제",
-   "examples": [],
+   "examples": [
+    {
+     "en": "I do like the job. It's just that the hours are very long.",
+     "blank": "It's just that",
+     "ko": "(진짜 이유) 다만 ~라서 그래요",
+     "trans": "일은 정말 좋아요. 다만 근무 시간이 너무 길어서 그래요.",
+     "ctx": "Listening Section 3 · 진짜 이유 찾기 문제"
+    }
+   ],
    "pair": "actually, in fact가 나오면 앞의 설명을 수정하거나 실제 이유를 말할 수 있습니다.",
    "examTip": "반전 뒤에도 다시 정정할 수 있으므로 마지막 근거까지 듣고 답을 고르세요.",
    "chunks": [
@@ -5407,7 +5583,15 @@
    "exampleKo": "(반전) 사실은",
    "exampleTrans": "설문지는 괜찮아 보여요. 그런데 사실 5번 문항에 문제가 하나 있어요.",
    "exampleCtx": "Listening Section 3 · 의견 반전",
-   "examples": [],
+   "examples": [
+    {
+     "en": "I thought the library closed at six. Actually, it's open until eight on weekdays.",
+     "blank": "Actually",
+     "ko": "(반전) 사실은",
+     "trans": "도서관이 6시에 닫는 줄 알았어요. 사실은 평일엔 8시까지 열어요.",
+     "ctx": "Listening Section 1·2 · 정보 반전"
+    }
+   ],
    "pair": "actually, in fact가 나오면 앞의 설명을 수정하거나 실제 이유를 말할 수 있습니다.",
    "examTip": "반전 뒤에도 다시 정정할 수 있으므로 마지막 근거까지 듣고 답을 고르세요.",
    "chunks": [
@@ -5432,7 +5616,15 @@
    "exampleKo": "(진짜 문제) 문제는",
    "exampleTrans": "문제는 대부분 사람들이 그렇게 많은 질문에 답하지 않으려 한다는 거야.",
    "exampleCtx": "Listening Section 3 · 진짜 문제 지적",
-   "examples": [],
+   "examples": [
+    {
+     "en": "I'd love to join the trip. The thing is, I've got an exam that week.",
+     "blank": "The thing is",
+     "ko": "(진짜 문제) 문제는",
+     "trans": "여행 정말 가고 싶어요. 문제는 그 주에 시험이 있다는 거예요.",
+     "ctx": "Listening Section 3 · 진짜 문제 지적"
+    }
+   ],
    "pair": "actually, in fact가 나오면 앞의 설명을 수정하거나 실제 이유를 말할 수 있습니다.",
    "examTip": "반전 뒤에도 다시 정정할 수 있으므로 마지막 근거까지 듣고 답을 고르세요.",
    "chunks": [
@@ -5457,7 +5649,15 @@
    "exampleKo": "(본심) 솔직히",
    "exampleTrans": "솔직히 그 강의는 별로 도움이 안 됐어.",
    "exampleCtx": "Listening Section 3 · 의견 문제",
-   "examples": [],
+   "examples": [
+    {
+     "en": "To be honest, I think the group project took too long.",
+     "blank": "To be honest",
+     "ko": "(본심) 솔직히",
+     "trans": "솔직히 그룹 과제가 너무 오래 걸렸다고 생각해요.",
+     "ctx": "Listening Section 3 · 의견 문제"
+    }
+   ],
    "pair": "actually, in fact가 나오면 앞의 설명을 수정하거나 실제 이유를 말할 수 있습니다.",
    "examTip": "반전 뒤에도 다시 정정할 수 있으므로 마지막 근거까지 듣고 답을 고르세요.",
    "chunks": [
@@ -5482,7 +5682,15 @@
    "exampleKo": "(현실) 실제로는",
    "exampleTrans": "아이디어는 좋아 보이지만 실제로는 준비하기 어려워.",
    "exampleCtx": "Listening Section 3 · 계획에 대한 진짜 의견",
-   "examples": [],
+   "examples": [
+    {
+     "en": "The rule says no phones in class, but in practice most teachers allow them.",
+     "blank": "in practice",
+     "ko": "(현실) 실제로는",
+     "trans": "규칙상 수업 중 휴대전화는 안 되지만, 실제로는 대부분의 선생님이 허용해요.",
+     "ctx": "Listening Section 3 · 실제 상황"
+    }
+   ],
    "pair": "actually, in fact가 나오면 앞의 설명을 수정하거나 실제 이유를 말할 수 있습니다.",
    "examTip": "반전 뒤에도 다시 정정할 수 있으므로 마지막 근거까지 듣고 답을 고르세요.",
    "chunks": [
@@ -5507,7 +5715,15 @@
    "exampleKo": "(결과 반전) 알고 보니",
    "exampleTrans": "그 강좌가 비쌀 줄 알았는데 알고 보니 꽤 쌌다.",
    "exampleCtx": "Listening Section 1 · 예상과 다른 실제 상황 (앞말이 오답)",
-   "examples": [],
+   "examples": [
+    {
+     "en": "We expected about twenty people, but it turned out that over fifty came.",
+     "blank": "it turned out",
+     "ko": "(결과 반전) 알고 보니",
+     "trans": "스무 명쯤 올 줄 알았는데 알고 보니 쉰 명 넘게 왔어요.",
+     "ctx": "Listening Section 2·3 · 예상과 다른 실제 상황"
+    }
+   ],
    "pair": "actually, in fact가 나오면 앞의 설명을 수정하거나 실제 이유를 말할 수 있습니다.",
    "examTip": "반전 뒤에도 다시 정정할 수 있으므로 마지막 근거까지 듣고 답을 고르세요.",
    "chunks": [
@@ -5532,7 +5748,15 @@
    "exampleKo": "(덧붙여 뒤집기) 하긴, 그래도",
    "exampleTrans": "버스가 더 싸. 그래도 시간이 두 배나 걸려.",
    "exampleCtx": "Listening Section 1 · 선택지 비교 함정",
-   "examples": [],
+   "examples": [
+    {
+     "en": "The hotel was lovely. Mind you, the breakfast wasn't great.",
+     "blank": "Mind you",
+     "ko": "(덧붙여 뒤집기) 하긴, 그래도",
+     "trans": "호텔은 정말 좋았어요. 하긴, 아침 식사는 별로였어요.",
+     "ctx": "Listening Section 1 · 장단점 비교 함정"
+    }
+   ],
    "pair": "actually, in fact가 나오면 앞의 설명을 수정하거나 실제 이유를 말할 수 있습니다.",
    "examTip": "반전 뒤에도 다시 정정할 수 있으므로 마지막 근거까지 듣고 답을 고르세요.",
    "chunks": [
@@ -5557,7 +5781,15 @@
    "exampleKo": "(정정) 아, 제 말은",
    "exampleTrans": "화요일에 만나요. 아, 죄송해요, 목요일이요.",
    "exampleCtx": "Listening Section 1 · 날짜 받아 적기 (고친 말이 정답)",
-   "examples": [],
+   "examples": [
+    {
+     "en": "The room number is 214. Sorry, I mean 241.",
+     "blank": "Sorry, I mean",
+     "ko": "(정정) 아, 제 말은",
+     "trans": "방 번호는 214예요. 아, 제 말은 241이요.",
+     "ctx": "Listening Section 1 · 숫자 받아 적기 (고친 말이 정답)"
+    }
+   ],
    "pair": "숫자나 날짜를 고쳐 말하면 수정된 값을 적으세요. 예: Monday — sorry, Tuesday.",
    "examTip": "마지막 숫자뿐 아니라 단위와 복수형도 확인하세요.",
    "chunks": [
@@ -5582,7 +5814,15 @@
    "exampleKo": "(정정) 아니, 잠깐만요",
    "exampleTrans": "2층이에요. 아니, 잠깐만요, 3층이에요.",
    "exampleCtx": "Listening Section 1·2 · 위치 받아 적기",
-   "examples": [],
+   "examples": [
+    {
+     "en": "The coach leaves at nine. No, wait, it's half past nine.",
+     "blank": "No, wait",
+     "ko": "(정정) 아니, 잠깐만요",
+     "trans": "버스는 9시에 떠나요. 아니, 잠깐만요, 9시 반이에요.",
+     "ctx": "Listening Section 1·2 · 시간 받아 적기"
+    }
+   ],
    "pair": "숫자나 날짜를 고쳐 말하면 수정된 값을 적으세요. 예: Monday — sorry, Tuesday.",
    "examTip": "마지막 숫자뿐 아니라 단위와 복수형도 확인하세요.",
    "chunks": [
@@ -5607,7 +5847,15 @@
    "exampleKo": "(정정) 아니 더 정확히는",
    "exampleTrans": "학생이 50명쯤, 아니 정확히는 55명 있었어요.",
    "exampleCtx": "Listening Section 1·3 · 숫자 받아 적기",
-   "examples": [],
+   "examples": [
+    {
+     "en": "The course lasts three months, or rather twelve weeks.",
+     "blank": "or rather",
+     "ko": "(정정) 아니 더 정확히는",
+     "trans": "과정은 석 달, 아니 더 정확히는 12주예요.",
+     "ctx": "Listening Section 1 · 기간 받아 적기"
+    }
+   ],
    "pair": "숫자나 날짜를 고쳐 말하면 수정된 값을 적으세요. 예: Monday — sorry, Tuesday.",
    "examTip": "마지막 숫자뿐 아니라 단위와 복수형도 확인하세요.",
    "chunks": [
@@ -5632,7 +5880,15 @@
    "exampleKo": "(정정) 잠깐만요",
    "exampleTrans": "요금은 30파운드예요. 아, 잠깐만요, 지난달에 35파운드로 올랐어요.",
    "exampleCtx": "Listening Section 1 · 가격 받아 적기",
-   "examples": [],
+   "examples": [
+    {
+     "en": "My postcode is BT7 4RS. Oh, hang on, it's BT7 4SR.",
+     "blank": "hang on",
+     "ko": "(정정) 잠깐만요",
+     "trans": "우편번호는 BT7 4RS예요. 아, 잠깐만요, BT7 4SR이에요.",
+     "ctx": "Listening Section 1 · 주소 받아 적기"
+    }
+   ],
    "pair": "숫자나 날짜를 고쳐 말하면 수정된 값을 적으세요. 예: Monday — sorry, Tuesday.",
    "examTip": "마지막 숫자뿐 아니라 단위와 복수형도 확인하세요.",
    "chunks": [
@@ -5657,7 +5913,15 @@
    "exampleKo": "(정정) ~라는 뜻이었어요",
    "exampleTrans": "제가 월요일이라고 했나요? 수요일 말한 거예요.",
    "exampleCtx": "Listening Section 1 · 날짜 정정",
-   "examples": [],
+   "examples": [
+    {
+     "en": "Sorry, when I said the east entrance, I meant the west one.",
+     "blank": "I meant",
+     "ko": "(정정) ~라는 뜻이었어요",
+     "trans": "죄송해요, 동쪽 입구라고 한 건 서쪽 입구라는 뜻이었어요.",
+     "ctx": "Listening Section 2 · 위치 정정"
+    }
+   ],
    "pair": "숫자나 날짜를 고쳐 말하면 수정된 값을 적으세요. 예: Monday — sorry, Tuesday.",
    "examTip": "마지막 숫자뿐 아니라 단위와 복수형도 확인하세요.",
    "chunks": [
@@ -5682,7 +5946,15 @@
    "exampleKo": "(정정) 그걸 바로잡을게요",
    "exampleTrans": "정정할게요. 마감은 13일이 아니라 15일입니다.",
    "exampleCtx": "Listening Section 2·3 · 마감일 정정",
-   "examples": [],
+   "examples": [
+    {
+     "en": "I said the price was twelve pounds. Let me correct that, it's fifteen.",
+     "blank": "Let me correct that",
+     "ko": "(정정) 그걸 바로잡을게요",
+     "trans": "가격이 12파운드라고 했죠. 바로잡을게요, 15파운드예요.",
+     "ctx": "Listening Section 1 · 가격 정정"
+    }
+   ],
    "pair": "숫자나 날짜를 고쳐 말하면 수정된 값을 적으세요. 예: Monday — sorry, Tuesday.",
    "examTip": "마지막 숫자뿐 아니라 단위와 복수형도 확인하세요.",
    "chunks": [
@@ -5707,7 +5979,15 @@
    "exampleKo": "(원래 계획) 원래는",
    "exampleTrans": "원래 계획은 그랬는데 날짜가 바뀌었어요.",
    "exampleCtx": "Listening Section 1·2 · 변경된 정보",
-   "examples": [],
+   "examples": [
+    {
+     "en": "The talk was originally in Room 5, but it's moved to the main hall.",
+     "blank": "originally",
+     "ko": "(원래 계획) 원래는",
+     "trans": "강연은 원래 5번 방이었는데 대강당으로 옮겼어요.",
+     "ctx": "Listening Section 2 · 변경된 장소"
+    }
+   ],
    "pair": "숫자나 날짜를 고쳐 말하면 수정된 값을 적으세요. 예: Monday — sorry, Tuesday.",
    "examTip": "마지막 숫자뿐 아니라 단위와 복수형도 확인하세요.",
    "chunks": [
@@ -5732,7 +6012,15 @@
    "exampleKo": "(반대) 그건 잘 모르겠어요",
    "exampleTrans": "글쎄요, 잘 모르겠어요. 인터뷰는 시간이 많이 걸려요.",
    "exampleCtx": "Listening Section 3 · 누가 반대하는지 묻는 문제",
-   "examples": [],
+   "examples": [
+    {
+     "en": "You want to hold the event outdoors? I'm not so sure about that. It might rain.",
+     "blank": "I'm not so sure about that",
+     "ko": "(반대) 그건 잘 모르겠어요",
+     "trans": "행사를 야외에서 하자고요? 그건 잘 모르겠어요. 비가 올 수도 있잖아요.",
+     "ctx": "Listening Section 3 · 누가 반대하는지 묻는 문제"
+    }
+   ],
    "pair": "상대가 반대하면 앞서 나온 선택을 그대로 정답으로 고르지 마세요.",
    "examTip": "I agree, but ...처럼 동의 뒤 반대가 나올 수 있습니다. 화자별 최종 의견을 확인하세요.",
    "chunks": [
@@ -5757,7 +6045,15 @@
    "exampleKo": "(일부 인정 후 반대) 무슨 말인지 알지만",
    "exampleTrans": "무슨 말인지는 알겠지만 설문이 여전히 너무 길어요.",
    "exampleCtx": "Listening Section 3 · 반대 의견",
-   "examples": [],
+   "examples": [
+    {
+     "en": "I see your point, but a bigger sample would give us better data.",
+     "blank": "I see your point, but",
+     "ko": "(일부 인정 후 반대) 무슨 말인지 알지만",
+     "trans": "무슨 말인지 알지만, 표본이 더 크면 더 좋은 자료를 얻을 거예요.",
+     "ctx": "Listening Section 3 · 반대 의견"
+    }
+   ],
    "pair": "상대가 반대하면 앞서 나온 선택을 그대로 정답으로 고르지 마세요.",
    "examTip": "I agree, but ...처럼 동의 뒤 반대가 나올 수 있습니다. 화자별 최종 의견을 확인하세요.",
    "chunks": [
@@ -5782,7 +6078,15 @@
    "exampleKo": "(인정 후 반대) 맞는 말이지만",
    "exampleTrans": "맞아요, 하지만 비용도 생각해야 해요.",
    "exampleCtx": "Listening Section 3 · 반대 의견",
-   "examples": [],
+   "examples": [
+    {
+     "en": "That's true, but the train is much more comfortable.",
+     "blank": "That's true, but",
+     "ko": "(인정 후 반대) 맞는 말이지만",
+     "trans": "맞는 말이지만 기차가 훨씬 편해요.",
+     "ctx": "Listening Section 1·3 · 반대 의견"
+    }
+   ],
    "pair": "상대가 반대하면 앞서 나온 선택을 그대로 정답으로 고르지 마세요.",
    "examTip": "I agree, but ...처럼 동의 뒤 반대가 나올 수 있습니다. 화자별 최종 의견을 확인하세요.",
    "chunks": [
@@ -5807,7 +6111,15 @@
    "exampleKo": "(반대) 확신이 안 서요",
    "exampleTrans": "온라인 수업이 더 낫다는 데는 확신이 안 서요.",
    "exampleCtx": "Listening Section 3 · 반대 의견",
-   "examples": [],
+   "examples": [
+    {
+     "en": "You say the new layout is better, but I'm not convinced.",
+     "blank": "I'm not convinced",
+     "ko": "(반대) 확신이 안 서요",
+     "trans": "새 배치가 더 낫다고 하는데 저는 확신이 안 서요.",
+     "ctx": "Listening Section 3 · 반대 의견"
+    }
+   ],
    "pair": "상대가 반대하면 앞서 나온 선택을 그대로 정답으로 고르지 마세요.",
    "examTip": "I agree, but ...처럼 동의 뒤 반대가 나올 수 있습니다. 화자별 최종 의견을 확인하세요.",
    "chunks": [
@@ -5832,7 +6144,15 @@
    "exampleKo": "(의심) 정말 그렇게 생각해요?",
    "exampleTrans": "정말 그렇게 생각해? 내가 아는 학생들은 대부분 종이책을 더 좋아해.",
    "exampleCtx": "Listening Section 3 · 반대 의견",
-   "examples": [],
+   "examples": [
+    {
+     "en": "You think the lecture was too short? Do you really think so? I found it quite long.",
+     "blank": "Do you really think so",
+     "ko": "(의심) 정말 그렇게 생각해요?",
+     "trans": "강의가 너무 짧았다고요? 정말 그렇게 생각해요? 저는 꽤 길다고 느꼈는데요.",
+     "ctx": "Listening Section 3 · 반대 의견"
+    }
+   ],
    "pair": "상대가 반대하면 앞서 나온 선택을 그대로 정답으로 고르지 마세요.",
    "examTip": "I agree, but ...처럼 동의 뒤 반대가 나올 수 있습니다. 화자별 최종 의견을 확인하세요.",
    "chunks": [
@@ -5857,7 +6177,15 @@
    "exampleKo": "(약한 반대) 그럴 수도 있지만",
    "exampleTrans": "그럴 수도 있지만 지도 교수님은 동의하지 않으실 것 같아.",
    "exampleCtx": "Listening Section 3 · 반대 의견",
-   "examples": [],
+   "examples": [
+    {
+     "en": "Maybe, but we still haven't checked whether the hall is free.",
+     "blank": "Maybe, but",
+     "ko": "(약한 반대) 그럴 수도 있지만",
+     "trans": "그럴 수도 있지만 강당이 비는지 아직 확인 안 했잖아요.",
+     "ctx": "Listening Section 3 · 반대 의견"
+    }
+   ],
    "pair": "상대가 반대하면 앞서 나온 선택을 그대로 정답으로 고르지 마세요.",
    "examTip": "I agree, but ...처럼 동의 뒤 반대가 나올 수 있습니다. 화자별 최종 의견을 확인하세요.",
    "chunks": [
@@ -5882,7 +6210,15 @@
    "exampleKo": "(반대) 그게 될지 모르겠어요",
    "exampleTrans": "음, 소규모 그룹에서는 그게 통할지 잘 모르겠어.",
    "exampleCtx": "Listening Section 3 · 반대 의견",
-   "examples": [],
+   "examples": [
+    {
+     "en": "Meeting every day? I'm not sure that would work with our timetables.",
+     "blank": "I'm not sure that would work",
+     "ko": "(반대) 그게 될지 모르겠어요",
+     "trans": "매일 만나자고요? 우리 시간표로는 그게 될지 모르겠어요.",
+     "ctx": "Listening Section 3 · 반대 의견"
+    }
+   ],
    "pair": "상대가 반대하면 앞서 나온 선택을 그대로 정답으로 고르지 마세요.",
    "examTip": "I agree, but ...처럼 동의 뒤 반대가 나올 수 있습니다. 화자별 최종 의견을 확인하세요.",
    "chunks": [
