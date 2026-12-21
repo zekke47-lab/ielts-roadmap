@@ -3020,15 +3020,15 @@
   {
    "id": "v048",
    "group": "스피킹 틀",
-   "word": "If I didn't have ~, I would ~",
-   "blank": "If I didn't have",
-   "ko": "~이 없다면 …할 거예요 (지금과 반대 상황 가정)",
+   "word": "If I had / didn't have ~, I would ~",
+   "blank": "If I had",
+   "ko": "~이 있다면 / 없다면 …할 거예요 (지금과 반대 상황 가정)",
    "example": "If I didn't have a car, I would need much more time to get to work.",
    "pair": "현재와 다른 상황을 가정하면 if 뒤에는 과거형, 결과에는 would + 동사원형을 씁니다.",
    "added": "2026-12-12",
-   "cue": "Part 2·3 · 지금 없는 상황을 가정해서 '그러면 ~할 것'이라고 말하기",
+   "cue": "Part 2·3 · 지금과 반대 상황(있다면 / 없다면)을 가정해서 '그러면 ~할 것'이라고 말하기",
    "chunks": [
-    "If I didn't have + 명사, I would + 동사원형",
+    "If I had / didn't have + 명사, I would + 동사원형",
     "If I had more ~, I would ~",
     "If there were no + 명사, ~ would ~"
    ],
@@ -3055,8 +3055,8 @@
     }
    ],
    "mode": "say",
-   "sayCue": "지금 없는 것을 가정해서 '없다면 ~할 거예요'라고 말하기",
-   "check": "if i didn'?t have .{0,40}?(would|'d|could|might)",
+   "sayCue": "지금과 반대 상황을 가정해서 '있다면 / 없다면 ~할 거예요'라고 말하기",
+   "check": "if i (?:had|didn'?t have|did not have) .{0,40}?(would|'d|could|might)",
    "drills": [
     {
      "ko": "차가 없다면 출근하는 데 한 시간이 더 걸릴 거예요.",
