@@ -1236,7 +1236,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
 
     <div class="form" id="form" hidden>
       <b>오답 카드 추가</b> <span class="privacy">(이 브라우저와 내 비공개 Gist에만 저장, 공개 저장소에는 올라가지 않음)</span>
-      <label>IELTS 프로젝트가 준 오답 카드 코드 (여러 장 한꺼번에, 있으면 아래 칸은 비워 두세요)<textarea id="fBulk" rows="3" placeholder='[{"skill":"writing","wrong":"…","right":"…","why":"…","ko":"…","hint":"…"}]'></textarea></label>
+      <label>IELTS 프로젝트가 준 오답 카드 코드 (붙여 넣으면 아래 칸은 숨겨지고 바로 '추가'만 누르면 됩니다)<textarea id="fBulk" rows="3" placeholder='[{"skill":"writing","wrong":"…","right":"…","why":"…","ko":"…","hint":"…"}]'></textarea></label>
       <label>과목<select id="fSkill"><option value="writing">라이팅</option><option value="speaking">스피킹</option></select></label>
       <label>내가 쓴(말한) 틀린 문장 전체<textarea id="fWrong" rows="2"></textarea></label>
       <label>고친 문장 (정답)<textarea id="fRight" rows="2"></textarea></label>
@@ -3185,6 +3185,8 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
   document.addEventListener('keyup', (e) => { if (e.code === 'Space' && cur && modeOf(cur) !== 'write' && !document.activeElement.matches('.answer-pages button')) e.preventDefault(); }, true);
   $('addBtn').onclick = () => { $('form').hidden = false; $('fWrong').focus(); };
   $('fCancel').onclick = () => { $('form').hidden = true; };
+  // 코드 칸에 붙여 넣으면 아래 한 장씩 적는 칸은 쓰지 않으므로 숨김 (2026-12-21)
+  $('fBulk').oninput = () => { const on = !!$('fBulk').value.trim(); for (const id of ['fSkill', 'fWrong', 'fRight', 'fWhy', 'fKo', 'fHint']) $(id).closest('label').hidden = on; };
   $('fSave').onclick = () => {
     const bulk = $('fBulk').value.trim(), clean = (v) => String(v || '').trim().slice(0, 600);
     let items;
