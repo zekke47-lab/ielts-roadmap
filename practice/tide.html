@@ -1396,8 +1396,8 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     w.level=ratings[w.id].startsWith('1')?1:2;
   }
   const tier=c=>c.level||(['필수 연어','핵심 청크'].includes(c.group)?1:2);
-  const answerTips=c=>{
-    const points=[c.pair,c.examTip].filter(Boolean);
+  const answerTips=(c,first=[])=>{
+    const points=[...first,c.pair,c.examTip].filter(Boolean);
     return points.length?'<div class="pair answer-tips"><div class="tip-heading">학습 팁</div>'+points.map(t=>'<div class="tip-line">'+esc(t)+'</div>').join('')+'</div>':'';
   };
   const showLinks=c=>{
@@ -2144,7 +2144,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     // 같은 뜻을 여러 줄(뜻·언제 쓰나요·예문 아래 뜻)로 되풀이하지 않고, 팁은 정답 화면과 같은 '학습 팁' 상자에 모음.
     const signal = !/[a-z]/i.test(c.word);   // 카드 이름이 한국어 분류명뿐인 카드(리스닝 신호): 이번 예문의 영어 표현이 제목
     const meaning = signal ? String(e.ko || c.ko).replace(/^\([^)]*\)\s*/, '') : c.ko;
-    const tips = signal ? answerTips({ ...c, pair: c.ko, examTip: [c.pair, c.examTip].filter(Boolean).join(' ') }) : answerTips(c);
+    const tips = answerTips(c, signal ? [c.ko] : []);
     const h = `<div class="tag">${rankMark(tier(c))}${esc(c.group)}${signal ? ' · ' + esc(c.word) : ''} · 새 카드 미리 보기 ${pv.k + 1}/${pv.ids.length}</div>`
       + `<div class="w" style="font-size:30px">${esc(signal ? (e.blank || c.blank) : c.word)}</div>`
       + `<div class="ko" style="font-size:19px;margin-top:6px">${esc(meaning)}</div>`
