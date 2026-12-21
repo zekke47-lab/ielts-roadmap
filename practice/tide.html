@@ -2653,10 +2653,11 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
   const showIntro = () => {
     const c = view(cur), ex = introEx();
     let h = `<div class="tag">${ownMark(c)}${speakingBadge(c.cue)} · 처음 보는 청크</div>`
+      // 쓰기 카드 미리 보기와 같은 순서 (2026-12-21): 표현 → 뜻 → 예문 → 학습 팁(쓰는 때 포함) → 함께 쓰는 표현
       + `<div class="w" style="font-size:30px">${esc(c.word)}</div><div class="ko" style="font-size:19px;margin-top:6px">${esc(c.ko)}</div>`
-      + (c.cue ? `<div class="hint" style="margin-top:12px">언제 쓰나요: ${esc(c.cue)}</div>` : '')
-      + (c.chunks?.length ? `<div class="small" style="margin-top:10px">${c.chunks.map(esc).join(' · ')}</div>` : '')
-      + `<hr><div class="small">예문</div><div class="model">${markChunk(ex.en, c)}</div><div class="ko" style="font-size:15px">${esc(ex.ko || '')}</div>`
+      + `<hr><div class="small">예문</div><div class="model">${markChunk(ex.en, c)}</div>${ex.ko ? `<div class="ko" style="font-size:15px">${esc(ex.ko)}</div>` : ''}`
+      + answerTips(c, c.cue ? ['쓰는 때 · ' + c.cue] : [])
+      + showLinks(c)
       + `<div class="small" style="margin-top:12px">예문을 듣고 소리 내어 두 번 따라 말한 뒤 연습을 시작하세요. 이 예문은 이번 연습 문제로 나오지 않습니다.</div>`;
     renderCard(h, null); fitPv();
     $('actions').innerHTML = `<div class="row2"><button id="introListen">예문 듣기 (L)</button><button class="show" id="introGo">연습 시작 (Enter)</button></div>`;
