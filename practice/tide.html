@@ -1851,7 +1851,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
   const modeOf = (c) => c.kind === 'ask' ? 'ask' : (c.mode === 'say' && c.kind !== 'fix') ? 'say' : 'write';
   const SUB = {
     write: document.getElementById('subText').innerHTML,
-    say: "카드 한 장이 나오면 그 청크의 문장 몇 개를 이어서 말합니다. 개수는 지난번 카드 판정으로 자동으로 정해집니다(처음 3개, 다시·어려움 4개, 알맞음 3개, 쉬움 2개). 문장마다 비교한 뒤 1~4로 판정합니다. '다시(1)'를 누른 문장은 그 문장만 내일 따로 나오고, 카드의 다음 복습 날짜는 그 묶음 문장들 중 가장 낮은 판정으로 정해집니다. '청크 목록 보기'에서 오늘 나올 말하기 카드와 전체 청크·문장을 미리 보고, 청크마다 기록을 초기화할 수 있습니다. 처음 보는 청크는 연습 전에 '청크 소개' 화면(뜻, 쓰는 때, 예문)이 먼저 나옵니다. 정답 화면에서 'R'을 누르면 정답을 보면서 다시 녹음해 볼 수 있습니다(판정에는 영향 없음). 한국어 문장을 보고, 청크를 넣어 영어로 소리 내어 말합니다. 'R'로 녹음을 시작하고 다시 'R'로 멈추면, 먼저 받아 적힌 내 대답을 확인·수정한 뒤 'Enter'로 모범 문장과 비교합니다. 같은 카드가 다시 나올 때마다 청크는 그대로, 나머지 단어만 바뀐 새 문장이 나옵니다. 녹음을 시작한 뒤 첫 소리까지 걸린 시간과 2초 넘게 멈춘 곳도 보여 줍니다.",
+    say: "카드 한 장이 나오면 그 청크의 문장 몇 개를 이어서 말합니다. 개수는 지난번 카드 판정으로 자동으로 정해집니다(처음 3개, 다시·어려움 4개, 알맞음 3개, 쉬움 2개). 문장마다 비교한 뒤 1~4로 판정합니다. '다시(1)'를 누른 문장은 그 문장만 내일 따로 나오고, 카드의 다음 복습 날짜는 그 묶음 문장들 중 가장 낮은 판정으로 정해집니다. '청크 목록 보기'에서 오늘 나올 말하기 카드와 전체 청크·문장을 미리 보고, 청크마다 기록을 초기화할 수 있습니다. 처음 보는 청크는 연습 전에 '청크 소개' 화면(뜻, 쓰는 때, 예문)이 먼저 나옵니다. 정답 화면에서 'R'을 누르면 정답을 보면서 다시 녹음하고, 멈추면 받아쓰기 확인 화면을 거쳐 '비교하기'로 다시 제출합니다(내가 말한 것과 추천 판정이 새 녹음 기준으로 바뀜). 정답 화면의 'E'(정확하게 다시 받아쓰기)는 지금 녹음을 일레븐랩스로 다시 받아 적어 추천 판정을 다시 계산합니다. 한국어 문장을 보고, 청크를 넣어 영어로 소리 내어 말합니다. 'R'로 녹음을 시작하고 다시 'R'로 멈추면, 먼저 받아 적힌 내 대답을 확인·수정한 뒤 'Enter'로 모범 문장과 비교합니다. 같은 카드가 다시 나올 때마다 청크는 그대로, 나머지 단어만 바뀐 새 문장이 나옵니다. 녹음을 시작한 뒤 첫 소리까지 걸린 시간과 2초 넘게 멈춘 곳도 보여 줍니다.",
     ask: "시험관 질문이 영어 소리로만 나옵니다. 어떤 청크를 쓸지는 알려 주지 않으니, 질문을 듣고 알맞은 청크를 직접 골라 대답하세요. 'R'을 누르면 질문이 나오고, 질문이 끝나는 순간 녹음과 시간 재기가 시작됩니다. 다시 'R'로 멈추면 받아 적힌 내 대답을 먼저 확인·수정하고, 'Enter'를 누르면 이 질문에 맞는 청크와 그 신호, 모범 답, 대답 시작까지 걸린 시간, 2초 넘게 멈춘 곳을 보여 줍니다. 'L'은 질문 다시 듣기, 'Q'는 질문 글자 보기입니다. 일레븐랩스 키가 있으면 질문과 모범 답은 IELTS 시험관 Noah 목소리(Eleven v4)로 나오고(문장마다 처음 한 번만 만들고 이 브라우저에 저장), 위쪽 '질문 목소리' 단추로 브라우저 기본 목소리로 바꿀 수 있습니다. 막히면 'H'로 힌트를 한 단계씩 엽니다(1단계: 질문의 신호와 청크의 한국어 뜻 / 2단계: 청크 영어). 비교한 뒤 맞는 청크가 안 나왔으면 'A'로 청크를 넣어 한 번 더 대답할 수 있습니다. 어느 단계까지 봤는지는 기록에 남고, '질문 신호 모아 보기'에서 청크마다 최근 결과를 볼 수 있습니다. '최근 7일 청크 점검'은 최근 7일 안에 추가된 청크의 질문 카드만 섞어서 풀고, 끝나면 청크별 결과를 보여 줍니다(복습 일정은 바뀌지 않음). '내 문장' 표시는 내 상황 문장으로 만든 카드입니다. Part 2는 실제 시험처럼 카드 글자가 보이고, 'R'로 바로 녹음을 시작합니다. 질문 카드는 그 질문에 쓰는 청크를 말하기 카드에서 모두 한 번 이상 연습해야 열립니다(모드 단추의 숫자는 열린 카드/전체 카드)."
   };
 
@@ -2578,7 +2578,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     $('actions').innerHTML = '<div class="live">받아쓰기를 정리하는 중…</div>';
     await wait;
     if (heard.length > said.length) said = heard;
-    if (again) { again = false; reviewing = false; showSay(); return; }   // 정답 화면 다시 녹음: 바로 새 결과로 비교
+    if (again) { again = false; open = false; reviewing = true; showSay(); return; }   // 정답 화면 다시 녹음 (2026-12-21): 받아쓰기 확인·일레븐랩스를 거쳐 '비교하기'로 다시 제출
     reviewing = true; modeOf(cur) === 'ask' ? showAsk() : showSay();
   };
   // 받아쓰기 확인: 음성 인식이 잘못 받아 적은 곳을 고친 뒤 비교
@@ -2600,11 +2600,12 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
   // 일레븐랩스 받아쓰기: 크롬 받아쓰기가 애매할 때만 버튼으로 씀. 키는 이 브라우저에만 저장(동기화·저장소에 올라가지 않음)
   const EL_KEY = 'ieltsTide:local:elevenKey';
   const elKey = () => { try { return localStorage.getItem(EL_KEY) || ''; } catch (e) { return ''; } };
-  const elevenRetranscribe = async () => {
-    const box = $('elBox'), btn = $('elBtn'); if (!box || !recUrl) return;
+  let elSaid = '';   // 일레븐랩스로 받아 적은 문장 (정답 화면에 표시용)
+  const elevenRetranscribe = async (done) => {
+    const box = $('elBox'), btn = $('elBtn'); if (!box || !recUrl || (btn && btn.disabled)) return;
     if (!elKey()) {
       box.innerHTML = `<div class="small" style="margin-top:8px">일레븐랩스 API 키를 한 번만 넣어 주세요. 이 컴퓨터의 이 브라우저에만 저장되고, 다른 곳으로 동기화되지 않습니다.</div><div class="row2" style="margin-top:6px"><input id="elKeyIn" type="password" autocomplete="off" placeholder="xi-api-key" style="min-height:40px"><button class="show" id="elKeySave">저장하고 받아쓰기</button></div>`;
-      $('elKeySave').onclick = () => { const v = $('elKeyIn').value.trim(); if (!v) return; try { localStorage.setItem(EL_KEY, v); } catch (e) {} noahLabel(); elevenRetranscribe(); };
+      $('elKeySave').onclick = () => { const v = $('elKeyIn').value.trim(); if (!v) return; try { localStorage.setItem(EL_KEY, v); } catch (e) {} noahLabel(); elevenRetranscribe(done); };
       $('elKeyIn').onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('elKeySave').click(); } };
       $('elKeyIn').focus(); return;
     }
@@ -2617,12 +2618,15 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
       if (r.status === 401) { try { localStorage.removeItem(EL_KEY); } catch (e) {} throw new Error('API 키가 맞지 않습니다. 버튼을 다시 눌러 키를 새로 넣어 주세요.'); }
       if (!r.ok) { let why = ''; try { const j = await r.json(); const d = j && j.detail; why = typeof d === 'string' ? d : (d && (d.message || d.status)) || (Array.isArray(d) && d[0] && d[0].msg) || ''; } catch (e) {} throw new Error('일레븐랩스 오류 (' + r.status + ')' + (why ? ': ' + String(why).slice(0, 200) : '') + '. 크롬 받아쓰기 결과를 그대로 쓰거나 직접 고쳐 주세요.'); }
       const text = ((await r.json()).text || '').trim();
+      if (done) { if (!text) throw new Error('일레븐랩스가 받아 적은 말이 없습니다. 녹음을 들어 보고 직접 판단해 주세요.'); done(text); return; }
       const t = $('fixSaid'); if (t && text) { t.value = text; }
       box.innerHTML = `<div class="ok" style="margin-top:8px">일레븐랩스 받아쓰기로 바꿨습니다. 확인한 뒤 '비교하기'를 누르세요.</div>`;
     } catch (err) {
       box.innerHTML = `<div class="no" style="margin-top:8px">${esc(err.message && !/Failed to fetch/.test(err.message) ? err.message : '일레븐랩스에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.')}</div>`;
     } finally { if ($('elBtn')) $('elBtn').disabled = false; }
   };
+  // 정답 화면에서 일레븐랩스로 다시 받아 적으면, 그 결과로 '내가 말한 것'과 추천 판정을 바로 다시 계산
+  const elevenAnswer = () => { const card = cur; elevenRetranscribe((text) => { if (cur !== card || !open) return; said = text; elSaid = text; collectSpoken(cur, said); showSay(); }); };
   const splitSentence = (i) => {
     const e = exList(cur)[i], id = cur.id + '::say-' + i, old = srs[id];
     srs[id] = { stage: 1, source: { ...e, ko: e.ko || cur.ko, accept: view(cur).accept }, reps: old?.reps || 0, ivl: 1, ease: 2.5, lapses: (old?.lapses || 0) + 1, last: today, failDay: today, cleared: '', due: addDays(1), at: Date.now() };
@@ -2682,7 +2686,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
       if (!recUrl && !said) h += `<div class="small">녹음하지 않고 정답을 봤습니다.</div>`;
       else if (SR) {
         const ok = findChunk(said, c);
-        h += said ? `<div class="said">내가 말한 것: ${markChunk(said, c)}</div>` : `<div class="said">내가 말한 것: (받아쓰기 없음)</div>`;
+        h += said ? `<div class="said">내가 말한 것${elSaid && elSaid === said ? ' (일레븐랩스)' : ''}: ${markChunk(said, c)}</div>` : `<div class="said">내가 말한 것: (받아쓰기 없음)</div>`;
         if (said) h += ok ? `<div class="ok">청크가 들어갔습니다.</div>` : `<div class="no">받아쓰기에서 청크가 보이지 않습니다. 음성 인식이 잘못 받아 적었을 수도 있으니 내 녹음을 들어 보고 판단하세요.</div>`;
       } else h += `<div class="small">이 브라우저는 받아쓰기를 지원하지 않습니다. 내 녹음과 모범 문장을 들어 보고 직접 비교하세요. (Chrome 권장)</div>`;
       if (recErr) h += `<div class="no">${esc(recErr)}</div>`;
@@ -2712,9 +2716,11 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
         return;
       }
       $('actions').innerHTML = `<div class="row3"><button id="mineBtn"${recUrl ? '' : ' disabled'}>내 녹음 듣기 (스페이스)</button><button id="modelBtn">모범 문장 듣기 (L)</button><button id="againBtn">다시 녹음 (R)</button></div>`
+        + (SR || recUrl ? `<button id="elBtn"${recUrl ? '' : ' disabled'} style="width:100%;margin-top:8px">${elSaid && elSaid === said ? '일레븐랩스로 받아 적은 결과입니다' : '정확하게 다시 받아쓰기 (일레븐랩스, E)'}</button><div id="elBox"></div>` : '')
         + gradeHtml(c);
       $('mineBtn').onclick = playMine; $('modelBtn').onclick = () => speakQ(dr.en);
       $('againBtn').onclick = () => reSay();
+      if ($('elBtn')) { if (elSaid && elSaid === said) $('elBtn').disabled = true; $('elBtn').onclick = elevenAnswer; }
       $('actions').querySelectorAll('.grade button').forEach((b) => { b.onclick = () => (mid ? gradeInRun(+b.dataset.g) : grade(+b.dataset.g)); }); addKnownBtn();
     }
   };
@@ -3150,6 +3156,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
       if (!open && e.code === 'KeyH' && !recOn) { e.preventDefault(); hinted = true; showSay(); return; }
       if (open && e.code === 'Space') { e.preventDefault(); playMine(); return; }
       if (open && e.code === 'KeyL') { e.preventDefault(); speakQ(view(cur).drill.en); return; }
+      if (open && !recOn && e.code === 'KeyE' && !e.repeat) { e.preventDefault(); if ($('elBtn') && !$('elBtn').disabled) elevenAnswer(); return; }
       if (open && runOn(cur) && run.k < run.idxs.length - 1) {
         if (['1', '2', '3', '4'].includes(e.key)) { e.preventDefault(); gradeInRun(+e.key); }
         else if (e.code === 'Space') e.preventDefault();
