@@ -2281,7 +2281,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     .replace(/\b(do|does|did|is|are|was|were|have|has|had|could|would|should)(?:n't| not)\b/gi, '$1(?:n\'t| not)')
     .replace(/\b(?:can't|cannot|can not)/gi, "(?:can't|cannot|can not)")
     .replace(/\b(?:won't|will not)/gi, "(?:won't|will not)");
-  const chunkRx = (c) => new RegExp(c.check || flexRx(c.blank), 'i');
+  const chunkRx = (c) => new RegExp((c.check || flexRx(c.blank)).replace(/ /g, '\\s+'), 'i');   // 띄어쓰기가 여러 칸이어도 같은 청크로 봄
   const findChunk = (text, c) => { const m = chunkRx(c).exec(String(text || '').replace(/[’‘]/g, "'")); return m ? [m.index, m.index + m[0].length] : null; };
   const markChunk = (text, c) => markChunks(text, [c]);
   // 여러 청크를 한꺼번에 굵게 (겹치는 구간은 합침)
@@ -2524,7 +2524,8 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
             sFin = ''; sInter = '';
             for (let i = 0; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) sFin += t + ' '; else sInter += t + ' '; }
             fails = 0;
-            said = (prev + sFin).trim(); heard = (prev + sFin + sInter).trim();
+            // Chrome 받아쓰기는 조각마다 앞에 띄어쓰기를 붙여 보내서 'really  good'처럼 칸이 두 개 생김 → 청크를 못 찾던 원인 (2026-12-21)
+            said = (prev + sFin).replace(/\s+/g, ' ').trim(); heard = (prev + sFin + sInter).replace(/\s+/g, ' ').trim();
             const el = document.getElementById('live'); if (el) el.textContent = heard;
           };
           sr.onerror = (e) => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { blocked = true; recErr = '받아쓰기 권한이 막혀 있습니다.'; } };
