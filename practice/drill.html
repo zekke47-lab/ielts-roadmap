@@ -597,7 +597,7 @@ function list(){
  let b=document.createElement('button');b.className='item'+(r===cur?' active':'');
  b.innerHTML='<i class="dot"></i><span class="time"></span><span class="grow cut"></span><span class="sub"></span>';
  b.style.setProperty('--color',paint(r));b.children[1].textContent=fmt(r.s);
- let part=r.marked&&contextFor(r);b.children[2].textContent=r.marked&&(part||dict||!r.text)?'~ '+fmt(r.e):dict?'문장 '+(rows.indexOf(r)+1):r.text||'대본 없음';let done=r.included&&due(r)>=addDays(30);entry.classList.toggle('finished',done);
+ let part=r.marked&&contextFor(r);const externalQuestion=test?.external&&(r.marked||r.included)&&quizFor(r).length;b.children[2].textContent=externalQuestion||r.marked&&(part||dict||!r.text)?'~ '+fmt(r.e):dict?'문장 '+(rows.indexOf(r)+1):r.text||'대본 없음';let done=r.included&&due(r)>=addDays(30);entry.classList.toggle('finished',done);
  b.lastChild.textContent=done&&!todayState(r)?'거의 끝남':gradeName(r);b.children[0].title=gradeName(r);
   if(test&&(r.marked||r.included)){const w=quizFor(r).filter(q=>q.wrong||q.guessed);if(w.length){const qb=document.createElement('span');qb.className='qBadge'+(w.every(q=>q.guessed)?' guessed':'');qb.textContent=w.map(q=>'Q'+q.n).join('·')+(w.every(q=>q.guessed)?' 추측 정답':' 오답');b.insertBefore(qb,b.lastChild)}}
   const state=todayState(r);if(state){const label=document.createElement('strong');label.className='todayBadge';label.textContent=todayLabel(r);b.dataset.today=state;b.lastChild.classList.add('todayMeta');b.lastChild.prepend(label);}
@@ -610,7 +610,7 @@ function list(){
  let panel=document.createElement('div');panel.className='preview';
  let p=document.createElement('p');
  function show(open){
- b.setAttribute('aria-expanded',String(open));panel.hidden=!open;
+ if(externalQuestion)open=false;b.setAttribute('aria-expanded',String(open));panel.hidden=!open;
  p.textContent=open?(part?part.text:r.text||'등록된 대본이 없습니다.') :'';
  }
  show(expanded===r);
@@ -1525,9 +1525,8 @@ function quizView(){
   const t=lastTry(q),card=el('div','qcard'),head=el('div','qhead');
   head.append(el('span',null,'Q'+q.n+' · '+q.group.replace(/^Questions?\s*/,'문제 ')));
   if(q.taken)head.append(el('span',q.wrong?'ng':'ok',q.guessed?'추측 정답':q.external?'오답·근거 실패 기록':q.wrong?'시험에서 틀린 문제':'시험에서 맞힌 문제'));
-  if(q.source){const link=el('a','sub','원문 ↗');link.href=q.source;link.target='_blank';link.rel='noopener';link.title='원문 문항과 보기 (현재 카드는 의미를 유지해 재구성)';head.append(link)}
   const n=(quizStore()[q.n]||[]).length;if(n)head.append(el('span','sub','다시 푼 횟수 '+n+'회'));
-  if(q.inst&&(!t||t.pick===undefined))card.append(el('div','qinst',q.inst+(q.maxWords?' (최대 '+q.maxWords+'단어)':'')));
+  if(q.inst&&(!t||t.pick===undefined)){const inst=el('div','qinst',q.inst+(q.maxWords?' (최대 '+q.maxWords+'단어)':''));if(q.source){const link=el('a','sub',' · 원문 ↗');link.href=q.source;link.target='_blank';link.rel='noopener';link.title='원문 문항과 보기 (현재 카드는 의미를 유지해 재구성)';inst.append(link)}card.append(inst)}
   const qt=el('div','qtext');qt.append(el('b',null,q.n+'. '),document.createTextNode(q.text));card.append(qt);
   if(!t||t.pick===undefined){
    card.append(el('div','qstep',q.type==='match'?'① 구간을 듣고(Space) 위 지시문에 맞는 보기를 고르세요.':'① 구간을 듣고(Space) 답을 고르세요.'));
