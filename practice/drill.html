@@ -212,10 +212,37 @@ main>section,.grid>section,.grid>aside{
  #dailyList [data-today=done]{opacity:.82}
  @media(max-width:560px){.todayBadge,.todayMeta{font-size:10px}}
 @media(max-width:540px){#dailyList button{grid-template-columns:46px 1fr;gap:3px}#dailyList small{grid-column:2}#daily{padding:12px}}
+
+/* 오답 복습 · 전체화면 (2026-12-21) */
+#quiz,#causeBox{grid-column:1/-1}
+#quiz{display:grid;gap:10px;margin:2px 0 6px}
+.qcard{background:#16171a;border-radius:10px;padding:12px 16px;box-shadow:inset 0 0 0 1px #ffffff14}
+.qhead{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;font-weight:650;color:var(--accent)}
+.qhead .sub{font-weight:500}
+.qtext{font-size:clamp(17px,1.4vw,23px);line-height:1.4;margin:6px 0 4px;font-weight:600}
+.qstep{font-size:12.5px;color:var(--muted);margin:8px 0 6px}
+.qopts{display:grid;gap:6px}
+.qopts button{justify-content:flex-start;text-align:left;white-space:normal;background:#ffffff08;padding:9px 12px;font-size:clamp(14px,1.1vw,17px);font-weight:450;gap:12px}
+.qopts button b{color:var(--accent);flex:none;min-width:2.2em;font-weight:650}
+.qopts button.ghost{color:var(--muted);font-size:13px}
+.qinput{flex:1;background:#ffffff0a;border-radius:8px;padding:8px 10px;font-size:16px}
+.qres{display:grid;gap:5px;font-size:clamp(14px,1.05vw,16px);line-height:1.55}
+.qres>button{justify-self:start;background:#ffffff0c;margin-top:4px}
+.qev{background:#ffffff07;border-radius:8px;padding:8px 10px}.qev b{color:var(--accent);margin-right:8px;font-size:12px}
+.ok{color:#86d2a8;font-weight:650}.ng{color:#ff8580;font-weight:650}
+#causeBox{margin-top:6px}#causes{flex-wrap:wrap;gap:6px;margin:2px 0 4px}
+#causes button{background:#ffffff09;font-size:13px;padding:6px 11px}
+#causes button[aria-pressed=true]{background:var(--accent);color:#211b14}
+#causeTip{font-size:12px}
+#note{height:clamp(120px,22vh,380px)}
+.qBadge{flex:none;font-size:11px;font-weight:650;color:#ff9a94;background:#ff858018;border-radius:6px;padding:2px 6px}
+#full{font-size:inherit}
+body.full header{padding:6px 0}body.full canvas{height:clamp(110px,17vh,220px)}
+body.full #note{height:clamp(160px,30vh,520px)}
 </style></head><body>
 <main>
 <header><div class="grow brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 11v2 M6 7v10 M10 2v20 M14 6v12 M18 9v6 M22 11v2"/></svg><h1>구간 연습</h1><small>LISTENING</small></div>
-<button id="libraryButton">음원 목록</button><button id="openFile">파일 고르기</button><button id="split" title="자동 문장 나누기 (A)">자동 나누기</button><button id="copy">기록 복사</button><button id="settings" aria-label="설정" title="설정"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4l1-2h4l1 2 3 2 2 .1 2 3.5-1.6 2.4 1.6 2.4-2 3.5-2 .1-3 2-1 2h-4l-1-2-3-2-2-.1-2-3.5L3.6 12 2 9.6l2-3.5L6 6Z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0"/></svg></button><button id="help" aria-label="단축키 안내">?</button></header>
+<button id="libraryButton">음원 목록</button><button id="openFile">파일 고르기</button><button id="split" title="자동 문장 나누기 (A)">자동 나누기</button><button id="copy">기록 복사</button><button id="full" title="전체화면 (G)">전체화면</button><button id="settings" aria-label="설정" title="설정"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4l1-2h4l1 2 3 2 2 .1 2 3.5-1.6 2.4 1.6 2.4-2 3.5-2 .1-3 2-1 2h-4l-1-2-3-2-2-.1-2-3.5L3.6 12 2 9.6l2-3.5L6 6Z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0"/></svg></button><button id="help" aria-label="단축키 안내">?</button></header>
 <input hidden type="file" id="file" accept=".mp3,.wav,.m4a"><audio id="audio" preload="auto"></audio>
 <div id="warn" role="alert"></div><div class="sub" id="progress"></div>
 <section>
@@ -243,12 +270,14 @@ main>section,.grid>section,.grid>aside{
 <div class="row"><button id="compare" class="primary">비교</button><span class="sub">Ctrl + Enter</span></div></div>
 <div id="scriptBox"><div class="scriptHead"><label id="reference" for="script">대본</label></div><textarea id="script" rows="2" lang="en"></textarea></div>
 <div id="feedback" hidden></div>
-<label for="note">메모</label><textarea id="note" rows="3" placeholder="어떤 소리가 안 들렸는지 적어 주세요."></textarea>
+<div id="quiz" hidden></div>
+<div id="causeBox" hidden><label>틀린 원인</label><div class="row" id="causes"></div><div class="sub" id="causeTip"></div></div>
+<label for="note">메모</label><textarea id="note" rows="5" placeholder="원인 버튼으로 고른 뒤, 더 남길 내용(헷갈린 소리, 바꿔 말한 표현 등)을 적어 주세요."></textarea>
 <details id="history"><summary>받아쓰기 기록</summary><div id="attempts"></div></details>
 </div></section>
-<aside><div class="row"><h2 class="grow" id="count">문장 목록</h2><button id="undoGrade" hidden>↶ 등급 취소</button><button id="allRows" hidden>전체 문장</button><button id="filter" aria-haspopup="dialog">오늘 복습</button></div><div class="listHint">문장을 클릭한 뒤 Space를 눌러 재생하세요.</div><div id="items"></div></aside></div>
+<aside><div class="row"><h2 class="grow" id="count">문장 목록</h2><button id="wrongNext" hidden>틀린 문제</button><button id="undoGrade" hidden>↶ 등급 취소</button><button id="allRows" hidden>전체 문장</button><button id="filter" aria-haspopup="dialog">오늘 복습</button></div><div class="listHint">문장을 클릭한 뒤 Space를 눌러 재생하세요.</div><div id="items"></div></aside></div>
 </main>
-<footer><span><kbd>Space</kbd>재생</span><span><kbd>M</kbd>구간 저장</span><span><kbd>D</kbd>받아쓰기</span><span><kbd>F</kbd>오늘 복습</span><span><kbd>1–4</kbd>등급</span><span><kbd>5</kbd>목록 ±</span><span><kbd>A</kbd>자동 나누기</span><span class="optional"><kbd>[ ]</kbd>배속</span><span class="optional"><kbd>?</kbd>도움말</span></footer>
+<footer><span><kbd>Space</kbd>재생</span><span><kbd>M</kbd>구간 저장</span><span><kbd>D</kbd>받아쓰기</span><span><kbd>F</kbd>오늘 복습</span><span><kbd>Q</kbd>틀린 문제</span><span class="optional"><kbd>G</kbd>전체화면</span><span><kbd>1–4</kbd>등급</span><span><kbd>5</kbd>목록 ±</span><span><kbd>A</kbd>자동 나누기</span><span class="optional"><kbd>[ ]</kbd>배속</span><span class="optional"><kbd>?</kbd>도움말</span></footer>
 <div id="toast" role="status" hidden></div>
 <dialog id="daily" aria-labelledby="dailyTitle"><div class="row"><h2 class="grow" id="dailyTitle">오늘 복습 · 전체 음원</h2><button id="dailyUndo" hidden>↶ 등급 취소</button><button id="dailyClose">닫기</button></div><div id="dailyInfo" role="status"></div><div id="dailyList"></div></dialog>
 <dialog id="replaceDialog"><form method="dialog"><h2>자동 문장 나누기</h2><p>새 구간을 저장하면 기존 문장과 학습 기록이 삭제됩니다. 같은 음원의 단어 기록이 있으면 무료로 다시 나눕니다.</p><div class="row"><button value="cancel" autofocus>취소</button><button value="replace" class="primary">기존 문장 지우고 새로 나누기</button></div></form></dialog>
@@ -283,6 +312,8 @@ A　자동 문장 나누기 (첫 전송은 유료입니다)
 마우스 휠　포인터 위치에서 확대 / 축소
 T　대본　　N　메모　　Delete　문장 삭제
 D　받아쓰기　　Ctrl + Enter　비교
+Q　모의고사에서 틀린 문제 구간으로 이동　　G　전체화면
+틀린 문제 구간에서는 ① 답 고르기 → ② 근거 문장 고르기 → ③ 결과 확인 뒤 틀린 원인을 고릅니다.
 C　기록 복사　　F　전체 음원 복습　　Ctrl+Z　등급 취소　　?　도움말
 Esc　입력 종료 / 창 닫기
 
@@ -296,6 +327,7 @@ Tab으로 버튼을 선택하고 Enter로 실행하세요.</p><button class="pri
 const $=id=>document.getElementById(id), a=$('audio'), cv=$('wave'), ctx=cv.getContext('2d'), sc=$('scroll');
 const colors=['#97a9bf','#ff8580','#f6b562','#86d2a8','#7abaff'], grades=['미평가','다시','어려움','알맞음','쉬움'];
 let rows=[],cur=null,sel=null,duration=0,key='',title='',url='',version=0,peaks=null,scale=1,drag=null;
+let test=null,quizOpen={},wrongAt=-1;
 let speed=1,loop=false,dict=false,filter=false,playing=false,waiting=false,timer,alarm,toastTimer,token=0;
 const clamp=(x,l,h)=>Math.min(h,Math.max(l,x)),pad=x=>String(x).padStart(2,'0');
 function fmt(t){let n=Math.round(t*10);return pad(Math.floor(n/600))+':'+pad(Math.floor(n/10)%60)+'.'+n%10}
@@ -312,7 +344,7 @@ function normalize(data,d){
  return data.map(r=>{
  if(!Number.isFinite(r.s)||!Number.isFinite(r.e)||r.s<0||r.s>=d||r.e<=r.s||r.e>d+.5)throw Error('음원과 문장 시간을 확인해 주세요.');
  let history=(r.history??[]).map(h=>({...h,date:String(h.date),answer:String(h.answer),errors:String(h.errors??''),text:String(h.text??r.text)}));
- return {marked:!!r.marked,manual:!!r.manual,s:r.s,e:Math.min(r.e,d),text:String(r.text??''),note:String(r.note??''),...migrate(r),draft:String(r.draft??''),history};
+ return {marked:!!r.marked,manual:!!r.manual,s:r.s,e:Math.min(r.e,d),text:String(r.text??''),note:String(r.note??''),cause:[1,2,3,4,5].includes(+r.cause)?+r.cause:0,...migrate(r),draft:String(r.draft??''),history};
  }).sort((x,y)=>x.s-y.s)
 }
 const day=today;
@@ -427,7 +459,7 @@ async function openDaily(msg=''){
    const b=document.createElement('button'),label=document.createElement('strong'),time=document.createElement('span'),detail=document.createElement('small');
    label.textContent=r.label;
    time.textContent=fmt(r.s)+' – '+fmt(r.e);
-   detail.textContent=[todayLabel(r),gradeName(r),r.note].filter(Boolean).join(' · ');
+   detail.textContent=[todayLabel(r),gradeName(r),r.cause?'원인: '+CAUSES[r.cause-1]:'',r.note].filter(Boolean).join(' · ');
     b.dataset.today=todayState(r);
    b.append(label,time,detail);b.onclick=()=>goDaily(entry,r,seq);group.append(b);
   }
@@ -508,10 +540,10 @@ function reviewUI(){
  let t=attempt(cur),f=t.first,can=canGrade(cur,t);
  $('member').textContent=cur.included?'5 목록 빼기':'5 목록 넣기';press('member',cur.included);
  $('reviewText').textContent=gradeName(cur)+(cur.included?' · 다음 복습 '+due(cur):'')+(todayLabel(cur)?' · '+todayLabel(cur):'')+
- (f?' · 첫 '+f.count+'회 · '+(f.rates.map(n=>n+'×').join('/')||'재생 없음')+(t.graded?'':' · 추천 '+grades[f.rec]):dict?' · 재생 '+t.count+'회':'');
+ (!f&&!t.graded&&quizRec(cur)?' · 문제 결과 추천 '+grades[quizRec(cur)]:'')+(f?' · 첫 '+f.count+'회 · '+(f.rates.map(n=>n+'×').join('/')||'재생 없음')+(t.graded?'':' · 추천 '+grades[f.rec]):dict?' · 재생 '+t.count+'회':'');
  for(let i=1;i<=4;i++){
  let b=$('g'+i);b.disabled=!can;
- b.classList.toggle('suggest',!!f&&!t.graded&&f.rec===i);
+ const qr=f?0:quizRec(cur);b.classList.toggle('suggest',!t.graded&&(f?f.rec:qr)===i);
  b.title=i===1?'오늘 다시, 내일 복습':proposedGrade(cur,t,i).due+' 복습'
  }
 }
@@ -556,6 +588,7 @@ function list(){
  b.style.setProperty('--color',paint(r));b.children[1].textContent=fmt(r.s);
  let part=r.marked&&contextFor(r);b.children[2].textContent=r.marked&&(part||dict||!r.text)?'~ '+fmt(r.e):dict?'문장 '+(rows.indexOf(r)+1):r.text||'대본 없음';let done=r.included&&due(r)>=addDays(30);entry.classList.toggle('finished',done);
  b.lastChild.textContent=done&&!todayState(r)?'거의 끝남':gradeName(r);b.children[0].title=gradeName(r);
+  if(test&&(r.marked||r.included)){const w=quizFor(r).filter(q=>q.wrong);if(w.length){const qb=document.createElement('span');qb.className='qBadge';qb.textContent=w.map(q=>'Q'+q.n).join('·')+' 오답';b.insertBefore(qb,b.lastChild)}}
   const state=todayState(r);if(state){const label=document.createElement('strong');label.className='todayBadge';label.textContent=todayLabel(r);b.dataset.today=state;b.lastChild.classList.add('todayMeta');b.lastChild.prepend(label);}
  if(marks.has(r)){
  const badge=document.createElement('span');
@@ -600,7 +633,7 @@ function render(){
  $('writing').hidden=!dict;$('scriptBox').hidden=dict;$('feedback').hidden=true;$('history').open=false;
  press('dict',dict);$('allRows').hidden=!filter;
  $('script').value=dict?'':cur?.text||'';$('note').value=cur?.note||'';$('answer').value=cur?.draft||'';
- if(cur)times();scriptView();reviewUI()
+ if(cur)times();scriptView();reviewUI();quizView();wrongLabel()
  historyView();list();draw();clock()
 }
 function stop(){
@@ -1006,8 +1039,8 @@ async function copy(){
  if(!rows.length)return say('저장한 문장이 없습니다.');
  let s='[구간 연습 기록] '+title+' · '+today()+'\n'+rows.map((r,i)=>{
  let h=r.history.at(-1),ref=linked(r)?h?.text||'원문 자동 대조':r.text,first=r.history.find(x=>x.date===h?.date&&x.first),f=first?.first;
- return (i+1)+'. '+fmt(r.s)+'~'+fmt(r.e)+' · 등급: '+gradeName(r)+' · 첫 받아쓰기 재생 횟수: '+(f?f.count+'회':'미기록')+' · 배속: '+(f?.rates.map(v=>v+'×').join('/')||'미기록')+' · 다음 복습일: '+(r.included?due(r):'없음')+(first?'\n   첫 받아쓰기: '+first.answer+' ('+first.errors+')':'')+'\n   대본: '+ref+'\n   내 받아쓰기: '+(r.draft||h?.answer||'')+' (틀린 단어: '+(r.draft||!h||ref!==h.text?'미비교':h.errors)+')'+(h?.tail?'\n   누락 추정(추천 제외): '+h.tail:'')+'\n   메모: '+r.note
- }).join('\n');
+ return (i+1)+'. '+fmt(r.s)+'~'+fmt(r.e)+' · 등급: '+gradeName(r)+' · 첫 받아쓰기 재생 횟수: '+(f?f.count+'회':'미기록')+' · 배속: '+(f?.rates.map(v=>v+'×').join('/')||'미기록')+' · 다음 복습일: '+(r.included?due(r):'없음')+(first?'\n   첫 받아쓰기: '+first.answer+' ('+first.errors+')':'')+'\n   대본: '+ref+'\n   내 받아쓰기: '+(r.draft||h?.answer||'')+' (틀린 단어: '+(r.draft||!h||ref!==h.text?'미비교':h.errors)+')'+(h?.tail?'\n   누락 추정(추천 제외): '+h.tail:'')+(r.cause?'\n   틀린 원인: '+CAUSES[r.cause-1]:'')+'\n   메모: '+r.note
+ }).join('\n')+quizCopy();
  try{await navigator.clipboard.writeText(s);say('전체 기록을 복사했습니다.')}
  catch{$('records').value=s;$('manual').showModal();$('records').select()}
 }
@@ -1189,7 +1222,7 @@ $('libraryAdd').onclick=()=>{$('library').close();$('file').click()};
 function reset(){
  rememberPosition();openedAt=0;
  manualView=false;subpixel=0;
- stop();cue=null;source=transcriptCache=null;version++;drag=null;rows=[];cur=sel=peaks=rms=cache=null;silences=[];folds=[];startAt=endAt=0;duration=0;scale=1;key='';filter=false;$('progress').textContent='';
+ stop();cue=null;source=transcriptCache=null;version++;drag=null;rows=[];test=null;cur=sel=peaks=rms=cache=null;silences=[];folds=[];startAt=endAt=0;duration=0;scale=1;key='';filter=false;$('progress').textContent='';
  a.removeAttribute('src');a.load();if(url)URL.revokeObjectURL(url);url='';
  $('empty').hidden=false;$('name').textContent='음원을 여는 중입니다…';$('total').textContent='';$('warn').textContent='';zoom(1);render();return version
 }
@@ -1265,7 +1298,7 @@ async function preset(name){
  let data=await res.json(),base=new URL('.',location.href),src=new URL(data.audio,base);
  if(!src.href.startsWith(base.href)||typeof data.audio!=='string')throw Error('세트 음원 경로를 확인해 주세요.');
  let audio=await fetch(src);if(!audio.ok)throw Error('세트 음원을 찾을 수 없습니다.');
- await load(await audio.blob(),'drill:'+name,String(data.title||name),data.segments,id)
+ await load(await audio.blob(),'drill:'+name,String(data.title||name),data.segments,id);loadTest(name,id)
  }catch(e){failure(e,id)}
 }
 
@@ -1386,6 +1419,114 @@ function move(n){
  choose(v[i],true)
 }
 function focusField(id){if(!cur)return say('문장을 먼저 저장하거나 선택해 주세요.');if(id==='script'&&linked(cur))return say('M 구간은 받아쓰기를 비교할 때 원문을 자동으로 찾습니다.');if(id==='script'&&dict){dict=false;render()}$(id).focus()}
+// 오답 복습 (2026-12-21): 세트와 같은 이름의 모의고사(tests/이름.json)가 있으면, 고른 구간에 걸린 문제를 다시 풀고 근거 문장을 고르게 함.
+// 모의고사 결과(ieltscbt:res:)가 있으면 틀린 문제를 표시함. 틀린 원인은 구간마다 다섯 가지 중 하나로 저장함.
+const CAUSES=['소리를 못 들음','들었지만 뜻을 모름','질문·보기를 잘못 읽음','바꿔 말하기 연결 못 함','철자·답 형식 실수'];
+const CAUSE_TIPS=['받아쓰기(D)로 그 소리를 다시 들어 보세요.','대본을 펼쳐 문장 뜻을 확인한 뒤 다시 들어 보세요.','문제가 무엇을 묻는지 한 줄로 적어 보세요.','근거 문장과 정답 보기에서 같은 뜻인 부분을 짚어 보세요.','그 단어의 철자를 써 보세요.'];
+const qnorm=s=>String(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
+function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;return x}
+function quizStore(){try{return JSON.parse(localStorage.getItem('drill-ui:quiz:'+test.id))||{}}catch{return {}}}
+function quizSave(all){try{localStorage.setItem('drill-ui:quiz:'+test.id,JSON.stringify(all))}catch{say('문제 기록을 저장하지 못했습니다.')}}
+function lastTry(q){const l=quizStore()[q.n]||[];const t=l.at(-1);return t&&t.date===today()&&!quizOpen[q.n]?t:null}
+const lines=()=>rows.filter(r=>!r.marked&&r.text);
+function findEvidence(ev){
+ const parts=String(ev||'').split(/\.\.\.|…/).map(qnorm).filter(x=>x.length>3),out=[];
+ for(const p of parts){
+  let best=null,score=0;const want=p.split(' ');
+  for(const r of lines()){const t=qnorm(r.text);if(t.includes(p)){best=r;score=1;break}
+   const have=new Set(t.split(' ')),k=want.filter(w=>have.has(w)).length/want.length;if(k>score){score=k;best=r}}
+  if(best&&score>=.6&&!out.includes(best))out.push(best)
+ }
+ return out.map(r=>[r.s,r.e])
+}
+async function loadTest(name,id){
+ test=null;wrongAt=-1;quizOpen={};
+ try{
+  const res=await fetch('tests/'+encodeURIComponent(name)+'.json',{cache:'no-store'});if(!res.ok)return;
+  const T=await res.json();if(id!==version||T.skill!=='listening')return;
+  let done=null;
+  try{done=JSON.parse(localStorage.getItem('ieltscbt:res:'+T.id));if(!done){const run=JSON.parse(localStorage.getItem('ieltscbt:run:'+T.id));if(run?.finished)done=run}}catch{}
+  const qs=[];
+  for(const p of T.parts||[])for(const g of p.groups||[])for(const it of g.items||[]){
+   const opts=g.type==='choice'?(it.options||g.options||[]).map((o,i)=>({key:String.fromCharCode(65+i),text:typeof o==='string'?o:o.text})):g.type==='match'?(g.options||[]).map(o=>({key:o.key,text:o.text})):[];
+   const answer=[].concat(it.answer).map(String),mine=String(done?.answers?.[it.n]||'');
+   qs.push({n:it.n,text:String(it.text||''),type:g.type,group:g.title||'',opts,answer,evidence:String(it.evidence||''),skill:String(it.skill||''),ev:findEvidence(it.evidence),mine,taken:!!done,wrong:!!done&&!answer.some(x=>qnorm(x)===qnorm(mine))});
+  }
+  test={id:T.id,qs};render()
+ }catch{test=null}
+}
+const optLabel=(q,v)=>{if(!v)return '(빈칸)';const o=q.opts.find(o=>o.key===v);return o?v+' ('+o.text+')':v};
+const isAns=(q,v)=>q.answer.some(x=>qnorm(x)===qnorm(v));
+const hits=(q,s,e)=>q.ev.some(([a,b])=>a<e-.05&&b>s+.05);
+function quizFor(r){return test&&r?test.qs.filter(q=>hits(q,r.s-.3,r.e+.3)):[]}
+function quizRec(r){const qs=quizFor(r);if(!qs.length)return 0;const t=qs.map(lastTry);if(t.some(x=>!x||x.evPick===undefined))return 0;return t.every(x=>x.right&&x.evOk)?3:1}
+function candidates(q){
+ const s=Math.min(...q.ev.map(x=>x[0])),e=Math.max(...q.ev.map(x=>x[1])),mid=(s+e)/2;
+ return lines().filter(r=>r.s>=s-22&&r.s<=e+12).sort((x,y)=>Math.abs(x.s-mid)-Math.abs(y.s-mid)).slice(0,8).sort((x,y)=>x.s-y.s)
+}
+function record(q,patch){
+ const all=quizStore(),l=all[q.n]||(all[q.n]=[]);let t=l.at(-1);
+ if(!t||t.date!==today()||quizOpen[q.n]){t={date:today()};l.push(t);delete quizOpen[q.n]}
+ Object.assign(t,patch);all[q.n]=l.slice(-30);quizSave(all);quizView();reviewUI()
+}
+function quizView(){
+ const box=$('quiz'),here=dict?[]:quizFor(cur);box.replaceChildren();box.hidden=!here.length;
+ $('causeBox').hidden=!cur;
+ for(const q of here){
+  const t=lastTry(q),card=el('div','qcard'),head=el('div','qhead');
+  head.append(el('span',null,'Q'+q.n+' · '+q.group.replace(/^Questions?\s*/,'문제 ')));
+  if(q.taken)head.append(el('span',q.wrong?'ng':'ok',q.wrong?'시험에서 틀린 문제':'시험에서 맞힌 문제'));
+  const n=(quizStore()[q.n]||[]).length;if(n)head.append(el('span','sub','다시 푼 횟수 '+n+'회'));
+  card.append(head,el('div','qtext',q.text));
+  if(!t||t.pick===undefined){
+   card.append(el('div','qstep','① 구간을 듣고(Space) 답을 고르세요.'));
+   if(q.opts.length){const o=el('div','qopts');for(const x of q.opts){const b=el('button');b.append(el('b',null,x.key),el('span',null,x.text));b.onclick=()=>record(q,{pick:x.key,right:isAns(q,x.key)});o.append(b)}card.append(o)}
+   else{const row=el('div','row'),inp=el('input','qinput'),ok=el('button','primary','확인');inp.lang='en';inp.placeholder='들은 답을 적어 주세요';ok.onclick=()=>record(q,{pick:inp.value.trim(),right:isAns(q,inp.value)});inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok.click()}};row.append(inp,ok);card.append(row)}
+  }else if(t.evPick===undefined){
+   card.append(el('div','qres','내 답: '+optLabel(q,t.pick)+' — 맞았는지는 근거를 고른 뒤 보여 드립니다.'),el('div','qstep','② 그 답의 근거가 된 문장을 고르세요.'));
+   const o=el('div','qopts');
+   for(const r of candidates(q)){const b=el('button');b.append(el('b',null,fmt(r.s)),el('span',null,r.text));b.onclick=()=>record(q,{evPick:r.s,evOk:hits(q,r.s,r.e)});o.append(b)}
+   const none=el('button','ghost','근거를 못 찾겠습니다');none.onclick=()=>record(q,{evPick:null,evOk:false});o.append(none);card.append(o)
+  }else{
+   const res=el('div','qres');
+   const a1=el('div');a1.append(el('span',t.right?'ok':'ng',t.right?'● 답 맞음':'● 답 틀림'),document.createTextNode(' · 내 답 '+optLabel(q,t.pick)+' / 정답 '+q.answer.map(v=>optLabel(q,v)).join(' 또는 ')));
+   const picked=t.evPick==null?null:lines().find(r=>Math.abs(r.s-t.evPick)<.01);
+   const a2=el('div');a2.append(el('span',t.evOk?'ok':'ng',t.evOk?'● 근거 찾음':'● 근거 못 찾음'),document.createTextNode(t.evOk?'':' · 내가 고른 문장: '+(picked?picked.text:'없음')));
+   res.append(a1,a2);
+   const ev=el('div','qev');ev.append(el('b',null,'정답 근거'),el('span',null,q.ev.map(([s])=>lines().find(r=>r.s===s)?.text).filter(Boolean).join(' … ')||q.evidence));res.append(ev);
+   if(q.taken)res.append(el('div','sub','시험 때 내 답: '+optLabel(q,q.mine)));
+   if(q.skill)res.append(el('div','sub','이 문제가 노린 약점: '+q.skill));
+   res.append(el('div','qstep',t.right&&t.evOk?'③ 맞았습니다. 아래 등급은 3 알맞음을 추천합니다.':'③ 아래에서 틀린 원인을 하나 고르세요. 등급은 1 다시를 추천합니다.'));
+   const again=el('button','ghost','다시 풀기');again.onclick=()=>{quizOpen[q.n]=true;quizView();reviewUI()};res.append(again);
+   card.append(res)
+  }
+  box.append(card)
+ }
+ if(!dict&&cur){const open=here.some(q=>{const t=lastTry(q);return !t||t.evPick===undefined});$('scriptBox').hidden=open}   // 문제를 다 풀기 전에는 대본을 가림
+ const c=$('causes');c.replaceChildren();if(!cur)return;
+ CAUSES.forEach((name,i)=>{const b=el('button',null,name);press_(b,cur.cause===i+1);b.title=CAUSE_TIPS[i];b.onclick=()=>{cur.cause=cur.cause===i+1?0:i+1;save();quizView();list()};c.append(b)});
+ $('causeTip').textContent=cur.cause?'다음 복습: '+CAUSE_TIPS[cur.cause-1]:'이 구간에서 막힌 이유를 하나 고르면 복습 목록과 기록 복사에 함께 남습니다.'
+}
+function quizCopy(){
+ if(!test)return '';const all=quizStore(),out=[];
+ for(const q of test.qs){const l=all[q.n]||[],t=l.at(-1);if(!t&&!q.wrong)continue;
+  out.push('Q'+q.n+(q.taken?' · 시험: '+(q.wrong?'틀림':'맞음')+'(내 답 '+optLabel(q,q.mine)+')':'')+(t?' · 다시 풀기 '+t.date+': 답 '+(t.right?'맞음':'틀림')+', 근거 '+(t.evOk?'찾음':'못 찾음')+' (총 '+l.length+'회)':' · 아직 다시 풀지 않음')+(q.skill?' · 노린 약점: '+q.skill:''))}
+ return out.length?'\n[문제 다시 풀기]\n'+out.join('\n'):''
+}
+function press_(b,v){b.setAttribute('aria-pressed',String(v))}
+function nextWrong(){
+ if(!test)return say('이 음원에 연결된 모의고사 문제가 없습니다.');
+ const pool=test.qs.filter(q=>q.wrong).length?test.qs.filter(q=>q.wrong):test.qs;
+ if(!pool.length)return say('문제가 없습니다.');
+ wrongAt=(wrongAt+1)%pool.length;const q=pool[wrongAt];
+ if(!q.ev.length)return say('Q'+q.n+'의 근거 문장을 대본에서 찾지 못했습니다.');
+ const own=rows.filter(r=>(r.marked||r.included)&&hits(q,r.s,r.e));
+ const r=own[0]||rows.find(r=>!r.marked&&hits(q,r.s,r.e));
+ filter=false;dict=false;choose(r);center(r.s);say('Q'+q.n+(q.wrong?' · 시험에서 틀린 문제':'')+' ('+(wrongAt+1)+'/'+pool.length+')')
+}
+function wrongLabel(){const b=$('wrongNext');b.hidden=!test;if(!test)return;const w=test.qs.filter(q=>q.wrong).length;b.textContent=w?'틀린 문제 ('+w+')':'문제 풀기 ('+test.qs.length+')';b.title=test.qs.some(q=>q.taken)?'시험에서 틀린 문제의 구간으로 차례로 이동합니다 (Q)':'모의고사 결과가 없어 모든 문제를 차례로 보여 줍니다 (Q)'}
+function toggleFull(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>say('전체화면을 열 수 없습니다. F11을 눌러 주세요.'))}
+document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'전체화면 끄기':'전체화면';document.body.classList.toggle('full',!!document.fullscreenElement)});
 let buttons={
  openFile:()=>$('file').click(),settings:()=>{keyInfo();$('info').textContent='';$('options').showModal()},help:()=>$('keys').showModal(),
  play:toggle,again:()=>start(true),loop:()=>{loop=!loop;press('loop',loop);$('loop').title=loop?'반복 켜짐':'반복 꺼짐';if(waiting&&!loop)stop()},
@@ -1393,10 +1534,10 @@ let buttons={
  in:()=>zoom(scale*2),out:()=>zoom(scale/2),fit:()=>{manualView=false;zoom(1)},mark,copy,compare,
  del:()=>{if(cur&&confirm('현재 문장과 받아쓰기 기록을 삭제하시겠습니까?')){stop();rows.splice(rows.indexOf(cur),1);cur=null;layout();save();render()}},
  dict:()=>{expanded=null;dict=!dict;render();if(dict&&cur)$('answer').focus()},
- filter:()=>openDaily()
+ filter:()=>openDaily(),wrongNext:nextWrong,full:toggleFull
 };
 for(let [id,fn] of Object.entries(buttons))$(id).onclick=fn;
-const shortcuts={Space:'play',KeyR:'again',KeyL:'loop',BracketLeft:'slow',BracketRight:'fast',Backslash:'rate',IntlBackslash:'rate',Equal:'in',NumpadAdd:'in',Minus:'out',NumpadSubtract:'out',Digit0:'fit',KeyM:'mark',KeyD:'dict',Delete:'del',KeyC:'copy',KeyF:'filter'};
+const shortcuts={Space:'play',KeyR:'again',KeyL:'loop',BracketLeft:'slow',BracketRight:'fast',Backslash:'rate',IntlBackslash:'rate',Equal:'in',NumpadAdd:'in',Minus:'out',NumpadSubtract:'out',Digit0:'fit',KeyM:'mark',KeyD:'dict',Delete:'del',KeyC:'copy',KeyF:'filter',KeyQ:'wrongNext',KeyG:'full'};
 document.addEventListener('keydown',e=>{
  if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.code==='KeyZ'&&!e.isComposing&&!e.target.matches('input,textarea,select,[contenteditable]')&&(!document.querySelector('dialog[open]')||$('daily').open)){
   e.preventDefault();if(!e.repeat)undoGrade();return
