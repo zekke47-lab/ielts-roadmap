@@ -1169,6 +1169,28 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
 }
 </style>
 <style id="tide-paraphrase">
+#notices{font-size:12px;line-height:1.55}
+#notices>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:center;gap:6px;min-height:33px;border:1px solid #5b5236;border-radius:8px;background:#29271f;color:#e9cf8f;font-weight:600}
+#notices>summary::-webkit-details-marker{display:none}
+#notices>summary::after{content:"▾"}
+#notices[open]>summary::after{content:"▴"}
+#noticeN{min-width:18px;padding:0 5px;border-radius:9px;background:#e9cf8f;color:#29271f;text-align:center;line-height:18px;font-size:11px}
+#notices>div{margin-top:7px;padding:8px 10px;border-radius:8px;overflow-wrap:anywhere}
+#backlog{border:1px solid #6b5a2f;color:#e9cf8f;background:#c9a24a14}
+#reminders{border:1px solid #3d5a80;color:#bcd4f5;background:#5b8fd614}
+@media(max-width:740px){#smallSettings[data-n]::after{content:" · 알림 " attr(data-n);color:#e9cf8f}}
+.answer-tips .tip-wide{display:none}
+@media(min-width:741px){
+ .answer-tips.has-para .tip-tabs{display:none}
+ .answer-tips .tip-wide{display:block}
+ .answer-tips.has-para .tip-panel{display:block}
+ .answer-card .answer-main>.answer-tips.has-para,.answer-card .answer-extra>.answer-tips.has-para{padding:0;border:0;background:none;break-inside:auto}
+ .answer-card .answer-tips.has-para .tip-panel{break-inside:avoid-column;border:1px solid #514b6a;background:#232331;border-radius:9px;padding:9px 13px}
+ .answer-card .answer-tips.has-para .tip-panel+.tip-panel{margin-top:9px}
+ .pv-card .answer-tips.has-para{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,1080px);margin-inline:auto;text-align:left}
+ .pv-card .answer-tips.has-para .tip-panel{border:1px solid #514b6a;background:#232331;border-radius:9px;padding:8px 13px}
+ .pv-card .answer-tips .tip-heading{color:#d4c8f4;font-size:12px;font-weight:700;margin-bottom:4px}
+}
 .answer-tips .tip-when{margin-bottom:7px;color:#b3aacd}
 .answer-tips .tip-words{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 16px;margin:0;text-align:left}
 .answer-tips .tip-words dt{color:#a9ecd2;font-weight:700}
@@ -1250,6 +1272,10 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     </div>
     <div id="footNote" role="status"></div>
     <div id="syncMini" style="font-size:12px;color:var(--muted);text-align:center"></div>
+    <details id="notices" hidden><summary>알림 <b id="noticeN"></b></summary>
+      <div id="backlog" role="status" hidden></div>
+      <div id="reminders" role="status" hidden></div>
+    </details>
   </aside>
   </div>
 
@@ -1262,8 +1288,6 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
       <span>다시 <b class="r" id="sLearn">0</b></span>
       <span>복습 남음 <b class="v" id="sRev">0</b></span>
     </div>
-    <div id="reminders" role="status" hidden style="margin:8px 0;padding:9px 14px;border:1px solid #5b8fd6;border-radius:12px;font-size:13px;line-height:1.6;color:#bcd4f5;background:rgba(91,143,214,.08)"></div>
-    <div id="backlog" role="status" hidden style="margin:8px 0;padding:9px 14px;border:1px solid #c9a24a;border-radius:12px;font-size:13px;color:#e9cf8f;background:rgba(201,162,74,.08)"></div>
     <div class="card" id="card" tabindex="0" aria-label="학습 카드"></div>
     <div id="actions"></div>
 
@@ -1443,12 +1467,12 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
       +(tw.length?'<dl class="tip-words">'+tw.map(x=>`<dt>${esc(x.en)}</dt><dd>${esc(x.ko)}</dd>`).join('')+'</dl>':'')
       +(tn.length?'<div class="tip-notes">'+tn.map((t,i)=>`<div><span>${i?'':'📌'}</span><i>${i+1}.</i><p>${tm(t)}</p></div>`).join('')+'</div>':'');
     if(!c.para)return points.length?'<div class="pair answer-tips"><div class="tip-heading">학습 팁</div>'+lines+'</div>':'';
-    // 패러프레이징 탭 (2026-12-22): vocab.json의 para. 고른 탭은 이 브라우저에 기억해 다음 카드에도 그대로 엶
+    // 패러프레이징 (2026-12-22): vocab.json의 para. PC에서는 학습 팁과 두 상자로 함께 보이고, 폰에서만 탭(고른 탭은 기억)
     const on=tipTab==='para', mark=t=>esc(t).replace(/\*([^*]+)\*/g,'<b>$1</b>'), p=c.para;
-    return '<div class="pair answer-tips"><div class="tip-tabs">'
+    return '<div class="pair answer-tips has-para"><div class="tip-tabs">'
       +`<button type="button" class="tip-tab" data-tip="tip" aria-pressed="${!on}">학습 팁</button><button type="button" class="tip-tab" data-tip="para" aria-pressed="${on}" title="단축키 P">패러프레이징 (P)</button></div>`
-      +`<div class="tip-panel" data-tip="tip"${on?' hidden':''}>${lines}</div>`
-      +`<div class="tip-panel" data-tip="para"${on?'':' hidden'}><ul class="para-list">${p.list.map(x=>`<li><b>${esc(x.en)}</b> <span>${esc(x.ko)}</span>${x.miss?'<em title="모의고사에서 못 알아본 표현">내가 놓친 표현</em>':''}</li>`).join('')}</ul>`
+      +`<div class="tip-panel" data-tip="tip"${on?' hidden':''}><div class="tip-heading tip-wide">학습 팁</div>${lines}</div>`
+      +`<div class="tip-panel" data-tip="para"${on?'':' hidden'}><div class="tip-heading tip-wide">패러프레이징</div><ul class="para-list">${p.list.map(x=>`<li><b>${esc(x.en)}</b> <span>${esc(x.ko)}</span>${x.miss?'<em title="모의고사에서 못 알아본 표현">내가 놓친 표현</em>':''}</li>`).join('')}</ul>`
       +`<div class="para-ex"><div><small>지문·음성</small><span>${mark(p.text)}</span></div><div><small>문제</small><span>${mark(p.question)}</span></div><div><small>뜻</small><span>${esc(p.ko)}</span></div></div></div></div>`;
   };
   let tipTab=load('tipTab','tip');
@@ -2011,6 +2035,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     remindersView();
     const bl = $('backlog'); bl.hidden = !overdue.length;
     if (overdue.length) bl.textContent = `복습이 최대 ${behind}일 밀림 · 밀린 복습 ${overdue.length}장을 먼저 풉니다 · 오늘 새 카드 ${limitOf(mode)}장 → ${limitOf(mode) - cut}장` + (cut ? ' (밀린 복습 2장마다 1장 줄임, 밀린 것을 풀면 다시 늘어남)' : '');
+    noticesView();
     $('sNew').textContent = fresh.length; $('sLearn').textContent = learn.length; $('sRev').textContent = revQ.length;
     // '다시'를 누른 카드는 방금 본 기억으로 맞히지 않도록 남은 카드 맨 뒤로 보냄 (먼저 틀린 카드가 먼저, 방금 틀린 카드가 가장 마지막)
     queue = [...revQ, ...fresh, ...learn.sort((a,b)=>rec(a.id).at-rec(b.id).at)];
@@ -2031,8 +2056,14 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
       const wait = readBox().filter((x) => !x.sent).length;
       if (wait >= 20) lines.push(`▸ 검토함에 AI 검토를 기다리는 답 ${wait}건 → 검토함에서 'AI 검토용 복사' 후 IELTS 프로젝트에 붙여 넣기`);
     } catch (e) {}
-    el.innerHTML = lines.join('<br>'); el.hidden = !lines.length;
+    el.innerHTML = lines.join('<br>'); el.hidden = !lines.length; el.dataset.n = lines.length;
   }
+  // 알림 (2026-12-22): 카드 자리를 넓히려고 왼쪽 동기화 아래에 접어 둠. 폰에서는 '학습 설정' 버튼에 개수 표시
+  const noticesView = () => {
+    const n = (+$('reminders').dataset.n || 0) + ($('backlog').hidden ? 0 : 1);
+    $('notices').hidden = !n; $('noticeN').textContent = n;
+    if (n) $('smallSettings').dataset.n = n; else delete $('smallSettings').dataset.n;
+  };
   const next = () => { purgeResets(srs); today=addDays(0); if(newDay.date!==today)newDay={date:today,ids:[]}; stopAll(); build(); cur = queue[0] || null; run = null;
     if (week) cur = week.ids.length ? allCards().find((c) => c.id === week.ids[0]) || null : null;
     if (cur && modeOf(cur) === 'say' && cur.kind === 'word') {
@@ -3197,8 +3228,8 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     }
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
     if (e.ctrlKey || e.altKey || e.metaKey) return;
-    // P: 학습 팁 ↔ 패러프레이징 탭
-    if (e.code === 'KeyP' && !e.shiftKey && cardEl.querySelector('.tip-tab')) { e.preventDefault(); if (!e.repeat) setTipTab(tipTab === 'para' ? 'tip' : 'para'); return; }
+    // P: 학습 팁 ↔ 패러프레이징 탭 (탭이 보이는 좁은 화면에서만)
+    if (e.code === 'KeyP' && !e.shiftKey && cardEl.querySelector('.tip-tab')?.offsetParent) { e.preventDefault(); if (!e.repeat) setTipTab(tipTab === 'para' ? 'tip' : 'para'); return; }
     // Left / right arrows navigate explanation pages without grading the card.
     if (open && !e.shiftKey && !e.isComposing && !document.activeElement.isContentEditable &&
         (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
