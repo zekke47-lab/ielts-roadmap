@@ -974,7 +974,7 @@ body{background:radial-gradient(ellipse at 22% 0%,#192723 0%,#0d1112 54%) fixed}
 }
 
 /* 새 카드 미리 보기·청크 소개: 스크롤 없이 한 화면에 들어가도록 촘촘하게 */
-.card.pv-card{justify-content:center;padding:10px clamp(14px,3vw,30px)}
+.card.pv-card{justify-content:safe center;overflow-y:auto;padding:10px clamp(14px,3vw,30px)}
 .card.pv-card .tag{margin-bottom:6px}
 .card.pv-card .w{font-size:clamp(24px,2.6vw,32px)!important;line-height:1.25}
 .card.pv-card .w + .ko{font-size:16px!important;margin-top:2px!important}
@@ -1167,6 +1167,24 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
  .answer-card .answer-main>.answer-tips .tip-heading{margin-bottom:4px}
  .answer-card .answer-main>.answer-tips .tip-line+.tip-line{margin-top:4px;padding-top:4px}
 }
+</style>
+<style id="tide-paraphrase">
+.answer-tips .tip-tabs{display:flex;gap:6px;margin-bottom:8px}
+.answer-tips .tip-tab{min-height:26px;padding:2px 11px;font-size:12px;font-weight:700;line-height:1.4;border-radius:7px;border:1px solid #514b6a;background:transparent;color:#b3aacd;width:auto;margin:0}
+.answer-tips .tip-tab[aria-pressed="true"]{background:#454064;border-color:#8178ab;color:#f3efff}
+.answer-tips .tip-panel[data-tip="para"]{text-align:left}
+.pv-card .answer-tips .tip-tabs{margin-bottom:4px}
+.pv-card .answer-tips .tip-tab{min-height:26px}
+.pv-card.pv2 .answer-tips .para-list li,.pv-card.pv2 .answer-tips .para-ex>div{padding:0}
+.pv-card.pv2 .answer-tips .para-ex{margin-top:4px;padding-top:4px}
+.answer-tips .para-list{list-style:none;margin:0;padding:0}
+.answer-tips .para-list li{padding:2px 0}
+.answer-tips .para-list b,.answer-tips .para-ex b{color:#a9ecd2;font-weight:700}
+.answer-tips .para-list span{margin-left:7px}
+.answer-tips .para-ex{margin-top:8px;padding-top:8px;border-top:1px solid #514b6a}
+.answer-tips .para-ex>div{display:flex;gap:10px;padding:2px 0}
+.answer-tips .para-ex small{flex:0 0 58px;font-size:12px;line-height:inherit;color:#b3aacd}
+@media(max-width:740px){.answer-tips .tip-tab{min-height:32px}}
 </style>
 </head>
 <body>
@@ -1406,8 +1424,32 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
   const tier=c=>c.level||(['필수 연어','핵심 청크'].includes(c.group)?1:2);
   const answerTips=(c,first=[])=>{
     const points=[...first,c.pair,c.examTip].filter(Boolean);
-    return points.length?'<div class="pair answer-tips"><div class="tip-heading">학습 팁</div>'+points.map(t=>'<div class="tip-line">'+esc(t)+'</div>').join('')+'</div>':'';
+    const lines=points.map(t=>'<div class="tip-line">'+esc(t)+'</div>').join('');
+    if(!c.para)return points.length?'<div class="pair answer-tips"><div class="tip-heading">학습 팁</div>'+lines+'</div>':'';
+    // 패러프레이징 탭 (2026-12-22): vocab.json의 para. 고른 탭은 이 브라우저에 기억해 다음 카드에도 그대로 엶
+    const on=tipTab==='para', mark=t=>esc(t).replace(/\*([^*]+)\*/g,'<b>$1</b>'), p=c.para;
+    return '<div class="pair answer-tips"><div class="tip-tabs">'
+      +`<button type="button" class="tip-tab" data-tip="tip" aria-pressed="${!on}">학습 팁</button><button type="button" class="tip-tab" data-tip="para" aria-pressed="${on}" title="단축키 P">패러프레이징 (P)</button></div>`
+      +`<div class="tip-panel" data-tip="tip"${on?' hidden':''}>${lines}</div>`
+      +`<div class="tip-panel" data-tip="para"${on?'':' hidden'}><ul class="para-list">${p.list.map(x=>`<li><b>${esc(x.en)}</b> <span>${esc(x.ko)}</span></li>`).join('')}</ul>`
+      +`<div class="para-ex"><div><small>지문·음성</small><span>${mark(p.text)}</span></div><div><small>문제</small><span>${mark(p.question)}</span></div><div><small>뜻</small><span>${esc(p.ko)}</span></div></div></div></div>`;
   };
+  let tipTab=load('tipTab','tip');
+  const setTipTab=(t)=>{
+    tipTab=t; save('tipTab',t);
+    $('card').querySelectorAll('.tip-tab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tip===t)));
+    $('card').querySelectorAll('.tip-panel').forEach(d=>{d.hidden=d.dataset.tip!==t;});
+    requestAnimationFrame(()=>{ if($('card').classList.contains('pv-card')){fitPv(false);return;}
+      fitAnswer();
+      // 탭 높이가 달라져 팁 상자가 다른 페이지로 밀리면 그 페이지로 따라감
+      const box=$('card').querySelector('.answer-tips'), vp=$('card').querySelector('.answer-viewport');
+      if(!box||!vp||!$('card').classList.contains('is-paged'))return;
+      const gap=parseFloat(getComputedStyle(vp.firstElementChild).columnGap)||0;
+      const at=Math.floor((box.getBoundingClientRect().left-vp.firstElementChild.getBoundingClientRect().left+2)/(vp.clientWidth+gap));
+      if(at!==answerPage){answerPage=at;fitAnswer();}
+    });
+  };
+  $('card').addEventListener('click',(e)=>{const b=e.target.closest?.('.tip-tab');if(!b)return;setTipTab(b.dataset.tip);b.blur();});   // blur: 스페이스·Enter 단축키가 계속 먹도록
   const showLinks=c=>{
     const lines=[...(c.chunks||[]).map(t=>[c.levels?.[t]||tier(c),t]),...(c.moreLinks||[]).map(t=>[1,t])];
     if(!lines.length)return '';
@@ -2232,7 +2274,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     if (open && c.kind !== 'fix') {
       if(producing(c) && norm(c.word)!==norm(answerOf(c))) extra+='<div class="baseword"><span class="baseword-label">'+(/[a-z]/i.test(c.word)?'기본 표현':'신호 종류')+'</span><div class="baseword-text">'+esc(c.word)+'</div></div>';
       extra+=showLinks(c);
-      if (c.syn) extra += `<div class="syn">같은 뜻(알아보기용): ${esc(c.syn)}</div>`;
+      if (c.syn && !c.para) extra += `<div class="syn">같은 뜻(알아보기용): ${esc(c.syn)}</div>`;
       extra += answerTips(c, c.signalRole ? [c.signalRole] : []);
       const seenN = Math.min(list.length, (exSeen[cur.id] || 0) + 1), now = exIdx(cur);
       const before = list.slice(0, seenN).map((e, k) => ({ e, k })).filter((o) => o.k !== now);
@@ -3138,6 +3180,8 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     }
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
     if (e.ctrlKey || e.altKey || e.metaKey) return;
+    // P: 학습 팁 ↔ 패러프레이징 탭
+    if (e.code === 'KeyP' && !e.shiftKey && cardEl.querySelector('.tip-tab')) { e.preventDefault(); if (!e.repeat) setTipTab(tipTab === 'para' ? 'tip' : 'para'); return; }
     // Left / right arrows navigate explanation pages without grading the card.
     if (open && !e.shiftKey && !e.isComposing && !document.activeElement.isContentEditable &&
         (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
