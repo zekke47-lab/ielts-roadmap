@@ -2,10 +2,9 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>구간 연습 · IELTS 리스닝</title>
 <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23ce4c00%22%2F%3E%3Cpath%20d%3D%22M5%2010V6h4m14%200h4v4M5%2022v4h4m14%200h4v-4M7%2015v2m4.5-5v8M16%209v14m4.5-11v8m4.5-5v2%22%20stroke%3D%22white%22%20stroke-width%3D%222.6%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:wght@500;600&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
-@font-face{font-family:SUIT;src:url('https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@main/fonts/variable/woff2/SUIT-Variable.woff2') format('woff2');font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--bg:#141518;--paper:#1f2126;--fg:#f0f2f6;--accent:#e6cfa5;--line:#373a41;--muted:#aab2bf;--soft:#3b3429;--red:#ff827d;--font:Inter,SUIT,"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+:root{color-scheme:dark;--bg:#141518;--paper:#1f2126;--fg:#f0f2f6;--accent:#e6cfa5;--line:#373a41;--muted:#aab2bf;--soft:#3b3429;--red:#ff827d;--font:"Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#4c525d transparent}
 [hidden]{display:none!important}body{background:var(--bg);color:var(--fg);margin:0;font:14px/1.45 var(--font);letter-spacing:-.015em;height:100dvh;display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
 main,footer{width:min(100%,1660px);margin:auto;padding:0 clamp(18px,3.2vw,58px)}
@@ -175,7 +174,7 @@ kbd{border:0;background:#26272b}
  canvas{height:95px}
  .grid>section>.row,.grid>aside>.row{margin-bottom:0}
 }
-.markBadge{flex:none;color:var(--accent);background:#e6cfa514;border-radius:6px;padding:2px 6px;font:650 12px/1.35 Inter,system-ui,sans-serif}
+.markBadge{flex:none;color:var(--accent);background:#e6cfa514;border-radius:6px;padding:2px 6px;font:650 12px/1.35 var(--font)}
 .item.active .markBadge{color:#211b14;background:var(--accent)}
 @media(max-width:970px){.markBadge{padding:2px 4px;font-size:11px}}
 
@@ -311,6 +310,49 @@ footer{padding-top:6px;padding-bottom:8px}
 [data-today=done] .todayBadge,#dailyList [data-today=done] small{color:#9aa1ad!important}
 @media(max-width:970px){#name{font-size:13px;padding-left:7px}#spanBox{gap:4px;margin-left:0}#spanBox input{width:58px;padding:2px 3px}#spanBox .sub{display:none}.legend{font-size:11px}}
 @media(max-width:560px){.grid{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) minmax(100px,28%)}.grid>section>.row{flex-wrap:wrap}.legend{display:none}}
+
+/* 글씨체 하나로 통일 · 크기와 굵기 단계 줄이기 · 겹친 상자 걷어내기 (2026-12-22) */
+:root{--bg:#101114;--paper:#1f2126;--card:#1a1b1f;--fill:#25272c}
+body{letter-spacing:-.008em}
+h1{font-size:19px;font-weight:700;letter-spacing:-.02em}
+h2,#count{font-size:18px;font-weight:700;letter-spacing:-.015em}
+.brand{gap:10px}.brand svg{width:26px;height:26px}
+#name{font-size:15px;font-weight:500;letter-spacing:-.008em;color:#aab2bf;padding-left:12px}
+header button{font-size:14px;color:#c9ced8}
+button,select{font-weight:500}
+main>section,.grid>section,.grid>aside{background:var(--card);box-shadow:inset 0 0 0 1px #ffffff12}
+.entry{background:transparent;box-shadow:none;margin-bottom:2px}
+.item{font-size:15px;font-weight:400;padding-block:11px}
+.item:hover{background:#ffffff0a}
+.item.active{background:#e6cfa51f;box-shadow:inset 3px 0 var(--accent)}
+.time{font-size:14px}.markBadge{font-size:12px;font-weight:600}
+#mark{font-size:14px;font-weight:600}#clock,#rate{font-size:15px;font-weight:500}
+#editor label:not(.row label),#memoPop label,#editor #causeBox>label{font-weight:600}
+#editor.hasQuiz{padding-top:6px}
+.qcard{background:none;box-shadow:none;border-radius:0;padding:0}
+.qcard+.qcard{border-top:1px solid #ffffff14;padding-top:.8em}
+.qinst,.qstep,.qinst .sub{font-size:max(12.5px,.84em);color:#aab2bf}
+.qtext{font-size:1.36em;font-weight:600;line-height:1.38;letter-spacing:-.012em;margin:.2em 0 .1em}
+.qtext b{font-weight:600}
+.qopts button{background:var(--fill);border-radius:9px;font-size:1.06em;font-weight:500;line-height:1.42;padding:.62em .8em;gap:.8em}
+.qopts button:hover:not(:disabled){background:#30333a;color:var(--fg)}
+.qopts.stack{grid-template-columns:1fr}
+.qopts:not(.one) button b{min-width:0;width:1.75em;height:1.75em;display:grid;place-items:center;border-radius:6px;background:#e6cfa51f;font-size:.9em;font-weight:600}
+.qopts.one button{font-size:.98em;font-weight:400}.qopts.one button b{font-weight:500}
+.qopts button.ghost{background:none;box-shadow:inset 0 0 0 1px #ffffff1c}
+.qev{background:var(--fill)}.qev b,.ok,.ng,.qBadge,.todayBadge{font-weight:600}
+.qBadge{font-size:12px}
+#causes button{background:var(--fill)}#causes button[aria-pressed=true]{background:var(--accent)}
+#review button{font-size:14px;font-weight:500}
+#reviewText{font-size:13px}
+#review #memoTab{flex:none;font-size:14px;font-weight:600;padding:5px 14px;gap:7px;background:var(--fill);color:#c9ced8;border-radius:8px}
+#review #memoTab:before,#review #memoTab.has:before{display:none}
+#review #memoTab.has{background:var(--accent);color:#211b13}
+#review #memoTab.has:hover{background:#fff1d7;color:#211b13}
+.legend b{font-weight:600}.legend i{font-weight:600}
+footer{color:#9aa1ad}
+@media(max-height:760px){.item{padding-block:9px}}
+@media(max-width:970px){header button{font-size:12px}#name{font-size:13px}.item{font-size:13px}h1{font-size:17px}h2,#count{font-size:15px}}
 </style></head><body>
 <main>
 <header><div class="grow brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 11v2 M6 7v10 M10 2v20 M14 6v12 M18 9v6 M22 11v2"/></svg><h1>구간 연습</h1><b class="grow cut" id="name">음원을 열어 주세요</b></div>
@@ -968,7 +1010,7 @@ function draw(){
  ctx.fillStyle='#242933';ctx.fillRect(x,0,20,bar);ctx.fillStyle='#cbd6e4';ctx.save();ctx.translate(x+10,mid);ctx.rotate(-Math.PI/2);ctx.textAlign='center';ctx.fillText('··· '+Math.round(f.e-f.s)+'초',0,4);ctx.restore()
  }
  const marks=markLabels(),tags=[];
- ctx.save();ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.save();ctx.font='600 11px Pretendard Variable,Pretendard,Malgun Gothic,system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
  for(let {r,left,right} of stripLayers()){
  let x=Math.round(left-off),z=Math.round(right-off);
  if(z<0||x>w)continue;
@@ -1587,7 +1629,7 @@ function quizView(){
   const qt=el('div','qtext');qt.append(el('b',null,q.n+'. '),document.createTextNode(q.text));card.append(qt);
   if(!t||t.pick===undefined){
    card.append(el('div','qstep',q.type==='match'?'① 구간을 듣고(Space) 위 지시문에 맞는 보기를 고르세요.':'① 구간을 듣고(Space) 답을 고르세요.'));
-   if(q.opts.length){const o=el('div','qopts');for(const x of q.opts){const b=el('button');b.append(el('b',null,x.key),el('span',null,x.text));b.onclick=()=>record(q,{pick:x.key,right:isAns(q,x.key)});o.append(b)}card.append(o)}
+   if(q.opts.length){const o=el('div','qopts'+(q.opts.length<5&&here.length<2?' stack':''));for(const x of q.opts){const b=el('button');b.append(el('b',null,x.key),el('span',null,x.text));b.onclick=()=>record(q,{pick:x.key,right:isAns(q,x.key)});o.append(b)}card.append(o)}
    else{const row=el('div','row'),inp=el('input','qinput'),ok=el('button','primary','확인');inp.lang='en';inp.placeholder='들은 답을 적어 주세요';ok.onclick=()=>record(q,{pick:inp.value.trim(),right:isAns(q,inp.value)});inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok.click()}};row.append(inp,ok);card.append(row)}
   }else if(t.evPick===undefined){
    card.append(el('div','qres','내 답: '+optLabel(q,t.pick)+' — 맞았는지는 근거를 고른 뒤 보여 드립니다.'),el('div','qstep','② 그 답의 근거가 된 문장을 고르세요.'));
@@ -1617,15 +1659,15 @@ function quizView(){
  memoTab();fitQuiz()
 }
 // 메모는 평소에 접어 둠. 메모에 정답 힌트가 있을 수 있어 내용 대신 있음 표시만 보임 (2026-12-22)
-function memoTab(){const on=!!cur?.note.trim();$('memoTab').textContent=on?'메모 있음':'메모';$('memoTab').classList.toggle('has',on)}
+function memoTab(){const on=!!cur?.note.trim();$('memoTab').innerHTML='<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v12l-6 6H5Z M13 21v-6h6 M9 8h6 M9 12h3"/></svg>'+(on?'메모 있음':'메모 쓰기');$('memoTab').classList.toggle('has',on)}
 // 문제 칸을 스크롤 없이 채우는 가장 큰 글자 크기를 고름. 아주 작은 창에서만 스크롤이 남음.
 function fitQuiz(){
  const e=$('editor');if(e.hidden||$('quiz').hidden){e.style.removeProperty('--z');return}
  e.scrollTop=0;
- for(let z=1.3;z>=.74;z-=.04){e.style.setProperty('--z',z.toFixed(2));if(e.scrollHeight<=e.clientHeight)return}
+ for(let z=1.12;z>=.74;z-=.04){e.style.setProperty('--z',z.toFixed(2));if(e.scrollHeight<=e.clientHeight)return}
  if(innerWidth<=560)e.style.setProperty('--z','.95')   // 휴대폰은 줄여도 스크롤이 남으므로 읽기 쉬운 크기로 둠
 }
-new ResizeObserver(fitQuiz).observe($('editor').parentElement);document.fonts?.ready.then(fitQuiz);
+new ResizeObserver(fitQuiz).observe($('editor').parentElement);document.fonts?.ready.then(()=>{fitQuiz();draw()});
 $('memoTab').onclick=()=>$('note').focus();
 function quizCopy(){
  if(!test)return '';const all=quizStore(),out=[];
