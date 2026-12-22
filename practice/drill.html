@@ -250,15 +250,74 @@ body.full #note{height:clamp(160px,30vh,520px)}
 #editor.hasQuiz #note{height:clamp(64px,10vh,200px)}
 body.full #editor.hasQuiz #note{height:clamp(90px,16vh,300px)}
 .qopts.one{gap:4px}.qopts.one button{font-size:clamp(13px,.95vw,15px);padding:5px 10px;line-height:1.4}
+
+/* 문제 칸 넓히기 · 메모 접기 · 색과 기호 분리 (2026-12-22) */
+header{padding:clamp(6px,1.1vh,14px) 0}
+.brand{min-width:0}h1{flex:none}
+#name{font:600 clamp(15px,1.2vw,20px)/1.3 var(--font);color:#c9ced8;letter-spacing:-.02em;padding-left:13px;border-left:1px solid #3d4149}
+main>section{padding-block:10px}
+#scope{margin-top:0}
+canvas,body.full canvas{height:clamp(92px,15vh,170px)}
+#scroll{height:8px}
+.grid{grid-template-columns:minmax(0,65fr) minmax(0,35fr);margin:10px 0 2px;gap:12px}
+.grid>section,.grid>aside{padding-block:12px 10px}
+footer{padding-top:6px;padding-bottom:8px}
+#spanBox{display:flex;align-items:center;gap:8px;margin-left:8px;white-space:nowrap}
+#spanBox input{width:74px;font-size:13px}
+#editor{flex:1;align-content:start}
+#review{margin-top:0}
+#reviewTop{display:flex;align-items:center;gap:10px;margin-bottom:5px}#reviewText{margin:0}
+#memo{position:relative;flex:none}
+#review #memoTab{background:#ffffff14;font-size:13px;padding:4px 14px}
+#review #memoTab:not(.has):before{display:none}
+.qopts:not(.one) button b{min-width:1.2em}
+#review #memoTab.has:before{content:'';width:6px;height:6px;border-radius:50%;background:#e9ecf2}
+#memoPop{position:absolute;right:0;bottom:100%;z-index:5;width:min(620px,82vw);padding:12px 14px;background:#26282d;border-radius:12px;box-shadow:inset 0 0 0 1px #ffffff24,0 10px 34px #000a;opacity:0;pointer-events:none;transition:opacity .12s}
+#memo:hover #memoPop,#memo:focus-within #memoPop{opacity:1;pointer-events:auto}
+#memoPop label{display:block;font-size:13px;font-weight:650;color:var(--accent);margin-bottom:5px}
+#memoPop #note{height:clamp(110px,20vh,220px);min-height:76px;background:#151619;border:0;border-radius:8px;padding:8px 12px;box-shadow:inset 0 0 0 1px #ffffff12}
+#memoPop #note:focus{box-shadow:inset 0 0 0 1px var(--accent)}
+#history{max-height:20vh;overflow:auto}
+#quiz,#causeBox{font-size:calc(16px*var(--z,1))}
+#quiz{margin:0;gap:.6em}
+.qcard{padding:.75em 1em}
+.qhead,.qhead .sub,.qinst,.qinst .sub,.qstep,.qev b,.qres .sub{font-size:max(12px,.8em)}
+.qtext{font-size:1.4em}.qinst{margin-top:.3em}.qstep{margin:.55em 0 .45em}
+.qopts{gap:.45em}
+.qopts button{font-size:1.05em;padding:.6em .75em}
+.qopts.one button{font-size:.95em;padding:.42em .75em}
+.qopts button.ghost{font-size:.85em}
+.qres{font-size:1em}.qinput{font-size:1.05em}
+#causes button{font-size:max(12px,.85em);padding:.4em .8em}
+.why{color:#e9ecf2}
+.qfoot{display:flex;align-items:center;justify-content:space-between;gap:10px}.qfoot .qstep{margin:0}.qfoot button{flex:none;font-size:max(12px,.85em);padding:.35em .9em;background:#ffffff0c}
+.qres{gap:.3em;line-height:1.45}.qev{padding:.4em .7em}
+#causeBox{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-top:.5em}
+#editor #causeBox>label{margin:0;font-size:max(12px,.85em)}#causes{margin:0}#causeTip{flex-basis:100%}
+#editor.hasQuiz #causeTip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-height:760px){
+ header{padding:5px 0}h1{font-size:20px}.brand svg{width:28px;height:28px}
+ main>section{padding-block:7px 6px}canvas,body.full canvas{height:clamp(76px,13.5vh,104px)}#scroll{height:6px}
+ #transport{padding:0}#play{height:34px}#mark{padding:5px 11px;font-size:14px}
+ .grid{margin:7px 0 0;gap:8px}.grid>section,.grid>aside{padding-block:7px}.grid>section>.row,.grid>aside>.row{margin-bottom:3px}
+ footer{padding-top:4px;padding-bottom:5px}.listHint{display:none}.legend{margin:0}
+ #review{padding-top:3px}#reviewTop{margin-bottom:3px}#review #memoTab{padding:2px 12px}
+}
+.qBadge{color:#e9ecf2;background:#ffffff14}
+.legend{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:12px;color:#bfc0c6;margin-top:3px}
+.legend b{color:#e9ecf2;font-weight:600;margin-right:8px}.legend i{font-style:normal;font-weight:700;color:#fff;margin-right:4px}
+.legend .dot{margin-right:5px}
+[data-today] .todayBadge,#dailyList [data-today] small{color:#e9ecf2!important}
+[data-today=done] .todayBadge,#dailyList [data-today=done] small{color:#9aa1ad!important}
+@media(max-width:970px){#name{font-size:13px;padding-left:7px}#spanBox{gap:4px;margin-left:0}#spanBox input{width:58px;padding:2px 3px}#spanBox .sub{display:none}.legend{font-size:11px}}
+@media(max-width:560px){.grid{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) minmax(100px,28%)}.grid>section>.row{flex-wrap:wrap}.legend{display:none}}
 </style></head><body>
 <main>
-<header><div class="grow brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 11v2 M6 7v10 M10 2v20 M14 6v12 M18 9v6 M22 11v2"/></svg><h1>구간 연습</h1><small>LISTENING</small></div>
+<header><div class="grow brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 11v2 M6 7v10 M10 2v20 M14 6v12 M18 9v6 M22 11v2"/></svg><h1>구간 연습</h1><b class="grow cut" id="name">음원을 열어 주세요</b></div>
 <button id="libraryButton">음원 목록</button><button id="openFile">파일 고르기</button><button id="split" title="자동 문장 나누기 (A)">자동 나누기</button><button id="copy">기록 복사</button><button id="full" title="전체화면 (G)">전체화면</button><button id="settings" aria-label="설정" title="설정"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4l1-2h4l1 2 3 2 2 .1 2 3.5-1.6 2.4 1.6 2.4-2 3.5-2 .1-3 2-1 2h-4l-1-2-3-2-2-.1-2-3.5L3.6 12 2 9.6l2-3.5L6 6Z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0"/></svg></button><button id="help" aria-label="단축키 안내">?</button></header>
 <input hidden type="file" id="file" accept=".mp3,.wav,.m4a"><audio id="audio" preload="auto"></audio>
 <div id="warn" role="alert"></div><div class="sub" id="progress"></div>
 <section>
-<div class="eyebrow" id="trackLabel">IELTS LISTENING</div><div class="tools"><b class="grow cut" id="name">음원을 열어 주세요</b>
-</div>
 <div id="scope"><canvas id="wave" title="휠로 확대·축소하고 문장 줄의 칸을 눌러 재생하세요." aria-label="파형을 드래그해 구간을 선택하세요"></canvas>
 <div id="empty"><b>여기에 음원을 끌어다 놓으세요</b><span class="sub">MP3 · WAV · M4A　|　내 파일은 이 브라우저에 보관되며 자동 나누기 전송에 동의할 때만 음원을 보냅니다.</span></div></div>
 <div id="scroll"><div id="track"></div></div>
@@ -270,23 +329,21 @@ body.full #editor.hasQuiz #note{height:clamp(90px,16vh,300px)}
 <div class="rateGroup"><button id="slow" aria-label="배속 내리기">−</button><button id="rate" title="기본 배속과 마지막 배속을 전환합니다">1.00×</button><button id="fast" aria-label="배속 올리기">＋</button>
 </div><button id="mark">구간 저장</button></div></section>
 <div class="grid"><section>
-<div class="row"><h2 id="current" class="grow">현재 문장</h2>
+<div class="row"><h2 id="current">현재 문장</h2>
+<div id="spanBox" hidden><label>시작 <input id="start" type="number" min="0" step=".1" aria-label="시작(초)"></label><label>끝 <input id="end" type="number" min="0" step=".1" aria-label="끝(초)"></label><span class="sub">초</span></div><div class="grow"></div>
 <button hidden id="member">5 목록 넣기</button>
 <button id="dict" aria-pressed="false">받아쓰기</button><button hidden id="del">삭제</button></div>
-<div id="review" hidden><span id="reviewText"></span><div class="row"><button id="g1">1 다시</button><button id="g2">2 어려움</button><button id="g3">3 알맞음</button><button id="g4">4 쉬움</button></div></div>
+<div id="review" hidden><div id="reviewTop"><span id="reviewText" class="grow cut"></span><div id="memo"><button id="memoTab" type="button" aria-controls="memoPop" title="마우스를 올리면 열리고, 누르면(N) 바로 적을 수 있습니다">메모</button><div id="memoPop"><label for="note">메모</label><textarea id="note" rows="5" placeholder="원인 버튼으로 고른 뒤, 더 남길 내용(헷갈린 소리, 바꿔 말한 표현 등)을 적어 주세요."></textarea><details id="history"><summary>받아쓰기 기록</summary><div id="attempts"></div></details></div></div></div><div class="row"><button id="g1">1 다시</button><button id="g2">2 어려움</button><button id="g3">3 알맞음</button><button id="g4">4 쉬움</button></div></div>
 <div id="hint">파형에서 연습할 부분을 드래그한 뒤 ‘구간 저장’을 눌러 주세요.</div>
 <div id="editor" hidden>
-<div class="row"><label>시작(초) <input id="start" type="number" min="0" step=".1"></label><label>끝(초) <input id="end" type="number" min="0" step=".1"></label></div>
 <div id="writing"><label for="answer">내 받아쓰기</label><textarea id="answer" rows="2" lang="en" autocomplete="off" spellcheck="false"></textarea>
 <div class="row"><button id="compare" class="primary">비교</button><span class="sub">Ctrl + Enter</span></div></div>
 <div id="scriptBox"><div class="scriptHead"><label id="reference" for="script">대본</label></div><textarea id="script" rows="2" lang="en"></textarea></div>
 <div id="feedback" hidden></div>
 <div id="quiz" hidden></div>
 <div id="causeBox" hidden><label>틀린 원인</label><div class="row" id="causes"></div><div class="sub" id="causeTip"></div></div>
-<label for="note">메모</label><textarea id="note" rows="5" placeholder="원인 버튼으로 고른 뒤, 더 남길 내용(헷갈린 소리, 바꿔 말한 표현 등)을 적어 주세요."></textarea>
-<details id="history"><summary>받아쓰기 기록</summary><div id="attempts"></div></details>
 </div></section>
-<aside><div class="row"><h2 class="grow" id="count">문장 목록</h2><button id="wrongNext" hidden>틀린 문제</button><button id="undoGrade" hidden>↶ 등급 취소</button><button id="allRows" hidden>전체 문장</button><button id="filter" aria-haspopup="dialog">오늘 복습</button></div><div class="listHint">문장을 클릭한 뒤 Space를 눌러 재생하세요.　<span style="color:#ff8a85">━ 틀린 문제 근거</span>　<span style="color:#e8c886">━ 추측 정답</span>　<span style="color:#6fb4ff">━ 소리 연습</span></div><div id="items"></div></aside></div>
+<aside><div class="row"><h2 class="grow" id="count">문장 목록</h2><button id="wrongNext" hidden>틀린 문제</button><button id="undoGrade" hidden>↶ 등급 취소</button><button id="allRows" hidden>전체 문장</button><button id="filter" aria-haspopup="dialog">오늘 복습</button></div><div class="listHint">문장을 클릭한 뒤 Space를 눌러 재생하세요.</div><div class="legend"><span><b>기호 = 연습 이유</b><i>✕</i>틀린 문제　<i>?</i>추측 정답　<i>♪</i>소리 연습</span><span><b>색 = 내 등급</b><i class="dot" style="--color:#ff8580"></i>다시　<i class="dot" style="--color:#f6b562"></i>어려움　<i class="dot" style="--color:#86d2a8"></i>알맞음　<i class="dot" style="--color:#7abaff"></i>쉬움</span></div><div id="items"></div></aside></div>
 </main>
 <footer><span><kbd>Space</kbd>재생</span><span><kbd>M</kbd>구간 저장</span><span><kbd>D</kbd>받아쓰기</span><span><kbd>F</kbd>오늘 복습</span><span><kbd>Q</kbd>틀린 문제</span><span class="optional"><kbd>G</kbd>전체화면</span><span><kbd>1–4</kbd>등급</span><span><kbd>5</kbd>목록 ±</span><span><kbd>A</kbd>자동 나누기</span><span class="optional"><kbd>[ ]</kbd>배속</span><span class="optional"><kbd>?</kbd>도움말</span></footer>
 <div id="toast" role="status" hidden></div>
@@ -325,6 +382,7 @@ T　대본　　N　메모　　Delete　문장 삭제
 D　받아쓰기　　Ctrl + Enter　비교
 Q　모의고사에서 틀린 문제 구간으로 이동　　G　전체화면
 틀린 문제 구간에서는 ① 답 고르기 → ② 근거 문장 고르기 → ③ 결과 확인 뒤 틀린 원인을 고릅니다.
+파형 아래 칸의 색은 내가 매긴 등급, 칸 위의 기호는 연습 이유입니다. ✕ 틀린 문제 · ? 추측 정답 · ♪ 소리 연습
 C　기록 복사　　F　전체 음원 복습　　Ctrl+Z　등급 취소　　?　도움말
 Esc　입력 종료 / 창 닫기
 
@@ -599,7 +657,7 @@ function list(){
  b.style.setProperty('--color',paint(r));b.children[1].textContent=fmt(r.s);
  let part=r.marked&&contextFor(r);const externalQuestion=test?.external&&(r.marked||r.included)&&quizFor(r).length;b.children[2].textContent=externalQuestion||r.marked&&(part||dict||!r.text)?'~ '+fmt(r.e):dict?'문장 '+(rows.indexOf(r)+1):r.text||'대본 없음';let done=r.included&&due(r)>=addDays(30);entry.classList.toggle('finished',done);
  b.lastChild.textContent=done&&!todayState(r)?'거의 끝남':gradeName(r);b.children[0].title=gradeName(r);
-  if(test&&(r.marked||r.included)){const w=quizFor(r).filter(q=>q.wrong||q.guessed);if(w.length){const qb=document.createElement('span');qb.className='qBadge'+(w.every(q=>q.guessed)?' guessed':'');qb.textContent=w.map(q=>'Q'+q.n).join('·')+(w.every(q=>q.guessed)?' 추측 정답':' 오답');b.insertBefore(qb,b.lastChild)}}
+  if(test&&(r.marked||r.included)){const w=quizFor(r).filter(q=>q.wrong||q.guessed);if(w.length){const qb=document.createElement('span');const g=w.every(q=>q.guessed);qb.className='qBadge';qb.textContent=(g?'? ':'✕ ')+w.map(q=>'Q'+q.n).join('·');qb.title=g?'추측 정답':'틀린 문제';b.insertBefore(qb,b.lastChild)}}
   const state=todayState(r);if(state){const label=document.createElement('strong');label.className='todayBadge';label.textContent=todayLabel(r);b.dataset.today=state;b.lastChild.classList.add('todayMeta');b.lastChild.prepend(label);}
  if(marks.has(r)){
  const badge=document.createElement('span');
@@ -640,7 +698,7 @@ function times(){let r=cur||sel;if(r){$('start').value=+r.s.toFixed(3);$('end').
 function render(){
  $('current').textContent=cur?((cur.marked||cur.included)?markLabels().get(cur)+' 구간':'문장 '+pad(rows.indexOf(cur)+1)):sel?'선택 구간':'현재 문장';
  $('hint').hidden=!!cur;$('hint').textContent=sel?fmt(sel.s)+' ~ '+fmt(sel.e)+'　 M을 눌러 문장으로 저장하세요.':'파형에서 연습할 부분을 드래그한 뒤 ‘문장 저장’을 눌러 주세요.';
- for(let id of ['editor','member','del'])$(id).hidden=!cur;
+ for(let id of ['editor','spanBox','member','del'])$(id).hidden=!cur;
  $('writing').hidden=!dict;$('scriptBox').hidden=dict;$('feedback').hidden=true;$('history').open=false;
  press('dict',dict);$('allRows').hidden=!filter;
  $('script').value=dict?'':cur?.text||'';$('note').value=cur?.note||'';$('answer').value=cur?.draft||'';
@@ -890,8 +948,10 @@ function stripLayers(){
 function stripHit(x){
  return stripLayers().reverse().find(c=>x>=c.left&&x<c.right)?.r
 }
+// 파형 아래 줄: 색은 등급만, 기호는 연습 이유만 나타냄 (2026-12-22)
+const STRIP=20,TAGS=17,GLYPH={q:'✕',p:'?',s:'♪'};
 function draw(){
- let w=width(),h=cv.clientHeight,k=devicePixelRatio,off=offset(),bar=h-38,mid=bar/2;
+ let w=width(),h=cv.clientHeight,k=devicePixelRatio,off=offset(),bar=h-STRIP,mid=(bar-TAGS)/2;
  if(!w)return;
  if(cv.width!==Math.round(w*k)||cv.height!==Math.round(h*k)){cv.width=Math.round(w*k);cv.height=Math.round(h*k)}
  ctx.setTransform(k,0,0,k,0,0);ctx.clearRect(0,0,w,h);if(!duration){cueLine.hidden=line.hidden=true;return}
@@ -907,15 +967,14 @@ function draw(){
  let x=f.x-off;if(x> w||x+20<0)continue;
  ctx.fillStyle='#242933';ctx.fillRect(x,0,20,bar);ctx.fillStyle='#cbd6e4';ctx.save();ctx.translate(x+10,mid);ctx.rotate(-Math.PI/2);ctx.textAlign='center';ctx.fillText('··· '+Math.round(f.e-f.s)+'초',0,4);ctx.restore()
  }
- const marks=markLabels();
+ const marks=markLabels(),tags=[];
  ctx.save();ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
  for(let {r,left,right} of stripLayers()){
  let x=Math.round(left-off),z=Math.round(right-off);
  if(z<0||x>w)continue;
  ctx.fillStyle=paint(r);ctx.fillRect(x,bar+1,Math.max(1,z-x-1),16);
  const kind=kindOf(r);
- if(kind){ctx.fillStyle=kind==='q'?'#ff6b66':kind==='p'?'#e8c886':'#6fb4ff';ctx.fillRect(x,bar-4,Math.max(1,z-x-1),4);
-  if(kind==='q'||kind==='p'){const lab=quizFor(r).filter(q=>kind==='q'?q.wrong:q.guessed).map(q=>'Q'+q.n).join('·')||'문제';ctx.save();ctx.font='bold 11px system-ui';if(ctx.measureText(lab).width+4<=Math.max(z-x,40)){ctx.fillStyle=kind==='p'?'#e8c886':'#ff8a85';ctx.fillText(lab,(Math.max(0,x)+Math.min(w,z))/2,bar-12)}ctx.restore()}}
+ if(kind)tags.push({mid:(Math.max(0,x)+Math.min(w,z))/2,on:r===cur,glyph:GLYPH[kind],nums:kind==='s'?'':quizFor(r).filter(q=>kind==='q'?q.wrong:q.guessed).map(q=>'Q'+q.n).join('·')});
  if(!marks.has(r))continue;
  const l=Math.max(0,x),u=Math.min(w,z-1),space=u-l;
  let label=marks.get(r);
@@ -925,6 +984,10 @@ function draw(){
  ctx.fillStyle=r.included?'#131416':'#fff';
  ctx.fillText(label,(l+u)/2,bar+9.5)
  }
+ tags.sort((a,b)=>a.mid-b.mid).forEach((t,i)=>{
+ const gap=2*Math.min(t.mid-(tags[i-1]?.mid??-1e4),(tags[i+1]?.mid??1e5)-t.mid)/2,full=t.nums?t.glyph+' '+t.nums:t.glyph;
+ ctx.fillStyle=t.on?'#fff':'#c3cad5';ctx.fillText(ctx.measureText(full).width+6<=gap?full:t.glyph,t.mid,bar-8)
+ });
  ctx.restore();
  if(cur&&!sel&&cue===null){
  let r=cur,x=Math.round(project(r.s)-off),z=Math.round(project(r.e)-off);
@@ -933,12 +996,6 @@ function draw(){
  for(let q of [x,z-1])ctx.fillRect(q,bar+1,1,16)
  }
  if(sel){let x=project(sel.s)-off,z=project(sel.e)-off;ctx.fillStyle='#dfbd814a';ctx.fillRect(x,0,z-x,bar);ctx.fillStyle='#ebcc95';ctx.fillRect(x,0,2,bar);ctx.fillRect(z-2,0,2,bar)}
- let n=clamp(Math.floor(w/115),6,8);
- ctx.fillStyle='#b2becf';ctx.font=(w<405?'9':'11')+'px monospace';
- for(let i=0;i<n;i++){
- let x=(w-1)*i/(n-1);ctx.textAlign=i===0?'left':i===n-1?'right':'center';
- ctx.fillText(fmt(timeAt(off+x)),x,h-5,Math.max(30,w/(n+1)))
- }
  ctx.textAlign='left';cursor()
 }
 function cursor(){
@@ -948,7 +1005,7 @@ function cursor(){
  line.hidden=!duration||Math.abs(pos-anchor)<1;
  cueLine.hidden=!duration
 }
-let line=document.createElement('div');line.id='line';line.style.cssText='position:absolute;top:0;bottom:38px;left:0;width:2px;background:#ff695e;box-shadow:none;pointer-events:none';
+let line=document.createElement('div');line.id='line';line.style.cssText='position:absolute;top:0;bottom:20px;left:0;width:2px;background:#ff695e;box-shadow:none;pointer-events:none';
 let cueLine=line.cloneNode(false);cueLine.id='cueLine';cueLine.style.background='#fff';cueLine.style.boxShadow='0 0 0 1px #34392acc';
 line.hidden=cueLine.hidden=true;$('scope').append(cueLine,line);
 function clock(){
@@ -961,7 +1018,7 @@ function frame(){if(playing&&Math.abs(project(a.currentTime)-lastX)>.25){lastX=p
 sc.onscroll=draw;new ResizeObserver(()=>{layout();draw()}).observe(cv);
 cv.addEventListener('wheel',e=>{if(!duration||drag||!e.deltaY||e.ctrlKey||e.metaKey)return;e.preventDefault();manualView=true;let rect=cv.getBoundingClientRect();zoom(scale*(e.deltaY<0?1.35:1/1.35),(e.clientX-rect.left)*width()/rect.width)},{passive:false});
 function pos(e){return e.clientX-cv.getBoundingClientRect().left+offset()}
-function onBar(e){return e.offsetY>=cv.clientHeight-38&&e.offsetY<cv.clientHeight-20}
+function onBar(e){return e.offsetY>=cv.clientHeight-STRIP}
 function edge(e){
  if(!onBar(e))return;
  let x=pos(e),best=7,hit;
@@ -1251,7 +1308,7 @@ async function load(blob,k,name,initial,id,cacheFile=true){
  try{saved=localStorage.getItem(k)}catch{$('warn').textContent='브라우저 저장소를 사용할 수 없습니다.'}
  let prior=saved?JSON.parse(saved):null;
  rows=normalize(prior?prior.segments:initial,d);transcriptCache=prior?.transcriptCache||null;linkEmpty();
- duration=d;key=k;title=name;$('trackLabel').textContent=k==='drill:l-001'?'IELTS LISTENING　/　PART 3':'IELTS LISTENING';if(rms)findSilence();$('name').textContent=k==='drill:l-001'?name.replace(/^Listening Part 3 재훈련 — /,''):name;$('name').title=name;$('total').textContent='/ '+fmt(d);$('empty').hidden=true;
+ duration=d;key=k;title=name;if(rms)findSilence();$('name').textContent=k==='drill:l-001'?name.replace(/^Listening Part 3 재훈련 — /,''):name;$('name').title=name;$('total').textContent='/ '+fmt(d);$('empty').hidden=true;
  $('compact').disabled=k.startsWith('drill:file:');layout();zoom(1);
  const last=readRecent(k);
  const previous=last.selected&&rows.find(r=>r.s===last.selected[0]&&r.e===last.selected[1]);
@@ -1425,7 +1482,7 @@ $('member').onclick=toggleMember;
 for(let i=1;i<=4;i++){let b=$('g'+i);b.style.setProperty('--ink',colors[i]);b.onclick=()=>grade(i)}
 
 $('script').oninput=e=>{if(cur){cur.manual=true;cur.text=e.target.value;$('feedback').hidden=true;save();list()}};
-$('note').oninput=e=>{if(cur){cur.note=e.target.value;save()}};
+$('note').oninput=e=>{if(cur){cur.note=e.target.value;save();memoTab()}};
 $('answer').oninput=e=>{if(cur){cur.draft=e.target.value;$('feedback').hidden=$('scriptBox').hidden=true;save()}};
 function move(n){
  let v=visible();if(!v.length)return say('이동할 문장이 없습니다.');
@@ -1433,7 +1490,7 @@ function move(n){
  else i=clamp(i+n,0,v.length-1);
  choose(v[i],true)
 }
-function focusField(id){if(!cur)return say('문장을 먼저 저장하거나 선택해 주세요.');if(id==='script'&&linked(cur))return say('M 구간은 받아쓰기를 비교할 때 원문을 자동으로 찾습니다.');if(id==='script'&&dict){dict=false;render()}$(id).focus()}
+function focusField(id){if(!cur)return say('문장을 먼저 저장하거나 선택해 주세요.');if(id==='script'&&linked(cur))return say('M 구간은 받아쓰기를 비교할 때 원문을 자동으로 찾습니다.');if(id==='script'&&!dict&&quizFor(cur).length)return say('문제가 있는 구간의 대본은 오른쪽 목록에서 문장을 눌러 펼쳐 보세요.');if(id==='script'&&dict){dict=false;render()}$(id).focus()}
 // 오답 복습 (2026-12-21): 세트와 같은 이름의 모의고사(tests/이름.json)가 있으면, 고른 구간에 걸린 문제를 다시 풀고 근거 문장을 고르게 함.
 // 모의고사 결과(ieltscbt:res:)가 있으면 틀린 문제를 표시함. 틀린 원인은 구간마다 다섯 가지 중 하나로 저장함.
 const CAUSES=['소리를 못 들음','들었지만 뜻을 모름','질문·보기를 잘못 읽음','바꿔 말하기 연결 못 함','철자·답 형식 실수'];
@@ -1524,7 +1581,7 @@ function quizView(){
  for(const q of here){
   const t=lastTry(q),card=el('div','qcard'),head=el('div','qhead');
   head.append(el('span',null,'Q'+q.n+' · '+q.group.replace(/^Questions?\s*/,'문제 ')));
-  if(q.taken)head.append(el('span',q.wrong?'ng':'ok',q.guessed?'추측 정답':q.external?'오답·근거 실패 기록':q.wrong?'시험에서 틀린 문제':'시험에서 맞힌 문제'));
+  if(q.taken)head.append(el('span','why',q.guessed?'? 추측 정답':q.external?'✕ 오답·근거 실패 기록':q.wrong?'✕ 시험에서 틀린 문제':'시험에서 맞힌 문제'));
   const n=(quizStore()[q.n]||[]).length;if(n)head.append(el('span','sub','다시 푼 횟수 '+n+'회'));
   if(q.inst&&(!t||t.pick===undefined)){const inst=el('div','qinst',q.inst+(q.maxWords?' (최대 '+q.maxWords+'단어)':''));if(q.source){const link=el('a','sub',' · 원문 ↗');link.href=q.source;link.target='_blank';link.rel='noopener';link.title='원문 문항과 보기 (현재 카드는 의미를 유지해 재구성)';inst.append(link)}card.append(inst)}
   const qt=el('div','qtext');qt.append(el('b',null,q.n+'. '),document.createTextNode(q.text));card.append(qt);
@@ -1534,7 +1591,7 @@ function quizView(){
    else{const row=el('div','row'),inp=el('input','qinput'),ok=el('button','primary','확인');inp.lang='en';inp.placeholder='들은 답을 적어 주세요';ok.onclick=()=>record(q,{pick:inp.value.trim(),right:isAns(q,inp.value)});inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok.click()}};row.append(inp,ok);card.append(row)}
   }else if(t.evPick===undefined){
    card.append(el('div','qres','내 답: '+optLabel(q,t.pick)+' — 맞았는지는 근거를 고른 뒤 보여 드립니다.'),el('div','qstep','② 그 답의 근거가 된 문장을 고르세요.'));
-   const o=el('div','qopts one');setTimeout(()=>o.previousSibling?.scrollIntoView({block:'start',behavior:'smooth'}),0);
+   const o=el('div','qopts one');
    for(const r of candidates(q)){const b=el('button');b.append(el('b',null,fmt(r.s)),el('span',null,r.text));b.onclick=()=>record(q,{evPick:r.s,evOk:hits(q,r.s,r.e)});o.append(b)}
    const none=el('button','ghost','근거를 못 찾겠습니다');none.onclick=()=>record(q,{evPick:null,evOk:false});o.append(none);card.append(o)
   }else{
@@ -1544,21 +1601,32 @@ function quizView(){
    const a2=el('div');a2.append(el('span',t.evOk?'ok':'ng',t.evOk?'● 근거 찾음':'● 근거 못 찾음'),document.createTextNode(t.evOk?'':' · 내가 고른 문장: '+(picked?picked.text:'없음')));
    res.append(a1,a2);
    const ev=el('div','qev');ev.append(el('b',null,'정답 근거'),el('span',null,q.ev.map(([s])=>lines().find(r=>r.s===s)?.text).filter(Boolean).join(' … ')||q.evidence));res.append(ev);
-   if(q.taken&&!q.external)res.append(el('div','sub','시험 때 내 답: '+optLabel(q,q.mine)));
-   if(q.skill)res.append(el('div','sub','이 문제가 노린 약점: '+q.skill));
-   res.append(el('div','qstep',t.right&&t.evOk?'③ 맞았습니다. 아래 등급은 3 알맞음을 추천합니다.':'③ 아래에서 틀린 원인을 하나 고르세요. 등급은 1 다시를 추천합니다.'));
-   const again=el('button','ghost','다시 풀기');again.onclick=()=>{quizOpen[q.n]=true;quizView();reviewUI()};res.append(again);
+   const extra=[q.taken&&!q.external?'시험 때 내 답: '+optLabel(q,q.mine):'',q.skill?'노린 약점: '+q.skill:''].filter(Boolean).join('　·　');if(extra)res.append(el('div','sub',extra));
+   const foot=el('div','qfoot');foot.append(el('div','qstep',t.right&&t.evOk?'③ 맞았습니다. 아래 등급은 3 알맞음을 추천합니다.':'③ 아래에서 틀린 원인을 하나 고르세요. 등급은 1 다시를 추천합니다.'));
+   const again=el('button','ghost','다시 풀기');again.onclick=()=>{quizOpen[q.n]=true;quizView();reviewUI()};foot.append(again);res.append(foot);
    card.append(res)
   }
   box.append(card)
  }
- const pending=!dict&&!!cur&&here.some(q=>{const t=lastTry(q);return !t||t.evPick===undefined});if(!dict&&cur)$('scriptBox').hidden=pending;
+ const pending=!dict&&!!cur&&here.some(q=>{const t=lastTry(q);return !t||t.evPick===undefined});if(!dict&&cur)$('scriptBox').hidden=!!here.length||linked(cur);
  $('editor').classList.toggle('hasQuiz',!!here.length);$('causeBox').hidden=!cur||pending;   // 문제를 다 풀기 전에는 대본을 가림
  const c=$('causes');c.replaceChildren();if(!cur)return;
  CAUSES.forEach((name,i)=>{const b=el('button',null,name);press_(b,cur.cause===i+1);b.title=CAUSE_TIPS[i];b.onclick=()=>{cur.cause=cur.cause===i+1?0:i+1;save();quizView();list()};c.append(b)});
  $('note').placeholder=here.length?'더 남길 내용(헷갈린 소리, 바꿔 말한 표현 등)을 적어 주세요.':cur.cause>1?'IELTSLab처럼 문제가 연결되지 않은 음원이면, 여기에 문제와 보기를 붙여 넣어 두고 복습 때 다시 풀어 보세요.':'원인 버튼으로 고른 뒤, 더 남길 내용(헷갈린 소리 등)을 적어 주세요.';
- $('causeTip').textContent=cur.cause?'다음 복습: '+CAUSE_TIPS[cur.cause-1]:'이 구간에서 막힌 이유를 하나 고르면 복습 목록과 기록 복사에 함께 남습니다.'
+ $('causeTip').textContent=cur.cause?'다음 복습: '+CAUSE_TIPS[cur.cause-1]:'이 구간에서 막힌 이유를 하나 고르면 복습 목록과 기록 복사에 함께 남습니다.';
+ memoTab();fitQuiz()
 }
+// 메모는 평소에 접어 둠. 메모에 정답 힌트가 있을 수 있어 내용 대신 있음 표시만 보임 (2026-12-22)
+function memoTab(){const on=!!cur?.note.trim();$('memoTab').textContent=on?'메모 있음':'메모';$('memoTab').classList.toggle('has',on)}
+// 문제 칸을 스크롤 없이 채우는 가장 큰 글자 크기를 고름. 아주 작은 창에서만 스크롤이 남음.
+function fitQuiz(){
+ const e=$('editor');if(e.hidden||$('quiz').hidden){e.style.removeProperty('--z');return}
+ e.scrollTop=0;
+ for(let z=1.3;z>=.74;z-=.04){e.style.setProperty('--z',z.toFixed(2));if(e.scrollHeight<=e.clientHeight)return}
+ if(innerWidth<=560)e.style.setProperty('--z','.95')   // 휴대폰은 줄여도 스크롤이 남으므로 읽기 쉬운 크기로 둠
+}
+new ResizeObserver(fitQuiz).observe($('editor').parentElement);document.fonts?.ready.then(fitQuiz);
+$('memoTab').onclick=()=>$('note').focus();
 function quizCopy(){
  if(!test)return '';const all=quizStore(),out=[];
  for(const q of test.qs){const l=all[q.n]||[],t=l.at(-1);if(!t&&!q.wrong)continue;
