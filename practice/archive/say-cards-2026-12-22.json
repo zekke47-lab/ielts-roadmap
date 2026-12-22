@@ -1,0 +1,1715 @@
+{
+ "about": "2026-12-22에 Claude 스피킹 복습 퀴즈의 IELTS 말하기 탭으로 옮기기 전 말하기 카드 보관본. 더 쓰지 않음",
+ "words": [
+  {
+   "id": "v042",
+   "group": "스피킹 틀",
+   "word": "The main reason is that ~",
+   "blank": "The main reason is that",
+   "ko": "가장 큰 이유는 ~라는 거예요 (의견 뒤에 이유 붙이기)",
+   "example": "I prefer cooking at home. The main reason is that it's much cheaper.",
+   "added": "2026-12-12",
+   "cue": "Part 1·3 · 의견을 말한 바로 다음 문장에서 '가장 큰 이유'를 꺼내기",
+   "accept": [
+    "The main reason is"
+   ],
+   "chunks": [
+    "The main reason is that + 문장",
+    "One reason is that ~ / Another reason is that ~",
+    "mainly because + 문장 (주로 ~ 때문에)"
+   ],
+   "examples": [
+    {
+     "en": "I don't watch much TV. The main reason is that I'm too busy with work.",
+     "blank": "The main reason is that"
+    },
+    {
+     "en": "I think more people work from home now. The main reason is that the internet is much faster.",
+     "blank": "The main reason is that"
+    },
+    {
+     "en": "I like winter best. The main reason is that I hate hot weather.",
+     "blank": "The main reason is that"
+    },
+    {
+     "en": "One reason is that public transport is cheap, and another reason is that it's quick.",
+     "blank": "One reason is that"
+    },
+    {
+     "en": "Young people use social media a lot, mainly because it's free and easy to use.",
+     "blank": "mainly because"
+    }
+   ],
+   "mode": "say",
+   "sayCue": "의견을 말한 다음, 가장 큰 이유를 바로 이어서 말하기",
+   "drills": [
+    {
+     "ko": "저는 버스보다 지하철을 더 좋아해요. 가장 큰 이유는 훨씬 빠르기 때문이에요.",
+     "en": "I prefer the subway to the bus. The main reason is that it's much faster."
+    },
+    {
+     "ko": "요즘 사람들은 책을 덜 읽어요. 가장 큰 이유는 휴대폰을 너무 많이 보기 때문이에요.",
+     "en": "People read fewer books these days. The main reason is that they spend too much time on their phones."
+    },
+    {
+     "ko": "저는 아침에 운동하는 걸 좋아해요. 가장 큰 이유는 하루 종일 기운이 나기 때문이에요.",
+     "en": "I like working out in the morning. The main reason is that it gives me energy for the whole day."
+    },
+    {
+     "ko": "젊은 사람들이 큰 도시로 이사 가요. 가장 큰 이유는 거기에 일자리가 더 많기 때문이에요.",
+     "en": "Young people move to big cities. The main reason is that there are more jobs there."
+    },
+    {
+     "ko": "저는 집에서 요리하는 걸 더 좋아해요. 가장 큰 이유는 더 건강하기 때문이에요.",
+     "en": "I prefer cooking at home. The main reason is that it's healthier."
+    }
+   ],
+   "para": {
+    "list": [
+     {
+      "en": "mainly because of",
+      "ko": "주로 ~ 때문에"
+     },
+     {
+      "en": "the chief cause",
+      "ko": "가장 큰 원인"
+     }
+    ],
+    "text": "*The main reason* people move away *is that* rents are high.",
+    "question": "People move away *mainly because of* high rents.",
+    "ko": "사람들이 떠나는 가장 큰 이유는 비싼 월세다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "that's why",
+      "ko": "그래서 ~하다"
+     },
+     {
+      "en": "partly because",
+      "ko": "부분적으로는 ~ 때문에"
+     }
+    ],
+    "notes": [
+     "because를 겹쳐 쓰기 쉬움 !The reason is because!",
+     "무엇의 이유인지 넣으려면 *The main reason why I like it is that ~*"
+    ]
+   }
+  },
+  {
+   "id": "v043",
+   "group": "스피킹 틀",
+   "word": "What I ~ is that ~",
+   "blank": "What I learned from it is that",
+   "ko": "내가 ~한 것은 …라는 거예요 (핵심을 한 문장으로 말하기)",
+   "example": "What I learned from it is that small habits make a big difference.",
+   "added": "2026-12-12",
+   "cue": "Part 2 마무리·Part 1 · '내가 배운(좋아하는) 점은 ~라는 것'이라고 핵심 말하기",
+   "chunks": [
+    "What I learned from it is that ~ (그걸로 배운 건 ~)",
+    "What I like about ~ is that ~ (~의 좋은 점은 ~)",
+    "What surprised me is that ~ (놀라웠던 건 ~)"
+   ],
+   "examples": [
+    {
+     "en": "What I like about my job is that I meet new people every day.",
+     "blank": "What I like about my job is that"
+    },
+    {
+     "en": "What surprised me is that the tickets were free.",
+     "blank": "What surprised me is that"
+    },
+    {
+     "en": "What I got from the experience is that planning really matters.",
+     "blank": "What I got from the experience is that"
+    },
+    {
+     "en": "What I don't like about big cities is that they're too crowded.",
+     "blank": "What I don't like about big cities is that"
+    },
+    {
+     "en": "What I enjoy most about weekends is that I can sleep in.",
+     "blank": "What I enjoy most about weekends is that"
+    }
+   ],
+   "mode": "say",
+   "sayCue": "'내가 ~한 점(것)은 …라는 거예요'로 핵심을 한 문장에 말하기",
+   "check": "what\\b.{0,40}?\\bis that",
+   "drills": [
+    {
+     "ko": "제 일에서 제일 좋은 점은 매일 새로운 사람을 만난다는 거예요.",
+     "en": "What I like most about my job is that I meet new people every day."
+    },
+    {
+     "ko": "그 여행에서 배운 건 계획이 정말 중요하다는 거예요.",
+     "en": "What I learned from the trip is that planning really matters."
+    },
+    {
+     "ko": "놀라웠던 건 그 수업이 무료였다는 거예요.",
+     "en": "What surprised me is that the class was free."
+    },
+    {
+     "ko": "제 동네에서 마음에 안 드는 점은 밤에 너무 시끄럽다는 거예요.",
+     "en": "What I don't like about my neighbourhood is that it's too noisy at night."
+    },
+    {
+     "ko": "그 경험에서 얻은 건 작은 습관이 큰 차이를 만든다는 거예요.",
+     "en": "What I got from the experience is that small habits make a big difference."
+    }
+   ],
+   "tips": {
+    "words": [
+     {
+      "en": "What matters most is",
+      "ko": "가장 중요한 것은"
+     },
+     {
+      "en": "What I miss is",
+      "ko": "그리운 것은"
+     }
+    ],
+    "notes": [
+     "*like* 자리에 *enjoy · miss · remember*를 넣어 여러 질문에 쓸 수 있음",
+     "한 답에 한 번만 써야 외운 느낌이 안 남"
+    ]
+   }
+  },
+  {
+   "id": "v044",
+   "group": "스피킹 틀",
+   "word": "I had a hard time + -ing",
+   "blank": "I had a hard time understanding",
+   "ko": "~하느라 애를 먹었어요 (어려웠던 점 말하기)",
+   "example": "At first, I had a hard time understanding native speakers.",
+   "added": "2026-12-12",
+   "cue": "Part 2 '어려웠던 점' 줄 · ~하느라 힘들었다고 말하기 (뒤에 -ing)",
+   "accept": [],
+   "chunks": [
+    "had a hard time + -ing (과거)",
+    "have a hard time + -ing (지금·일반)",
+    "have trouble + -ing (같은 뜻)"
+   ],
+   "examples": [
+    {
+     "en": "I had a hard time finding a parking space this morning.",
+     "blank": "I had a hard time finding"
+    },
+    {
+     "en": "When I moved to the city, I had a hard time making new friends.",
+     "blank": "I had a hard time making"
+    },
+    {
+     "en": "I had a hard time getting used to the night shifts.",
+     "blank": "I had a hard time getting used to"
+    },
+    {
+     "en": "Many older people have a hard time using smartphones.",
+     "blank": "have a hard time using"
+    },
+    {
+     "en": "I had trouble sleeping because of the noise.",
+     "blank": "I had trouble sleeping"
+    }
+   ],
+   "mode": "say",
+   "sayCue": "어떤 일을 하느라 애먹었다고 말하기 (뒤에 -ing)",
+   "check": "(had|have|has) a hard time \\w+ing",
+   "drills": [
+    {
+     "ko": "처음에 저는 그 앱을 쓰는 데 애를 먹었어요.",
+     "en": "At first, I had a hard time using the app."
+    },
+    {
+     "ko": "이사 왔을 때 근처에 괜찮은 헬스장을 찾느라 애를 먹었어요.",
+     "en": "When I moved here, I had a hard time finding a good gym nearby."
+    },
+    {
+     "ko": "저는 영국 억양을 알아듣느라 애를 먹었어요.",
+     "en": "I had a hard time understanding British accents."
+    },
+    {
+     "ko": "어젯밤에 잠드느라 애를 먹었어요.",
+     "en": "I had a hard time falling asleep last night."
+    },
+    {
+     "ko": "많은 학생들이 시험 기간에 집중하느라 애를 먹어요.",
+     "en": "Many students have a hard time concentrating during exams."
+    },
+    {
+     "ko": "처음에는 일찍 일어나느라 힘들었어요.",
+     "en": "At first, I had a hard time getting up early."
+    }
+   ],
+   "moreLinks": [
+    "have difficulty · ~하는 데 어려움을 겪다"
+   ],
+   "para": {
+    "list": [
+     {
+      "en": "struggle to do",
+      "ko": "~하느라 애를 먹다"
+     },
+     {
+      "en": "find it hard to do",
+      "ko": "~하기 힘들어하다"
+     }
+    ],
+    "text": "New students *had a hard time finding* accommodation.",
+    "question": "New students *struggled to find* somewhere to live.",
+    "ko": "신입생들은 살 곳을 구하느라 애를 먹었다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "tricky",
+      "ko": "까다로운"
+     },
+     {
+      "en": "get the hang of",
+      "ko": "~에 감을 잡다"
+     }
+    ],
+    "notes": [
+     "to를 붙이기 쉬움 !had a hard time to find!",
+     "*give me a hard time*은 나를 힘들게 했다는 뜻"
+    ]
+   }
+  },
+  {
+   "id": "v045",
+   "group": "스피킹 틀",
+   "word": "I can't imagine my life without ~",
+   "blank": "I can't imagine my life without",
+   "ko": "~ 없는 삶은 상상할 수 없어요 (그것이 얼마나 중요한지)",
+   "example": "I use my phone for everything, so I can't imagine my life without it.",
+   "added": "2026-12-12",
+   "cue": "Part 2 'how your life would be different without it' · 그게 없으면 안 된다고 강조하기",
+   "chunks": [
+    "can't imagine my life without + 명사",
+    "can't imagine + -ing (~하는 건 상상이 안 된다)",
+    "It would be hard to live without + 명사"
+   ],
+   "examples": [
+    {
+     "en": "I can't imagine my life without coffee in the morning.",
+     "blank": "I can't imagine my life without"
+    },
+    {
+     "en": "My dog is like family. I can't imagine my life without him.",
+     "blank": "I can't imagine my life without"
+    },
+    {
+     "en": "Many people can't imagine their lives without the internet.",
+     "blank": "can't imagine their lives without"
+    },
+    {
+     "en": "I can't imagine living without a washing machine.",
+     "blank": "I can't imagine living without"
+    },
+    {
+     "en": "It would be hard to live without my car because I drive to work every day.",
+     "blank": "hard to live without"
+    }
+   ],
+   "mode": "say",
+   "sayCue": "그것이 없으면 안 될 만큼 중요하다고 말하기",
+   "check": "can'?t imagine .{0,30}?without",
+   "drills": [
+    {
+     "ko": "저는 음악 없는 삶은 상상할 수 없어요.",
+     "en": "I can't imagine my life without music."
+    },
+    {
+     "ko": "요즘 저는 노트북 없는 삶은 상상이 안 돼요.",
+     "en": "These days, I can't imagine my life without my laptop."
+    },
+    {
+     "ko": "많은 사람들이 인터넷 없는 삶을 상상하지 못해요.",
+     "en": "Many people can't imagine their lives without the internet."
+    },
+    {
+     "ko": "저는 아침 산책 없는 삶은 상상할 수 없어요.",
+     "en": "I can't imagine my life without my morning walk."
+    },
+    {
+     "ko": "우리 가족은 강아지 없는 삶을 상상할 수 없어요.",
+     "en": "My family can't imagine life without our dog."
+    }
+   ],
+   "tips": {
+    "words": [
+     {
+      "en": "rely on",
+      "ko": "~에 의지하다"
+     },
+     {
+      "en": "can't do without",
+      "ko": "~ 없이는 못 지내다"
+     }
+    ],
+    "notes": [
+     "아주 센 말이라 정말 중요한 것 하나에만 씀",
+     "*my*를 빼고 *life without music*도 됨"
+    ]
+   }
+  },
+  {
+   "id": "v046",
+   "group": "스피킹 틀",
+   "word": "~ has made it + (much / far / a lot) + 비교급 + to + 동사",
+   "blank": "has made it much easier to pay bills",
+   "ko": "~ 덕분에 …하기가 훨씬 ~해졌어요 (변화 설명)",
+   "example": "Online banking has made it much easier to pay bills.",
+   "added": "2026-12-12",
+   "cue": "Part 3 · 기술·변화 덕분에 무엇이 쉬워졌는지 의견 첫 문장으로 말하기",
+   "chunks": [
+    "A has made it + much / far / a lot + 비교급 + to + 동사 (~하기가 훨씬 …해졌다)",
+    "A has made it + 비교급 + for + 사람 + to + 동사 (~가 …하기가 더 …해졌다)",
+    "A has made it possible to + 동사 (~하는 것을 가능하게 했다)",
+    "같은 뜻: A has made + -ing + 비교급 (it 없이 쓰는 형태)"
+   ],
+   "examples": [
+    {
+     "en": "The internet has made it much easier to stay in touch with friends abroad.",
+     "blank": "has made it much easier to"
+    },
+    {
+     "en": "Smartphones have made it far easier to find information.",
+     "blank": "have made it far easier to"
+    },
+    {
+     "en": "Online shopping has made it much easier for older people to get what they need.",
+     "blank": "has made it much easier"
+    },
+    {
+     "en": "The new bus route has made it a lot quicker to get to the city centre.",
+     "blank": "has made it a lot quicker to"
+    },
+    {
+     "en": "Social media has made it harder for young people to concentrate.",
+     "blank": "has made it harder"
+    },
+    {
+     "en": "Video calls have made it possible to work from anywhere.",
+     "blank": "have made it possible to"
+    }
+   ],
+   "mode": "say",
+   "sayCue": "무엇 덕분에 어떤 일이 훨씬 쉬워졌는지 말하기",
+   "check": "(has|have|'s|'ve) made (it|\\w+ing\\b[^.,]*?) ((much|far|a lot|way|even|a bit|a little) )?((more|less) [a-z]+|[a-z]+er|possible)\\b",
+   "drills": [
+    {
+     "ko": "스마트폰 덕분에 길 찾기가 훨씬 쉬워졌어요.",
+     "en": "Smartphones have made it much easier to find directions."
+    },
+    {
+     "ko": "인터넷 덕분에 외국어 배우기가 훨씬 저렴해졌어요.",
+     "en": "The internet has made it far cheaper to learn foreign languages."
+    },
+    {
+     "ko": "온라인 뱅킹 덕분에 돈 보내기가 훨씬 빨라졌어요.",
+     "en": "Online banking has made it a lot faster to send money."
+    },
+    {
+     "ko": "새 지하철 노선 덕분에 출근하기가 훨씬 편해졌어요.",
+     "en": "The new subway line has made it much more convenient to get to work."
+    },
+    {
+     "ko": "영상 통화 덕분에 해외에 있는 가족과 연락하기가 훨씬 쉬워졌어요.",
+     "en": "Video calls have made it far easier to keep in touch with family abroad."
+    },
+    {
+     "ko": "배달 앱 덕분에 늦은 밤에 음식 주문하기가 훨씬 간단해졌어요.",
+     "en": "Delivery apps have made it a lot simpler to order food late at night."
+    },
+    {
+     "ko": "재택근무 때문에 일과 생활을 나누기가 훨씬 어려워졌어요.",
+     "en": "Working from home has made it much harder to separate work and personal life."
+    }
+   ],
+   "para": {
+    "list": [
+     {
+      "en": "thanks to",
+      "ko": "~ 덕분에"
+     },
+     {
+      "en": "now 비교급 because of",
+      "ko": "~ 때문에 이제 더 ~한"
+     }
+    ],
+    "text": "The app *has made it* much *easier to* book appointments.",
+    "question": "Booking appointments is now far *simpler because of* the app.",
+    "ko": "앱 덕분에 예약하기가 훨씬 쉬워졌다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "convenient",
+      "ko": "편리한"
+     },
+     {
+      "en": "efficient",
+      "ko": "효율적인"
+     }
+    ],
+    "notes": [
+     "변화가 지금까지 이어져서 *has made*, 끝난 과거 일이면 *made*",
+     "Part 3의 How has ~ changed? 질문에 바로 맞음"
+    ]
+   }
+  },
+  {
+   "id": "v047",
+   "group": "스피킹 틀",
+   "word": "I'd like to talk about ~",
+   "blank": "I'd like to talk about",
+   "ko": "~에 대해 말씀드리고 싶어요 (Part 2 첫 문장)",
+   "example": "I'd like to talk about a park near my house.",
+   "added": "2026-12-12",
+   "cue": "Part 2 시작 · 무엇을 말할지 첫 문장에서 밝히기",
+   "accept": [
+    "I would like to talk about"
+   ],
+   "chunks": [
+    "I'd like to talk about + 명사",
+    "I'd like to tell you about + 명사",
+    "I'm going to talk about + 명사"
+   ],
+   "examples": [
+    {
+     "en": "I'd like to talk about my best friend from university.",
+     "blank": "I'd like to talk about"
+    },
+    {
+     "en": "I'd like to talk about a time when I helped a stranger.",
+     "blank": "I'd like to talk about"
+    },
+    {
+     "en": "I'd like to tell you about a trip I took to Jeju Island.",
+     "blank": "I'd like to tell you about"
+    },
+    {
+     "en": "I'm going to talk about a book that changed the way I think.",
+     "blank": "I'm going to talk about"
+    },
+    {
+     "en": "I'd like to talk about a skill I learned last year.",
+     "blank": "I'd like to talk about"
+    }
+   ],
+   "mode": "say",
+   "sayCue": "Part 2 첫 문장으로 무엇에 대해 말할지 밝히기",
+   "check": "(i'?d|i would) like to (talk|tell you) about|i'?m going to talk about",
+   "drills": [
+    {
+     "ko": "제 고향 근처에 있는 바닷가에 대해 말씀드리고 싶어요.",
+     "en": "I'd like to talk about a beach near my hometown."
+    },
+    {
+     "ko": "제가 가장 좋아하는 선생님에 대해 말씀드리고 싶어요.",
+     "en": "I'd like to talk about my favourite teacher."
+    },
+    {
+     "ko": "제가 작년에 산 자전거에 대해 말씀드리고 싶어요.",
+     "en": "I'd like to talk about a bike I bought last year."
+    },
+    {
+     "ko": "제가 친구를 도와준 때에 대해 말씀드리고 싶어요.",
+     "en": "I'd like to talk about a time when I helped a friend."
+    },
+    {
+     "ko": "제가 자주 가는 카페에 대해 말씀드리고 싶어요.",
+     "en": "I'd like to talk about a café I often go to."
+    }
+   ],
+   "tips": {
+    "words": [
+     {
+      "en": "The one that comes to mind is",
+      "ko": "떠오르는 것은"
+     }
+    ],
+    "notes": [
+     "Part 1 짧은 답에 쓰면 어색함",
+     "카드 문장을 그대로 읽지 말고 내 대상을 바로 말함"
+    ]
+   }
+  },
+  {
+   "id": "v048",
+   "group": "스피킹 틀",
+   "word": "If I had / didn't have ~, I would ~",
+   "blank": "If I had",
+   "ko": "~이 있다면 / 없다면 …할 거예요 (지금과 반대 상황 가정)",
+   "example": "If I didn't have a car, I would need much more time to get to work.",
+   "added": "2026-12-12",
+   "cue": "Part 2·3 · 지금과 반대 상황(있다면 / 없다면)을 가정해서 '그러면 ~할 것'이라고 말하기",
+   "chunks": [
+    "If I had / didn't have + 명사, I would + 동사원형",
+    "If I had more ~, I would ~",
+    "If there were no + 명사, ~ would ~"
+   ],
+   "examples": [
+    {
+     "en": "If I didn't have my phone, I would feel lost.",
+     "blank": "If I didn't have"
+    },
+    {
+     "en": "If I had more free time, I would learn to play the guitar.",
+     "blank": "If I had more free time, I would"
+    },
+    {
+     "en": "If I lived closer to work, I would walk every day.",
+     "blank": "If I lived closer to work, I would"
+    },
+    {
+     "en": "If there were no buses, many people would have to drive.",
+     "blank": "If there were no buses"
+    },
+    {
+     "en": "If I didn't have the internet, I would have to go to the library much more often.",
+     "blank": "If I didn't have"
+    }
+   ],
+   "mode": "say",
+   "sayCue": "지금과 반대 상황을 가정해서 '있다면 / 없다면 ~할 거예요'라고 말하기",
+   "check": "if i (?:had|didn'?t have|did not have) .{0,40}?(would|'d|could|might)",
+   "drills": [
+    {
+     "ko": "차가 없다면 출근하는 데 한 시간이 더 걸릴 거예요.",
+     "en": "If I didn't have a car, it would take me an hour longer to get to work."
+    },
+    {
+     "ko": "휴대폰이 없다면 정말 심심할 거예요.",
+     "en": "If I didn't have my phone, I would be really bored."
+    },
+    {
+     "ko": "세탁기가 없다면 빨래하는 데 몇 시간을 쓸 거예요.",
+     "en": "If I didn't have a washing machine, I would spend hours doing laundry."
+    },
+    {
+     "ko": "인터넷이 없다면 매일 도서관에 가야 할 거예요.",
+     "en": "If I didn't have the internet, I would have to go to the library every day."
+    },
+    {
+     "ko": "친구들이 없다면 많이 외로울 거예요.",
+     "en": "If I didn't have my friends, I would feel very lonely."
+    },
+    {
+     "ko": "동기가 없었다면 지금까지도 운동을 안 하고 있을 거예요.",
+     "en": "If I didn't have this motivation, I still wouldn't be working out."
+    },
+    {
+     "ko": "지금 시력이 좋지 않다면 여태 답답한 안경을 쓰고 있을 거예요.",
+     "en": "If I didn't have good eyesight now, I would still be wearing those annoying glasses."
+    },
+    {
+     "ko": "친한 친구들이 없다면 막막할 거예요. 혼자 있는 걸 별로 안 좋아하거든요.",
+     "en": "If I didn't have my best friends, I would feel lost, because I don't really like being alone."
+    },
+    {
+     "ko": "솔직히 돈이 없다면 Claude를 쓸 여유가 없을 거예요.",
+     "en": "To be honest, if I didn't have money, I couldn't afford to use Claude."
+    },
+    {
+     "ko": "집에 에어컨이 없다면 여름마다 더워서 쪄 죽을 거예요.",
+     "en": "If I didn't have an air conditioner at home, I'd be dying from the heat every summer."
+    }
+   ],
+   "own": true,
+   "swap": [
+    "정말: really → so, genuinely",
+    "would와 'd는 같은 뜻 (말할 때는 I'd가 더 자연스러움)",
+    "확신 정도: would → might(~할지도 몰라요), would probably(아마 ~할 거예요), couldn't(~할 수 없을 거예요)",
+    "끼워 넣어도 되는 말: probably(아마), honestly(솔직히), definitely(분명히), even(심지어) — 예: I'd definitely feel lost."
+   ],
+   "tips": {
+    "words": [
+     {
+      "en": "in that case",
+      "ko": "그렇다면"
+     },
+     {
+      "en": "otherwise",
+      "ko": "그렇지 않으면"
+     }
+    ],
+    "notes": [
+     "if 쪽에 would를 넣기 쉬움 !If I would have!",
+     "실제로 일어날 수 있는 일이면 *If I have time, I will go*"
+    ]
+   }
+  },
+  {
+   "id": "v049",
+   "group": "스피킹 틀",
+   "word": "I've been -ing for ~",
+   "blank": "I've been using it for",
+   "ko": "~ 동안 계속 …해 오고 있어요 (지금도 하는 중)",
+   "example": "I've been using it for about a year and a half.",
+   "added": "2026-12-12",
+   "cue": "Part 1·2 · 예전에 시작해서 지금도 계속하는 일과 그 기간 말하기",
+   "chunks": [
+    "have been + -ing + for + 기간",
+    "have been + -ing + since + 시작 시점",
+    "How long have you been + -ing?"
+   ],
+   "examples": [
+    {
+     "en": "I've been working at this company for six years.",
+     "blank": "I've been working at this company for"
+    },
+    {
+     "en": "I've been learning English for a long time.",
+     "blank": "I've been learning English for"
+    },
+    {
+     "en": "I've been living in this neighbourhood since 2022.",
+     "blank": "I've been living in this neighbourhood since"
+    },
+    {
+     "en": "She has been playing the piano since she was a child.",
+     "blank": "has been playing the piano since"
+    },
+    {
+     "en": "How long have you been studying for the exam?",
+     "blank": "have you been studying"
+    }
+   ],
+   "mode": "say",
+   "sayCue": "예전에 시작해서 지금도 하고 있는 일과 그 기간 말하기",
+   "check": "\\b(i|we|you|they|he|she)('ve| have|'s| has) been \\w+ing\\b.{0,40}?\\b(for|since)\\b",
+   "drills": [
+    {
+     "ko": "저는 3년째 이 동네에 살고 있어요.",
+     "en": "I've been living in this neighbourhood for three years."
+    },
+    {
+     "ko": "저는 1년 넘게 매일 영어를 공부하고 있어요.",
+     "en": "I've been studying English every day for over a year."
+    },
+    {
+     "ko": "저는 6개월째 헬스장에 다니고 있어요.",
+     "en": "I've been going to the gym for six months."
+    },
+    {
+     "ko": "저는 두 달째 기타를 배우고 있어요.",
+     "en": "I've been learning the guitar for two months."
+    },
+    {
+     "ko": "저는 2020년부터 같은 회사에서 일하고 있어요.",
+     "en": "I've been working at the same company since 2020."
+    },
+    {
+     "ko": "해외에서 일하겠다고 마음먹은 뒤로 쭉 영어 공부를 하고 있어요.",
+     "en": "I've been studying English ever since I made up my mind to work abroad."
+    },
+    {
+     "ko": "우리는 정말 잘 맞아서 4개월째 결혼 준비를 하고 있어요.",
+     "en": "We get along really well, so we've been getting ready for our wedding for four months."
+    },
+    {
+     "ko": "무려 5년째 같은 책상을 쓰고 있는데, 바꿀 필요를 못 느꼈어요.",
+     "en": "I've been using the same desk for five whole years, and I've never felt the need to replace it."
+    },
+    {
+     "ko": "이건 대학 때부터 쓰고 있는 텀블러예요.",
+     "en": "This is the tumbler I've been using since I was in college."
+    },
+    {
+     "ko": "3년째 운동하고 있는데, 무거운 걸 드는 게 점점 쉬워지고 있어요.",
+     "en": "I've been working out for three years, and it's getting easier to lift heavy weights."
+    }
+   ],
+   "own": true,
+   "swap": [
+    "정말: really → so, genuinely",
+    "for + 기간: for three years → for over three years(3년 넘게), for almost three years(거의 3년), for a while now(꽤 오래)",
+    "since + 시점: since college → ever since college(그때부터 쭉)",
+    "끼워 넣어도 되는 말: actually(사실), still(여전히), consistently(꾸준히), on and off(띄엄띄엄) — 예: I've actually been working out for three years."
+   ],
+   "para": {
+    "list": [
+     {
+      "en": "started -ing ~ ago",
+      "ko": "~ 전에 …하기 시작했다"
+     },
+     {
+      "en": "for the past ~",
+      "ko": "지난 ~ 동안"
+     }
+    ],
+    "text": "She *has been teaching for* ten years.",
+    "question": "She *started* teaching ten years *ago*.",
+    "ko": "그녀는 10년 전에 가르치기 시작했다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "so far",
+      "ko": "지금까지"
+     },
+     {
+      "en": "ever since",
+      "ko": "그 뒤로 계속"
+     },
+     {
+      "en": "on and off",
+      "ko": "하다 말다 하며"
+     }
+    ],
+    "notes": [
+     "*know · like · own* 같은 상태 동사는 -ing로 안 씀 *I've known her for years*",
+     "끝난 일이면 과거형 *I studied for two years*"
+    ]
+   }
+  },
+  {
+   "id": "v050",
+   "group": "문법 틀",
+   "word": "be good at + -ing",
+   "blank": "good at cooking",
+   "ko": "~하는 걸 잘하다",
+   "example": "I'm not very good at cooking, so I usually eat out.",
+   "added": "2026-12-12",
+   "cue": "'~하는 걸 잘한다' · at 뒤 동사 모양에 주의",
+   "chunks": [
+    "be good at + -ing / 명사",
+    "be bad at + -ing (~을 못하다)",
+    "be not very good at + -ing"
+   ],
+   "examples": [
+    {
+     "en": "She is really good at explaining things clearly.",
+     "blank": "good at explaining"
+    },
+    {
+     "en": "I'm pretty good at remembering people's names.",
+     "blank": "good at remembering"
+    },
+    {
+     "en": "Children are often good at learning languages.",
+     "blank": "good at learning"
+    },
+    {
+     "en": "I've never been good at drawing.",
+     "blank": "good at drawing"
+    },
+    {
+     "en": "He is bad at managing his time.",
+     "blank": "bad at managing"
+    }
+   ],
+   "mode": "say",
+   "sayCue": "무엇을 잘하는지·못하는지 말하기 (at 뒤에 -ing)",
+   "check": "(good|bad) at \\w+ing",
+   "drills": [
+    {
+     "ko": "저는 사람 이름을 잘 기억하는 편이에요.",
+     "en": "I'm pretty good at remembering people's names."
+    },
+    {
+     "ko": "제 남동생은 요리를 정말 잘해요.",
+     "en": "My brother is really good at cooking."
+    },
+    {
+     "ko": "저는 길 찾는 걸 잘 못해요.",
+     "en": "I'm not very good at finding my way."
+    },
+    {
+     "ko": "아이들은 새 기술을 배우는 걸 잘해요.",
+     "en": "Children are good at learning new technology."
+    },
+    {
+     "ko": "저는 돈 관리하는 걸 잘 못해요.",
+     "en": "I'm not good at managing money."
+    },
+    {
+     "ko": "모임에 가면 특히 처음 보는 사람과 꽤 잘 이야기해요.",
+     "en": "I'm pretty good at talking to strangers, especially at gatherings."
+    },
+    {
+     "ko": "저는 무언가를 오래 꾸준히 하는 걸 정말 잘해요.",
+     "en": "I'm really good at sticking to things for a long time."
+    },
+    {
+     "ko": "그림은 그렇게 잘 못 그리지만, 수학 문제는 꽤 잘 풀어요.",
+     "en": "I'm not that good at painting, but I'm pretty good at solving math problems."
+    },
+    {
+     "ko": "그녀는 사람들이 슬플 때 특히 그 마음을 정말 잘 이해해요.",
+     "en": "She's really good at understanding how people feel, especially when they're sad."
+    },
+    {
+     "ko": "저는 제가 아는 걸 다른 사람에게 설명하는 걸 꽤 잘해요.",
+     "en": "I'm pretty good at explaining what I know to other people."
+    }
+   ],
+   "own": true,
+   "swap": [
+    "정말: really → so, genuinely, seriously",
+    "꽤: pretty → quite(같은 세기), fairly(그럭저럭), reasonably(무난하게, 겸손하게)",
+    "못하다: not that good at → not very good at, not great at",
+    "끼워 넣어도 되는 말: naturally(원래, 타고나길), surprisingly(의외로), actually(사실), always(늘) — 예: I'm surprisingly good at cooking."
+   ],
+   "para": {
+    "list": [
+     {
+      "en": "be skilled at",
+      "ko": "~에 능숙하다"
+     },
+     {
+      "en": "have good ~ skills",
+      "ko": "~ 능력이 좋다"
+     }
+    ],
+    "text": "The assistant must *be good at dealing with* customers.",
+    "question": "The assistant needs *good* customer service *skills*.",
+    "ko": "직원은 고객을 잘 응대해야 한다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "have a knack for",
+      "ko": "~에 재주가 있다"
+     },
+     {
+      "en": "not my strong point",
+      "ko": "내 강점은 아닌"
+     }
+    ],
+    "notes": [
+     "*good for*는 몸에 좋은, *good with*는 잘 다루는",
+     "조금 낮춰 말할 때 *I'm not bad at*"
+    ]
+   }
+  },
+  {
+   "id": "v057",
+   "group": "문법 틀",
+   "word": "be used to + -ing",
+   "blank": "I'm used to working",
+   "ko": "~하는 데 익숙하다 (지금)",
+   "example": "I'm used to working long hours, so it doesn't bother me.",
+   "added": "2026-12-12",
+   "cue": "'지금 ~하는 데 익숙하다' (be 동사 + used to + -ing)",
+   "chunks": [
+    "be used to + -ing (~에 익숙하다)",
+    "get used to + -ing (~에 익숙해지다)",
+    "used to + 동사원형 (예전에 ~하곤 했다)"
+   ],
+   "examples": [
+    {
+     "en": "I'm not used to getting up so early.",
+     "blank": "used to getting up"
+    },
+    {
+     "en": "It took me a month to get used to driving on the left.",
+     "blank": "get used to driving"
+    },
+    {
+     "en": "She is used to living alone.",
+     "blank": "is used to living"
+    },
+    {
+     "en": "I used to play football every weekend, but I don't anymore.",
+     "blank": "I used to play"
+    },
+    {
+     "en": "We used to live in a small village.",
+     "blank": "used to live"
+    }
+   ],
+   "mode": "say",
+   "sayCue": "지금은 어떤 일에 익숙하다고 말하기 (used to 뒤에 -ing)",
+   "check": "(am|'m|is|'s|are|'re|was|were|get|got|getting)( not)? used to \\w+ing",
+   "drills": [
+    {
+     "ko": "저는 일찍 일어나는 데 익숙해요.",
+     "en": "I'm used to getting up early."
+    },
+    {
+     "ko": "처음엔 힘들었지만, 지금은 혼자 사는 데 익숙해요.",
+     "en": "It was hard at first, but now I'm used to living alone."
+    },
+    {
+     "ko": "저는 사람 많은 곳에서 일하는 데 익숙해요.",
+     "en": "I'm used to working in busy places."
+    },
+    {
+     "ko": "대부분의 사람들은 휴대폰으로 돈을 내는 데 익숙해요.",
+     "en": "Most people are used to paying with their phones."
+    },
+    {
+     "ko": "저는 아직 영어로 말하는 데 익숙하지 않아요.",
+     "en": "I'm not used to speaking English yet."
+    }
+   ],
+   "para": {
+    "list": [
+     {
+      "en": "be accustomed to",
+      "ko": "~에 익숙하다"
+     },
+     {
+      "en": "be familiar with",
+      "ko": "~을 잘 알다"
+     }
+    ],
+    "text": "Night staff *are used to* working alone.",
+    "question": "Night staff *are accustomed to* working alone.",
+    "ko": "야간 직원은 혼자 일하는 데 익숙하다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "unfamiliar with",
+      "ko": "~이 낯선"
+     },
+     {
+      "en": "adapt",
+      "ko": "적응하다"
+     }
+    ],
+    "notes": [
+     "아직 낯설면 *I'm not used to -ing*",
+     "소리가 같아서 앞에 be동사가 있는지로 구분"
+    ]
+   }
+  },
+  {
+   "id": "v058",
+   "group": "문법 틀",
+   "word": "make + 사람 + feel + 형용사",
+   "blank": "makes me feel",
+   "ko": "…를 ~한 기분이 들게 하다",
+   "example": "Rainy weather makes me feel a little sad.",
+   "added": "2026-12-12",
+   "cue": "Part 1 · 날씨·음악·운동이 내 기분을 어떻게 만드는지 말하기",
+   "chunks": [
+    "make + 사람 + feel + 형용사",
+    "make + 사람 + 형용사 (make me happy)",
+    "make + 사람 + 동사원형 (make me laugh)"
+   ],
+   "examples": [
+    {
+     "en": "Listening to calm music makes me feel relaxed.",
+     "blank": "makes me feel"
+    },
+    {
+     "en": "A short walk after lunch makes me feel more awake.",
+     "blank": "makes me feel"
+    },
+    {
+     "en": "Long meetings make people feel tired.",
+     "blank": "make people feel"
+    },
+    {
+     "en": "Living near the sea made me feel calm.",
+     "blank": "made me feel"
+    },
+    {
+     "en": "Exercise always makes me feel better.",
+     "blank": "makes me feel"
+    }
+   ],
+   "mode": "say",
+   "sayCue": "날씨·음악·운동 같은 것이 내 기분을 어떻게 만드는지 말하기",
+   "check": "(make|makes|made) (me|people|us|them|him|her) feel",
+   "drills": [
+    {
+     "ko": "비 오는 날은 저를 좀 우울하게 해요.",
+     "en": "Rainy days make me feel a bit down."
+    },
+    {
+     "ko": "따뜻한 차 한 잔을 마시면 마음이 편안해져요.",
+     "en": "A cup of hot tea makes me feel relaxed."
+    },
+    {
+     "ko": "시끄러운 음악은 저를 피곤하게 해요.",
+     "en": "Loud music makes me feel tired."
+    },
+    {
+     "ko": "아침에 운동하면 하루 종일 상쾌해요.",
+     "en": "Working out in the morning makes me feel fresh all day."
+    },
+    {
+     "ko": "그 영화를 보고 나니 행복한 기분이 들었어요.",
+     "en": "The film made me feel happy."
+    }
+   ],
+   "tips": {
+    "words": [
+     {
+      "en": "cheer me up",
+      "ko": "기운 나게 하다"
+     },
+     {
+      "en": "calm me down",
+      "ko": "진정시키다"
+     }
+    ],
+    "notes": [
+     "내 기분은 *relaxed*, 기분을 만드는 것은 *relaxing*",
+     "good·happy만 반복하지 말고 *energetic · refreshed*로 바꿔 말하기"
+    ]
+   }
+  },
+  {
+   "id": "v059",
+   "group": "문법 틀",
+   "word": "barely + 동사원형",
+   "blank": "I barely sing",
+   "ko": "거의 ~하지 않다",
+   "example": "These days, I barely sing.",
+   "added": "2026-12-12",
+   "cue": "Part 1 · 요즘 거의 하지 않는 일을 말하기 (주어에 맞는 동사 모양)",
+   "accept": [],
+   "chunks": [
+    "barely + 동사 (거의 ~ 않다)",
+    "could barely + 동사원형 (겨우 ~할 수 있었다)",
+    "hardly ever / rarely + 동사 (거의 ~ 않다)"
+   ],
+   "examples": [
+    {
+     "en": "I barely watch TV anymore.",
+     "blank": "I barely watch"
+    },
+    {
+     "en": "I was so tired that I could barely keep my eyes open.",
+     "blank": "could barely keep"
+    },
+    {
+     "en": "We barely had time to eat lunch.",
+     "blank": "barely had"
+    },
+    {
+     "en": "I hardly ever eat fast food.",
+     "blank": "I hardly ever eat"
+    },
+    {
+     "en": "She rarely goes out on weeknights.",
+     "blank": "rarely goes"
+    }
+   ],
+   "mode": "say",
+   "sayCue": "요즘 거의 하지 않는 일 말하기 (barely 뒤에 동사원형)",
+   "check": "barely \\w+",
+   "drills": [
+    {
+     "ko": "요즘 저는 TV를 거의 안 봐요.",
+     "en": "These days, I barely watch TV."
+    },
+    {
+     "ko": "저는 평일에는 요리를 거의 안 해요.",
+     "en": "I barely cook on weekdays."
+    },
+    {
+     "ko": "너무 바빠서 점심 먹을 시간도 거의 없었어요.",
+     "en": "I was so busy that I barely had time for lunch."
+    },
+    {
+     "ko": "저는 요즘 친구들을 거의 못 만나요.",
+     "en": "I barely see my friends these days."
+    },
+    {
+     "ko": "제 아버지는 휴대폰을 거의 안 쓰세요.",
+     "en": "My father barely uses his phone."
+    }
+   ],
+   "para": {
+    "list": [
+     {
+      "en": "hardly (ever)",
+      "ko": "거의 ~하지 않다"
+     },
+     {
+      "en": "scarcely",
+      "ko": "거의 ~하지 않다 (격식)"
+     }
+    ],
+    "text": "Some students *barely* use the library.",
+    "question": "Some students *hardly ever* use the library.",
+    "ko": "일부 학생은 도서관을 거의 이용하지 않는다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "hardly any",
+      "ko": "거의 없는"
+     },
+     {
+      "en": "once in a while",
+      "ko": "가끔"
+     }
+    ],
+    "notes": [
+     "*work hard*는 열심히 일하다, *hardly work*는 거의 일하지 않다",
+     "조동사가 있으면 그 뒤에 *I can barely hear you*"
+    ]
+   }
+  },
+  {
+   "id": "v060",
+   "group": "문법 틀",
+   "word": "might as well + 동사원형",
+   "blank": "might as well stay",
+   "ko": "(다른 선택이 별로 없으니) ~하는 게 낫겠다",
+   "example": "It's raining, so I might as well stay home and watch a film.",
+   "added": "2026-12-12",
+   "cue": "Part 1 · 딱히 할 게 없으니 '그냥 ~하는 게 낫다'고 말하기",
+   "chunks": [
+    "might as well + 동사원형",
+    "may as well + 동사원형 (같은 뜻)",
+    "might as well + 동사원형 + while ~ (~하는 김에)"
+   ],
+   "examples": [
+    {
+     "en": "The bus isn't coming, so we might as well walk.",
+     "blank": "might as well walk",
+     "ko": "그냥 걷는 게 낫겠다"
+    },
+    {
+     "en": "If I can't go out, I might as well scroll through my phone.",
+     "blank": "might as well scroll",
+     "ko": "그냥 (폰을) 넘겨 보는 게 낫겠다"
+    },
+    {
+     "en": "We're already here, so we might as well have a look.",
+     "blank": "might as well have",
+     "ko": "그냥 (구경을) 하는 게 낫겠다"
+    },
+    {
+     "en": "The shop is closed, so you may as well go home.",
+     "blank": "may as well go",
+     "ko": "그냥 가는 게 낫겠다 (might 대신)"
+    },
+    {
+     "en": "Since the tickets are free, we might as well go.",
+     "blank": "might as well go",
+     "ko": "그냥 가는 게 낫겠다"
+    }
+   ],
+   "exampleKo": "그냥 머무는 게 낫겠다",
+   "mode": "say",
+   "sayCue": "딱히 다른 선택이 없으니 '그냥 ~하는 게 낫겠다'고 말하기",
+   "check": "(might|may) as well \\w+",
+   "drills": [
+    {
+     "ko": "비가 오니까 그냥 집에서 영화나 보는 게 낫겠어요.",
+     "en": "It's raining, so I might as well stay home and watch a film."
+    },
+    {
+     "ko": "버스가 안 오니까 그냥 걸어가는 게 낫겠어요.",
+     "en": "The bus isn't coming, so we might as well walk."
+    },
+    {
+     "ko": "어차피 일찍 깼으니까 그냥 헬스장에 가는 게 낫겠어요.",
+     "en": "I'm already awake, so I might as well go to the gym."
+    },
+    {
+     "ko": "할 일이 없으니까 그냥 방 청소나 하는 게 낫겠어요.",
+     "en": "I have nothing to do, so I might as well clean my room."
+    },
+    {
+     "ko": "표가 공짜니까 그냥 가 보는 게 낫겠어요.",
+     "en": "The tickets are free, so we might as well go."
+    }
+   ],
+   "tips": {
+    "words": [
+     {
+      "en": "while I'm at it",
+      "ko": "하는 김에"
+     },
+     {
+      "en": "Why not?",
+      "ko": "안 될 것 없지"
+     }
+    ],
+    "notes": [
+     "하고 싶어서가 아니라 손해 볼 것 없어서 하는 느낌",
+     "구어라 에세이에는 안 어울림"
+    ]
+   }
+  },
+  {
+   "id": "v063",
+   "group": "단어",
+   "word": "mostly",
+   "blank": "mostly",
+   "ko": "주로, 대부분",
+   "example": "I mostly listen to music when I work out at the gym.",
+   "syn": "usually, mainly",
+   "added": "2026-12-12",
+   "cue": "'주로 ~한다' · 습관이 대부분 어떤지 말할 때 동사 앞에",
+   "chunks": [
+    "mostly + 동사 (주로 ~하다)",
+    "most + 복수 명사 (대부분의 ~)",
+    "almost all + 명사 (거의 모든 ~)"
+   ],
+   "examples": [
+    {
+     "en": "My friends are mostly people from university.",
+     "blank": "mostly"
+    },
+    {
+     "en": "I mostly eat at home on weekdays.",
+     "blank": "mostly"
+    },
+    {
+     "en": "Most people in my office take the subway.",
+     "blank": "Most people"
+    },
+    {
+     "en": "Almost all the shops close at nine.",
+     "blank": "Almost all the shops"
+    },
+    {
+     "en": "The weather here is mostly dry in autumn.",
+     "blank": "mostly"
+    }
+   ],
+   "mode": "say",
+   "sayCue": "습관이 대부분 어떤지 '주로 ~해요'라고 말하기",
+   "check": "\\bmostly\\b",
+   "drills": [
+    {
+     "ko": "저는 주로 운동할 때 음악을 들어요.",
+     "en": "I mostly listen to music when I work out."
+    },
+    {
+     "ko": "저는 주말에는 주로 집에서 쉬어요.",
+     "en": "I mostly stay home and rest on weekends."
+    },
+    {
+     "ko": "제 친구들은 대부분 대학 동기예요.",
+     "en": "My friends are mostly people from university."
+    },
+    {
+     "ko": "저는 주로 저녁에 공부해요.",
+     "en": "I mostly study in the evening."
+    },
+    {
+     "ko": "저는 주로 온라인으로 옷을 사요.",
+     "en": "I mostly buy clothes online."
+    }
+   ],
+   "para": {
+    "list": [
+     {
+      "en": "mainly",
+      "ko": "주로"
+     },
+     {
+      "en": "largely",
+      "ko": "대체로"
+     },
+     {
+      "en": "the majority of",
+      "ko": "대다수의"
+     }
+    ],
+    "text": "The visitors are *mostly* retired people.",
+    "question": "*The majority of* visitors are retired.",
+    "ko": "방문객은 대부분 은퇴한 사람이다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "for the most part",
+      "ko": "대체로"
+     },
+     {
+      "en": "entirely",
+      "ko": "전부"
+     },
+     {
+      "en": "partly",
+      "ko": "부분적으로"
+     }
+    ],
+    "notes": [
+     "대부분이라는 뜻이라 예외가 있음",
+     "문제에 *all*이 있으면 같은 뜻이 아님"
+    ]
+   }
+  },
+  {
+   "id": "v064",
+   "group": "단어",
+   "word": "once every (two weeks)",
+   "blank": "once every two weeks",
+   "ko": "(2주)에 한 번",
+   "example": "I go to the cinema about once every two weeks.",
+   "added": "2026-12-12",
+   "cue": "Part 1 How often 질문 · 얼마나 자주 하는지 횟수로 답하기",
+   "chunks": [
+    "once every + 숫자 + 복수 명사 (~에 한 번)",
+    "once / twice / three times a + 단수 명사",
+    "every + 숫자 + 복수 명사 (~마다)"
+   ],
+   "examples": [
+    {
+     "en": "We visit my grandparents once every three months.",
+     "blank": "once every three months"
+    },
+    {
+     "en": "The bins are collected once a week.",
+     "blank": "once a week"
+    },
+    {
+     "en": "I get my hair cut every six weeks or so.",
+     "blank": "every six weeks"
+    },
+    {
+     "en": "I go swimming twice a week.",
+     "blank": "twice a week"
+    },
+    {
+     "en": "The meeting is held once a month.",
+     "blank": "once a month"
+    }
+   ],
+   "mode": "say",
+   "sayCue": "얼마나 자주 하는지 '~에 한 번'으로 답하기",
+   "check": "once every \\w+ \\w+",
+   "drills": [
+    {
+     "ko": "저는 2주에 한 번 정도 영화관에 가요.",
+     "en": "I go to the cinema about once every two weeks."
+    },
+    {
+     "ko": "저는 세 달에 한 번 머리를 잘라요.",
+     "en": "I get my hair cut once every three months."
+    },
+    {
+     "ko": "저는 두 달에 한 번 고향에 내려가요.",
+     "en": "I go back to my hometown once every two months."
+    },
+    {
+     "ko": "저희 팀은 3주에 한 번 같이 저녁을 먹어요.",
+     "en": "My team has dinner together once every three weeks."
+    },
+    {
+     "ko": "저는 사흘에 한 번 달리기를 해요.",
+     "en": "I go running once every three days."
+    }
+   ],
+   "para": {
+    "list": [
+     {
+      "en": "fortnightly",
+      "ko": "2주에 한 번 (영국식)"
+     },
+     {
+      "en": "every other week",
+      "ko": "한 주 걸러 한 번"
+     }
+    ],
+    "text": "The group meets *once every two weeks*.",
+    "question": "The group holds *fortnightly* meetings.",
+    "ko": "그 모임은 2주에 한 번 모인다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "annual",
+      "ko": "매년의"
+     },
+     {
+      "en": "biannual",
+      "ko": "1년에 두 번의"
+     },
+     {
+      "en": "on a regular basis",
+      "ko": "정기적으로"
+     }
+    ],
+    "notes": [
+     "How often 질문에는 횟수를 먼저 말하고 이유를 붙임",
+     "*once in two weeks*보다 *once every two weeks*가 자연스러움"
+    ]
+   }
+  },
+  {
+   "id": "v067",
+   "group": "스피킹 틀",
+   "word": "The most important thing is (not) to ~",
+   "blank": "The most important thing is",
+   "ko": "가장 중요한 건 ~하는(안 하는) 거예요 (핵심 조언 말하기)",
+   "example": "The most important thing is not to lose sight of your goal.",
+   "added": "2026-12-13",
+   "cue": "Part 1·3 · 무엇이 가장 중요한지 묻거나 조언을 구할 때 핵심 한 가지 말하기",
+   "chunks": [
+    "The most important thing is to + 동사원형",
+    "The most important thing is not to + 동사원형 (~하지 않는 게 가장 중요)",
+    "The main thing is to ~ (더 가벼운 말투)"
+   ],
+   "mode": "say",
+   "sayCue": "가장 중요한 게 무엇인지 한 문장으로 말하기 (is 뒤에 to + 동사원형)",
+   "check": "(most important|main) thing is (not )?to \\w+",
+   "drills": [
+    {
+     "ko": "가장 중요한 건 목표를 잃지 않는 거예요.",
+     "en": "The most important thing is not to lose sight of your goal."
+    },
+    {
+     "ko": "가장 중요한 건 잠을 충분히 자는 거예요.",
+     "en": "The most important thing is to get enough sleep."
+    },
+    {
+     "ko": "새 언어를 배울 때 가장 중요한 건 포기하지 않는 거예요.",
+     "en": "When you learn a new language, the most important thing is not to give up."
+    },
+    {
+     "ko": "면접에서 가장 중요한 건 솔직하게 말하는 거예요.",
+     "en": "In an interview, the most important thing is to be honest."
+    },
+    {
+     "ko": "가장 중요한 건 자기 자신과 남을 비교하지 않는 거예요.",
+     "en": "The most important thing is not to compare yourself with others."
+    }
+   ],
+   "para": {
+    "list": [
+     {
+      "en": "above all",
+      "ko": "무엇보다"
+     },
+     {
+      "en": "the top priority",
+      "ko": "가장 우선할 일"
+     },
+     {
+      "en": "essential",
+      "ko": "꼭 필요한"
+     }
+    ],
+    "text": "*The most important thing is to* arrive on time.",
+    "question": "Arriving on time is *the top priority*.",
+    "ko": "제시간에 오는 것이 가장 중요하다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "make sure",
+      "ko": "꼭 ~하다"
+     },
+     {
+      "en": "avoid -ing",
+      "ko": "~을 피하다"
+     }
+    ],
+    "notes": [
+     "앞에 do가 있으면 to를 빼도 됨 *The main thing you need to do is listen*",
+     "조언 편지에도 쓸 수 있음"
+    ]
+   }
+  },
+  {
+   "id": "v068",
+   "group": "스피킹 틀",
+   "word": "I (really) wanted to tell you (that) ~",
+   "blank": "I wanted to tell you",
+   "ko": "꼭 ~라고 전하고 싶었어요 (마음속 말을 전하기)",
+   "example": "I really wanted to tell you that I'm sorry.",
+   "added": "2026-12-13",
+   "cue": "Part 2 · 누군가에게 하고 싶었던 말·사과·고마움을 전한 일 말하기",
+   "chunks": [
+    "I wanted to tell you that ~ (~라고 말해 주고 싶었어요)",
+    "I wanted to say sorry / thank you (사과·고마움 전하기)",
+    "I just wanted to let you know that ~ (그냥 알려 주고 싶었어요)"
+   ],
+   "mode": "say",
+   "sayCue": "꼭 전하고 싶었던 말을 '~라고 말하고 싶었어요'로 말하기",
+   "check": "wanted to (tell|say)",
+   "drills": [
+    {
+     "ko": "꼭 미안하다고 전해 주고 싶었어요.",
+     "en": "I really wanted to tell you that I'm sorry."
+    },
+    {
+     "ko": "그날 도와줘서 고맙다고 말하고 싶었어요.",
+     "en": "I wanted to say thank you for helping me that day."
+    },
+    {
+     "ko": "네가 정말 자랑스럽다고 말해 주고 싶었어.",
+     "en": "I wanted to tell you that I'm really proud of you."
+    },
+    {
+     "ko": "늦어서 죄송하다고 말씀드리고 싶었어요.",
+     "en": "I wanted to say sorry for being late."
+    },
+    {
+     "ko": "네 조언이 큰 도움이 됐다고 말해 주고 싶었어.",
+     "en": "I wanted to tell you that your advice really helped me."
+    }
+   ],
+   "tips": {
+    "words": [
+     {
+      "en": "I've been meaning to",
+      "ko": "~하려고 계속 생각했어"
+     },
+     {
+      "en": "from the bottom of my heart",
+      "ko": "진심으로"
+     }
+    ],
+    "notes": [
+     "과거형 wanted는 지난 일이 아니라 조심스럽게 꺼내는 느낌",
+     "*just*를 넣으면 더 가벼워짐"
+    ]
+   }
+  },
+  {
+   "id": "v069",
+   "group": "스피킹 틀",
+   "word": "used to + 동사원형",
+   "blank": "used to eat out",
+   "ko": "예전엔 ~하곤 했어요 (지금은 안 하는 과거 습관)",
+   "example": "I used to eat out every day.",
+   "added": "2026-12-13",
+   "cue": "Part 1·3 · 어릴 때나 예전 습관을 지금과 비교해서 말하기",
+   "chunks": [
+    "used to + 동사원형 (예전엔 ~했다)",
+    "didn't use to + 동사원형 (예전엔 안 했다)",
+    "be used to + -ing (~에 익숙하다, 다른 뜻)"
+   ],
+   "mode": "say",
+   "sayCue": "예전엔 ~하곤 했는데 지금은 아니라고 말하기 (used to 뒤에 동사원형)",
+   "check": "(?<!\\b(?:am|is|are|was|were|be|been|get|got|getting|'m|'s|'re) )used to (?!\\w+ing\\b)\\w+",
+   "drills": [
+    {
+     "ko": "예전엔 매일 밖에서 사 먹곤 했어요.",
+     "en": "I used to eat out every day."
+    },
+    {
+     "ko": "어렸을 때는 방과 후에 친구들이랑 축구를 하곤 했어요.",
+     "en": "When I was a kid, I used to play football with my friends after school."
+    },
+    {
+     "ko": "예전엔 버스로 출근했는데, 지금은 걸어가요.",
+     "en": "I used to take the bus to work, but now I walk."
+    },
+    {
+     "ko": "사람들은 예전엔 서로 손편지를 쓰곤 했어요.",
+     "en": "People used to write letters to each other."
+    },
+    {
+     "ko": "예전엔 늦게 자곤 했는데, 지금은 열한 시 전에 자요.",
+     "en": "I used to stay up late, but now I go to bed before eleven."
+    }
+   ],
+   "para": {
+    "list": [
+     {
+      "en": "formerly",
+      "ko": "예전에는"
+     },
+     {
+      "en": "in the past",
+      "ko": "과거에"
+     },
+     {
+      "en": "no longer",
+      "ko": "더 이상 ~ 아닌"
+     }
+    ],
+    "text": "The museum *used to be* a factory.",
+    "question": "The building was *formerly* a factory.",
+    "ko": "그 건물은 예전에 공장이었다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "back then",
+      "ko": "그 시절에는"
+     },
+     {
+      "en": "these days",
+      "ko": "요즘은"
+     }
+    ],
+    "notes": [
+     "지문의 *used to*는 지금은 아니라는 뜻",
+     "문제가 지금도 그렇다고 하면 FALSE",
+     "부정문·의문문은 *did* 뒤라 *use to*"
+    ]
+   }
+  },
+  {
+   "id": "v070",
+   "group": "스피킹 틀",
+   "word": "It depends on ~",
+   "blank": "It depends on",
+   "ko": "~에 따라 달라요 (한 가지로 답하기 어려울 때)",
+   "example": "It depends on the weather.",
+   "added": "2026-12-13",
+   "cue": "Part 1·3 · 'A냐 B냐' 질문에 딱 잘라 말하기 어려울 때 기준을 먼저 말하기",
+   "chunks": [
+    "It depends on + 명사 (~에 따라 달라요)",
+    "It depends on how/what/whether + 문장",
+    "It (all) depends. (상황에 따라 달라요, 짧게)"
+   ],
+   "mode": "say",
+   "sayCue": "딱 잘라 답하기 어려울 때 '~에 따라 달라요'로 시작하기",
+   "check": "(it|that) (all |really )?depends on",
+   "drills": [
+    {
+     "ko": "날씨에 따라 달라요.",
+     "en": "It depends on the weather."
+    },
+    {
+     "ko": "제가 얼마나 바쁜지에 따라 달라요.",
+     "en": "It depends on how busy I am."
+    },
+    {
+     "ko": "누구와 같이 가느냐에 따라 달라요.",
+     "en": "It depends on who I'm going with."
+    },
+    {
+     "ko": "그건 나이에 따라 달라요.",
+     "en": "It depends on your age."
+    },
+    {
+     "ko": "그건 돈이 얼마나 드느냐에 따라 달라요.",
+     "en": "It depends on how much it costs."
+    }
+   ],
+   "para": {
+    "list": [
+     {
+      "en": "vary according to",
+      "ko": "~에 따라 다르다"
+     },
+     {
+      "en": "be determined by",
+      "ko": "~에 의해 정해지다"
+     }
+    ],
+    "text": "The price *depends on* the size of the room.",
+    "question": "Prices *vary according to* room size.",
+    "ko": "가격은 방 크기에 따라 다르다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "it varies",
+      "ko": "그때그때 달라요"
+     },
+     {
+      "en": "in some cases",
+      "ko": "어떤 경우에는"
+     }
+    ],
+    "notes": [
+     "이 말로 끝내지 말고 두 경우로 나눠 답함 *If ~, but if ~*",
+     "전치사 of는 틀림 !depend of!"
+    ]
+   }
+  }
+ ]
+}
