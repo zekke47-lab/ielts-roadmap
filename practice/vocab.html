@@ -822,7 +822,7 @@
     }
     if (open) {
       if (c.syn) extra += `<div class="syn">같은 뜻(알아보기용): ${esc(c.syn)}</div>`;
-      if (c.pair) extra += `<div class="pair">${esc(c.pair)}</div>`;
+      if (c.tips) extra += `<div class="pair">${[...c.tips.words.map((x) => `<b>${esc(x.en)}</b> · ${esc(x.ko)}`), ...c.tips.notes.map((t, i) => `📌 ${i + 1}. ${esc(t).replace(/\*([^*]+)\*/g, '<b>$1</b>').replace(/!([^!]+)!/g, '<s>$1</s>')}`)].join('<br>')}</div>`;
     }
     renderCard(h, open ? extra : null);
 
@@ -1074,7 +1074,7 @@
       const seenN = Math.min(list.length, (exSeen[cur.id] || 0) + 1), now = exIdx(cur);
       const before = list.slice(0, seenN).map((e, k) => ({ e, k })).filter((o) => o.k !== now);
       if (before.length) extra += `<div class="box seen"><div class="t">앞서 연습한 문장</div>${before.map((o) => `<div class="answer-item">● ${markChunk(o.e.en, c)}</div>`).join('')}</div>`;
-      if (c.pair) extra += `<div class="pair">${esc(c.pair)}</div>`;
+      if (c.tips) extra += `<div class="pair">${[...c.tips.words.map((x) => `<b>${esc(x.en)}</b> · ${esc(x.ko)}`), ...c.tips.notes.map((t, i) => `📌 ${i + 1}. ${esc(t).replace(/\*([^*]+)\*/g, '<b>$1</b>').replace(/!([^!]+)!/g, '<s>$1</s>')}`)].join('<br>')}</div>`;
       extra = timingHtml('녹음 시작 후 첫 소리까지') + extra;
     }
     renderCard(h, open ? extra : null);

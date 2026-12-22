@@ -48,11 +48,9 @@
      "ctx": "Reading GT Section 2 · 지역 센터 소개문"
     }
    ],
-   "pair": "in 뒤에는 명사나 -ing형이 옵니다. 예: play a key role in reducing waste.",
    "exampleTrans": "부모는 아이들의 식습관을 만드는 데 핵심적인 역할을 한다.",
    "exampleCtx": "Writing Task 2 · 아이 건강·교육 에세이에서 책임 주체 말하기",
    "tideOnly": true,
-   "examTip": "역할이 크면 a major role, 작으면 a minor role. role 앞의 a를 빼지 마세요.",
    "para": {
     "list": [
      {
@@ -67,6 +65,22 @@
     "text": "Bees *play a key role in* food production.",
     "question": "Bees *are crucial to* food production.",
     "ko": "벌은 식량 생산에 매우 중요하다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "pivotal",
+      "ko": "매우 중요한"
+     },
+     {
+      "en": "a contributing factor",
+      "ko": "여러 원인 중 하나"
+     }
+    ],
+    "notes": [
+     "*a key role*은 여러 중요한 역할 중 하나라는 뜻",
+     "문제에 *the most important*가 있으면 지문보다 센 말이라 같은 뜻이 아님"
+    ]
    }
   },
   {
@@ -76,7 +90,6 @@
    "blank": "reserved for",
    "ko": "(특정 사람·용도를 위해) 따로 잡아 둔, 예약된",
    "example": "Ten parking spaces are reserved for staff on early shifts.",
-   "pair": "reserve는 예약하거나 따로 확보하다, preserve는 보존하다입니다.",
    "added": "2026-12-09",
    "chunks": [
     "be reserved for + 사람·용도 (~을 위해 따로 잡아 두다)",
@@ -129,7 +142,6 @@
    "exampleKo": "(~을 위해) 따로 잡아 둔",
    "exampleTrans": "주차 공간 10곳은 이른 근무조 직원용으로 따로 잡혀 있다.",
    "exampleCtx": "Reading GT Section 2 · 직장 안내문 / Listening Section 2 · 시설 안내",
-   "examTip": "The seats are reserved for staff. (직원 전용) fully booked는 예약이 모두 찼다는 뜻입니다.",
    "para": {
     "list": [
      {
@@ -144,6 +156,26 @@
     "text": "These spaces are *reserved for staff*.",
     "question": "*Only staff* can park in these spaces.",
     "ko": "이 주차 자리는 직원만 쓸 수 있다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "vacant",
+      "ko": "비어 있는"
+     },
+     {
+      "en": "occupied",
+      "ko": "사용 중인"
+     },
+     {
+      "en": "fully booked",
+      "ko": "예약이 다 찬"
+     }
+    ],
+    "notes": [
+     "표지판의 *Reserved*는 정해진 사람만 쓸 수 있다는 뜻",
+     "*have reservations about*은 예약이 아니라 ~이 걱정된다는 뜻"
+    ]
    }
   },
   {
@@ -184,7 +216,6 @@
      "ctx": "Writing Task 2 · 교육·기술 에세이"
     }
    ],
-   "pair": "have access to 뒤에 이용할 수 있는 대상을 붙입니다. 예: have access to healthcare.",
    "exampleTrans": "많은 농촌 주민은 믿을 만한 대중교통을 이용하지 못한다.",
    "exampleCtx": "Writing Task 2 · 교통·도시와 농촌 격차 에세이",
    "tideOnly": true,
@@ -192,7 +223,6 @@
     "have access to · ~을 이용할 수 있다",
     "equal access to · ~을 공평하게 이용할 기회"
    ],
-   "examTip": "access를 동사로 쓰면 to가 없습니다. 예: access the internet. 명사 access에는 a를 붙이지 않습니다.",
    "para": {
     "list": [
      {
@@ -207,6 +237,26 @@
     "text": "Members *have access to* the swimming pool.",
     "question": "The swimming pool *is available to* members.",
     "ko": "회원은 수영장을 이용할 수 있다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "wheelchair access",
+      "ko": "휠체어 출입"
+     },
+     {
+      "en": "gain access to",
+      "ko": "이용 권한을 새로 얻다"
+     },
+     {
+      "en": "unlimited access",
+      "ko": "무제한 이용"
+     }
+    ],
+    "notes": [
+     "리스닝 받아쓰기 철자 주의, c와 s가 두 개씩",
+     "*access* 동사로 쓰면 to 없음 *access the internet*"
+    ]
    }
   },
   {
@@ -216,7 +266,6 @@
    "blank": "preserved for future generations",
    "ko": "보존하다, (좋은 상태를) 지키다",
    "example": "Volunteers are trained so that the collection is preserved for future generations.",
-   "pair": "preserve는 원래 상태를 보존하다, reserve는 따로 예약하다입니다.",
    "added": "2026-12-09",
    "chunks": [
     "preserve + 명사 (~을 보존하다)",
@@ -271,7 +320,6 @@
    "exampleKo": "후손을 위해 보존되는",
    "exampleTrans": "소장품이 다음 세대를 위해 보존되도록 자원봉사자들이 교육을 받는다.",
    "exampleCtx": "Reading GT Section 2 · 박물관·도서관 자원봉사 안내문",
-   "examTip": "preserve historic buildings(역사적 건물 보존), conserve energy(에너지 절약).",
    "para": {
     "list": [
      {
@@ -286,6 +334,26 @@
     "text": "The old station has been carefully *preserved*.",
     "question": "The old station has been *kept in its original state*.",
     "ko": "오래된 역은 원래 모습대로 보존되었다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "conservation",
+      "ko": "(자연·환경) 보호"
+     },
+     {
+      "en": "preservation",
+      "ko": "보존 (명사)"
+     },
+     {
+      "en": "preservative",
+      "ko": "방부제"
+     }
+    ],
+    "notes": [
+     "*preserve*는 원래 모습대로 남기는 느낌, *conserve*는 아껴서 지키는 느낌",
+     "음식에 쓰면 상하지 않게 저장한다는 뜻 *preserve food*"
+    ]
    }
   },
   {
@@ -326,11 +394,9 @@
      "ctx": "Listening Section 2 · 교통 안내"
     }
    ],
-   "pair": "어려움을 겪는 사람은 for 뒤, 어려운 행동은 to 뒤에 둡니다. 예: make it difficult for me to sleep.",
    "exampleTrans": "높은 월세 때문에 젊은 사람들이 돈을 모으기 어렵다.",
    "exampleCtx": "Writing Task 2 · 주거비·청년 문제 에세이",
    "tideOnly": true,
-   "examTip": "누가 어려운지 말할 필요가 없으면 make it difficult to sleep이라고 써도 됩니다.",
    "para": {
     "list": [
      {
@@ -345,6 +411,27 @@
     "text": "Traffic noise *makes it difficult for* residents *to* sleep.",
     "question": "Residents *find it hard to* sleep because of traffic noise.",
     "ko": "차 소리 때문에 주민들이 잠들기 힘들다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "hinder",
+      "ko": "방해하다"
+     },
+     {
+      "en": "hamper",
+      "ko": "(진행을) 어렵게 하다"
+     },
+     {
+      "en": "an obstacle to",
+      "ko": "~의 걸림돌"
+     }
+    ],
+    "notes": [
+     "어렵게 만든다는 뜻이지 불가능하다는 뜻은 아님",
+     "문제에 *cannot*이 있으면 같은 뜻이 아님",
+     "it을 빼기 쉬움 !make difficult to sleep!"
+    ]
    }
   },
   {
@@ -354,7 +441,6 @@
    "blank": "exclusively to",
    "ko": "오직 ~에게만, ~만을 통해서 (= only)",
    "example": "Access to the booking system is granted exclusively to volunteers who have completed both stages.",
-   "pair": "exclusively는 only(오직)와 비슷합니다. 리딩·리스닝에서 두 표현을 연결하세요.",
    "added": "2026-12-09",
    "chunks": [
     "exclusively to + 사람 (~에게만)",
@@ -409,7 +495,6 @@
    "exampleKo": "오직 ~에게만",
    "exampleTrans": "예약 시스템 접근 권한은 두 단계를 모두 마친 자원봉사자에게만 주어진다.",
    "exampleCtx": "Reading GT Section 2 · 자원봉사 규정 안내문",
-   "examTip": "exclusively for staff(직원만), not exclusively for staff(직원만 이용하는 것은 아님).",
    "para": {
     "list": [
      {
@@ -428,6 +513,26 @@
     "text": "The lounge is *exclusively for* first-class passengers.",
     "question": "*Only* first-class passengers may use the lounge.",
     "ko": "라운지는 일등석 승객만 쓸 수 있다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "inclusive",
+      "ko": "모두 포함한"
+     },
+     {
+      "en": "excluding",
+      "ko": "~을 제외하고"
+     },
+     {
+      "en": "exclusive",
+      "ko": "독점적인, 고급의"
+     }
+    ],
+    "notes": [
+     "*mainly*와 *mostly*는 예외가 있어서 같은 뜻이 아님",
+     "*all-inclusive*는 추가 요금이 없다는 뜻"
+    ]
    }
   },
   {
@@ -468,11 +573,9 @@
      "ctx": "Writing Task 2 · 교육 선택 에세이"
     }
    ],
-   "pair": "take A into account는 판단할 때 A를 고려한다는 뜻입니다. 예: take cost into account.",
    "exampleTrans": "고용주는 근무표를 짤 때 이동 시간을 고려해야 한다.",
    "exampleCtx": "Writing Task 2 · 직장 환경 에세이",
    "tideOnly": true,
-   "examTip": "it은 반드시 중간에 둡니다: take it into account. 긴 목적어는 take into account 뒤에 올 수 있습니다.",
    "para": {
     "list": [
      {
@@ -487,6 +590,26 @@
     "text": "Your work experience will *be taken into account*.",
     "question": "The company will *consider* your work experience.",
     "ko": "회사는 경력을 고려할 것이다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "account for",
+      "ko": "~을 차지하다, ~의 이유가 되다"
+     },
+     {
+      "en": "on account of",
+      "ko": "~ 때문에"
+     },
+     {
+      "en": "take no account of",
+      "ko": "~을 전혀 고려하지 않다"
+     }
+    ],
+    "notes": [
+     "account가 들어간 표현은 뜻이 다 달라서 덩어리로 구분",
+     "it은 가운데에 *take it into account*"
+    ]
    }
   },
   {
@@ -496,7 +619,6 @@
    "blank": "conflict resolution",
    "ko": "갈등 해결, 분쟁 조정",
    "example": "All front-desk staff receive training in conflict resolution.",
-   "pair": "resolution은 문맥에 따라 해상도 또는 해결입니다. conflict resolution은 갈등 해결입니다.",
    "added": "2026-12-09",
    "chunks": [
     "training in conflict resolution (갈등 해결 교육)",
@@ -553,7 +675,6 @@
    "exampleKo": "갈등 해결",
    "exampleTrans": "모든 안내 데스크 직원은 갈등 해결 교육을 받는다.",
    "exampleCtx": "Reading GT Section 2 · 직원 교육 안내문",
-   "examTip": "resolve a dispute(분쟁을 해결하다) → resolution of a dispute(분쟁의 해결).",
    "para": {
     "list": [
      {
@@ -568,6 +689,26 @@
     "text": "Managers receive training in *conflict resolution*.",
     "question": "Managers learn how to *deal with disagreements*.",
     "ko": "관리자는 갈등을 해결하는 법을 배운다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "mediation",
+      "ko": "중재"
+     },
+     {
+      "en": "compromise",
+      "ko": "타협(하다)"
+     },
+     {
+      "en": "reach an agreement",
+      "ko": "합의에 이르다"
+     }
+    ],
+    "notes": [
+     "*conflict*는 일정이 겹친다는 뜻도 있음 *a scheduling conflict*",
+     "*resolution*은 새해 결심이라는 뜻도 있음 *a New Year's resolution*"
+    ]
    }
   },
   {
@@ -608,11 +749,9 @@
      "ctx": "Writing Task 1 · 설문 결과 비교"
     }
    ],
-   "pair": "be more likely to는 확실한 사실이 아니라 가능성이 더 높다는 뜻입니다. 예: Children are more likely to learn quickly.",
    "exampleTrans": "공원 근처에 사는 사람은 멀리 사는 사람보다 야외 운동을 할 가능성이 더 높다.",
    "exampleCtx": "Writing Task 2 · 도시 녹지·건강 에세이 / Task 1 비교",
    "tideOnly": true,
-   "examTip": "less likely to는 가능성이 더 낮다는 뜻입니다. 비교 대상은 than 뒤에 씁니다.",
    "para": {
     "list": [
      {
@@ -627,6 +766,27 @@
     "text": "Smokers *are more likely to* develop heart disease.",
     "question": "Smokers *have a higher chance of* developing heart disease.",
     "ko": "흡연자는 심장병에 걸릴 확률이 더 높다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "be unlikely to",
+      "ko": "~할 것 같지 않다"
+     },
+     {
+      "en": "tend to",
+      "ko": "~하는 경향이 있다"
+     },
+     {
+      "en": "the likelihood of",
+      "ko": "~할 가능성"
+     }
+    ],
+    "notes": [
+     "가능성만 말하는 표현",
+     "문제에 *always*나 *will*이 있으면 같은 뜻이 아님",
+     "에세이에서 단정을 피할 때 좋음"
+    ]
    }
   },
   {
@@ -636,7 +796,6 @@
    "blank": "provided that",
    "ko": "~라는 조건으로, ~라면 (= if, as long as)",
    "example": "Travel expenses can be claimed, provided that receipts are submitted within one month.",
-   "pair": "provided that은 뒤 조건이 충족되는 경우에만 허용한다는 뜻입니다. 예: You can enter provided that you have a ticket.",
    "added": "2026-12-09",
    "chunks": [
     "provided that + 주어 + 동사 (~라는 조건으로)",
@@ -690,7 +849,6 @@
    "exampleKo": "~라는 조건으로",
    "exampleTrans": "영수증을 한 달 안에 내면 교통비를 청구할 수 있다.",
    "exampleCtx": "Reading GT Section 2 · 회사 경비 규정",
-   "examTip": "only if도 필수 조건을 나타냅니다. provide for는 부양하거나 대비한다는 뜻이라 다릅니다.",
    "para": {
     "list": [
      {
@@ -709,6 +867,26 @@
     "text": "You may bring a guest *provided that* you book in advance.",
     "question": "Guests are allowed *only if* you book in advance.",
     "ko": "미리 예약해야만 손님을 데려올 수 있다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "unless",
+      "ko": "~하지 않으면"
+     },
+     {
+      "en": "subject to approval",
+      "ko": "승인을 받아야 확정되는"
+     },
+     {
+      "en": "a requirement",
+      "ko": "필수 조건"
+     }
+    ],
+    "notes": [
+     "뒤 문장은 미래 일이어도 현재형 *provided that it arrives tomorrow*",
+     "*will*은 안 씀"
+    ]
    }
   },
   {
@@ -749,11 +927,9 @@
      "ctx": "Reading GT Section 2 · 직장 업무 지침"
     }
    ],
-   "pair": "at the expense of 뒤에는 손해를 보는 대상이 옵니다.",
    "exampleTrans": "생산성이 높아진다고 해서 노동자의 건강이 희생되어서는 안 된다.",
    "exampleCtx": "Writing Task 2 · 일과 건강 에세이",
    "tideOnly": true,
-   "examTip": "예: benefit the economy at the expense of the environment(경제에는 이익이지만 환경에는 손해).",
    "para": {
     "list": [
      {
@@ -768,6 +944,26 @@
     "text": "Profits rose *at the expense of* workers' health.",
     "question": "Workers' health *suffered* as profits rose.",
     "ko": "이익은 늘었지만 직원들의 건강은 나빠졌다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "at your own expense",
+      "ko": "본인 부담으로"
+     },
+     {
+      "en": "expenses",
+      "ko": "(출장 등의) 경비"
+     },
+     {
+      "en": "sacrifice",
+      "ko": "희생하다"
+     }
+    ],
+    "notes": [
+     "*at the company's expense*는 회사가 비용을 낸다는 뜻이라 희생과 다름",
+     "Task 2에서 얻는 것과 잃는 것을 한 문장에 담을 때 좋음"
+    ]
    }
   },
   {
@@ -777,7 +973,6 @@
    "blank": "Under exceptional circumstances",
    "ko": "예외적인 상황에서는, 특별한 사정이 있을 때는",
    "example": "Under exceptional circumstances, such as sudden illness, a volunteer may phone the duty librarian.",
-   "pair": "under exceptional circumstances는 특별한 예외 상황에서만 가능하다는 뜻입니다.",
    "added": "2026-12-09",
    "chunks": [
     "under / in exceptional circumstances (예외적인 상황에서)",
@@ -844,7 +1039,6 @@
    ],
    "exampleTrans": "갑작스러운 질병 같은 예외적인 상황에서는 자원봉사자가 당직 사서에게 전화할 수 있다.",
    "exampleCtx": "Reading GT Section 2 · 자원봉사 규정 안내문",
-   "examTip": "규정에서 under normal circumstances(일반적인 상황)와 대비해 조건을 확인하세요.",
    "para": {
     "list": [
      {
@@ -859,6 +1053,26 @@
     "text": "Refunds are given only *under exceptional circumstances*.",
     "question": "Refunds are given only *in special cases*.",
     "ko": "환불은 특별한 경우에만 된다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "an exception",
+      "ko": "예외"
+     },
+     {
+      "en": "waive",
+      "ko": "(요금·규정을) 면제하다"
+     },
+     {
+      "en": "be exempt from",
+      "ko": "~에서 면제되다"
+     }
+    ],
+    "notes": [
+     "원칙은 안 되지만 예외가 있다는 뜻",
+     "문제에 *never*가 있으면 FALSE"
+    ]
    }
   },
   {
@@ -899,11 +1113,9 @@
      "ctx": "GT 편지 · 배송 처리 안내"
     }
    ],
-   "pair": "arrange for 뒤에는 실제로 행동할 사람을 씁니다. 예: arrange for a plumber to visit.",
    "exampleTrans": "기술자가 난방 시스템을 점검하도록 조치해 주실 수 있나요?",
    "exampleCtx": "GT 편지 · 집주인·관리인에게 수리 요청",
    "tideOnly": true,
-   "examTip": "arrange to visit은 내가 방문하기로 정하는 것, arrange for him to visit은 그가 방문하도록 조치하는 것입니다.",
    "para": {
     "list": [
      {
@@ -918,6 +1130,26 @@
     "text": "The landlord will *arrange for* an electrician *to visit*.",
     "question": "The landlord will *organise a visit from* an electrician.",
     "ko": "집주인이 전기 기사가 방문하도록 준비할 것이다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "an arrangement",
+      "ko": "준비, 합의"
+     },
+     {
+      "en": "rearrange",
+      "ko": "일정을 다시 잡다"
+     },
+     {
+      "en": "on arrival",
+      "ko": "도착하자마자"
+     }
+    ],
+    "notes": [
+     "arrange 뒤에 사람을 바로 못 둠 !arrange him to visit!",
+     "편지 요청 문장으로 *Could you arrange for someone to ~?*"
+    ]
    }
   },
   {
@@ -927,7 +1159,6 @@
    "blank": "obtain approval from",
    "ko": "(허가·승인을) 받다, 얻다",
    "example": "Staff must obtain approval from the Duty Manager before their shift begins.",
-   "pair": "obtain은 get보다 격식 있는 말로, 승인·정보 등을 얻을 때 씁니다.",
    "added": "2026-12-09",
    "chunks": [
     "obtain approval from + 사람 (~에게 승인을 받다)",
@@ -982,7 +1213,6 @@
    "exampleKo": "~에게서 승인을 받다",
    "exampleTrans": "직원은 근무를 시작하기 전에 당직 매니저의 승인을 받아야 한다.",
    "exampleCtx": "Reading GT Section 2 · 직장 규정",
-   "examTip": "obtain approval(승인받다), obtain information from the office(사무실에서 정보를 얻다).",
    "para": {
     "list": [
      {
@@ -1001,6 +1231,26 @@
     "text": "Staff must *obtain approval* before travelling.",
     "question": "Staff need to *get permission* before they travel.",
     "ko": "직원은 출장 전에 허가를 받아야 한다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "acquire",
+      "ko": "(지식·능력을) 얻다"
+     },
+     {
+      "en": "retain",
+      "ko": "계속 보유하다"
+     },
+     {
+      "en": "attain",
+      "ko": "(목표를) 이루다"
+     }
+    ],
+    "notes": [
+     "*obtain · retain · attain · contain*은 철자가 비슷해서 뜻을 따로 구분",
+     "안내문에서 *be obtained from* 뒤는 받는 곳, 장소 문제의 답 자리"
+    ]
    }
   },
   {
@@ -1041,11 +1291,9 @@
      "ctx": "스피킹 Part 2 · 여행 중 문제"
     }
    ],
-   "pair": "reimburse는 대신 지출한 비용을 돌려주는 말입니다. 예: reimburse me for travel expenses.",
    "exampleTrans": "수리 비용을 돌려주실 수 있나요?",
    "exampleCtx": "GT 편지 · 비용 청구",
    "tideOnly": true,
-   "examTip": "상품 대금을 환불하면 refund를 씁니다. 예: refund the purchase price.",
    "para": {
     "list": [
      {
@@ -1060,6 +1308,26 @@
     "text": "The company will *reimburse* staff *for* travel expenses.",
     "question": "Staff can *claim back* their travel costs.",
     "ko": "직원은 교통비를 돌려받을 수 있다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "reimbursement",
+      "ko": "비용 환급"
+     },
+     {
+      "en": "compensation",
+      "ko": "(손해에 대한) 보상금"
+     },
+     {
+      "en": "a receipt",
+      "ko": "영수증"
+     }
+    ],
+    "notes": [
+     "영수증을 내야 돌려준다는 조건이 붙기 쉬움",
+     "*compensation*은 손해를 보상하는 돈이라 쓴 비용을 돌려받는 것과 다름"
+    ]
    }
   },
   {
@@ -1070,7 +1338,6 @@
    "ko": "(~할) 시간을 따로 내다",
    "example": "Could you set aside some time next week to discuss this matter?",
    "syn": "make time to",
-   "pair": "할 일을 붙이면 set aside time to study, 일정이나 명사를 붙이면 time for a meeting입니다.",
    "added": "2026-12-11",
    "chunks": [
     "set aside (some) time to + 동사원형",
@@ -1124,7 +1391,6 @@
    "exampleKo": "시간을 좀 따로 내다",
    "exampleTrans": "다음 주에 이 문제를 논의할 시간을 따로 내 주실 수 있나요?",
    "exampleCtx": "GT 편지 · 만남 요청",
-   "examTip": "set의 과거·과거분사는 set입니다. 대명사는 set it aside처럼 중간에 둡니다.",
    "para": {
     "list": [
      {
@@ -1139,6 +1405,26 @@
     "text": "Students should *set aside time to* review their notes.",
     "question": "Students are advised to *make time to* review their notes.",
     "ko": "학생은 필기를 복습할 시간을 내야 한다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "put off",
+      "ko": "미루다"
+     },
+     {
+      "en": "spare time",
+      "ko": "남는 시간"
+     },
+     {
+      "en": "set off",
+      "ko": "출발하다"
+     }
+    ],
+    "notes": [
+     "*set aside*는 미리 떼어 두는 느낌, *spare time*은 쓰고 남은 느낌",
+     "*set aside*가 돈에 붙으면 따로 모아 둔다는 뜻"
+    ]
    }
   },
   {
@@ -1149,7 +1435,6 @@
    "ko": "진심 어린, 진실된",
    "example": "Please accept my sincere apologies for the inconvenience.",
    "syn": "genuine",
-   "pair": "sincere는 진심 어린(형용사), sincerely는 진심으로(부사), sincerity는 진정성(명사)입니다.",
    "added": "2026-12-11",
    "chunks": [
     "sincere apologies (진심 어린 사과)",
@@ -1203,7 +1488,26 @@
    "exampleKo": "진심 어린 사과",
    "exampleTrans": "불편을 드린 점 진심으로 사과드립니다.",
    "exampleCtx": "GT 편지 · 사과 편지",
-   "examTip": "격식 있는 편지: a sincere apology(진심 어린 사과), Yours sincerely(끝인사)."
+   "tips": {
+    "words": [
+     {
+      "en": "insincere",
+      "ko": "진심이 아닌"
+     },
+     {
+      "en": "express regret",
+      "ko": "유감을 나타내다"
+     },
+     {
+      "en": "genuine",
+      "ko": "진짜의, 진심의"
+     }
+    ],
+    "notes": [
+     "회사 사과문에 나오는 말 *Please accept our sincere apologies*",
+     "*apology*의 복수는 y가 ies로 *apologies*"
+    ]
+   }
   },
   {
    "id": "v010",
@@ -1213,7 +1517,6 @@
    "ko": "(공식적으로) ~에게 …을 알리다",
    "example": "Please notify us of any changes to your contact details.",
    "syn": "inform, let ~ know",
-   "pair": "누구에게 무엇을 알리는지 notify + 사람 + of + 명사 순서로 씁니다. 예: notify me of any changes.",
    "added": "2026-12-11",
    "chunks": [
     "notify + 사람 + of + 일",
@@ -1267,7 +1570,6 @@
    "exampleKo": "우리에게 ~을 알리다",
    "exampleTrans": "연락처가 바뀌면 저희에게 알려 주세요.",
    "exampleCtx": "Reading GT Section 1 · 신청서·안내문",
-   "examTip": "notify to me는 틀립니다. notify는 tell보다 격식 있는 표현입니다.",
    "para": {
     "list": [
      {
@@ -1286,6 +1588,26 @@
     "text": "Please *notify* the office *of* any change of address.",
     "question": "*Tell* the office if your address changes.",
     "ko": "주소가 바뀌면 사무실에 알려야 한다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "notification",
+      "ko": "알림"
+     },
+     {
+      "en": "notice",
+      "ko": "공지, 사전 통보"
+     },
+     {
+      "en": "give two weeks' notice",
+      "ko": "2주 전에 미리 알리다"
+     }
+    ],
+    "notes": [
+     "규정 글에서는 누가 누구에게 언제까지 알려야 하는지 확인",
+     "과거형은 y가 ied로 *notified*"
+    ]
    }
   },
   {
@@ -1296,7 +1618,6 @@
    "ko": "A가 ~하지 못하게 막다",
    "example": "Please take steps to prevent this from happening again.",
    "syn": "stop A from -ing",
-   "pair": "prevent A from -ing는 A가 어떤 행동이나 일을 하지 못하게 막는다는 뜻입니다.",
    "added": "2026-12-11",
    "chunks": [
     "prevent + A + from + -ing (A가 ~하지 못하게 막다)",
@@ -1352,7 +1673,6 @@
    "moreLinks": [
     "reduce the risk of · ~의 위험을 줄이다"
    ],
-   "examTip": "prevent the problem from happening again(재발 방지)과 avoid making mistakes(실수 피하기)를 구분하세요.",
    "para": {
     "list": [
      {
@@ -1367,6 +1687,26 @@
     "text": "The fence *prevents* animals *from entering* the garden.",
     "question": "The fence *keeps* animals *out of* the garden.",
     "ko": "울타리는 동물이 정원에 들어오지 못하게 한다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "preventive measures",
+      "ko": "예방 조치"
+     },
+     {
+      "en": "ban",
+      "ko": "금지하다"
+     },
+     {
+      "en": "protect A from",
+      "ko": "A를 ~로부터 보호하다"
+     }
+    ],
+    "notes": [
+     "*prevent A from* 뒤는 막으려는 행동, *protect A from* 뒤는 위험한 것",
+     "영국식 글에서는 from이 빠지기도 함 *prevent it happening*"
+    ]
    }
   },
   {
@@ -1377,7 +1717,6 @@
    "ko": "(맞다고) 확인해 주다, (예약 등을) 확정하다",
    "example": "Could you please confirm my booking by email?",
    "syn": "verify (사실이 맞는지 확인할 때)",
-   "pair": "check는 확인해 보는 행동, confirm은 사실이나 확정 여부를 확인해 주는 의미입니다.",
    "added": "2026-12-11",
    "chunks": [
     "confirm a booking / reservation (예약을 확정하다)",
@@ -1432,7 +1771,6 @@
    "exampleKo": "내 예약을 확정해 주다",
    "exampleTrans": "제 예약을 이메일로 확정해 주실 수 있나요?",
    "exampleCtx": "GT 편지 · 예약 확인 요청 / Listening Section 1",
-   "examTip": "confirm whether the booking is valid처럼 whether 뒤에는 평서문 어순을 씁니다.",
    "para": {
     "list": [
      {
@@ -1447,6 +1785,26 @@
     "text": "Tests *confirmed that* the water was safe.",
     "question": "Tests *showed that* the water was safe.",
     "ko": "검사 결과 물은 안전했다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "provisional",
+      "ko": "임시의, 확정 전의"
+     },
+     {
+      "en": "tentative",
+      "ko": "잠정적인"
+     },
+     {
+      "en": "reschedule",
+      "ko": "일정을 바꾸다"
+     }
+    ],
+    "notes": [
+     "리스닝에서 *not confirmed yet*이 붙은 날짜는 바뀔 수 있음",
+     "마지막에 확정한 정보가 답"
+    ]
    }
   },
   {
@@ -1456,7 +1814,6 @@
    "blank": "Dear Sir or Madam",
    "ko": "(격식 편지, 받는 사람 이름을 모를 때) 담당자님께",
    "example": "Dear Sir or Madam, I am writing to enquire about the evening courses at your college.",
-   "pair": "받는 사람의 이름을 모르면 Dear Sir or Madam,으로 시작하고 Yours faithfully,로 마무리합니다.",
    "added": "2026-12-11",
    "cue": "받는 사람 이름을 모를 때 쓰는 격식 있는 첫인사",
    "accept": [
@@ -1494,7 +1851,18 @@
    ],
    "exampleTrans": "담당자님께, 귀 대학의 저녁 강좌에 대해 문의드리려고 편지를 씁니다.",
    "exampleCtx": "GT 편지 · 격식 문의 편지 첫 문장",
-   "examTip": "이름을 알면 Dear Mr Brown,처럼 씁니다. 이름을 임의로 만들 필요는 없습니다."
+   "tips": {
+    "words": [
+     {
+      "en": "To whom it may concern",
+      "ko": "관계자분께"
+     }
+    ],
+    "notes": [
+     "시험지에 *Dear ~*로 시작하라고 적혀 있으면 그대로 옮겨 씀",
+     "주소는 쓸 필요 없음"
+    ]
+   }
   },
   {
    "id": "v014",
@@ -1503,7 +1871,6 @@
    "blank": "I am writing to complain about",
    "ko": "(격식) ~에 대해 불만을 말씀드리려고 편지를 씁니다",
    "example": "I am writing to complain about the broken heater in my apartment.",
-   "pair": "complain about 뒤에는 불만의 대상, complain to 뒤에는 불만을 전달할 사람이 옵니다.",
    "added": "2026-12-11",
    "cue": "불만(항의)하려고 쓴다고 밝히기",
    "accept": [
@@ -1548,7 +1915,6 @@
    ],
    "exampleTrans": "제 아파트의 고장 난 난방기에 대해 불만을 말씀드리려고 편지를 씁니다.",
    "exampleCtx": "GT 편지 · 집주인에게 불만",
-   "examTip": "편지에서는 불만을 밝힌 뒤 문제 상황과 원하는 해결책을 구체적으로 쓰세요.",
    "para": {
     "list": [
      {
@@ -1563,6 +1929,26 @@
     "text": "I'd like to *complain about* the noise from upstairs.",
     "question": "The caller *is unhappy with* the noise from upstairs.",
     "ko": "전화한 사람은 위층 소음이 불만이다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "unacceptable",
+      "ko": "받아들일 수 없는"
+     },
+     {
+      "en": "inconvenience",
+      "ko": "불편"
+     },
+     {
+      "en": "resolve the issue",
+      "ko": "문제를 해결하다"
+     }
+    ],
+    "notes": [
+     "편지 목적이 분명한지도 채점하므로 첫 문장에서 바로 밝힘",
+     "화가 나도 격식 유지 !I'm so angry! *I am extremely disappointed*"
+    ]
    }
   },
   {
@@ -1573,7 +1959,6 @@
    "ko": "(격식) ~에 대해 문의드리려고 편지를 씁니다",
    "example": "I am writing to enquire about the part-time position advertised on your website.",
    "syn": "ask about (덜 격식)",
-   "pair": "enquire about은 문의하다입니다. enquire는 영국식, inquire도 맞는 철자입니다.",
    "added": "2026-12-11",
    "cue": "물어보려고(문의) 쓴다고 밝히기",
    "accept": [
@@ -1619,7 +2004,6 @@
    ],
    "exampleTrans": "웹사이트에 공고된 시간제 일자리에 대해 문의드리려고 편지를 씁니다.",
    "exampleCtx": "GT 편지 · 일자리 문의",
-   "examTip": "간접 질문은 예: Could you tell me when the course starts? (does the course start 아님).",
    "para": {
     "list": [
      {
@@ -1634,6 +2018,26 @@
     "text": "I'm calling to *enquire about* evening classes.",
     "question": "The caller *wants information about* evening classes.",
     "ko": "전화한 사람은 저녁 수업에 대해 알고 싶어 한다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "availability",
+      "ko": "이용 가능 여부"
+     },
+     {
+      "en": "eligibility",
+      "ko": "자격"
+     },
+     {
+      "en": "further details",
+      "ko": "더 자세한 내용"
+     }
+    ],
+    "notes": [
+     "ask와 달리 사람을 바로 못 둠 !enquire you about!",
+     "질문을 이어 갈 때 *I would also like to know whether ~*"
+    ]
    }
   },
   {
@@ -1643,7 +2047,6 @@
    "blank": "I am writing to request",
    "ko": "(격식) ~을 요청드리려고 편지를 씁니다",
    "example": "I am writing to request a refund for the faulty printer I bought last week.",
-   "pair": "동사 request 뒤에 요청할 대상을 바로 씁니다. 예: request a refund.",
    "added": "2026-12-11",
    "cue": "해 달라고(요청) 쓴다고 밝히기 (뒤에 명사)",
    "accept": [
@@ -1691,7 +2094,6 @@
    "moreLinks": [
     "request a full refund · 전액 환불을 요청하다"
    ],
-   "examTip": "명사로 쓰면 a request for a refund입니다. 교환을 원하면 request a replacement.",
    "para": {
     "list": [
      {
@@ -1706,6 +2108,26 @@
     "text": "Guests may *request a late check-out*.",
     "question": "Guests can *ask to leave* their room *later*.",
     "ko": "손님은 방에서 늦게 나가겠다고 요청할 수 있다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "urgent",
+      "ko": "긴급한"
+     },
+     {
+      "en": "grant a request",
+      "ko": "요청을 들어주다"
+     },
+     {
+      "en": "a replacement",
+      "ko": "교환품, 대체품"
+     }
+    ],
+    "notes": [
+     "요청 뒤에 이유를 한 문장 붙이면 설득력이 생김",
+     "문제에 나온 항목 세 개를 모두 다뤄야 함"
+    ]
    }
   },
   {
@@ -1716,7 +2138,6 @@
    "ko": "(격식) ~와 관련하여 편지를 씁니다 (목적을 넓게 밝힐 때)",
    "example": "I am writing regarding the noise from the building site next to my house.",
    "syn": "with regard to, concerning",
-   "pair": "regarding은 about과 같은 뜻이라 regarding about을 쓰지 않습니다.",
    "added": "2026-12-11",
    "cue": "불만·문의·요청을 정하지 않고 '~건으로' 쓴다고 밝히기",
    "accept": [
@@ -1761,7 +2182,6 @@
    ],
    "exampleTrans": "우리 집 옆 공사장 소음과 관련하여 편지를 씁니다.",
    "exampleCtx": "GT 편지 · 시의회에 불만",
-   "examTip": "regarding the repairs(수리에 관하여)와 regardless of the cost(비용에 관계없이)는 다른 뜻입니다.",
    "para": {
     "list": [
      {
@@ -1780,6 +2200,26 @@
     "text": "Questions *regarding* fees should be sent to the office.",
     "question": "Contact the office if you have questions *about* fees.",
     "ko": "요금에 대한 질문은 사무실에 해야 한다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "with reference to",
+      "ko": "~와 관련하여"
+     },
+     {
+      "en": "in response to",
+      "ko": "~에 대한 답으로"
+     },
+     {
+      "en": "regardless of",
+      "ko": "~에 관계없이"
+     }
+    ],
+    "notes": [
+     "목적을 넓게만 밝힌 말이라 다음 문장에서 원하는 것을 분명히 써야 함",
+     "광고나 이메일을 보고 쓸 때 잘 맞음 *regarding your advertisement*"
+    ]
    }
   },
   {
@@ -1789,7 +2229,6 @@
    "blank": "It was great to hear from you",
    "ko": "(친구에게) 연락 줘서 정말 반가웠어",
    "example": "Dear Tom, Thanks for your letter. It was great to hear from you.",
-   "pair": "hear from은 상대에게 연락을 받는 것, hear about은 어떤 소식을 듣는 것입니다.",
    "added": "2026-12-11",
    "cue": "친구에게 연락(편지) 받아서 반가웠다고 말하기",
    "accept": [],
@@ -1823,7 +2262,26 @@
    "moreLinks": [
     "keep in touch with · ~와 연락을 유지하다"
    ],
-   "examTip": "친구 편지는 Dear + 이름으로 시작하고 It's, I'm 같은 축약형을 써도 됩니다."
+   "tips": {
+    "words": [
+     {
+      "en": "catch up",
+      "ko": "밀린 이야기를 나누다"
+     },
+     {
+      "en": "It's been ages",
+      "ko": "정말 오랜만이야"
+     },
+     {
+      "en": "I was thrilled to hear",
+      "ko": "~ 듣고 정말 기뻤어"
+     }
+    ],
+    "notes": [
+     "친구 편지에는 !I am writing to inform you! 같은 딱딱한 말이 안 어울림",
+     "격식 편지라면 *Thank you for your letter*"
+    ]
+   }
   },
   {
    "id": "v019",
@@ -1833,7 +2291,6 @@
    "ko": "(격식) ~해 주시면 감사하겠습니다 (정중한 요청)",
    "example": "I would be grateful if you could repair the heater as soon as possible.",
    "syn": "I would appreciate it if you could",
-   "pair": "정중하게 부탁할 때 if you could 뒤에 동사원형을 씁니다.",
    "added": "2026-12-11",
    "cue": "상대에게 정중하게 무언가를 해 달라고 부탁하기 (뒤에 동사원형)",
    "accept": [
@@ -1900,7 +2357,26 @@
    ],
    "exampleTrans": "난방기를 가능한 한 빨리 고쳐 주시면 감사하겠습니다.",
    "exampleCtx": "GT 편지 · 수리 요청 마무리",
-   "examTip": "예: I would be grateful if you could arrange a repair."
+   "tips": {
+    "words": [
+     {
+      "en": "Would it be possible to",
+      "ko": "~하는 것이 가능할까요"
+     },
+     {
+      "en": "kindly",
+      "ko": "부디 (격식)"
+     },
+     {
+      "en": "at your convenience",
+      "ko": "편하실 때"
+     }
+    ],
+    "notes": [
+     "철자 주의 !greatful! *grateful*",
+     "친구 편지에서는 너무 딱딱함, *Could you ~?*로 낮춤"
+    ]
+   }
   },
   {
    "id": "v020",
@@ -1909,7 +2385,6 @@
    "blank": "Please do not hesitate to contact me",
    "ko": "(격식) 언제든 편하게 연락 주세요",
    "example": "If you need any further information, please do not hesitate to contact me.",
-   "pair": "hesitate to 뒤에 동사원형을 붙입니다. contact me처럼 contact 뒤에는 사람이 바로 옵니다.",
    "added": "2026-12-11",
    "cue": "더 궁금한 게 있으면 편하게 연락하라고 정중하게 권하기",
    "accept": [],
@@ -1945,7 +2420,26 @@
    ],
    "exampleTrans": "추가 정보가 필요하시면 언제든 연락 주세요.",
    "exampleCtx": "GT 편지 · 격식 편지 마무리",
-   "examTip": "같은 뜻: get in touch with me. contact to me는 쓰지 않습니다."
+   "tips": {
+    "words": [
+     {
+      "en": "should you require",
+      "ko": "필요하시면 (If you need의 격식)"
+     },
+     {
+      "en": "on the number below",
+      "ko": "아래 번호로"
+     },
+     {
+      "en": "available",
+      "ko": "연락 가능한"
+     }
+    ],
+    "notes": [
+     "마지막 문단에 한 번만",
+     "친구 편지에서는 *Just give me a call*"
+    ]
+   }
   },
   {
    "id": "v021",
@@ -1954,7 +2448,6 @@
    "blank": "I look forward to hearing from you",
    "ko": "(격식) 답장 기다리겠습니다",
    "example": "Thank you for your help. I look forward to hearing from you.",
-   "pair": "look forward to의 to는 전치사이므로 뒤에 -ing를 씁니다. hearing (O), hear (X).",
    "added": "2026-12-11",
    "cue": "답장을 기다린다고 정중하게 말하기",
    "accept": [
@@ -1987,7 +2480,26 @@
    ],
    "exampleTrans": "도와주셔서 감사합니다. 답장 기다리겠습니다.",
    "exampleCtx": "GT 편지 · 격식 편지 마지막 문장",
-   "examTip": "hear from you는 당신에게 연락을 받는다는 뜻입니다. hear about은 소식을 듣는 것."
+   "tips": {
+    "words": [
+     {
+      "en": "prompt",
+      "ko": "신속한"
+     },
+     {
+      "en": "await",
+      "ko": "기다리다"
+     },
+     {
+      "en": "Can't wait to hear from you",
+      "ko": "빨리 답장 줘 (친구에게)"
+     }
+    ],
+    "notes": [
+     "*I look forward to*는 격식, *I'm looking forward to*는 조금 더 친근한 느낌",
+     "끝인사 바로 앞 줄에 씀"
+    ]
+   }
   },
   {
    "id": "v022",
@@ -1996,7 +2508,6 @@
    "blank": "Yours faithfully",
    "ko": "(격식) ~올림 — Dear Sir or Madam으로 시작한 편지의 마지막 인사",
    "example": "I look forward to hearing from you. Yours faithfully, Alex Kim",
-   "pair": "이름을 모르는 격식 편지는 Yours faithfully,로 끝냅니다.",
    "added": "2026-12-11",
    "cue": "Dear Sir or Madam(이름 모름)으로 시작했을 때 쓰는 격식 있는 끝인사",
    "chunks": [
@@ -2018,7 +2529,18 @@
    ],
    "exampleTrans": "답장 기다리겠습니다. 알렉스 김 올림",
    "exampleCtx": "GT 편지 · 받는 사람 이름을 모르는 격식 편지 끝맺음",
-   "examTip": "끝인사 뒤 쉼표, 다음 줄에 내 이름을 씁니다. 이름을 알면 Yours sincerely."
+   "tips": {
+    "words": [
+     {
+      "en": "Yours truly",
+      "ko": "~올림 (미국식)"
+     }
+    ],
+    "notes": [
+     "철자는 *faithful*에 ly라 l이 두 개",
+     "시작말과 짝이 안 맞으면 말투가 어긋난 편지로 보임"
+    ]
+   }
   },
   {
    "id": "v023",
@@ -2027,7 +2549,6 @@
    "blank": "Yours sincerely",
    "ko": "(격식) ~올림 — Dear Mr Brown처럼 이름으로 시작한 편지의 마지막 인사",
    "example": "Thank you for your time. Yours sincerely, Alex Kim",
-   "pair": "이름을 아는 상대에게 보내는 격식 편지의 끝인사는 Yours sincerely,입니다.",
    "added": "2026-12-11",
    "cue": "Dear Mr Brown(이름 앎)으로 시작했을 때 쓰는 격식 있는 끝인사",
    "chunks": [
@@ -2049,7 +2570,19 @@
    ],
    "exampleTrans": "시간 내 주셔서 감사합니다. 알렉스 김 올림",
    "exampleCtx": "GT 편지 · 이름을 아는 격식 편지 끝맺음",
-   "examTip": "sincere에 -ly를 붙인 sincerely의 철자를 기억하세요."
+   "tips": {
+    "words": [
+     {
+      "en": "Kind regards",
+      "ko": "~드림 (조금 덜 격식)"
+     }
+    ],
+    "notes": [
+     "철자 주의 !sincerly! *sincerely*",
+     "*Yours*의 Y만 대문자",
+     "여성의 결혼 여부를 모르면 *Ms*"
+    ]
+   }
   },
   {
    "id": "v024",
@@ -2059,7 +2592,6 @@
    "ko": "(친구에게) 잘 지내, ~가 — 친구 편지의 마지막 인사",
    "example": "I can't wait to see you next month. Best wishes, Alex",
    "syn": "Take care, / Love, (아주 가까운 사이)",
-   "pair": "친구에게 쓰는 편지는 Best wishes,로 자연스럽게 끝낼 수 있습니다.",
    "added": "2026-12-11",
    "cue": "친구에게 쓰는 마지막 인사",
    "accept": [],
@@ -2083,7 +2615,26 @@
    ],
    "exampleTrans": "다음 달에 빨리 보고 싶어. 잘 지내, 알렉스가",
    "exampleCtx": "GT 편지 · 친구 편지 끝맺음",
-   "examTip": "Dear 또는 Hi + 이름으로 시작하고 마지막까지 친근한 말투를 유지하세요."
+   "tips": {
+    "words": [
+     {
+      "en": "All the best",
+      "ko": "잘 지내"
+     },
+     {
+      "en": "See you soon",
+      "ko": "곧 봐"
+     },
+     {
+      "en": "Write back soon",
+      "ko": "곧 답장 줘"
+     }
+    ],
+    "notes": [
+     "끝말 앞에 *See you soon*을 넣으면 자연스러움",
+     "성이 아니라 이름만 적음"
+    ]
+   }
   },
   {
    "id": "v025",
@@ -2093,7 +2644,6 @@
    "ko": "(공식적으로) ~에게 …라고 알리다 (뒤에 문장)",
    "example": "I am writing to notify you that I will be moving out of the flat on 30 June.",
    "syn": "inform you that",
-   "pair": "뒤에 완전한 문장이 오면 notify + 사람 + that + 주어·동사. 예: notify you that the class is cancelled.",
    "added": "2026-12-11",
    "chunks": [
     "notify + 사람 + that + 문장",
@@ -2133,7 +2683,6 @@
    "exampleKo": "당신에게 ~라고 알리다",
    "exampleTrans": "6월 30일에 집에서 나간다는 것을 알려 드리려고 편지를 씁니다.",
    "exampleCtx": "GT 편지 · 집주인에게 퇴거 알림",
-   "examTip": "뒤에 명사가 오면 notify you of the cancellation. inform you that / inform you about + 명사도 가능합니다.",
    "para": {
     "list": [
      {
@@ -2152,6 +2701,26 @@
     "text": "Residents were *notified that* the water would be turned off.",
     "question": "Residents were *told that* there would be no water.",
     "ko": "주민들은 물이 끊길 것이라는 말을 들었다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "in advance",
+      "ko": "미리"
+     },
+     {
+      "en": "at short notice",
+      "ko": "갑작스럽게"
+     },
+     {
+      "en": "an announcement",
+      "ko": "발표, 안내 방송"
+     }
+    ],
+    "notes": [
+     "say 뒤에는 사람을 바로 못 둠 !say you that! *tell you that*",
+     "*regret to* + 동사원형은 나쁜 소식을 전할 때, *regret -ing*는 지난 일을 후회할 때"
+    ]
    }
   },
   {
@@ -2162,7 +2731,6 @@
    "ko": "축축한, 습기 찬 (damp patch = 천장·벽의 습기 얼룩)",
    "example": "There's a damp patch on the bedroom ceiling.",
    "syn": "wet",
-   "pair": "damp는 약간 축축한 상태, wet은 물에 젖은 상태입니다.",
    "added": "2026-12-11",
    "chunks": [
     "damp patch (습기 얼룩)",
@@ -2209,7 +2777,6 @@
    "exampleKo": "습기 얼룩",
    "exampleTrans": "침실 천장에 습기 얼룩이 있어요.",
    "exampleCtx": "GT 편지 · 집주인에게 수리 요청",
-   "examTip": "damp와 dumb(멍청한)의 철자와 발음을 구별하세요. moisture는 습기라는 불가산명사입니다.",
    "para": {
     "list": [
      {
@@ -2228,6 +2795,26 @@
     "text": "Do not store the tools in a *damp* place.",
     "question": "The tools should be kept somewhere *dry*.",
     "ko": "도구는 습하지 않은 곳에 보관해야 한다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "humid",
+      "ko": "(날씨가) 습한"
+     },
+     {
+      "en": "soaked",
+      "ko": "흠뻑 젖은"
+     },
+     {
+      "en": "moisture",
+      "ko": "습기"
+     }
+    ],
+    "notes": [
+     "*damp*는 차갑고 불쾌하게 젖은 느낌, *moist*는 알맞게 촉촉한 느낌",
+     "끝의 p가 약하게 들려서 받아쓰기 주의"
+    ]
    }
   },
   {
@@ -2237,7 +2824,6 @@
    "blank": "black mould",
    "ko": "곰팡이 (미국식 mold)",
    "example": "There is some black mould on the bathroom wall.",
-   "pair": "mould는 곰팡이라는 영국식 철자입니다. 미국식 mold도 쓰입니다.",
    "added": "2026-12-11",
    "chunks": [
     "mould on + 장소 (~에 생긴 곰팡이)",
@@ -2285,7 +2871,6 @@
    "exampleKo": "검은 곰팡이",
    "exampleTrans": "욕실 벽에 검은 곰팡이가 좀 있어요.",
    "exampleCtx": "GT 편지 · 집주인에게 수리 요청",
-   "examTip": "곰팡이 자체는 보통 불가산입니다. a mouldy wall은 곰팡이가 핀 벽입니다.",
    "para": {
     "list": [
      {
@@ -2300,6 +2885,26 @@
     "text": "*Mould* was found on the bathroom wall.",
     "question": "*Fungus* was growing on the bathroom wall.",
     "ko": "욕실 벽에 곰팡이가 있었다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "mouldy",
+      "ko": "곰팡이가 핀"
+     },
+     {
+      "en": "a stain",
+      "ko": "얼룩"
+     },
+     {
+      "en": "a health hazard",
+      "ko": "건강을 해치는 것"
+     }
+    ],
+    "notes": [
+     "리스닝 답은 *mould*와 *mold* 둘 다 인정",
+     "모양을 뜨는 틀이라는 뜻도 있음"
+    ]
    }
   },
   {
@@ -2310,7 +2915,6 @@
    "ko": "물이 똑똑 떨어지는",
    "example": "The kitchen has a dripping tap that keeps me awake.",
    "syn": "leaking",
-   "pair": "drip은 물방울이 똑똑 떨어지는 것, leak은 액체·기체가 새는 것입니다.",
    "added": "2026-12-11",
    "chunks": [
     "a dripping tap (물이 떨어지는 수도꼭지)",
@@ -2357,7 +2961,6 @@
    "exampleKo": "물이 새는 수도꼭지",
    "exampleTrans": "부엌 수도꼭지에서 물이 똑똑 떨어져서 잠을 못 자요.",
    "exampleCtx": "GT 편지 · 집주인에게 수리 요청",
-   "examTip": "drip의 -ing와 과거형은 p가 두 번: dripping, dripped.",
    "para": {
     "list": [
      {
@@ -2372,6 +2975,26 @@
     "text": "The kitchen tap is *dripping*.",
     "question": "Water is *leaking* from the kitchen tap.",
     "ko": "부엌 수도꼭지에서 물이 샌다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "a faucet",
+      "ko": "수도꼭지 (미국식)"
+     },
+     {
+      "en": "a puddle",
+      "ko": "물웅덩이"
+     },
+     {
+      "en": "a bucket",
+      "ko": "양동이"
+     }
+    ],
+    "notes": [
+     "수리 편지에는 언제부터인지 함께 씀 *has been dripping for a week*",
+     "*leak*은 많이 새도 쓰고 *drip*은 한 방울씩 떨어지는 느낌"
+    ]
    }
   },
   {
@@ -2381,7 +3004,6 @@
    "blank": "drain is blocked",
    "ko": "배수구",
    "example": "The drain is blocked, so the water won't go down.",
-   "pair": "blocked drain은 막힌 배수구입니다. 집수리 편지에서 통째로 익히세요.",
    "added": "2026-12-11",
    "chunks": [
     "the drain is blocked / a blocked drain",
@@ -2429,7 +3051,26 @@
    "exampleKo": "배수구가 막혔다",
    "exampleTrans": "배수구가 막혀서 물이 안 내려가요.",
    "exampleCtx": "GT 편지 · 수리 요청",
-   "examTip": "drain은 배수구, drainage는 물이 빠지는 과정이나 배수 시설입니다."
+   "tips": {
+    "words": [
+     {
+      "en": "a sink",
+      "ko": "싱크대"
+     },
+     {
+      "en": "a pipe",
+      "ko": "배관"
+     },
+     {
+      "en": "overflow",
+      "ko": "넘치다"
+     }
+    ],
+    "notes": [
+     "*drained*는 몹시 지쳤다는 뜻도 있음",
+     "리스닝에서 *train*과 첫소리 구분"
+    ]
+   }
   },
   {
    "id": "v030",
@@ -2439,7 +3080,6 @@
    "ko": "고장 난, 결함이 있는",
    "example": "We need an electrician to fix a faulty socket.",
    "syn": "broken",
-   "pair": "faulty는 기계나 부품에 결함이 있다는 뜻입니다. 예: a faulty socket.",
    "added": "2026-12-11",
    "chunks": [
     "faulty + 기계·부품 (faulty wiring / goods / part)",
@@ -2486,7 +3126,6 @@
    "exampleKo": "고장 난 콘센트",
    "exampleTrans": "고장 난 콘센트를 고칠 전기 기사가 필요해요.",
    "exampleCtx": "GT 편지 · 수리 요청",
-   "examTip": "out of order는 작동하지 않는 상태입니다. fault는 결함이라는 명사입니다.",
    "para": {
     "list": [
      {
@@ -2505,6 +3144,26 @@
     "text": "*Faulty* goods can be returned within 30 days.",
     "question": "Customers can return items that *do not work properly* within 30 days.",
     "ko": "제대로 작동하지 않는 물건은 30일 안에 반품할 수 있다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "a fault",
+      "ko": "결함"
+     },
+     {
+      "en": "damaged",
+      "ko": "손상된"
+     },
+     {
+      "en": "under warranty",
+      "ko": "보증 기간 중인"
+     }
+    ],
+    "notes": [
+     "*faulty*는 물건 자체의 결함, *damaged*는 부딪히거나 해서 망가진 상태",
+     "보증 안내문에서는 둘을 다르게 처리하기도 해서 구분"
+    ]
    }
   },
   {
@@ -2515,7 +3174,6 @@
    "ko": "콘센트",
    "example": "The socket next to the bed is not working.",
    "syn": "power point",
-   "pair": "socket은 콘센트, plug는 꽂는 플러그입니다. 미국에서는 outlet도 씁니다.",
    "added": "2026-12-11",
    "chunks": [
     "plug ~ into the socket (콘센트에 꽂다)",
@@ -2562,7 +3220,6 @@
    "exampleKo": "콘센트",
    "exampleTrans": "침대 옆 콘센트가 작동하지 않아요.",
    "exampleCtx": "GT 편지 · 수리 요청 / 호텔 불만",
-   "examTip": "unplug는 플러그를 뽑다: unplug the appliance.",
    "para": {
     "list": [
      {
@@ -2577,6 +3234,26 @@
     "text": "There is a *socket* beside each desk.",
     "question": "There is a *power point* next to every desk.",
     "ko": "책상마다 옆에 콘센트가 있다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "an extension lead",
+      "ko": "연장선 (영국식)"
+     },
+     {
+      "en": "an adapter",
+      "ko": "어댑터"
+     },
+     {
+      "en": "unplug",
+      "ko": "플러그를 뽑다"
+     }
+    ],
+    "notes": [
+     "콘센트는 한국식 표현이라 !concent!로 쓰면 틀림",
+     "*eye socket*은 눈구멍이라는 뜻"
+    ]
    }
   },
   {
@@ -2586,7 +3263,6 @@
    "blank": "send a plumber",
    "ko": "배관공",
    "example": "The agency will send a plumber on Saturday morning.",
-   "pair": "plumber는 배관공이며 b는 발음하지 않습니다. (플러머)",
    "added": "2026-12-11",
    "chunks": [
     "call / send a plumber",
@@ -2626,7 +3302,26 @@
    "exampleKo": "배관공을 보내다",
    "exampleTrans": "중개업체가 토요일 아침에 배관공을 보내 줄 거예요.",
    "exampleCtx": "Listening Section 1 · 집 수리 일정 통화 / GT 편지",
-   "examTip": "한 명은 a plumber, 배관 작업이나 시설은 plumbing(일반적으로 불가산)입니다."
+   "tips": {
+    "words": [
+     {
+      "en": "an electrician",
+      "ko": "전기 기사"
+     },
+     {
+      "en": "a carpenter",
+      "ko": "목수"
+     },
+     {
+      "en": "plumbing",
+      "ko": "배관 (시설)"
+     }
+    ],
+    "notes": [
+     "b 소리가 안 들려도 철자에는 씀",
+     "리스닝에서 직업 이름을 받아쓸 때 *-er*과 *-ian* 끝 철자 확인"
+    ]
+   }
   },
   {
    "id": "v033",
@@ -2636,7 +3331,6 @@
    "ko": "임대 계약(서)",
    "example": "You need to sign the lease before you move in.",
    "syn": "tenancy agreement",
-   "pair": "lease는 임대 계약 또는 임대하다, rent는 임대료 또는 빌리다입니다.",
    "added": "2026-12-11",
    "chunks": [
     "sign the lease",
@@ -2684,7 +3378,6 @@
    "exampleKo": "임대 계약서에 서명하다",
    "exampleTrans": "이사 들어오기 전에 임대 계약서에 서명해야 해요.",
    "exampleCtx": "Listening Section 1 · 집 구하기 통화",
-   "examTip": "리스닝에서 lease와 least의 철자를 구별하세요. monthly rent는 월 임대료입니다.",
    "para": {
     "list": [
      {
@@ -2699,6 +3392,26 @@
     "text": "The *lease* runs for twelve months.",
     "question": "The *rental contract* lasts for one year.",
     "ko": "임대 계약 기간은 1년이다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "a tenant",
+      "ko": "세입자"
+     },
+     {
+      "en": "a landlord",
+      "ko": "집주인"
+     },
+     {
+      "en": "a deposit",
+      "ko": "보증금"
+     }
+    ],
+    "notes": [
+     "계약 글에서는 *notice period*(미리 알려야 하는 기간)를 확인",
+     "동사로는 빌려주다와 빌리다 둘 다 됨, 누가 주어인지 확인"
+    ]
    }
   },
   {
@@ -2708,7 +3421,6 @@
    "blank": "condensation",
    "ko": "결로(유리·벽에 맺히는 물방울)",
    "example": "There's a lot of condensation on the windows in winter.",
-   "pair": "condensation은 습한 공기가 차가운 표면에 닿아 생긴 결로입니다. 예: condensation on the windows.",
    "added": "2026-12-11",
    "chunks": [
     "condensation on + 장소",
@@ -2741,7 +3453,6 @@
    "exampleKo": "결로",
    "exampleTrans": "겨울에는 창문에 결로가 많이 생겨요.",
    "exampleCtx": "GT 편지 · 집주인에게 집 문제 알리기 / 스피킹 Part 1 · 집 이야기",
-   "examTip": "보통 셀 수 없으므로 a condensation은 쓰지 않습니다. condense는 응결하다입니다.",
    "para": {
     "list": [
      {
@@ -2756,6 +3467,26 @@
     "text": "*Condensation* often *forms* on cold windows.",
     "question": "*Drops of water* often *appear* on cold windows.",
     "ko": "차가운 창문에는 물방울이 자주 맺힌다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "humidity",
+      "ko": "습도"
+     },
+     {
+      "en": "evaporation",
+      "ko": "증발"
+     },
+     {
+      "en": "steam",
+      "ko": "김, 증기"
+     }
+    ],
+    "notes": [
+     "물의 순환 지문에서는 응결이라는 뜻",
+     "*fog*는 공기 중에 떠 있는 물방울, *condensation*은 표면에 맺힌 물"
+    ]
    }
   },
   {
@@ -2766,7 +3497,6 @@
    "ko": "환기",
    "example": "Poor ventilation can cause damp and mould.",
    "syn": "airflow",
-   "pair": "ventilation은 환기, ventilate는 환기하다입니다.",
    "added": "2026-12-11",
    "chunks": [
     "poor / good ventilation",
@@ -2813,7 +3543,6 @@
    "exampleKo": "환기가 잘 안 됨",
    "exampleTrans": "환기가 잘 안 되면 습기와 곰팡이가 생길 수 있다.",
    "exampleCtx": "GT 편지 · 집 문제 원인 설명",
-   "examTip": "a well-ventilated room은 환기가 잘되는 방입니다. ventilation 자체는 보통 불가산입니다.",
    "para": {
     "list": [
      {
@@ -2828,6 +3557,26 @@
     "text": "Good *ventilation* helps to reduce condensation.",
     "question": "*Letting fresh air in* helps to reduce condensation.",
     "ko": "환기를 잘하면 결로가 줄어든다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "an extractor fan",
+      "ko": "환풍기"
+     },
+     {
+      "en": "stuffy",
+      "ko": "공기가 답답한"
+     },
+     {
+      "en": "a draught",
+      "ko": "외풍 (영국식)"
+     }
+    ],
+    "notes": [
+     "*ven-ti-la-tion*으로 끊어서 철자 외우기",
+     "*ventilator*는 인공호흡기라는 뜻도 있음"
+    ]
    }
   },
   {
@@ -2838,7 +3587,6 @@
    "ko": "(영국식) 아파트 (미국식 apartment)",
    "example": "My address is Flat 12B, Waterside Gardens.",
    "syn": "apartment",
-   "pair": "영국식 flat은 아파트입니다. 주소에서 Flat 5는 5호처럼 그대로 적으세요.",
    "added": "2026-12-11",
    "chunks": [
     "Flat + 번호 (주소)",
@@ -2886,7 +3634,6 @@
    "exampleKo": "(주소) ~호 아파트",
    "exampleTrans": "제 주소는 워터사이드 가든스 12B호입니다.",
    "exampleCtx": "Listening Section 1 · 주소 받아 적기",
-   "examTip": "flat rate는 정액 요금입니다. flat의 뜻은 주변 단어로 판단하세요.",
    "para": {
     "list": [
      {
@@ -2901,6 +3648,26 @@
     "text": "The *flat* is close to the station.",
     "question": "The *apartment* is near the station.",
     "ko": "그 아파트는 역에서 가깝다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "a studio flat",
+      "ko": "원룸"
+     },
+     {
+      "en": "furnished",
+      "ko": "가구가 딸린"
+     },
+     {
+      "en": "the ground floor",
+      "ko": "1층 (영국식)"
+     }
+    ],
+    "notes": [
+     "영국식 *first floor*는 2층, 층수 문제 주의",
+     "*share a flat*은 같이 산다는 뜻 *flatmate*"
+    ]
    }
   },
   {
@@ -2911,7 +3678,6 @@
    "ko": "(8시) 반, ~시 30분",
    "example": "The engineer can come any time after half past eight.",
    "syn": "8:30",
-   "pair": "half past eight는 8:30입니다. past는 해당 시각을 지났다는 뜻입니다.",
    "added": "2026-12-11",
    "chunks": [
     "at half past + 시 (~시 반에)"
@@ -2949,7 +3715,18 @@
    "exampleKo": "8시 반, 8시 30분",
    "exampleTrans": "기사는 8시 30분 이후 아무 때나 올 수 있어요.",
    "exampleCtx": "Listening Section 1 · 방문 시간 정하기",
-   "examTip": "30분은 half past + 시로 말합니다. half to eight라고 하지 않습니다."
+   "tips": {
+    "words": [
+     {
+      "en": "half eight",
+      "ko": "8시 반 (영국식 구어)"
+     }
+    ],
+    "notes": [
+     "*half eight*는 7시 30분이 아니라 8시 30분",
+     "답은 *8.30*처럼 숫자로 적으면 철자 실수가 없음"
+    ]
+   }
   },
   {
    "id": "v038",
@@ -2959,7 +3736,6 @@
    "ko": "(8시) 15분",
    "example": "The bus leaves at quarter past eight.",
    "syn": "8:15",
-   "pair": "a quarter는 15분입니다. (한 시간의 1/4)",
    "added": "2026-12-11",
    "chunks": [
     "at (a) quarter past + 시 (~시 15분에)"
@@ -2999,7 +3775,22 @@
    "exampleKo": "8시 15분",
    "exampleTrans": "버스는 8시 15분에 출발한다.",
    "exampleCtx": "Listening Section 1·2 · 교통 시간 받아 적기",
-   "examTip": "a quarter past eight = 8:15. past는 해당 시각에서 지난 분입니다."
+   "tips": {
+    "words": [
+     {
+      "en": "quarter after eight",
+      "ko": "8시 15분 (미국식)"
+     },
+     {
+      "en": "quarterly",
+      "ko": "분기마다"
+     }
+    ],
+    "notes": [
+     "a가 빠져도 같은 뜻",
+     "받아쓸 때 q 뒤의 u를 빼지 않기"
+    ]
+   }
   },
   {
    "id": "v039",
@@ -3009,7 +3800,6 @@
    "ko": "(8시) 15분 전 = 7시 45분",
    "example": "Please arrive by quarter to eight.",
    "syn": "7:45",
-   "pair": "a quarter to eight는 8시 15분 전, 즉 7:45입니다.",
    "added": "2026-12-11",
    "chunks": [
     "at (a) quarter to + 다음 시 (~시 15분 전에)"
@@ -3049,7 +3839,18 @@
    "exampleKo": "8시 15분 전 = 7시 45분",
    "exampleTrans": "7시 45분까지 도착해 주세요.",
    "exampleCtx": "Listening Section 2 · 행사·여행 안내",
-   "examTip": "a quarter past seven은 7:15입니다. to와 past를 끝까지 들으세요."
+   "tips": {
+    "words": [
+     {
+      "en": "quarter of eight",
+      "ko": "8시 15분 전 (미국식)"
+     }
+    ],
+    "notes": [
+     "처음 들린 시각이 뒤에서 바뀌기도 함",
+     "*actually*나 *sorry* 뒤에 나온 시각이 답"
+    ]
+   }
   },
   {
    "id": "v040",
@@ -3059,7 +3860,6 @@
    "ko": "(8시) 10분",
    "example": "The meeting starts at ten past eight.",
    "syn": "8:10",
-   "pair": "ten past eight는 8시 10분, 즉 8:10입니다.",
    "added": "2026-12-11",
    "chunks": [
     "분 + past + 시 (five / ten / twenty past)"
@@ -3090,7 +3890,22 @@
    "exampleKo": "8시 10분",
    "exampleTrans": "회의는 8시 10분에 시작한다.",
    "exampleCtx": "Listening Section 1·2 · 시간 받아 적기",
-   "examTip": "ten to eight는 8시 10분 전, 즉 7:50입니다."
+   "tips": {
+    "words": [
+     {
+      "en": "ten after eight",
+      "ko": "8시 10분 (미국식)"
+     },
+     {
+      "en": "on the hour",
+      "ko": "정각에"
+     }
+    ],
+    "notes": [
+     "13과 30은 강세로 구분, *thirTEEN*은 뒤 *THIRty*는 앞",
+     "50과 15도 같은 방식"
+    ]
+   }
   },
   {
    "id": "v041",
@@ -3100,7 +3915,6 @@
    "ko": "(9시) 20분 전 = 8시 40분",
    "example": "The office closes at twenty to nine on Fridays.",
    "syn": "8:40",
-   "pair": "twenty to nine은 9시 20분 전, 즉 8:40입니다.",
    "added": "2026-12-11",
    "chunks": [
     "분 + to + 다음 시 (five / ten / twenty to)"
@@ -3131,7 +3945,26 @@
    "exampleKo": "9시 20분 전 = 8시 40분",
    "exampleTrans": "사무실은 금요일에 8시 40분에 문을 닫는다.",
    "exampleCtx": "Listening Section 1 · 운영 시간 문의",
-   "examTip": "twenty past nine은 9:20입니다. to는 다음 시각을 기준으로 셉니다."
+   "tips": {
+    "words": [
+     {
+      "en": "depart",
+      "ko": "출발하다"
+     },
+     {
+      "en": "be due at",
+      "ko": "~시에 도착할 예정이다"
+     },
+     {
+      "en": "a delay",
+      "ko": "지연"
+     }
+    ],
+    "notes": [
+     "시각이 둘 이상 나오면 출발·도착·집합 중 무엇을 묻는지 확인",
+     "*due*는 예정된 시각이라 실제 시각과 다를 수 있음"
+    ]
+   }
   },
   {
    "id": "v042",
@@ -3140,7 +3973,6 @@
    "blank": "The main reason is that",
    "ko": "가장 큰 이유는 ~라는 거예요 (의견 뒤에 이유 붙이기)",
    "example": "I prefer cooking at home. The main reason is that it's much cheaper.",
-   "pair": "이유를 완전한 문장으로 말할 때 The main reason is that + 주어·동사를 씁니다.",
    "added": "2026-12-12",
    "cue": "Part 1·3 · 의견을 말한 바로 다음 문장에서 '가장 큰 이유'를 꺼내기",
    "accept": [
@@ -3197,7 +4029,6 @@
      "en": "I prefer cooking at home. The main reason is that it's healthier."
     }
    ],
-   "examTip": "스피킹에서는 먼저 선택을 말하고 이유와 실제 예시를 덧붙이세요.",
    "para": {
     "list": [
      {
@@ -3212,6 +4043,22 @@
     "text": "*The main reason* people move away *is that* rents are high.",
     "question": "People move away *mainly because of* high rents.",
     "ko": "사람들이 떠나는 가장 큰 이유는 비싼 월세다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "that's why",
+      "ko": "그래서 ~하다"
+     },
+     {
+      "en": "partly because",
+      "ko": "부분적으로는 ~ 때문에"
+     }
+    ],
+    "notes": [
+     "because를 겹쳐 쓰기 쉬움 !The reason is because!",
+     "무엇의 이유인지 넣으려면 *The main reason why I like it is that ~*"
+    ]
    }
   },
   {
@@ -3221,7 +4068,6 @@
    "blank": "What I learned from it is that",
    "ko": "내가 ~한 것은 …라는 거예요 (핵심을 한 문장으로 말하기)",
    "example": "What I learned from it is that small habits make a big difference.",
-   "pair": "What I ~ 전체가 하나의 주어입니다. 예: What I like about my job is that I meet people.",
    "added": "2026-12-12",
    "cue": "Part 2 마무리·Part 1 · '내가 배운(좋아하는) 점은 ~라는 것'이라고 핵심 말하기",
    "chunks": [
@@ -3276,7 +4122,22 @@
      "en": "What I got from the experience is that small habits make a big difference."
     }
    ],
-   "examTip": "is 뒤에는 명사도 가능합니다. 예: What I like most is the flexibility."
+   "tips": {
+    "words": [
+     {
+      "en": "What matters most is",
+      "ko": "가장 중요한 것은"
+     },
+     {
+      "en": "What I miss is",
+      "ko": "그리운 것은"
+     }
+    ],
+    "notes": [
+     "*like* 자리에 *enjoy · miss · remember*를 넣어 여러 질문에 쓸 수 있음",
+     "한 답에 한 번만 써야 외운 느낌이 안 남"
+    ]
+   }
   },
   {
    "id": "v044",
@@ -3285,7 +4146,6 @@
    "blank": "I had a hard time understanding",
    "ko": "~하느라 애를 먹었어요 (어려웠던 점 말하기)",
    "example": "At first, I had a hard time understanding native speakers.",
-   "pair": "a hard time 뒤에는 -ing를 씁니다. 예: I had a hard time sleeping.",
    "added": "2026-12-12",
    "cue": "Part 2 '어려웠던 점' 줄 · ~하느라 힘들었다고 말하기 (뒤에 -ing)",
    "accept": [],
@@ -3348,7 +4208,6 @@
    "moreLinks": [
     "have difficulty · ~하는 데 어려움을 겪다"
    ],
-   "examTip": "have difficulty sleeping도 같은 뜻입니다. difficulty에는 보통 a를 붙이지 않습니다.",
    "para": {
     "list": [
      {
@@ -3363,6 +4222,22 @@
     "text": "New students *had a hard time finding* accommodation.",
     "question": "New students *struggled to find* somewhere to live.",
     "ko": "신입생들은 살 곳을 구하느라 애를 먹었다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "tricky",
+      "ko": "까다로운"
+     },
+     {
+      "en": "get the hang of",
+      "ko": "~에 감을 잡다"
+     }
+    ],
+    "notes": [
+     "to를 붙이기 쉬움 !had a hard time to find!",
+     "*give me a hard time*은 나를 힘들게 했다는 뜻"
+    ]
    }
   },
   {
@@ -3426,8 +4301,22 @@
      "en": "My family can't imagine life without our dog."
     }
    ],
-   "examTip": "Without it, I would ...로 그게 없을 경우 어떻게 달라질지 설명할 수 있습니다.",
-   "pair": "없으면 안 될 만큼 중요한 것을 말할 때 without 뒤에 대상을 붙입니다. 예: I can't imagine my life without music."
+   "tips": {
+    "words": [
+     {
+      "en": "rely on",
+      "ko": "~에 의지하다"
+     },
+     {
+      "en": "can't do without",
+      "ko": "~ 없이는 못 지내다"
+     }
+    ],
+    "notes": [
+     "아주 센 말이라 정말 중요한 것 하나에만 씀",
+     "*my*를 빼고 *life without music*도 됨"
+    ]
+   }
   },
   {
    "id": "v046",
@@ -3436,7 +4325,6 @@
    "blank": "has made it much easier to pay bills",
    "ko": "~ 덕분에 …하기가 훨씬 ~해졌어요 (변화 설명)",
    "example": "Online banking has made it much easier to pay bills.",
-   "pair": "has made it easier to learn에서 it은 뒤의 to learn을 미리 받습니다. 주어가 복수라면 have made입니다.",
    "added": "2026-12-12",
    "cue": "Part 3 · 기술·변화 덕분에 무엇이 쉬워졌는지 의견 첫 문장으로 말하기",
    "chunks": [
@@ -3504,7 +4392,6 @@
      "en": "Working from home has made it much harder to separate work and personal life."
     }
    ],
-   "examTip": "much/far/a lot easier(O), very easier(X). has made learning easier도 가능합니다.",
    "para": {
     "list": [
      {
@@ -3519,6 +4406,22 @@
     "text": "The app *has made it* much *easier to* book appointments.",
     "question": "Booking appointments is now far *simpler because of* the app.",
     "ko": "앱 덕분에 예약하기가 훨씬 쉬워졌다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "convenient",
+      "ko": "편리한"
+     },
+     {
+      "en": "efficient",
+      "ko": "효율적인"
+     }
+    ],
+    "notes": [
+     "변화가 지금까지 이어져서 *has made*, 끝난 과거 일이면 *made*",
+     "Part 3의 How has ~ changed? 질문에 바로 맞음"
+    ]
    }
   },
   {
@@ -3585,8 +4488,18 @@
      "en": "I'd like to talk about a café I often go to."
     }
    ],
-   "examTip": "도입은 한 문장이면 충분합니다. 이어서 언제, 어디서, 이유 등 구체적인 내용을 말하세요.",
-   "pair": "Part 2에서 말할 주제를 첫 문장에 소개할 때 씁니다. 예: I'd like to talk about my first job."
+   "tips": {
+    "words": [
+     {
+      "en": "The one that comes to mind is",
+      "ko": "떠오르는 것은"
+     }
+    ],
+    "notes": [
+     "Part 1 짧은 답에 쓰면 어색함",
+     "카드 문장을 그대로 읽지 말고 내 대상을 바로 말함"
+    ]
+   }
   },
   {
    "id": "v048",
@@ -3595,7 +4508,6 @@
    "blank": "If I had",
    "ko": "~이 있다면 / 없다면 …할 거예요 (지금과 반대 상황 가정)",
    "example": "If I didn't have a car, I would need much more time to get to work.",
-   "pair": "현재와 다른 상황을 가정하면 if 뒤에는 과거형, 결과에는 would + 동사원형을 씁니다.",
    "added": "2026-12-12",
    "cue": "Part 2·3 · 지금과 반대 상황(있다면 / 없다면)을 가정해서 '그러면 ~할 것'이라고 말하기",
    "chunks": [
@@ -3677,7 +4589,22 @@
     "확신 정도: would → might(~할지도 몰라요), would probably(아마 ~할 거예요), couldn't(~할 수 없을 거예요)",
     "끼워 넣어도 되는 말: probably(아마), honestly(솔직히), definitely(분명히), even(심지어) — 예: I'd definitely feel lost."
    ],
-   "examTip": "예: If I had more time, I would travel. 가능하면 could, 불확실하면 might도 쓸 수 있습니다."
+   "tips": {
+    "words": [
+     {
+      "en": "in that case",
+      "ko": "그렇다면"
+     },
+     {
+      "en": "otherwise",
+      "ko": "그렇지 않으면"
+     }
+    ],
+    "notes": [
+     "if 쪽에 would를 넣기 쉬움 !If I would have!",
+     "실제로 일어날 수 있는 일이면 *If I have time, I will go*"
+    ]
+   }
   },
   {
    "id": "v049",
@@ -3686,7 +4613,6 @@
    "blank": "I've been using it for",
    "ko": "~ 동안 계속 …해 오고 있어요 (지금도 하는 중)",
    "example": "I've been using it for about a year and a half.",
-   "pair": "for 뒤에는 기간(six years), since 뒤에는 시작 시점(2022)을 씁니다.",
    "added": "2026-12-12",
    "cue": "Part 1·2 · 예전에 시작해서 지금도 계속하는 일과 그 기간 말하기",
    "chunks": [
@@ -3768,7 +4694,6 @@
     "since + 시점: since college → ever since college(그때부터 쭉)",
     "끼워 넣어도 되는 말: actually(사실), still(여전히), consistently(꾸준히), on and off(띄엄띄엄) — 예: I've actually been working out for three years."
    ],
-   "examTip": "지금도 계속하는 활동: I've been learning English for six years. How long 질문에 적합합니다.",
    "para": {
     "list": [
      {
@@ -3783,6 +4708,26 @@
     "text": "She *has been teaching for* ten years.",
     "question": "She *started* teaching ten years *ago*.",
     "ko": "그녀는 10년 전에 가르치기 시작했다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "so far",
+      "ko": "지금까지"
+     },
+     {
+      "en": "ever since",
+      "ko": "그 뒤로 계속"
+     },
+     {
+      "en": "on and off",
+      "ko": "하다 말다 하며"
+     }
+    ],
+    "notes": [
+     "*know · like · own* 같은 상태 동사는 -ing로 안 씀 *I've known her for years*",
+     "끝난 일이면 과거형 *I studied for two years*"
+    ]
    }
   },
   {
@@ -3792,7 +4737,6 @@
    "blank": "good at cooking",
    "ko": "~하는 걸 잘하다",
    "example": "I'm not very good at cooking, so I usually eat out.",
-   "pair": "at 뒤에 동작을 붙일 때 -ing를 씁니다. good at cooking(O), good at cook(X).",
    "added": "2026-12-12",
    "cue": "'~하는 걸 잘한다' · at 뒤 동사 모양에 주의",
    "chunks": [
@@ -3874,7 +4818,6 @@
     "못하다: not that good at → not very good at, not great at",
     "끼워 넣어도 되는 말: naturally(원래, 타고나길), surprisingly(의외로), actually(사실), always(늘) — 예: I'm surprisingly good at cooking."
    ],
-   "examTip": "good for는 도움이 된다, good with는 사람·물건을 잘 다룬다는 뜻입니다.",
    "para": {
     "list": [
      {
@@ -3889,6 +4832,22 @@
     "text": "The assistant must *be good at dealing with* customers.",
     "question": "The assistant needs *good* customer service *skills*.",
     "ko": "직원은 고객을 잘 응대해야 한다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "have a knack for",
+      "ko": "~에 재주가 있다"
+     },
+     {
+      "en": "not my strong point",
+      "ko": "내 강점은 아닌"
+     }
+    ],
+    "notes": [
+     "*good for*는 몸에 좋은, *good with*는 잘 다루는",
+     "조금 낮춰 말할 때 *I'm not bad at*"
+    ]
    }
   },
   {
@@ -3898,7 +4857,6 @@
    "blank": "help us improve",
    "ko": "…가 ~하도록 돕다",
    "example": "Regular feedback can help us improve our work.",
-   "pair": "help 뒤에는 사람 + 동사원형을 씁니다. 예: help us improve. to improve도 가능합니다.",
    "added": "2026-12-12",
    "cue": "'A가 B를 ~하게 돕는다' (뒤에 동사원형)",
    "accept": [
@@ -3949,7 +4907,6 @@
    "exampleKo": "우리가 개선하도록 돕다",
    "exampleTrans": "꾸준한 피드백은 우리가 일을 개선하는 데 도움이 된다.",
    "exampleCtx": "Writing Task 2 · 직장·교육 에세이 / 스피킹 Part 3",
-   "examTip": "help us to make improve처럼 동사를 불필요하게 두 개 쓰지 마세요. help with homework도 가능합니다.",
    "para": {
     "list": [
      {
@@ -3964,6 +4921,22 @@
     "text": "Volunteers *help* visitors *find* their way.",
     "question": "Volunteers *assist* visitors *with* directions.",
     "ko": "자원봉사자는 방문객이 길을 찾도록 돕는다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "encourage A to do",
+      "ko": "A가 ~하도록 격려하다"
+     },
+     {
+      "en": "can't help -ing",
+      "ko": "~하지 않을 수 없다"
+     }
+    ],
+    "notes": [
+     "에세이에서 help만 반복하기 쉬움, *enable*이나 *encourage*로 나눠 씀",
+     "*helped* 뒤에도 동사원형 *helped us improve*"
+    ]
    }
   },
   {
@@ -3973,7 +4946,6 @@
    "blank": "The more you practise, the better you get",
    "ko": "~할수록 더 …하다",
    "example": "The more you practise, the better you get.",
-   "pair": "한 가지가 변할수록 다른 것도 변할 때 씁니다. 예: The more you practise, the better you get.",
    "added": "2026-12-12",
    "cue": "'~할수록 더 …해진다' (두 덩어리 모두 주어+동사)",
    "chunks": [
@@ -4021,7 +4993,6 @@
    "exampleKo": "연습할수록 더 잘하게 된다",
    "exampleTrans": "연습을 많이 할수록 더 잘하게 된다.",
    "exampleCtx": "스피킹 Part 1·3 · 배움·실력 향상",
-   "examTip": "양쪽에 비교급을 사용합니다. 짧게 The sooner, the better(빠를수록 좋다)라고도 합니다.",
    "para": {
     "list": [
      {
@@ -4036,6 +5007,22 @@
     "text": "*The older* the car, *the higher* the insurance cost.",
     "question": "Insurance costs *increase with* the age of the car.",
     "ko": "차가 오래될수록 보험료가 비싸진다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "increasingly",
+      "ko": "점점 더"
+     },
+     {
+      "en": "in proportion to",
+      "ko": "~에 비례하여"
+     }
+    ],
+    "notes": [
+     "more를 겹치기 쉬움 !the more easier!",
+     "원인과 결과를 한 문장에 보여 줄 수 있어 에세이에 좋음"
+    ]
    }
   },
   {
@@ -4045,7 +5032,6 @@
    "blank": "spend more time doing",
    "ko": "~하는 데 시간을 쓰다",
    "example": "Working from home lets people spend more time doing things they enjoy.",
-   "pair": "시간을 쓰는 행동은 spend time -ing로 연결합니다. 예: spend time studying.",
    "added": "2026-12-12",
    "cue": "시간을 어디에 쓰는지 말하기 (뒤에 -ing)",
    "chunks": [
@@ -4093,7 +5079,6 @@
    "exampleKo": "~하는 데 더 많은 시간을 쓰다",
    "exampleTrans": "재택근무를 하면 좋아하는 일을 하는 데 시간을 더 쓸 수 있다.",
    "exampleCtx": "Writing Task 2 · 재택근무 장점",
-   "examTip": "돈을 쓰면 spend money on books, 사람과 시간을 보내면 spend time with friends입니다.",
    "para": {
     "list": [
      {
@@ -4108,6 +5093,22 @@
     "text": "Staff *spend* two hours a day *answering* emails.",
     "question": "It *takes* staff two hours a day *to answer* emails.",
     "ko": "직원은 이메일 답장에 하루 두 시간을 쓴다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "time-consuming",
+      "ko": "시간이 많이 걸리는"
+     },
+     {
+      "en": "free up time",
+      "ko": "시간을 확보하다"
+     }
+    ],
+    "notes": [
+     "for를 붙이기 쉬움 !spend two hours for studying!",
+     "과거형은 *spent*"
+    ]
    }
   },
   {
@@ -4117,7 +5118,6 @@
    "blank": "allows us to focus on",
    "ko": "…가 ~할 수 있게 해 주다",
    "example": "Online shopping allows us to focus on our work.",
-   "pair": "누구에게 행동을 허락하면 allow + 사람 + to + 동사원형. 예: allow students to use phones.",
    "added": "2026-12-12",
    "cue": "'A 덕분에 사람들이 ~할 수 있다' (to 동사원형)",
    "accept": [],
@@ -4166,7 +5166,6 @@
    "exampleKo": "우리가 ~에 집중할 수 있게 해 주다",
    "exampleTrans": "온라인 쇼핑 덕분에 우리는 일에 집중할 수 있다.",
    "exampleCtx": "Writing Task 2 · 온라인 쇼핑 장점",
-   "examTip": "사람을 언급하지 않으면 allow smoking도 가능합니다. 단수 주어에는 allows를 씁니다.",
    "para": {
     "list": [
      {
@@ -4185,6 +5184,26 @@
     "text": "The card *allows* students *to borrow* ten books.",
     "question": "*With* the card, students *can borrow* ten books.",
     "ko": "이 카드가 있으면 학생은 책 열 권을 빌릴 수 있다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "permission",
+      "ko": "허락"
+     },
+     {
+      "en": "prohibit",
+      "ko": "금지하다"
+     },
+     {
+      "en": "be entitled to",
+      "ko": "~할 자격이 있다"
+     }
+    ],
+    "notes": [
+     "해도 된다는 뜻이지 해야 한다는 뜻이 아님",
+     "문제에 *must*가 있으면 같은 뜻이 아님"
+    ]
    }
   },
   {
@@ -4194,7 +5213,6 @@
    "blank": "recommend working out",
    "ko": "~하는 걸 추천하다",
    "example": "I highly recommend working out during your lunch break.",
-   "pair": "행동을 추천할 때 recommend 뒤에 -ing를 씁니다. 예: recommend exercising regularly.",
    "added": "2026-12-12",
    "cue": "'~하는 걸 추천한다' · 동작을 바로 붙일 때 동사 모양",
    "accept": [],
@@ -4243,7 +5261,6 @@
    "exampleKo": "운동하는 걸 추천하다",
    "exampleTrans": "점심시간에 운동하는 걸 강력히 추천해요.",
    "exampleCtx": "스피킹 Part 1·3 · 운동·건강 조언",
-   "examTip": "suggest exercising도 가능합니다. recommend 뒤에 바로 to exercise를 붙이지 마세요.",
    "para": {
     "list": [
      {
@@ -4258,6 +5275,26 @@
     "text": "The guide *recommends booking* early.",
     "question": "Visitors *are advised to book* early.",
     "ko": "방문객은 일찍 예약하는 것이 좋다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "required",
+      "ko": "필수인"
+     },
+     {
+      "en": "advisable",
+      "ko": "바람직한"
+     },
+     {
+      "en": "highly recommend",
+      "ko": "적극 추천하다"
+     }
+    ],
+    "notes": [
+     "안내문의 *recommended*는 권장, *required*는 필수",
+     "문제에 *must*가 있으면 같은 뜻이 아님"
+    ]
    }
   },
   {
@@ -4267,7 +5304,6 @@
    "blank": "thank the nurse for taking",
    "ko": "…에게 ~해 줘서 고맙다고 하다",
    "example": "Patients often thank the nurse for taking such good care of them.",
-   "pair": "thank 뒤에 사람, for 뒤에 감사하는 이유를 붙입니다. 예: Thank you for helping me.",
    "added": "2026-12-12",
    "cue": "누가 무엇을 해 줘서 고맙다고 말하기 (for 뒤 동사 모양)",
    "chunks": [
@@ -4315,7 +5351,22 @@
    "exampleKo": "간호사에게 돌봐 줘서 고맙다고 하다",
    "exampleTrans": "환자들은 자주 간호사에게 잘 돌봐 줘서 고맙다고 한다.",
    "exampleCtx": "스피킹 Part 2 · 일·도움을 준 경험",
-   "examTip": "친구에게는 Thanks for helping me. 명사도 가능합니다: Thank you for your help."
+   "tips": {
+    "words": [
+     {
+      "en": "I can't thank you enough",
+      "ko": "정말 너무 고마워"
+     },
+     {
+      "en": "thanks to",
+      "ko": "~ 덕분에"
+     }
+    ],
+    "notes": [
+     "지난 일도 for -ing 그대로 *Thank you for helping me last week*",
+     "*thanks to*는 고맙다가 아니라 덕분에라는 뜻"
+    ]
+   }
   },
   {
    "id": "v057",
@@ -4324,7 +5375,6 @@
    "blank": "I'm used to working",
    "ko": "~하는 데 익숙하다 (지금)",
    "example": "I'm used to working long hours, so it doesn't bother me.",
-   "pair": "be used to -ing는 익숙하다, used to + 동사원형은 예전에 ~하곤 했다입니다.",
    "added": "2026-12-12",
    "cue": "'지금 ~하는 데 익숙하다' (be 동사 + used to + -ing)",
    "chunks": [
@@ -4379,7 +5429,6 @@
      "en": "I'm not used to speaking English yet."
     }
    ],
-   "examTip": "I am used to waking up early(일찍 일어나는 데 익숙함). get used to는 익숙해지는 과정입니다.",
    "para": {
     "list": [
      {
@@ -4394,6 +5443,22 @@
     "text": "Night staff *are used to* working alone.",
     "question": "Night staff *are accustomed to* working alone.",
     "ko": "야간 직원은 혼자 일하는 데 익숙하다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "unfamiliar with",
+      "ko": "~이 낯선"
+     },
+     {
+      "en": "adapt",
+      "ko": "적응하다"
+     }
+    ],
+    "notes": [
+     "아직 낯설면 *I'm not used to -ing*",
+     "소리가 같아서 앞에 be동사가 있는지로 구분"
+    ]
    }
   },
   {
@@ -4403,7 +5468,6 @@
    "blank": "makes me feel",
    "ko": "…를 ~한 기분이 들게 하다",
    "example": "Rainy weather makes me feel a little sad.",
-   "pair": "make A feel 뒤에는 감정을 나타내는 형용사를 씁니다. 예: make me feel sad.",
    "added": "2026-12-12",
    "cue": "Part 1 · 날씨·음악·운동이 내 기분을 어떻게 만드는지 말하기",
    "chunks": [
@@ -4458,7 +5522,22 @@
      "en": "The film made me feel happy."
     }
    ],
-   "examTip": "단수 주어는 makes, 과거는 made입니다. feel to sad라고 하지 않습니다."
+   "tips": {
+    "words": [
+     {
+      "en": "cheer me up",
+      "ko": "기운 나게 하다"
+     },
+     {
+      "en": "calm me down",
+      "ko": "진정시키다"
+     }
+    ],
+    "notes": [
+     "내 기분은 *relaxed*, 기분을 만드는 것은 *relaxing*",
+     "good·happy만 반복하지 말고 *energetic · refreshed*로 바꿔 말하기"
+    ]
+   }
   },
   {
    "id": "v059",
@@ -4467,7 +5546,6 @@
    "blank": "I barely sing",
    "ko": "거의 ~하지 않다",
    "example": "These days, I barely sing.",
-   "pair": "barely는 거의 ~하지 않는다는 뜻이라 not을 더하지 않습니다. 예: I barely watch TV.",
    "added": "2026-12-12",
    "cue": "Part 1 · 요즘 거의 하지 않는 일을 말하기 (주어에 맞는 동사 모양)",
    "accept": [],
@@ -4523,7 +5601,6 @@
      "en": "My father barely uses his phone."
     }
    ],
-   "examTip": "동사는 주어에 맞춥니다. I barely sleep, He barely sleeps.",
    "para": {
     "list": [
      {
@@ -4538,6 +5615,22 @@
     "text": "Some students *barely* use the library.",
     "question": "Some students *hardly ever* use the library.",
     "ko": "일부 학생은 도서관을 거의 이용하지 않는다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "hardly any",
+      "ko": "거의 없는"
+     },
+     {
+      "en": "once in a while",
+      "ko": "가끔"
+     }
+    ],
+    "notes": [
+     "*work hard*는 열심히 일하다, *hardly work*는 거의 일하지 않다",
+     "조동사가 있으면 그 뒤에 *I can barely hear you*"
+    ]
    }
   },
   {
@@ -4547,7 +5640,6 @@
    "blank": "might as well stay",
    "ko": "(다른 선택이 별로 없으니) ~하는 게 낫겠다",
    "example": "It's raining, so I might as well stay home and watch a film.",
-   "pair": "다른 좋은 선택지가 없어서 그냥 ~하는 게 낫겠다고 할 때 might as well + 동사원형을 씁니다.",
    "added": "2026-12-12",
    "cue": "Part 1 · 딱히 할 게 없으니 '그냥 ~하는 게 낫다'고 말하기",
    "chunks": [
@@ -4608,7 +5700,22 @@
      "en": "The tickets are free, so we might as well go."
     }
    ],
-   "examTip": "예: It's raining. I might as well stay home. had better는 강한 조언에 가깝습니다."
+   "tips": {
+    "words": [
+     {
+      "en": "while I'm at it",
+      "ko": "하는 김에"
+     },
+     {
+      "en": "Why not?",
+      "ko": "안 될 것 없지"
+     }
+    ],
+    "notes": [
+     "하고 싶어서가 아니라 손해 볼 것 없어서 하는 느낌",
+     "구어라 에세이에는 안 어울림"
+    ]
+   }
   },
   {
    "id": "v061",
@@ -4617,7 +5724,6 @@
    "blank": "during my working hours",
    "ko": "~ 동안에 (during 뒤는 명사, while 뒤는 문장)",
    "example": "I sometimes exercise during my working hours.",
-   "pair": "during 뒤에는 명사, while 뒤에는 주어+동사를 씁니다. 예: during work / while I work.",
    "added": "2026-12-12",
    "cue": "'~ 동안에' · 뒤에 명사가 오는 쪽",
    "chunks": [
@@ -4665,7 +5771,6 @@
    "exampleKo": "근무 시간 동안",
    "exampleTrans": "저는 가끔 근무 시간 중에 운동해요.",
    "exampleCtx": "스피킹 Part 1 · 운동·일",
-   "examTip": "앞뒤 주어가 같으면 while working처럼 while + -ing도 가능합니다.",
    "para": {
     "list": [
      {
@@ -4680,6 +5785,26 @@
     "text": "Do not use your phone *during the exam*.",
     "question": "Candidates cannot use phones *while taking the exam*.",
     "ko": "시험을 보는 동안 휴대폰을 쓸 수 없다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "throughout",
+      "ko": "~ 내내"
+     },
+     {
+      "en": "meanwhile",
+      "ko": "그동안에"
+     },
+     {
+      "en": "by the time",
+      "ko": "~할 때쯤"
+     }
+    ],
+    "notes": [
+     "기간의 길이에는 for !during two hours! *for two hours*",
+     "while은 반면에라는 뜻도 있어 두 입장을 비교할 때 씀"
+    ]
    }
   },
   {
@@ -4689,7 +5814,6 @@
    "blank": "has a strong effect on",
    "ko": "~에 (큰) 영향을 주다",
    "example": "The weather has a strong effect on my mood.",
-   "pair": "effect는 명사, affect는 동사입니다. 예: Music has an effect on my mood. / Music affects my mood.",
    "added": "2026-12-12",
    "cue": "무엇이 무엇에 좋은(나쁜) 영향을 주는지 말하기 (명사 effect)",
    "accept": [
@@ -4744,8 +5868,7 @@
    "moreLinks": [
     "have a negative impact on · ~에 부정적인 영향을 미치다"
    ],
-   "mergedInto": "plus-impact",
-   "examTip": "effect나 impact를 명사로 쓰면 뒤에 on이 옵니다. affect 뒤에는 대상이 바로 옵니다."
+   "mergedInto": "plus-impact"
   },
   {
    "id": "v063",
@@ -4755,7 +5878,6 @@
    "ko": "주로, 대부분",
    "example": "I mostly listen to music when I work out at the gym.",
    "syn": "usually, mainly",
-   "pair": "mostly는 주로, almost는 거의입니다. 예: I mostly listen to music. / I almost fell asleep.",
    "added": "2026-12-12",
    "cue": "'주로 ~한다' · 습관이 대부분 어떤지 말할 때 동사 앞에",
    "chunks": [
@@ -4810,7 +5932,6 @@
      "en": "I mostly buy clothes online."
     }
    ],
-   "examTip": "대부분의 가게는 most stores 또는 most of the stores입니다. almost stores는 틀립니다.",
    "para": {
     "list": [
      {
@@ -4829,6 +5950,26 @@
     "text": "The visitors are *mostly* retired people.",
     "question": "*The majority of* visitors are retired.",
     "ko": "방문객은 대부분 은퇴한 사람이다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "for the most part",
+      "ko": "대체로"
+     },
+     {
+      "en": "entirely",
+      "ko": "전부"
+     },
+     {
+      "en": "partly",
+      "ko": "부분적으로"
+     }
+    ],
+    "notes": [
+     "대부분이라는 뜻이라 예외가 있음",
+     "문제에 *all*이 있으면 같은 뜻이 아님"
+    ]
    }
   },
   {
@@ -4838,7 +5979,6 @@
    "blank": "once every two weeks",
    "ko": "(2주)에 한 번",
    "example": "I go to the cinema about once every two weeks.",
-   "pair": "once every two weeks는 2주에 한 번입니다. two 뒤의 weeks는 복수형입니다.",
    "added": "2026-12-12",
    "cue": "Part 1 How often 질문 · 얼마나 자주 하는지 횟수로 답하기",
    "chunks": [
@@ -4893,7 +6033,6 @@
      "en": "I go running once every three days."
     }
    ],
-   "examTip": "every other week도 격주입니다. 매주 한 번은 once a week라고 말합니다.",
    "para": {
     "list": [
      {
@@ -4908,6 +6047,26 @@
     "text": "The group meets *once every two weeks*.",
     "question": "The group holds *fortnightly* meetings.",
     "ko": "그 모임은 2주에 한 번 모인다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "annual",
+      "ko": "매년의"
+     },
+     {
+      "en": "biannual",
+      "ko": "1년에 두 번의"
+     },
+     {
+      "en": "on a regular basis",
+      "ko": "정기적으로"
+     }
+    ],
+    "notes": [
+     "How often 질문에는 횟수를 먼저 말하고 이유를 붙임",
+     "*once in two weeks*보다 *once every two weeks*가 자연스러움"
+    ]
    }
   },
   {
@@ -4917,7 +6076,6 @@
    "blank": "distract me",
    "ko": "(주의를) 방해하다, 딴 데로 돌리다",
    "example": "I prefer exercising alone because other people distract me.",
-   "pair": "distract는 집중력을 흐트러뜨리고, interrupt는 말이나 일을 중간에 끊는 것입니다.",
    "added": "2026-12-12",
    "cue": "집중을 못 하게 '방해하다'",
    "chunks": [
@@ -4965,7 +6123,6 @@
    "exampleKo": "나를 방해하다",
    "exampleTrans": "저는 다른 사람들이 신경 쓰여서 혼자 운동하는 걸 좋아해요.",
    "exampleCtx": "스피킹 Part 1 · 운동",
-   "examTip": "The noise is distracting(소음이 방해됨). I am distracted(내 집중이 흐트러짐).",
    "para": {
     "list": [
      {
@@ -4980,6 +6137,26 @@
     "text": "Background music *distracts* some workers.",
     "question": "Some workers *find it hard to concentrate* when music is playing.",
     "ko": "일부 직원은 음악이 나오면 집중하기 어렵다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "stay focused",
+      "ko": "집중을 유지하다"
+     },
+     {
+      "en": "an interruption",
+      "ko": "(중간에 끊기는) 방해"
+     },
+     {
+      "en": "absorbed in",
+      "ko": "~에 푹 빠진"
+     }
+    ],
+    "notes": [
+     "*interrupt*는 하던 말이나 일을 끊는 느낌, *distract*는 정신이 딴 데로 가는 느낌",
+     "재미있는 것 때문에도 *distracted*가 됨"
+    ]
    }
   },
   {
@@ -4989,7 +6166,6 @@
    "blank": "research showing that",
    "ko": "연구에 따르면 ~ (근거 대기)",
    "example": "I've read research showing that regular exercise during breaks improves concentration.",
-   "pair": "일반적인 연구를 말할 때 Research shows that ...처럼 a나 복수형 없이 씁니다.",
    "added": "2026-12-12",
    "cue": "'연구 결과 ~라고 한다'로 이유에 근거 붙이기",
    "accept": [
@@ -5041,7 +6217,6 @@
    "exampleKo": "~라는 것을 보여 주는 연구",
    "exampleTrans": "쉬는 시간에 규칙적으로 운동하면 집중력이 좋아진다는 연구를 읽었어요.",
    "exampleCtx": "스피킹 Part 3 · 근거 들어 의견 말하기",
-   "examTip": "조심스럽게 주장하려면 Research suggests that ...을 쓰세요. 실제로 모르는 연구 결과나 수치는 만들지 않습니다.",
    "para": {
     "list": [
      {
@@ -5060,6 +6235,27 @@
     "text": "*Research shows that* short breaks improve concentration.",
     "question": "*According to studies*, short breaks help people concentrate.",
     "ko": "연구에 따르면 짧은 휴식은 집중에 도움이 된다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "findings",
+      "ko": "연구 결과"
+     },
+     {
+      "en": "a survey",
+      "ko": "설문 조사"
+     },
+     {
+      "en": "a study",
+      "ko": "(한 건의) 연구"
+     }
+    ],
+    "notes": [
+     "*suggest*는 *show*나 *prove*보다 약한 말",
+     "문제가 *prove*로 바뀌면 세기가 달라 같은 뜻이 아님",
+     "에세이에 수치를 지어낼 필요 없음"
+    ]
    }
   },
   {
@@ -5069,7 +6265,6 @@
    "blank": "The most important thing is",
    "ko": "가장 중요한 건 ~하는(안 하는) 거예요 (핵심 조언 말하기)",
    "example": "The most important thing is not to lose sight of your goal.",
-   "pair": "is 뒤에 해야 할 행동을 to + 동사원형으로 씁니다. 하지 말아야 하면 not to입니다.",
    "added": "2026-12-13",
    "cue": "Part 1·3 · 무엇이 가장 중요한지 묻거나 조언을 구할 때 핵심 한 가지 말하기",
    "chunks": [
@@ -5102,7 +6297,6 @@
      "en": "The most important thing is not to compare yourself with others."
     }
    ],
-   "examTip": "조언 하나를 말한 뒤 왜 중요한지와 실천 예시를 붙이세요.",
    "para": {
     "list": [
      {
@@ -5121,6 +6315,22 @@
     "text": "*The most important thing is to* arrive on time.",
     "question": "Arriving on time is *the top priority*.",
     "ko": "제시간에 오는 것이 가장 중요하다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "make sure",
+      "ko": "꼭 ~하다"
+     },
+     {
+      "en": "avoid -ing",
+      "ko": "~을 피하다"
+     }
+    ],
+    "notes": [
+     "앞에 do가 있으면 to를 빼도 됨 *The main thing you need to do is listen*",
+     "조언 편지에도 쓸 수 있음"
+    ]
    }
   },
   {
@@ -5130,7 +6340,6 @@
    "blank": "I wanted to tell you",
    "ko": "꼭 ~라고 전하고 싶었어요 (마음속 말을 전하기)",
    "example": "I really wanted to tell you that I'm sorry.",
-   "pair": "tell 뒤에는 듣는 사람, say 뒤에는 말할 내용을 씁니다. 예: tell you the truth / say sorry.",
    "added": "2026-12-13",
    "cue": "Part 2 · 누군가에게 하고 싶었던 말·사과·고마움을 전한 일 말하기",
    "chunks": [
@@ -5163,7 +6372,22 @@
      "en": "I wanted to tell you that your advice really helped me."
     }
    ],
-   "examTip": "tell you that + 문장(내용), tell you about + 명사(주제). say to you도 가능합니다."
+   "tips": {
+    "words": [
+     {
+      "en": "I've been meaning to",
+      "ko": "~하려고 계속 생각했어"
+     },
+     {
+      "en": "from the bottom of my heart",
+      "ko": "진심으로"
+     }
+    ],
+    "notes": [
+     "과거형 wanted는 지난 일이 아니라 조심스럽게 꺼내는 느낌",
+     "*just*를 넣으면 더 가벼워짐"
+    ]
+   }
   },
   {
    "id": "v069",
@@ -5172,7 +6396,6 @@
    "blank": "used to eat out",
    "ko": "예전엔 ~하곤 했어요 (지금은 안 하는 과거 습관)",
    "example": "I used to eat out every day.",
-   "pair": "used to + 동사원형은 과거의 습관, be used to -ing는 지금 익숙한 상태입니다.",
    "added": "2026-12-13",
    "cue": "Part 1·3 · 어릴 때나 예전 습관을 지금과 비교해서 말하기",
    "chunks": [
@@ -5205,7 +6428,6 @@
      "en": "I used to stay up late, but now I go to bed before eleven."
     }
    ],
-   "examTip": "과거 습관을 묻는 질문은 Did you use to ...?처럼 did 뒤에 use를 씁니다.",
    "para": {
     "list": [
      {
@@ -5224,6 +6446,23 @@
     "text": "The museum *used to be* a factory.",
     "question": "The building was *formerly* a factory.",
     "ko": "그 건물은 예전에 공장이었다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "back then",
+      "ko": "그 시절에는"
+     },
+     {
+      "en": "these days",
+      "ko": "요즘은"
+     }
+    ],
+    "notes": [
+     "지문의 *used to*는 지금은 아니라는 뜻",
+     "문제가 지금도 그렇다고 하면 FALSE",
+     "부정문·의문문은 *did* 뒤라 *use to*"
+    ]
    }
   },
   {
@@ -5233,7 +6472,6 @@
    "blank": "It depends on",
    "ko": "~에 따라 달라요 (한 가지로 답하기 어려울 때)",
    "example": "It depends on the weather.",
-   "pair": "무엇에 따라 달라지는지 on 뒤에 씁니다. 예: It depends on the price.",
    "added": "2026-12-13",
    "cue": "Part 1·3 · 'A냐 B냐' 질문에 딱 잘라 말하기 어려울 때 기준을 먼저 말하기",
    "chunks": [
@@ -5266,7 +6504,6 @@
      "en": "It depends on how much it costs."
     }
    ],
-   "examTip": "문장으로 이어갈 때 It depends on whether I have time.처럼 의문사/여부를 씁니다.",
    "para": {
     "list": [
      {
@@ -5281,6 +6518,22 @@
     "text": "The price *depends on* the size of the room.",
     "question": "Prices *vary according to* room size.",
     "ko": "가격은 방 크기에 따라 다르다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "it varies",
+      "ko": "그때그때 달라요"
+     },
+     {
+      "en": "in some cases",
+      "ko": "어떤 경우에는"
+     }
+    ],
+    "notes": [
+     "이 말로 끝내지 말고 두 경우로 나눠 답함 *If ~, but if ~*",
+     "전치사 of는 틀림 !depend of!"
+    ]
    }
   },
   {
@@ -5292,7 +6545,6 @@
    "example": "A local bank agreed to sponsor the football tournament.",
    "exampleKo": "후원하다",
    "syn": "fund, pay for",
-   "pair": "sponsor는 비용을 대는 후원자 또는 후원하다입니다. 리스닝에서 비용 부담 주체를 찾을 때 주의하세요.",
    "added": "2026-12-15",
    "cue": "'누가 돈을 대 주는지' 알아듣기",
    "chunks": [
@@ -5332,7 +6584,6 @@
    ],
    "exampleTrans": "지역 은행이 축구 대회를 후원하기로 했다.",
    "exampleCtx": "Listening Section 2 · 지역 행사 안내",
-   "examTip": "sponsorship은 후원이라는 명사입니다. 예: the event received sponsorship from a local company.",
    "para": {
     "list": [
      {
@@ -5351,6 +6602,26 @@
     "text": "The festival is *sponsored by* a local bank.",
     "question": "A local bank *provides money for* the festival.",
     "ko": "지역 은행이 축제에 돈을 댄다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "funding",
+      "ko": "자금 지원"
+     },
+     {
+      "en": "donate",
+      "ko": "기부하다"
+     },
+     {
+      "en": "a charity",
+      "ko": "자선 단체"
+     }
+    ],
+    "notes": [
+     "돈을 내는 쪽과 행사를 여는 쪽(*organiser*)은 다름",
+     "리스닝에서 회사 이름 철자를 불러 주면 그대로 받아쓰기"
+    ]
    }
   },
   {
@@ -5362,7 +6633,6 @@
    "example": "I noticed an advert for the course in the local paper.",
    "exampleKo": "(우연히) 봤다",
    "syn": "spot, come across",
-   "pair": "notice는 알아차리다뿐 아니라 어떤 정보를 보게 되었다는 뜻도 됩니다. 예: I noticed an advert.",
    "added": "2026-12-15",
    "cue": "자료를 어디서 봤는지(출처) 말하는 문장 알아듣기",
    "chunks": [
@@ -5401,7 +6671,6 @@
    ],
    "exampleTrans": "지역 신문에서 그 강좌 광고를 봤어요.",
    "exampleCtx": "GT 편지 · 광고 보고 문의 / Listening Section 1",
-   "examTip": "notice someone doing은 행동을 알아차린 것. noticed this/that은 이어져 들릴 수 있습니다.",
    "para": {
     "list": [
      {
@@ -5420,6 +6689,26 @@
     "text": "Drivers *noticed* smoke in the tunnel.",
     "question": "Smoke in the tunnel was *spotted* by drivers.",
     "ko": "운전자들이 터널에서 연기를 발견했다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "a notice board",
+      "ko": "게시판"
+     },
+     {
+      "en": "until further notice",
+      "ko": "추후 공지가 있을 때까지"
+     },
+     {
+      "en": "noticeable",
+      "ko": "눈에 띄는"
+     }
+    ],
+    "notes": [
+     "명사 *notice*는 공지문이라는 뜻",
+     "*notice*는 저절로 눈에 들어오는 느낌, *watch*는 일부러 지켜보는 느낌"
+    ]
    }
   },
   {
@@ -5431,7 +6720,6 @@
    "example": "All subjects completed the questionnaire on a computer.",
    "exampleKo": "참가자들",
    "syn": "participants",
-   "pair": "subject는 과목 외에 연구에 참여하는 대상자라는 뜻도 있습니다.",
    "added": "2026-12-15",
    "cue": "연구에서 '참가자'를 가리키는 말",
    "chunks": [
@@ -5470,7 +6758,6 @@
    ],
    "exampleTrans": "모든 참가자가 컴퓨터로 설문을 작성했다.",
    "exampleCtx": "Listening Section 3 · 연구 방법 설명 / Reading Academic",
-   "examTip": "research subjects는 연구 대상자, researchers는 연구자입니다. 답안에서 복수형 -s를 확인하세요.",
    "para": {
     "list": [
      {
@@ -5489,6 +6776,26 @@
     "text": "The *subjects* were asked to keep a sleep diary.",
     "question": "*Participants* had to record their sleep.",
     "ko": "참가자는 수면 기록을 써야 했다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "a control group",
+      "ko": "대조군"
+     },
+     {
+      "en": "a questionnaire",
+      "ko": "설문지"
+     },
+     {
+      "en": "a sample",
+      "ko": "표본"
+     }
+    ],
+    "notes": [
+     "*be subject to*는 ~의 적용을 받는다는 전혀 다른 뜻",
+     "과목이라는 뜻과 앞뒤 문맥으로 구분"
+    ]
    }
   },
   {
@@ -5500,7 +6807,6 @@
    "example": "My supervisor will give you feedback on your first draft.",
    "exampleKo": "~에 대해 의견을 주다",
    "syn": "give advice, comment on",
-   "pair": "feedback은 보통 셀 수 없어 a feedback, feedbacks를 쓰지 않습니다.",
    "added": "2026-12-15",
    "cue": "교수·튜터에게 보여 주는 이유(=조언 받기) 알아듣기",
    "chunks": [
@@ -5543,7 +6849,6 @@
    ],
    "exampleTrans": "지도 교수님이 당신의 첫 초안에 대해 의견을 주실 거예요.",
    "exampleCtx": "Listening Section 3 · 과제 상담",
-   "examTip": "give feedback on a draft(초안에 의견을 주다). 한 건은 a piece of feedback이라고 합니다.",
    "para": {
     "list": [
      {
@@ -5558,6 +6863,26 @@
     "text": "Tutors *give feedback on* every essay.",
     "question": "Tutors *comment on* each piece of writing.",
     "ko": "지도 교사는 글마다 의견을 준다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "constructive",
+      "ko": "건설적인"
+     },
+     {
+      "en": "an assignment",
+      "ko": "과제"
+     },
+     {
+      "en": "a draft",
+      "ko": "초안"
+     }
+    ],
+    "notes": [
+     "리스닝 Part 3의 학생과 교수 대화에 어울리는 단어",
+     "누가 준 의견인지와 무엇을 고치라는지 확인"
+    ]
    }
   },
   {
@@ -5569,7 +6894,6 @@
    "example": "Several faculty members attended the student conference.",
    "exampleKo": "교수진",
    "syn": "teaching staff, professors",
-   "pair": "faculty는 교수진 또는 대학의 단과대학입니다. 예: Faculty of Science(이과대학).",
    "added": "2026-12-15",
    "cue": "'교수들'을 가리키는 말",
    "chunks": [
@@ -5608,7 +6932,6 @@
    ],
    "exampleTrans": "여러 교수진이 학생 학회에 참석했다.",
    "exampleCtx": "Listening Section 3·4 · 대학 생활",
-   "examTip": "교수진 한 명은 a faculty member. staff는 교수 외 직원도 포함할 수 있습니다.",
    "para": {
     "list": [
      {
@@ -5627,6 +6950,26 @@
     "text": "*Faculty* can park behind the library.",
     "question": "*Teaching staff* may park behind the library.",
     "ko": "교수진은 도서관 뒤에 주차할 수 있다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "an undergraduate",
+      "ko": "학부생"
+     },
+     {
+      "en": "a postgraduate",
+      "ko": "대학원생"
+     },
+     {
+      "en": "a dean",
+      "ko": "학장"
+     }
+    ],
+    "notes": [
+     "영국에서는 *faculty*가 주로 단과대학, 교수진은 *academic staff*",
+     "미국식 글에서는 주로 교수진"
+    ]
    }
   },
   {
@@ -5638,7 +6981,6 @@
    "example": "Participants can remain anonymous if they prefer.",
    "exampleKo": "익명으로 남다",
    "syn": "stay anonymous",
-   "pair": "remain anonymous는 신원이 드러나지 않은 상태를 유지한다는 뜻입니다.",
    "added": "2026-12-15",
    "cue": "이름을 밝히지 않게 하는 이유 알아듣기",
    "chunks": [
@@ -5678,7 +7020,6 @@
    ],
    "exampleTrans": "원하면 참가자는 익명으로 남을 수 있다.",
    "exampleCtx": "Listening Section 3 · 설문·연구 윤리 토론",
-   "examTip": "anonymous는 누군지 비공개, confidential은 정보 자체가 비공개. 익명성은 anonymity입니다.",
    "para": {
     "list": [
      {
@@ -5697,6 +7038,26 @@
     "text": "The donor wishes to *remain anonymous*.",
     "question": "The donor does *not* want to *be named*.",
     "ko": "기부자는 이름이 공개되기를 원하지 않는다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "confidential",
+      "ko": "비밀로 다루는"
+     },
+     {
+      "en": "disclose",
+      "ko": "공개하다"
+     },
+     {
+      "en": "identity",
+      "ko": "신원"
+     }
+    ],
+    "notes": [
+     "*anonymous*는 누군지 모르는 상태, *confidential*은 내용을 밖에 알리지 않는 상태",
+     "문제에서 둘이 바뀌어 나오면 같은 뜻이 아님"
+    ]
    }
   },
   {
@@ -5708,7 +7069,6 @@
    "example": "I called around to find a garage that could fix it today.",
    "exampleKo": "여기저기 전화했다",
    "syn": "phone around",
-   "pair": "call around는 여러 곳에 차례로 전화해 알아보는 것입니다.",
    "added": "2026-12-15",
    "cue": "여러 곳에 연락해서 알아봤다는 말 알아듣기",
    "chunks": [
@@ -5747,7 +7107,6 @@
    ],
    "exampleTrans": "오늘 고쳐 줄 수 있는 정비소를 찾으려고 여기저기 전화했어요.",
    "exampleCtx": "Listening Section 1 · 일상 문제 해결 / 스피킹 Part 2",
-   "examTip": "call back(다시 전화하다), call off(취소하다)와 구별하세요.",
    "para": {
     "list": [
      {
@@ -5762,6 +7121,26 @@
     "text": "*Call around* to find the best price.",
     "question": "*Phone several companies* to compare prices.",
     "ko": "여러 곳에 전화해서 가격을 비교하라."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "get a quote",
+      "ko": "견적을 받다"
+     },
+     {
+      "en": "look into",
+      "ko": "알아보다"
+     },
+     {
+      "en": "call off",
+      "ko": "취소하다"
+     }
+    ],
+    "notes": [
+     "구어라 격식 편지에는 *contact several companies*가 어울림",
+     "*call* 뒤 짧은 말에 따라 뜻이 다 달라짐"
+    ]
    }
   },
   {
@@ -5773,7 +7152,6 @@
    "example": "Please leave your room key at reception when you check out.",
    "exampleKo": "접수처에",
    "syn": "front desk",
-   "pair": "reception은 접수처 또는 행사입니다. at reception(접수처에서), a wedding reception(결혼 피로연).",
    "added": "2026-12-16",
    "cue": "어디서 등록하고 물건을 받는지 안내하는 말 알아듣기",
    "chunks": [
@@ -5813,7 +7191,6 @@
    ],
    "exampleTrans": "체크아웃할 때 방 열쇠를 안내 데스크에 맡겨 주세요.",
    "exampleCtx": "Listening Section 1 · 숙소 안내",
-   "examTip": "receptionist는 접수 직원, receipt는 영수증입니다. receipt의 p는 소리가 나지 않습니다.",
    "para": {
     "list": [
      {
@@ -5828,6 +7205,26 @@
     "text": "Please leave your key at *reception*.",
     "question": "Keys should be left at the *front desk*.",
     "ko": "열쇠는 안내 데스크에 맡겨야 한다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "a receptionist",
+      "ko": "접수 직원"
+     },
+     {
+      "en": "a wedding reception",
+      "ko": "결혼 피로연"
+     },
+     {
+      "en": "a receipt",
+      "ko": "영수증"
+     }
+    ],
+    "notes": [
+     "*receipt*는 p 소리가 안 나도 철자에는 씀",
+     "층·위치 문제에서는 *opposite · next to reception* 같은 기준점으로 나옴"
+    ]
    }
   },
   {
@@ -5840,7 +7237,6 @@
    "exampleKo": "정식으로 항의하다",
    "cue": "정식으로 항의하겠다고 밝히기 (동사는 make)",
    "syn": "take this matter further",
-   "pair": "공식 항의는 make a formal complaint(do·give 아님). declare는 선언·세관 신고의 뜻입니다. the relevant authorities(관련 당국)는 리딩에서 알아보기만 하면 됩니다.",
    "added": "2026-12-17",
    "chunks": [
     "make a formal complaint to + 기관 (~에 정식으로 신고·항의하다)",
@@ -5879,7 +7275,6 @@
    ],
    "exampleTrans": "금요일까지 수리가 안 되면 관련 당국에 정식으로 신고하겠습니다.",
    "exampleCtx": "GT 편지 · 불만 편지 마지막 경고",
-   "examTip": "complain to the authorities(당국에 항의하다). 편지에서는 위협보다 요청과 후속 조치를 정중하게 밝히세요.",
    "para": {
     "list": [
      {
@@ -5898,6 +7293,26 @@
     "text": "Guests who wish to *make a formal complaint* should email the manager.",
     "question": "Guests should email the manager to *complain officially*.",
     "ko": "정식으로 항의하려면 매니저에게 이메일을 보내야 한다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "the relevant authorities",
+      "ko": "관련 당국"
+     },
+     {
+      "en": "take legal action",
+      "ko": "법적 조치를 하다"
+     },
+     {
+      "en": "a dispute",
+      "ko": "분쟁"
+     }
+    ],
+    "notes": [
+     "*complain*은 동사, *complaint*는 명사라 끝의 t 확인",
+     "작은 불만에는 *formal*을 빼고 씀"
+    ]
    }
   },
   {
@@ -5909,7 +7324,6 @@
    "example": "Please give me a full refund by the end of this month.",
    "exampleKo": "~까지 저에게 전액 환불해 주다",
    "cue": "please 뒤 동사는 상대가 할 일 — 상대가 돈을 돌려주는 자리",
-   "pair": "give me a full refund는 나에게 전액 환불해 달라는 뜻입니다. I would like to get a refund도 가능합니다.",
    "accept": [
     "give me a full refund before"
    ],
@@ -5960,7 +7374,6 @@
    ],
    "exampleTrans": "이번 달 말까지 전액 환불해 주세요.",
    "exampleCtx": "GT 편지 · 환불 요구",
-   "examTip": "by Friday는 금요일까지, within 7 days는 7일 이내. full refund(전액), partial refund(일부)입니다.",
    "para": {
     "list": [
      {
@@ -5975,6 +7388,26 @@
     "text": "The company will *give* customers *a full refund by* Friday.",
     "question": "Customers will *get all their money back by* Friday.",
     "ko": "고객은 금요일까지 돈을 전부 돌려받는다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "a partial refund",
+      "ko": "일부 환불"
+     },
+     {
+      "en": "store credit",
+      "ko": "매장 적립금"
+     },
+     {
+      "en": "an exchange",
+      "ko": "교환"
+     }
+    ],
+    "notes": [
+     "*by Friday*는 금요일 전에 끝내기, *until Friday*는 금요일까지 계속",
+     "원하는 해결책과 기한을 함께 쓰면 요구가 분명해짐"
+    ]
    }
   },
   {
@@ -5986,7 +7419,6 @@
    "example": "I am very disappointed that this happened.",
    "exampleKo": "~해서 실망스럽다",
    "cue": "일어난 일에 대한 실망·유감 (사과로 오해받지 않게)",
-   "pair": "that 뒤에는 완전한 문장을 씁니다. 예: I'm disappointed that the room was dirty.",
    "added": "2026-12-17",
    "chunks": [
     "be disappointed that + 주어 + 동사",
@@ -6032,7 +7464,6 @@
    ],
    "exampleTrans": "이런 일이 생겨서 매우 실망스럽습니다.",
    "exampleCtx": "GT 편지 · 불만 표현",
-   "examTip": "명사를 쓰면 disappointed with the service. disappointed는 감정을 느끼는 사람, disappointing은 실망스러운 대상입니다.",
    "para": {
     "list": [
      {
@@ -6047,6 +7478,26 @@
     "text": "Many guests *were disappointed that* the pool was closed.",
     "question": "Many guests *were unhappy about* the closed pool.",
     "ko": "많은 손님이 수영장이 닫혀 있어서 실망했다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "disappointing",
+      "ko": "실망스러운 (대상)"
+     },
+     {
+      "en": "fall short of",
+      "ko": "~에 못 미치다"
+     },
+     {
+      "en": "expectations",
+      "ko": "기대"
+     }
+    ],
+    "notes": [
+     "강하게 말할 때 *extremely disappointed*",
+     "내 감정에는 -ed !I am disappointing!"
+    ]
    }
   },
   {
@@ -6067,7 +7518,6 @@
     }
    ],
    "accept": [],
-   "pair": "equal access to는 누구나 같은 기회를 갖는다는 뜻입니다. 예: equal access to education.",
    "chunks": [
     "equal access to · ~을 공평하게 이용할 기회",
     "have access to + 명사 (~을 이용할 수 있다)",
@@ -6083,7 +7533,6 @@
    "tideOnly": true,
    "exampleTrans": "모든 아이는 교육을 공평하게 받을 자격이 있다.",
    "exampleCtx": "Writing Task 2 · 교육 기회 평등 에세이",
-   "examTip": "easy access는 접근하기 쉽다는 뜻으로, equal access와 다릅니다. access는 보통 불가산입니다.",
    "para": {
     "list": [
      {
@@ -6098,6 +7547,26 @@
     "text": "All pupils should have *equal access to* computers.",
     "question": "Every pupil should have *the same chance to use* computers.",
     "ko": "모든 학생이 컴퓨터를 똑같이 쓸 수 있어야 한다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "inequality",
+      "ko": "불평등"
+     },
+     {
+      "en": "disadvantaged",
+      "ko": "불리한 처지의"
+     },
+     {
+      "en": "affordable",
+      "ko": "감당할 만한 가격의"
+     }
+    ],
+    "notes": [
+     "교육·의료 에세이에서 정부의 역할을 말할 때 좋음",
+     "기회가 같다는 뜻이지 결과가 같다는 뜻은 아님"
+    ]
    }
   },
   {
@@ -6126,7 +7595,6 @@
     "has a negative effect on",
     "had a negative effect on"
    ],
-   "pair": "have a negative impact on은 대상에 부정적인 영향을 준다는 뜻입니다. 예: have a negative impact on health.",
    "chunks": [
     "have a negative impact on · ~에 부정적인 영향을 미치다",
     "have a positive / negative effect on (같은 뜻 · effect도 명사)",
@@ -6142,7 +7610,6 @@
    "tideOnly": true,
    "exampleTrans": "긴 근무 시간은 가정생활에 나쁜 영향을 미칠 수 있다.",
    "exampleCtx": "Writing Task 2 · 일과 가정 균형 에세이",
-   "examTip": "affect는 동사라 on이 없습니다. 예: Noise affects my mood.",
    "para": {
     "list": [
      {
@@ -6161,6 +7628,26 @@
     "text": "Tourism *has a negative impact on* local wildlife.",
     "question": "Tourism *is harmful to* animals in the area.",
     "ko": "관광은 그 지역 동물에게 해롭다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "detrimental",
+      "ko": "해로운"
+     },
+     {
+      "en": "beneficial",
+      "ko": "이로운"
+     },
+     {
+      "en": "long-term",
+      "ko": "장기적인"
+     }
+    ],
+    "notes": [
+     "세기는 형용사로 조절 *slight · considerable · serious*",
+     "지문에 좋다 나쁘다 말이 없으면 문제의 *negative*는 NOT GIVEN일 수 있음"
+    ]
    }
   },
   {
@@ -6181,7 +7668,6 @@
     }
    ],
    "accept": [],
-   "pair": "위험의 내용은 of 뒤에 명사 또는 -ing로 씁니다. 예: reduce the risk of infection.",
    "chunks": [
     "reduce the risk of · ~의 위험을 줄이다",
     "increase the risk of (~의 위험을 높이다)",
@@ -6197,7 +7683,6 @@
    "tideOnly": true,
    "exampleTrans": "규칙적으로 쉬면 부상 위험을 줄일 수 있다.",
    "exampleCtx": "Writing Task 2 · 직장 건강 에세이",
-   "examTip": "risk doing은 위험을 감수하고 어떤 행동을 한다는 뜻입니다. 예: risk losing your job.",
    "para": {
     "list": [
      {
@@ -6212,6 +7697,26 @@
     "text": "Regular exercise *reduces the risk of* heart disease.",
     "question": "People who exercise regularly *are less likely to* get heart disease.",
     "ko": "규칙적으로 운동하면 심장병에 걸릴 가능성이 낮아진다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "a precaution",
+      "ko": "예방 조치"
+     },
+     {
+      "en": "a hazard",
+      "ko": "위험 요소"
+     },
+     {
+      "en": "eliminate",
+      "ko": "없애다"
+     }
+    ],
+    "notes": [
+     "줄인다는 뜻이지 없앤다는 뜻이 아님",
+     "문제에 *eliminate*가 있으면 같은 뜻이 아님"
+    ]
    }
   },
   {
@@ -6232,7 +7737,6 @@
     }
    ],
    "accept": [],
-   "pair": "strike a balance between A and B에서 두 대상의 문법 형태를 맞추세요. 예: between work and family.",
    "chunks": [
     "strike a balance between · 두 가지 사이에서 균형을 잡다",
     "work-life balance (일과 삶의 균형)",
@@ -6247,7 +7751,6 @@
    "tideOnly": true,
    "exampleTrans": "부모들은 일과 가정생활 사이에서 균형을 잡는 데 자주 애를 먹는다.",
    "exampleCtx": "Writing Task 2 · 일과 가정 균형 에세이",
-   "examTip": "동사 balance는 balance work with family처럼 쓸 수 있습니다.",
    "para": {
     "list": [
      {
@@ -6262,6 +7765,26 @@
     "text": "Parents try to *strike a balance between* work *and* family life.",
     "question": "Parents try to *balance* their jobs *and* home life.",
     "ko": "부모는 일과 가정생활의 균형을 맞추려 한다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "flexible hours",
+      "ko": "유연 근무"
+     },
+     {
+      "en": "overwork",
+      "ko": "과로(하다)"
+     },
+     {
+      "en": "priorities",
+      "ko": "우선순위"
+     }
+    ],
+    "notes": [
+     "*strike*의 과거형은 *struck*",
+     "양쪽 입장을 다룬 에세이의 결론에 좋음"
+    ]
    }
   },
   {
@@ -6282,7 +7805,6 @@
     }
    ],
    "accept": [],
-   "pair": "책임지는 일은 take responsibility for 뒤에 붙입니다. 예: take responsibility for the mistake.",
    "chunks": [
     "take responsibility for · ~에 책임을 지다",
     "be responsible for + 명사 / -ing (~을 책임지다·맡다)",
@@ -6298,7 +7820,6 @@
    "tideOnly": true,
    "exampleTrans": "고용주는 직원 교육에 책임을 져야 한다.",
    "exampleCtx": "Writing Task 2 · 책임 주체 에세이 (정부 vs 기업)",
-   "examTip": "shared responsibility는 공동 책임, blame은 잘못의 탓을 돌리는 말입니다.",
    "para": {
     "list": [
      {
@@ -6313,6 +7834,26 @@
     "text": "The company *took responsibility for* the delay.",
     "question": "The company *accepted the blame for* the delay.",
     "ko": "회사는 지연이 자기 책임이라고 인정했다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "an obligation",
+      "ko": "의무"
+     },
+     {
+      "en": "a duty",
+      "ko": "의무, 맡은 일"
+     },
+     {
+      "en": "neglect",
+      "ko": "소홀히 하다"
+     }
+    ],
+    "notes": [
+     "철자는 *-bility* !responsability!",
+     "정부와 개인 중 누구의 책임인지 묻는 Task 2에 맞음"
+    ]
    }
   },
   {
@@ -6343,7 +7884,6 @@
     "has trouble",
     "had trouble"
    ],
-   "pair": "어떤 행동이 어려우면 have difficulty + -ing. 예: have difficulty understanding accents.",
    "chunks": [
     "have difficulty · ~하는 데 어려움을 겪다",
     "have trouble + -ing (~하는 데 애먹다, 더 일상적)",
@@ -6358,7 +7898,6 @@
    "tideOnly": true,
    "exampleTrans": "어떤 통근자들은 출퇴근 시간에 자리 잡는 데 어려움을 겪는다.",
    "exampleCtx": "Writing Task 2 · 교통 에세이 / 스피킹 Part 1",
-   "examTip": "특정 대상이 어렵다면 have difficulty with grammar. difficulty는 이 표현에서 a를 붙이지 않습니다.",
    "para": {
     "list": [
      {
@@ -6373,6 +7912,26 @@
     "text": "Some visitors *have difficulty finding* the entrance.",
     "question": "The entrance *is hard* for some visitors *to find*.",
     "ko": "일부 방문객은 입구를 찾기 어려워한다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "face difficulties",
+      "ko": "어려움을 겪다"
+     },
+     {
+      "en": "with ease",
+      "ko": "쉽게"
+     },
+     {
+      "en": "challenging",
+      "ko": "힘든, 까다로운"
+     }
+    ],
+    "notes": [
+     "힘들었다는 뜻이지 못 했다는 뜻이 아님",
+     "문제에 *could not*이 있으면 결과까지 확인"
+    ]
    }
   },
   {
@@ -6393,7 +7952,6 @@
     }
    ],
    "accept": [],
-   "pair": "keep in touch with는 관계를 유지하며 계속 연락한다는 뜻입니다. 예: keep in touch with old friends.",
    "chunks": [
     "keep in touch with · ~와 연락을 유지하다",
     "get in touch with (~에게 연락하다)",
@@ -6409,7 +7967,6 @@
    "tideOnly": true,
    "exampleTrans": "영상 통화 덕분에 외국에 있는 친구들과 연락을 유지해요.",
    "exampleCtx": "스피킹 Part 1 · 기술·친구",
-   "examTip": "hear from은 연락을 받다, get in touch는 먼저 연락을 취하다입니다.",
    "para": {
     "list": [
      {
@@ -6424,6 +7981,26 @@
     "text": "Many former students *keep in touch with* their teachers.",
     "question": "Many former students *stay in contact with* their teachers.",
     "ko": "많은 졸업생이 선생님과 계속 연락한다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "a reunion",
+      "ko": "동창회, 재회"
+     },
+     {
+      "en": "long-distance",
+      "ko": "장거리의"
+     },
+     {
+      "en": "drift apart",
+      "ko": "점점 멀어지다"
+     }
+    ],
+    "notes": [
+     "친구 편지 끝에 *Let's keep in touch*",
+     "touch 앞에 a나 the 없음"
+    ]
    }
   },
   {
@@ -6444,7 +8021,6 @@
     }
    ],
    "accept": [],
-   "pair": "부담을 받는 대상은 on 뒤에 붙입니다. 예: put pressure on students.",
    "chunks": [
     "put pressure on · ~에 압박을 가하다",
     "be under pressure (압박을 받고 있다)",
@@ -6460,7 +8036,6 @@
    "tideOnly": true,
    "exampleTrans": "오르는 월세는 저소득 가정에 부담을 줄 수 있다.",
    "exampleCtx": "Writing Task 2 · 주거비 에세이",
-   "examTip": "과도한 부담은 put excessive pressure on. pressure는 이 표현에서 보통 셀 수 없습니다.",
    "para": {
     "list": [
      {
@@ -6475,6 +8050,26 @@
     "text": "Residents *put pressure on* the council *to repair* the road.",
     "question": "Residents *pushed* the council *to repair* the road.",
     "ko": "주민들은 도로를 고치라고 시의회를 압박했다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "peer pressure",
+      "ko": "또래 압박"
+     },
+     {
+      "en": "relieve pressure",
+      "ko": "부담을 덜다"
+     },
+     {
+      "en": "a burden",
+      "ko": "부담"
+     }
+    ],
+    "notes": [
+     "사람뿐 아니라 시설에도 씀 *put pressure on hospitals*",
+     "세기는 *enormous*나 *extra*로 조절"
+    ]
    }
   },
   {
@@ -6495,7 +8090,6 @@
     }
    ],
    "accept": [],
-   "pair": "동사 request 뒤에 대상이 바로 옵니다. 예: request a full refund.",
    "chunks": [
     "request a full refund · 전액 환불을 요청하다",
     "ask for a refund (환불을 요청하다, 덜 격식)",
@@ -6510,7 +8104,6 @@
    "tideOnly": true,
    "exampleTrans": "고장 난 노트북의 전액 환불을 요청드리려고 편지를 씁니다.",
    "exampleCtx": "GT 편지 · 환불 요청 첫 문장",
-   "examTip": "a refund는 환불이라는 가산명사입니다. refund the cost는 비용을 환불하다는 동사 표현입니다.",
    "para": {
     "list": [
      {
@@ -6525,6 +8118,26 @@
     "text": "Customers may *request a full refund* within 14 days.",
     "question": "Customers have two weeks to *ask for all their money back*.",
     "ko": "고객은 2주 안에 전액 환불을 요청할 수 있다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "proof of purchase",
+      "ko": "구매 증명"
+     },
+     {
+      "en": "non-refundable",
+      "ko": "환불이 안 되는"
+     },
+     {
+      "en": "terms and conditions",
+      "ko": "약관"
+     }
+    ],
+    "notes": [
+     "환불 안내문에서는 기한과 조건 확인 *within · unless · only if*",
+     "*refundable deposit*은 나중에 돌려받는 보증금"
+    ]
    }
   },
   {
@@ -6549,7 +8162,6 @@
    "accept": [
     "raise awareness about"
    ],
-   "pair": "of 뒤에 사람들이 더 알아야 할 문제를 붙입니다. 예: raise awareness of climate change.",
    "chunks": [
     "raise awareness of · ~에 대한 인식을 높이다",
     "be aware of (~을 알고 있다)",
@@ -6565,7 +8177,6 @@
    "tideOnly": true,
    "exampleTrans": "학교는 온라인 개인정보 보호에 대한 인식을 높일 수 있다.",
    "exampleCtx": "Writing Task 2 · 해결책 제시 문장",
-   "examTip": "raise는 무언가를 높이는 동사, rise는 스스로 높아지는 동사입니다. awareness는 보통 불가산입니다.",
    "para": {
     "list": [
      {
@@ -6580,6 +8191,26 @@
     "text": "The campaign aims to *raise awareness of* food waste.",
     "question": "The campaign aims to *inform the public about* food waste.",
     "ko": "이 캠페인의 목적은 음식물 쓰레기 문제를 알리는 것이다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "publicise",
+      "ko": "널리 알리다"
+     },
+     {
+      "en": "a campaign",
+      "ko": "캠페인"
+     },
+     {
+      "en": "educate",
+      "ko": "교육하다"
+     }
+    ],
+    "notes": [
+     "에세이 해결책 문단에서 정부나 학교를 주어로 쓰기 좋음",
+     "알게 한다는 뜻이지 행동이 바뀌었다는 뜻은 아님"
+    ]
    }
   },
   {
@@ -6600,7 +8231,6 @@
     }
    ],
    "accept": [],
-   "pair": "get used to는 익숙해지는 과정, be used to는 이미 익숙한 상태입니다.",
    "chunks": [
     "get used to + -ing · ~하는 데 익숙해지다",
     "be used to + -ing (이미 익숙하다)",
@@ -6616,7 +8246,6 @@
    "tideOnly": true,
    "exampleTrans": "야간 근무에 익숙해지는 데 한 달이 걸렸어요.",
    "exampleCtx": "스피킹 Part 1·2 · 일·변화 경험",
-   "examTip": "둘 다 뒤에 -ing를 씁니다. 예: I'm getting used to working nights. used to work는 과거 습관입니다.",
    "para": {
     "list": [
      {
@@ -6631,6 +8260,26 @@
     "text": "It took staff a month to *get used to* the new system.",
     "question": "Staff needed a month to *adapt to* the new system.",
     "ko": "직원들이 새 시스템에 익숙해지는 데 한 달이 걸렸다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "settle in",
+      "ko": "(새 곳에) 자리 잡다"
+     },
+     {
+      "en": "culture shock",
+      "ko": "문화 충격"
+     },
+     {
+      "en": "gradually",
+      "ko": "점차"
+     }
+    ],
+    "notes": [
+     "걸린 시간을 말할 때 *It took me a while to get used to*",
+     "진행 중이면 *I'm getting used to*, 끝났으면 *I got used to*"
+    ]
    }
   },
   {
@@ -6651,7 +8300,6 @@
     }
    ],
    "accept": [],
-   "pair": "부탁할 때 appreciate 뒤의 it을 빼지 마세요. 예: I'd appreciate it if you could reply.",
    "chunks": [
     "I would appreciate it if you could · ~해 주시면 감사하겠습니다",
     "I would be grateful if you could + 동사원형 (같은 뜻)",
@@ -6666,8 +8314,7 @@
    "tideOnly": true,
    "exampleTrans": "교환품을 보내 주시면 감사하겠습니다.",
    "exampleCtx": "GT 편지 · 교환 요청 마무리",
-   "mergedInto": "v019",
-   "examTip": "감사를 표현하면 appreciate your help 또는 appreciate you helping me도 가능합니다."
+   "mergedInto": "v019"
   },
   {
    "id": "plus-since",
@@ -6691,7 +8338,6 @@
    "accept": [
     "I've been working here since"
    ],
-   "pair": "since 뒤에는 시작 시점이나 사건, for 뒤에는 기간이 옵니다.",
    "chunks": [
     "have been + -ing + since + 시작 시점 · 특정 시점부터 여기서 일해 오고 있습니다",
     "have been + -ing + for + 기간 (~ 동안 계속 해 오다)",
@@ -6706,7 +8352,6 @@
    "tideOnly": true,
    "exampleTrans": "저는 2020년부터 여기서 일해 오고 있어요.",
    "exampleCtx": "스피킹 Part 1 · 일 / GT 편지 · 자기소개",
-   "examTip": "예: I've been studying since I started work. 지금도 계속되는 행동이면 have been -ing를 씁니다.",
    "para": {
     "list": [
      {
@@ -6721,6 +8366,26 @@
     "text": "Mr Lee *has been working* here *since* 2015.",
     "question": "Mr Lee *joined* the company *in* 2015.",
     "ko": "이 씨는 2015년에 이 회사에 들어왔다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "since then",
+      "ko": "그 이후로"
+     },
+     {
+      "en": "currently",
+      "ko": "현재"
+     },
+     {
+      "en": "recently",
+      "ko": "최근에"
+     }
+    ],
+    "notes": [
+     "현재형으로 쓰기 쉬움 !I work here since 2020!",
+     "since는 ~ 때문에라는 뜻도 있어 뒤가 시점인지 이유인지 확인"
+    ]
    }
   },
   {
@@ -6741,7 +8406,6 @@
     }
    ],
    "accept": [],
-   "pair": "under pressure는 압박을 받는 상태입니다. 예: I'm under pressure to meet the deadline.",
    "chunks": [
     "under pressure · 압박을 받고 있다",
     "put pressure on · ~에 압박을 가하다"
@@ -6755,7 +8419,6 @@
    "tideOnly": true,
    "exampleTrans": "많은 간호사가 추가 근무를 하라는 압박을 받고 있다.",
    "exampleCtx": "Writing Task 2 · 의료·직장 에세이",
-   "examTip": "누군가에게 압박을 주면 put pressure on someone입니다. pressure에 a를 붙이지 않습니다.",
    "para": {
     "list": [
      {
@@ -6770,6 +8433,26 @@
     "text": "Nurses often work *under pressure*.",
     "question": "Nurses often work *in stressful conditions*.",
     "ko": "간호사는 압박이 큰 환경에서 일하는 경우가 많다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "meet a deadline",
+      "ko": "마감을 지키다"
+     },
+     {
+      "en": "workload",
+      "ko": "업무량"
+     },
+     {
+      "en": "cope with",
+      "ko": "~에 대처하다"
+     }
+    ],
+    "notes": [
+     "*work well under pressure*는 채용 공고와 지원 편지에서 장점으로 씀",
+     "*water pressure*처럼 물리적인 압력이라는 뜻도 있음"
+    ]
    }
   },
   {
@@ -6796,7 +8479,6 @@
     "has trouble",
     "had trouble"
    ],
-   "pair": "have trouble -ing는 어떤 행동을 하기 어렵다는 일상적인 표현입니다. 예: have trouble sleeping.",
    "chunks": [
     "have trouble · ~하는 데 애먹다",
     "have difficulty · ~하는 데 어려움을 겪다"
@@ -6810,8 +8492,7 @@
    "tideOnly": true,
    "exampleTrans": "나이 든 환자들은 모바일 앱을 쓰는 데 자주 애를 먹는다.",
    "exampleCtx": "Writing Task 2 · 기술과 노인 에세이 / 스피킹 Part 3",
-   "mergedInto": "plus-difficulty",
-   "examTip": "명사는 have trouble with grammar. trouble은 이 표현에서 보통 a를 붙이지 않습니다."
+   "mergedInto": "plus-difficulty"
   },
   {
    "id": "plus-responsible-for",
@@ -6831,7 +8512,6 @@
     }
    ],
    "accept": [],
-   "pair": "담당하는 일은 be responsible for 뒤에 명사나 -ing로 씁니다.",
    "chunks": [
     "responsible for · ~을 책임지다·맡다",
     "take responsibility for · ~에 책임을 지다"
@@ -6845,7 +8525,6 @@
    "tideOnly": true,
    "exampleTrans": "부모는 아이의 안전을 책임진다.",
    "exampleCtx": "Writing Task 2 · 책임 주체 에세이",
-   "examTip": "예: responsible for managing staff. responsible to the manager는 상사에게 보고할 책임이 있다는 뜻입니다.",
    "para": {
     "list": [
      {
@@ -6860,6 +8539,26 @@
     "text": "Ms Park is *responsible for* staff training.",
     "question": "Ms Park is *in charge of* training employees.",
     "ko": "박 씨는 직원 교육을 맡고 있다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "supervise",
+      "ko": "감독하다"
+     },
+     {
+      "en": "duties",
+      "ko": "담당 업무"
+     },
+     {
+      "en": "report to",
+      "ko": "~에게 보고하다"
+     }
+    ],
+    "notes": [
+     "명사 앞에 쓰면 책임감 있는이라는 뜻 *a responsible employee*",
+     "사고 문장에서는 원인이라는 뜻 *responsible for the damage*"
+    ]
    }
   },
   {
@@ -6880,7 +8579,6 @@
     }
    ],
    "accept": [],
-   "pair": "위험의 내용은 at risk of 뒤에 명사나 -ing로 붙입니다. 예: at risk of losing their jobs.",
    "chunks": [
     "at risk of · ~할 위험이 있다",
     "reduce the risk of · ~의 위험을 줄이다"
@@ -6894,7 +8592,6 @@
    "tideOnly": true,
    "exampleTrans": "하루 종일 앉아 있는 사람은 허리 문제가 생길 위험이 있다.",
    "exampleCtx": "Writing Task 2 · 건강·생활 습관 에세이",
-   "examTip": "위험이 크면 at high risk of. put A at risk는 A를 위험에 빠뜨린다는 뜻입니다.",
    "para": {
     "list": [
      {
@@ -6909,6 +8606,26 @@
     "text": "Several bird species are *at risk of* extinction.",
     "question": "Several types of bird are *in danger of* dying out.",
     "ko": "몇몇 새는 멸종할 위험에 처해 있다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "vulnerable",
+      "ko": "취약한"
+     },
+     {
+      "en": "endangered",
+      "ko": "멸종 위기의"
+     },
+     {
+      "en": "a threat",
+      "ko": "위협"
+     }
+    ],
+    "notes": [
+     "아직 일어나지 않은 일",
+     "문제에 이미 일어났다고 나오면 같은 뜻이 아님"
+    ]
    }
   },
   {
@@ -6929,7 +8646,6 @@
     }
    ],
    "accept": [],
-   "pair": "have access to 뒤에 이용 가능한 대상을 씁니다. 예: have access to public transport.",
    "chunks": [
     "have access to · ~을 이용할 수 있다",
     "equal access to · ~을 공평하게 이용할 기회"
@@ -6943,8 +8659,7 @@
    "tideOnly": true,
    "exampleTrans": "농촌 주민은 좋은 병원을 이용하지 못한다.",
    "exampleCtx": "Writing Task 2 · 도시와 농촌 격차 에세이",
-   "mergedInto": "focus02",
-   "examTip": "access를 동사로 쓰면 to가 필요 없습니다. access services. 명사 access에는 an을 붙이지 않습니다."
+   "mergedInto": "focus02"
   },
   {
    "id": "plus-get-in-touch",
@@ -6968,7 +8683,6 @@
    "accept": [
     "contact"
    ],
-   "pair": "get in touch with는 연락을 취하는 한 번의 행동입니다. keep in touch는 계속 연락하는 것입니다.",
    "chunks": [
     "get in touch with · ~에게 연락하다",
     "keep in touch with · ~와 연락을 유지하다"
@@ -6982,7 +8696,6 @@
    "tideOnly": true,
    "exampleTrans": "궁금한 점이 있으면 저에게 연락 주세요.",
    "exampleCtx": "GT 편지 · 마무리 문장",
-   "examTip": "contact someone은 with 없이 바로 사람을 붙입니다.",
    "para": {
     "list": [
      {
@@ -6997,6 +8710,26 @@
     "text": "*Get in touch with* the office to change your booking.",
     "question": "*Contact* the office if you want to change your booking.",
     "ko": "예약을 바꾸려면 사무실에 연락해야 한다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "contact details",
+      "ko": "연락처"
+     },
+     {
+      "en": "return a call",
+      "ko": "답 전화를 하다"
+     },
+     {
+      "en": "reach",
+      "ko": "연락이 닿다"
+     }
+    ],
+    "notes": [
+     "격식 편지에서는 *contact*가 더 어울림",
+     "*in*과 *with* 중 하나를 빼기 쉬움"
+    ]
    }
   },
   {
@@ -7017,7 +8750,6 @@
     }
    ],
    "accept": [],
-   "pair": "be aware of 뒤에는 명사가 옵니다. 예: be aware of the risks.",
    "chunks": [
     "aware of · ~을 알고 있다",
     "raise awareness of · ~에 대한 인식을 높이다"
@@ -7031,7 +8763,6 @@
    "tideOnly": true,
    "exampleTrans": "많은 사람이 흡연의 위험을 잘 모른다.",
    "exampleCtx": "Writing Task 2 · 건강 에세이",
-   "examTip": "완전한 문장이 오면 aware that + 주어·동사. unaware of는 모르고 있다는 뜻입니다.",
    "para": {
     "list": [
      {
@@ -7046,6 +8777,26 @@
     "text": "Few tenants are *aware of* this rule.",
     "question": "Most tenants do not *know about* this rule.",
     "ko": "세입자 대부분은 이 규칙을 모른다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "unaware",
+      "ko": "모르는"
+     },
+     {
+      "en": "to my knowledge",
+      "ko": "내가 아는 한"
+     },
+     {
+      "en": "a warning",
+      "ko": "경고"
+     }
+    ],
+    "notes": [
+     "안내문의 *Please be aware that* 뒤는 꼭 알아야 할 내용, 답의 근거가 되기 쉬움",
+     "뒤에 문장이 오면 of 대신 that"
+    ]
    }
   },
   {
@@ -7070,7 +8821,6 @@
    "accept": [
     "get used to"
    ],
-   "pair": "adjust to는 새 환경이나 방식에 적응하다입니다. 뒤에 명사나 -ing. 예: adjust to working nights.",
    "chunks": [
     "adjust to · ~에 적응하다",
     "get used to + -ing · ~하는 데 익숙해지다"
@@ -7084,7 +8834,6 @@
    "tideOnly": true,
    "exampleTrans": "새 일정에 적응하는 데 몇 주가 걸렸어요.",
    "exampleCtx": "스피킹 Part 1·2 · 변화 경험",
-   "examTip": "목적어를 바로 쓰면 조정하다라는 뜻입니다. 예: adjust the settings (설정을 조정하다).",
    "para": {
     "list": [
      {
@@ -7099,6 +8848,26 @@
     "text": "Some animals *adjust* quickly *to* city life.",
     "question": "Some animals quickly *adapt to* living in cities.",
     "ko": "어떤 동물은 도시 생활에 빨리 적응한다."
+   },
+   "tips": {
+    "words": [
+     {
+      "en": "adjustable",
+      "ko": "조절할 수 있는"
+     },
+     {
+      "en": "a transition",
+      "ko": "전환, 변화"
+     },
+     {
+      "en": "adopt",
+      "ko": "채택하다, 입양하다"
+     }
+    ],
+    "notes": [
+     "*adapt*와 *adopt*는 철자가 한 글자 차이라 주의",
+     "to 없이 쓰면 조정하다라는 뜻 *adjust the settings*"
+    ]
    }
   }
  ],

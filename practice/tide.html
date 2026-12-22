@@ -1169,6 +1169,19 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
 }
 </style>
 <style id="tide-paraphrase">
+.answer-tips .tip-when{margin-bottom:7px;color:#b3aacd}
+.answer-tips .tip-words{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 16px;margin:0;text-align:left}
+.answer-tips .tip-words dt{color:#a9ecd2;font-weight:700}
+.answer-tips .tip-words dd{margin:0}
+.answer-tips .tip-notes{text-align:left}
+.answer-tips .tip-words+.tip-notes{margin-top:8px;padding-top:8px;border-top:1px solid #514b6a}
+.answer-tips .tip-notes>div{display:grid;grid-template-columns:20px 18px minmax(0,1fr);padding:1px 0}
+.answer-tips .tip-notes i{font-style:normal;color:#b3aacd}
+.answer-tips .tip-notes p{margin:0}
+.answer-tips .tip-notes b{color:#a9ecd2;font-weight:700}
+.answer-tips .tip-notes s{color:#f0a59b;text-decoration-thickness:1px}
+.answer-tips .para-list em{margin-left:8px;padding:1px 7px;border-radius:5px;background:#5a3530;color:#ffc9bf;font-style:normal;font-size:11px;font-weight:700}
+@media(max-width:740px){.answer-tips .tip-words{grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:3px 12px}}
 .answer-tips .tip-tabs{display:flex;gap:6px;margin-bottom:8px}
 .answer-tips .tip-tab{min-height:26px;padding:2px 11px;font-size:12px;font-weight:700;line-height:1.4;border-radius:7px;border:1px solid #514b6a;background:transparent;color:#b3aacd;width:auto;margin:0}
 .answer-tips .tip-tab[aria-pressed="true"]{background:#454064;border-color:#8178ab;color:#f3efff}
@@ -1423,15 +1436,19 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
   }
   const tier=c=>c.level||(['필수 연어','핵심 청크'].includes(c.group)?1:2);
   const answerTips=(c,first=[])=>{
-    const points=[...first,c.pair,c.examTip].filter(Boolean);
-    const lines=points.map(t=>'<div class="tip-line">'+esc(t)+'</div>').join('');
+    // 학습 팁 (2026-12-22): vocab.json의 tips. words는 '단어  뜻' 줄, notes는 '📌 1. …' 메모. *맞는 영어* !틀린 영어!
+    const tm=t=>esc(t).replace(/\*([^*]+)\*/g,'<b>$1</b>').replace(/!([^!]+)!/g,'<s>$1</s>');
+    const tw=c.tips?.words||[], tn=c.tips?.notes||[], points=[...first,...tw,...tn];
+    const lines=first.map(t=>'<div class="tip-when">'+esc(t)+'</div>').join('')
+      +(tw.length?'<dl class="tip-words">'+tw.map(x=>`<dt>${esc(x.en)}</dt><dd>${esc(x.ko)}</dd>`).join('')+'</dl>':'')
+      +(tn.length?'<div class="tip-notes">'+tn.map((t,i)=>`<div><span>${i?'':'📌'}</span><i>${i+1}.</i><p>${tm(t)}</p></div>`).join('')+'</div>':'');
     if(!c.para)return points.length?'<div class="pair answer-tips"><div class="tip-heading">학습 팁</div>'+lines+'</div>':'';
     // 패러프레이징 탭 (2026-12-22): vocab.json의 para. 고른 탭은 이 브라우저에 기억해 다음 카드에도 그대로 엶
     const on=tipTab==='para', mark=t=>esc(t).replace(/\*([^*]+)\*/g,'<b>$1</b>'), p=c.para;
     return '<div class="pair answer-tips"><div class="tip-tabs">'
       +`<button type="button" class="tip-tab" data-tip="tip" aria-pressed="${!on}">학습 팁</button><button type="button" class="tip-tab" data-tip="para" aria-pressed="${on}" title="단축키 P">패러프레이징 (P)</button></div>`
       +`<div class="tip-panel" data-tip="tip"${on?' hidden':''}>${lines}</div>`
-      +`<div class="tip-panel" data-tip="para"${on?'':' hidden'}><ul class="para-list">${p.list.map(x=>`<li><b>${esc(x.en)}</b> <span>${esc(x.ko)}</span></li>`).join('')}</ul>`
+      +`<div class="tip-panel" data-tip="para"${on?'':' hidden'}><ul class="para-list">${p.list.map(x=>`<li><b>${esc(x.en)}</b> <span>${esc(x.ko)}</span>${x.miss?'<em title="모의고사에서 못 알아본 표현">내가 놓친 표현</em>':''}</li>`).join('')}</ul>`
       +`<div class="para-ex"><div><small>지문·음성</small><span>${mark(p.text)}</span></div><div><small>문제</small><span>${mark(p.question)}</span></div><div><small>뜻</small><span>${esc(p.ko)}</span></div></div></div></div>`;
   };
   let tipTab=load('tipTab','tip');
