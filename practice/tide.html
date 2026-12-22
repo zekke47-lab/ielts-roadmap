@@ -1172,10 +1172,10 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
 .answer-card .tideExample .ex:has(.ans-seg){line-height:1.55}
 .ans-seg{display:inline-block;max-width:100%;text-align:center;line-height:1.25;vertical-align:baseline}
 .ans-seg>small{display:block;font-size:.82em;font-weight:700;line-height:1.3;color:#ff9d92}
-.ans-seg.diff>b,.ans-seg.gone>b{text-decoration:underline;text-decoration-color:#ff9d92;text-decoration-thickness:2px;text-underline-offset:5px}
+.ans-seg.gone>b{border:1.5px dashed #ff8478;border-radius:5px;padding:0 5px}
 .ans-seg.gone>small{font-size:.55em}
 .ans-seg.same>small{color:#a9ecd2;font-size:.6em}
-.ans-extra{color:#ff9d92;text-decoration-thickness:2px;font-weight:700}
+.ans-extra{color:#ff8478;font-weight:700;text-decoration:line-through double #ff5d4f 1px;letter-spacing:.02em}
 .answer-main>.baseword,.answer-main>.box{margin-top:12px}
 .is-paged .answer-side{margin-top:0}
 .answer-card .answer-side>.answer-tips{margin-top:0}
@@ -1188,7 +1188,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
  .answer-card .answer-side .tip-heading{margin-bottom:2px!important}
  .answer-side .tip-words{gap:0 14px!important}
  .answer-side .tip-notes>div,.answer-side .para-list li,.answer-side .para-ex>div{padding:0!important}
- .answer-side .tip-words+.tip-notes,.answer-side .para-ex{margin-top:4px!important;padding-top:4px!important}
+ .answer-side .tip-notes+.tip-words,.answer-side .para-ex{margin-top:4px!important;padding-top:4px!important}
 }
 </style>
 <style id="tide-paraphrase">
@@ -1219,7 +1219,10 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
 .answer-tips .tip-words dt{color:#a9ecd2;font-weight:700}
 .answer-tips .tip-words dd{margin:0}
 .answer-tips .tip-notes{text-align:left}
-.answer-tips .tip-words+.tip-notes{margin-top:8px;padding-top:8px;border-top:1px solid #514b6a}
+.answer-tips .tip-notes+.tip-words{margin-top:8px;padding-top:8px;border-top:1px solid #514b6a}
+.answer-tips:not(.show-more) :is(.tip-words,.para-ex){display:none}
+.answer-tips .tip-more{display:block;width:100%;min-height:28px;margin:8px 0 0;padding:3px 10px;border:1px dashed #514b6a;border-radius:8px;background:transparent;color:#b3aacd;font-size:12px;font-weight:600}
+.pv-card .answer-tips.has-para .tip-more{grid-column:1/-1;margin-top:0}
 .answer-tips .tip-notes>div{display:grid;grid-template-columns:20px 18px minmax(0,1fr);padding:1px 0}
 .answer-tips .tip-notes i{font-style:normal;color:#b3aacd}
 .answer-tips .tip-notes p{margin:0}
@@ -1486,18 +1489,28 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     // 학습 팁 (2026-12-22): vocab.json의 tips. words는 '단어  뜻' 줄, notes는 '📌 1. …' 메모. *맞는 영어* !틀린 영어!
     const tm=t=>esc(t).replace(/\*([^*]+)\*/g,'<b>$1</b>').replace(/!([^!]+)!/g,'<s>$1</s>');
     const tw=c.tips?.words||[], tn=c.tips?.notes||[], points=[...first,...tw,...tn];
+    // 2026-12-22: 한 번에 볼 양을 줄이려고 메모와 바꿔 쓰는 표현만 먼저 보이고, 단어(tip-words)와 지문·문제 문장(para-ex)은 '더 보기 (M)'로 접음
     const lines=first.map(t=>'<div class="tip-when">'+esc(t)+'</div>').join('')
-      +(tw.length?'<dl class="tip-words">'+tw.map(x=>`<dt>${esc(x.en)}</dt><dd>${esc(x.ko)}</dd>`).join('')+'</dl>':'')
-      +(tn.length?'<div class="tip-notes">'+tn.map((t,i)=>`<div><span>${i?'':'📌'}</span><i>${i+1}.</i><p>${tm(t)}</p></div>`).join('')+'</div>':'');
-    if(!c.para)return points.length?'<div class="pair answer-tips"><div class="tip-heading">학습 팁</div>'+lines+'</div>':'';
+      +(tn.length?'<div class="tip-notes">'+tn.map((t,i)=>`<div><span>${i?'':'📌'}</span><i>${i+1}.</i><p>${tm(t)}</p></div>`).join('')+'</div>':'')
+      +(tw.length?'<dl class="tip-words">'+tw.map(x=>`<dt>${esc(x.en)}</dt><dd>${esc(x.ko)}</dd>`).join('')+'</dl>':'');
+    const more=tw.length||c.para?`<button type="button" class="tip-more" aria-expanded="false" title="단축키 M">${c.para?'관련 단어·예문':'관련 단어'} 더 보기 (M)</button>`:'';
+    if(!c.para)return points.length?'<div class="pair answer-tips"><div class="tip-heading">학습 팁</div>'+lines+more+'</div>':'';
     // 패러프레이징 (2026-12-22): vocab.json의 para. PC에서는 학습 팁과 두 상자로 함께 보이고, 폰에서만 탭(고른 탭은 기억)
     const on=tipTab==='para', mark=t=>esc(t).replace(/\*([^*]+)\*/g,'<b>$1</b>'), p=c.para;
     return '<div class="pair answer-tips has-para"><div class="tip-tabs">'
       +`<button type="button" class="tip-tab" data-tip="tip" aria-pressed="${!on}">학습 팁</button><button type="button" class="tip-tab" data-tip="para" aria-pressed="${on}" title="단축키 P">패러프레이징 (P)</button></div>`
       +`<div class="tip-panel" data-tip="tip"${on?' hidden':''}><div class="tip-heading tip-wide">학습 팁</div>${lines}</div>`
       +`<div class="tip-panel" data-tip="para"${on?'':' hidden'}><div class="tip-heading tip-wide">패러프레이징</div><ul class="para-list">${p.list.map(x=>`<li><b>${esc(x.en)}</b> <span>${esc(x.ko)}</span>${x.miss?'<em title="모의고사에서 못 알아본 표현">내가 놓친 표현</em>':''}</li>`).join('')}</ul>`
-      +`<div class="para-ex"><div><small>지문·음성</small><span>${mark(p.text)}</span></div><div><small>문제</small><span>${mark(p.question)}</span></div><div><small>뜻</small><span>${esc(p.ko)}</span></div></div></div></div>`;
+      +`<div class="para-ex"><div><small>지문·음성</small><span>${mark(p.text)}</span></div><div><small>문제</small><span>${mark(p.question)}</span></div><div><small>뜻</small><span>${esc(p.ko)}</span></div></div></div>${more}</div>`;
   };
+  const toggleMore=()=>{
+    const box=$('card').querySelector('.answer-tips'), b=box?.querySelector('.tip-more'); if(!b)return false;
+    const on=box.classList.toggle('show-more');
+    b.setAttribute('aria-expanded',String(on)); b.textContent=b.textContent.replace(on?'더 보기':'접기',on?'접기':'더 보기');
+    requestAnimationFrame(()=>$('card').classList.contains('pv-card')?fitPv(false):fitAnswer());
+    return true;
+  };
+  $('card').addEventListener('click',(e)=>{const b=e.target.closest?.('.tip-more');if(b){toggleMore();b.blur();}});
   let tipTab=load('tipTab','tip');
   const setTipTab=(t)=>{
     tipTab=t; save('tipTab',t);
@@ -1918,7 +1931,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     return '<div class="comparison"><div><small>내 답</small><span>'+a+'</span></div><div><small>목표 표현</small><span>'+b+'</span></div></div>';
   };
   // 예문 속 채점 (2026-12-22): 내 답·목표 표현·예문을 한 상자로 합침.
-  // 맞은 단어는 초록 그대로, 다른 단어는 목표 단어(밑줄) 위에 내가 쓴 말을 빨간색으로, 빠뜨린 단어는 '빠짐', 필요 없는 단어는 빨간 취소선.
+  // 맞은 단어는 초록 그대로, 틀리거나 필요 없는 단어는 문장 안에서 빨간 두 줄로 긋고 바로 뒤에 맞는 단어, 빠뜨린 단어는 위에 '빠짐'.
   const inlineAnswer=(c,key)=>{
     const mine=typed.trim(), result=mine?verdict(c,mine):'empty';
     if(!mine)return '<b>'+esc(key)+'</b>';
@@ -1929,11 +1942,12 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     if(['hit','variant','alt'].includes(result))return over('내 답 · '+esc(mine),'same',key);
     const dp=Array.from({length:a.length+1},()=>new Uint16Array(b.length+1));
     for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)dp[i][j]=x[i]===y[j]?1+dp[i+1][j+1]:Math.max(dp[i+1][j],dp[i][j+1]);
-    if(!dp[0][0])return over(esc(mine),'diff',key);
+    const cut=t=>'<s class="ans-extra">'+esc(t)+'</s>';
+    if(!dp[0][0])return cut(mine)+' <b>'+esc(key)+'</b>';
     const out=[]; let i=0,j=0,m=[],k=[];
     const flush=()=>{
-      if(k.length)out.push(over(m.length?esc(m.join(' ')):'빠짐',m.length?'diff':'gone',k.join(' ')));
-      else if(m.length)out.push('<s class="ans-extra">'+esc(m.join(' '))+'</s>');
+      if(m.length)out.push(cut(m.join(' ')));
+      if(k.length)out.push(m.length?'<b>'+esc(k.join(' '))+'</b>':over('빠짐','gone',k.join(' ')));
       m=[];k=[];
     };
     while(i<a.length||j<b.length){
@@ -3278,6 +3292,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     }
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
     if (e.ctrlKey || e.altKey || e.metaKey) return;
+    if (e.code === 'KeyM' && !e.shiftKey && cardEl.querySelector('.tip-more')) { e.preventDefault(); if (!e.repeat) toggleMore(); return; }
     // P: 학습 팁 ↔ 패러프레이징 탭 (탭이 보이는 좁은 화면에서만)
     if (e.code === 'KeyP' && !e.shiftKey && cardEl.querySelector('.tip-tab')?.offsetParent) { e.preventDefault(); if (!e.repeat) setTipTab(tipTab === 'para' ? 'tip' : 'para'); return; }
     // Left / right arrows navigate explanation pages without grading the card.
