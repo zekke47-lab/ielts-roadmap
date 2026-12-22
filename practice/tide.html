@@ -2651,6 +2651,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
   // 시작 시간은 한국어 문장을 읽는 시간이 섞이므로 판정을 내리지 않고 확인할 점으로만 알림. 멈춘 위치가 청크인지는 시간으로 알 수 없어 사용자가 녹음을 듣고 고름.
   const sayRecommend = (c) => {
     const r = sayTimeRecommend(c), a = r && !hinted ? aiOf(c) : null;
+    if (a && a.error) return { g: r.g, why: r.why + ' AI가 채점하지 못해 문법은 확인하지 않은 추천입니다.' };
     if (!a || !a.verdict) return r;
     if (a.chunkOk === false) return { g: 1, why: '청크 자리가 틀렸습니다. 고친 문장을 보고 한 번 소리 내어 말한 뒤 다시를 누르세요.' };
     if (a.errors.length) return { g: Math.min(r.g, 2), why: r.g === 1 ? r.why : `청크는 맞았지만 문장에 고칠 곳이 ${a.errors.length}곳 있습니다.` };
@@ -2929,7 +2930,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
   // 키는 이 브라우저에만 저장(동기화·기록 내보내기·저장소에 올라가지 않음). 모범 문장과 같으면 부르지 않아 무료 한도를 아낌.
   const AI_KEY = 'ieltsTide:local:geminiKey', AI_MODELS = ['gemini-helium', 'gemini-3.5-flash-lite'];
   const aiKey = () => { try { return localStorage.getItem(AI_KEY) || ''; } catch (e) { return ''; } };
-  let aiBusy = false, aiCtl = null; const aiCache = new Map();
+  let aiBusy = false; const aiCache = new Map();
   const aiId = (c) => (cur ? cur.id : '') + '|' + c.drill.en + '|' + said;
   const aiOf = (c) => said && c.drill ? aiCache.get(aiId(c)) || null : null;
   const aiInline = (text, errs) => {
@@ -2942,7 +2943,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     if (aiBusy) return '<div class="live">AI가 문법을 확인하는 중…</div>';
     const a = aiOf(c); if (!a) return '';
     if (a.error) return `<div class="no">${esc(a.error)}</div>`;
-    if (!a.errors.length) return `<div class="ok">AI 채점 · 틀린 곳 없음${a.same ? ' (모범 문장과 같습니다)' : ''}</div>`;
+    if (!a.errors.length) return `<div class="ok">${a.same ? '모범 문장과 똑같이 말했습니다. AI 채점은 필요 없어 건너뛰었습니다.' : 'AI 채점 · 틀린 곳 없음'}</div>`;
     return `<div class="aiBox"><div class="aiT">AI 채점 · 고칠 곳 ${a.errors.length}곳</div>${a.errors.map((x) => `<div class="aiE"><s class="ans-extra">${esc(x.mine)}</s> <b class="aiFix">${esc(x.fix || '(삭제)')}</b><ol>${x.reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ol></div>`).join('')}</div>`;
   };
   const aiPrompt = (c) => `너는 IELTS 스피킹을 준비하는 한국인 학습자의 말하기 연습을 채점한다. 학습자는 한국어 문장을 보고, 정해진 청크를 넣어 영어로 말했다. 음성 인식으로 받아 적은 글이다.
@@ -2972,9 +2973,12 @@ ${said}
     $('aiKeyIn').onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('aiKeySave').click(); } };
     $('aiKeyIn').focus();
   };
-  const aiCall = async (c, signal) => {
+  const AI_WAIT = [12000, 15000];   // 모델마다 기다리는 시간. 무료 등급은 가끔 답이 멈추므로, 넘으면 다음 모델로 넘어감
+  const aiCall = async (c) => {
     let last = 0;
-    for (const model of AI_MODELS) {
+    for (const [mi, model] of AI_MODELS.entries()) {
+     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), AI_WAIT[mi]), signal = ctl.signal;
+     try {
       const send = (cfg) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', signal, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': aiKey() }, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: aiPrompt(c) }] }], generationConfig: { responseMimeType: 'application/json', responseSchema: AI_SCHEMA, ...cfg } }) });
       let r = await send({ thinkingConfig: { thinkingLevel: 'low' } });
       if (r.status === 400) {
@@ -2989,7 +2993,11 @@ ${said}
       const o = JSON.parse(text.replace(/^```(?:json)?|```$/g, '').trim());
       const low = said.toLowerCase().replace(/[’‘]/g, "'");
       return { verdict: 'done', chunkOk: o.chunkOk !== false, errors: (Array.isArray(o.errors) ? o.errors : []).map((x) => ({ mine: String(x?.mine || '').trim(), fix: String(x?.fix || '').trim(), reasons: (Array.isArray(x?.reasons) ? x.reasons : []).map(String).filter(Boolean).slice(0, 2) })).filter((x) => x.mine && x.mine !== x.fix && low.includes(x.mine.toLowerCase().replace(/[’‘]/g, "'"))).slice(0, 4) };
+     } catch (e) { if (e.name !== 'AbortError' && !(e instanceof SyntaxError)) throw e; last = e.name === 'AbortError' ? 'slow' : 'read'; }
+     finally { clearTimeout(timer); }
     }
+    if (last === 'slow') throw new Error('AI가 제때 답하지 않아 이 문장은 채점하지 못했습니다. G를 눌러 다시 받아 보세요.');
+    if (last === 'read') throw new Error('AI 답을 읽지 못해 이 문장은 채점하지 못했습니다. G를 눌러 다시 받아 보세요.');
     throw new Error(last === 429 ? '무료 한도에 걸렸습니다. 1분쯤 뒤에 다시 눌러 보시고, 계속 안 되면 오늘 한도를 다 쓴 것입니다. 하루 한도는 한국 시간 오후 4~5시에 다시 채워집니다.' : `Gemini가 답하지 않았습니다 (${last}). 잠시 뒤 다시 눌러 주세요.`);
   };
   const aiGrade = async (asked) => {
@@ -2997,12 +3005,12 @@ ${said}
     if (!aiKey()) { if (asked) aiAskKey(); return; }
     const card = cur, c = view(cur), id = aiId(c);
     if (canon(said) === canon(c.drill.en)) { aiCache.set(id, { verdict: 'done', same: true, chunkOk: true, errors: [] }); showSay(); return; }
-    aiCache.delete(id); aiBusy = true; const ctl = aiCtl = new AbortController(), timer = setTimeout(() => ctl.abort(), 30000);
+    aiCache.delete(id); aiBusy = true;
     showSay();
     let out;
-    try { out = await aiCall(c, ctl.signal); }
-    catch (e) { out = { error: e.name === 'AbortError' ? 'AI 채점이 오래 걸려 멈췄습니다. 다시 눌러 주세요.' : e instanceof SyntaxError ? 'AI 답을 읽지 못했습니다. 다시 눌러 주세요.' : /Failed to fetch|NetworkError/.test(e.message) ? 'Gemini에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.' : e.message, errors: [] }; }
-    clearTimeout(timer); aiCache.set(id, out); aiBusy = false;
+    try { out = await aiCall(c); }
+    catch (e) { out = { error: /Failed to fetch|NetworkError/.test(e.message) ? 'Gemini에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.' : e.message, errors: [] }; }
+    aiCache.set(id, out); aiBusy = false;
     if (cur !== card || !open || recOn) { if (cur && open && !recOn && modeOf(cur) === 'say') showSay(); return; }
     const pg = answerPage; showSay(); if (pg) requestAnimationFrame(() => { answerPage = pg; fitAnswer(); });
   };
