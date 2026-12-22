@@ -1168,6 +1168,29 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
  .answer-card .answer-main>.answer-tips .tip-line+.tip-line{margin-top:4px;padding-top:4px}
 }
 </style>
+<style id="tide-inline-answer">
+.answer-card .tideExample .ex:has(.ans-seg){line-height:1.55}
+.ans-seg{display:inline-block;max-width:100%;text-align:center;line-height:1.25;vertical-align:baseline}
+.ans-seg>small{display:block;font-size:.82em;font-weight:700;line-height:1.3;color:#ff9d92}
+.ans-seg.diff>b,.ans-seg.gone>b{text-decoration:underline;text-decoration-color:#ff9d92;text-decoration-thickness:2px;text-underline-offset:5px}
+.ans-seg.gone>small{font-size:.55em}
+.ans-seg.same>small{color:#a9ecd2;font-size:.6em}
+.ans-extra{color:#ff9d92;text-decoration-thickness:2px;font-weight:700}
+.answer-main>.baseword,.answer-main>.box{margin-top:12px}
+.is-paged .answer-side{margin-top:0}
+.answer-card .answer-side>.answer-tips{margin-top:0}
+.answer-extra[hidden]{display:none}
+@media(min-width:741px){.answer-extra>.answer-section-label{display:none!important}}
+@media(min-width:741px) and (max-height:780px){
+ .answer-card .answer-side .tip-panel{padding:6px 11px!important}
+ .answer-card .answer-side>.answer-tips{font-size:12.5px!important;line-height:1.36!important}
+ .answer-card .answer-side .tip-panel+.tip-panel{margin-top:6px!important}
+ .answer-card .answer-side .tip-heading{margin-bottom:2px!important}
+ .answer-side .tip-words{gap:0 14px!important}
+ .answer-side .tip-notes>div,.answer-side .para-list li,.answer-side .para-ex>div{padding:0!important}
+ .answer-side .tip-words+.tip-notes,.answer-side .para-ex{margin-top:4px!important;padding-top:4px!important}
+}
+</style>
 <style id="tide-paraphrase">
 #notices{font-size:12px;line-height:1.55}
 #notices>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:center;gap:6px;min-height:33px;border:1px solid #5b5236;border-radius:8px;background:#29271f;color:#e9cf8f;font-weight:600}
@@ -1894,7 +1917,35 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     const [a,b]=correct?[esc(mine),esc(key)]:contrastAnswer(mine,key);
     return '<div class="comparison"><div><small>내 답</small><span>'+a+'</span></div><div><small>목표 표현</small><span>'+b+'</span></div></div>';
   };
-  const targetStatus=c=>{
+  // 예문 속 채점 (2026-12-22): 내 답·목표 표현·예문을 한 상자로 합침.
+  // 맞은 단어는 초록 그대로, 다른 단어는 목표 단어(밑줄) 위에 내가 쓴 말을 빨간색으로, 빠뜨린 단어는 '빠짐', 필요 없는 단어는 빨간 취소선.
+  const inlineAnswer=(c,key)=>{
+    const mine=typed.trim(), result=mine?verdict(c,mine):'empty';
+    if(!mine)return '<b>'+esc(key)+'</b>';
+    const plain=t=>t.toLowerCase().replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[.,!?;:]+$/,'');
+    const a=mine.match(/\S+/g)||[], b=key.trim().match(/\S+/g)||[], x=a.map(plain), y=b.map(plain);
+    if(x.join(' ')===y.join(' '))return '<b>'+esc(key)+'</b>';
+    const over=(top,cls,t)=>`<span class="ans-seg ${cls}"><small>${top}</small><b>${esc(t)}</b></span>`;
+    if(['hit','variant','alt'].includes(result))return over('내 답 · '+esc(mine),'same',key);
+    const dp=Array.from({length:a.length+1},()=>new Uint16Array(b.length+1));
+    for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)dp[i][j]=x[i]===y[j]?1+dp[i+1][j+1]:Math.max(dp[i+1][j],dp[i][j+1]);
+    if(!dp[0][0])return over(esc(mine),'diff',key);
+    const out=[]; let i=0,j=0,m=[],k=[];
+    const flush=()=>{
+      if(k.length)out.push(over(m.length?esc(m.join(' ')):'빠짐',m.length?'diff':'gone',k.join(' ')));
+      else if(m.length)out.push('<s class="ans-extra">'+esc(m.join(' '))+'</s>');
+      m=[];k=[];
+    };
+    while(i<a.length||j<b.length){
+      if(i<a.length&&j<b.length&&x[i]===y[j]){flush();out.push('<b>'+esc(b[j])+'</b>');i++;j++;}
+      else if(j>=b.length||(i<a.length&&dp[i+1][j]>=dp[i][j+1]))m.push(a[i++]);
+      else k.push(b[j++]);
+    }
+    flush();
+    return out.join(' ');
+  };
+  const targetStatus=(c,inline)=>{
+    if(inline&&(!typing||!producing(c)))return '';
     if(!typing||!producing(c))return '<div class="w">'+esc(answerOf(c))+'</div>';
     const result=verdict(c,typed), retry=c.kind==='retry', alt=result==='alt';
     const words=canon(typed).split(' '), key=canon(c.word.split(' (')[0]);
@@ -1908,7 +1959,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     if(canon(answerOf(c))==='condensation forms'&&canon(typed)==='condensation appear') note='수 일치 오류 · condensation은 단수 취급하므로 appears를 씁니다.';
     if(result==='agreement'&&canon(typed)==='condensation form')note='수 일치 오류 · condensation은 단수 취급하므로 forms를 씁니다.';
     return '<div class="verdict '+result+'">'+msg+(hinted?' · 힌트 사용':'')+'</div>'+
-    compareRows(typed,answerOf(c),['hit','variant','alt'].includes(result))+(note?'<div class="hint">'+note+'</div>':'');
+    (inline||'')+(inline?'':compareRows(typed,answerOf(c),['hit','variant','alt'].includes(result)))+(note?'<div class="hint">'+note+'</div>':'');
   };
   // ---- 저장된 상태 ----
   let srs = load('srs2', null);           // id -> { reps, ivl, ease, lapses, due, last, failDay, cleared }
@@ -2145,21 +2196,28 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     const sheet = viewport.firstElementChild;
     const pager = cardEl.querySelector('.answer-pages');
     const focused = document.activeElement;
-    pager.hidden = true;
-    cardEl.classList.remove('is-paged');
     sheet.style.transform = '';
-    const paged = sheet.scrollHeight > viewport.clientHeight + 1;
-    cardEl.classList.toggle('is-paged', paged);
-    pager.hidden = !paged;
-    if (!paged) { answerPage = 0; return; }
-
-    const columnStyle = getComputedStyle(sheet);
-    const gap = parseFloat(columnStyle.columnGap);
-    const pageWidth = viewport.clientWidth + gap;
-    const columnsPerPage = Number(columnStyle.columnCount);
-    const columnWidth = pageWidth / columnsPerPage;
-    const columns = Math.round((sheet.scrollWidth + gap) / columnWidth);
-    const pages = Math.max(1, Math.ceil(columns / columnsPerPage));
+    const main = sheet.querySelector('.answer-main'), side = sheet.querySelector('.answer-side');
+    const more = [...sheet.querySelectorAll('.answer-extra')].find((n) => n.moreNodes);
+    const spill = (n) => n.getBoundingClientRect().right > main.getBoundingClientRect().left + colW + 4;   // 첫 칸을 넘어 다음 칸으로 밀렸는지
+    let colW = 0, pages = 1, pageWidth = 0;
+    const place = () => {
+      const st = getComputedStyle(sheet), gap = parseFloat(st.columnGap) || 0, per = Number(st.columnCount) || 1;
+      pageWidth = viewport.clientWidth + gap; colW = pageWidth / per - gap;
+      if (more) { more.append(...more.moreNodes); more.hidden = false; }
+      if (side) side.style.breakBefore = 'auto';
+      if (per > 1 && side && !spill(main.lastElementChild)) {
+        side.style.breakBefore = 'column';
+        for (const n of more?.moreNodes || []) { main.append(n); if (spill(n)) { more.append(...more.moreNodes.slice(more.moreNodes.indexOf(n))); break; } }
+        if (more) more.hidden = !more.querySelector(':scope > :not(.answer-section-label)');
+      }
+      const columns = Math.round((sheet.scrollWidth + gap) / (pageWidth / per));
+      pages = Math.max(1, Math.ceil(columns / per));
+    };
+    cardEl.classList.add('is-paged');
+    pager.hidden = true; place();
+    if (pages > 1) { pager.hidden = false; place(); }
+    if (pages === 1) { pager.hidden = true; answerPage = 0; return; }
     answerPage = Math.max(0, Math.min(answerPage, pages - 1));
     sheet.style.transform = `translateX(${-answerPage * pageWidth}px)`;
     pager.querySelector('output').textContent = `${answerPage + 1} / ${pages}`;
@@ -2198,25 +2256,15 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
       if (verdictNode) mainPanel.insertBefore(verdictNode, example);
       mainPanel.insertBefore(comparison, example);
     }
-    // The purple tip follows the target answer instead of being separated from it.
+    // 2026-12-22: 왼쪽은 정답(예문에 내 답 표시), 오른쪽은 학습 팁·패러프레이징. 폰에서는 위아래로 이어짐
     const extras = cardEl.querySelector('.answer-extra');
     const tips = extras?.querySelector(':scope > .answer-tips');
     if (tips && mainPanel) {
-      // Question cards already place tips directly after the target-chunk box.
-      const questionTarget = extras.querySelector(':scope > .chunks:not(.related-chunks)');
-      if (questionTarget) questionTarget.after(tips);
-      else {
-        const words = [...mainPanel.querySelectorAll(':scope > .w')];
-        let anchor = comparison || words.at(-1) || mainPanel.querySelector(':scope > .model');
-        // On speaking cards, include the target expression's Korean meaning above the tip.
-        if (!comparison && anchor?.classList.contains('w') && anchor.nextElementSibling?.classList.contains('ko')) anchor = anchor.nextElementSibling;
-        else if (!comparison && !mainPanel.querySelector(':scope > .model') && anchor && mainPanel.querySelector(':scope > .ex')) {
-          anchor = [...mainPanel.querySelectorAll(':scope > .ko')].at(-1) || anchor;
-        }
-        if (anchor) anchor.after(tips);
-        else mainPanel.append(tips);
-        if (!extras.querySelector(':scope > :not(.answer-section-label)')) extras.remove();
-      }
+      const side = document.createElement('div'); side.className = 'answer-extra answer-side'; side.append(tips); mainPanel.after(side);
+    }
+    if (extras) {
+      if (!extras.querySelector(':scope > :not(.answer-section-label)')) extras.remove();
+      else extras.moreNodes = [...extras.children].filter((n) => !n.classList.contains('answer-section-label'));
     }
     const pager = cardEl.querySelector('.answer-pages');
     pager.firstElementChild.onclick = () => { answerPage--; fitAnswer(); };
@@ -2310,12 +2358,14 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
       h += `<div class="w">${esc(c.word)}</div><div class="ex">${exampleHtml(c, false)}${listenButton(c.example)}</div>` + koBox(c.example);
       if (open) h += `<hr><div class="ko">${esc(c.ko)}</div>`;
     } else {
-      const ex = exampleHtml(c, !open);
-      h += `<div class="ko tideCue">${esc(c.cue || c.ko)}</div>` + (ex ? `<div class="tideExample"><div class="ex">${ex}${open ? listenButton(c.example) : ''} </div>${koBox(c.example)}</div>` : '');
+      const at = findBlank(c), merge = open && at;
+      const ex = merge ? esc(c.example.slice(0, at[0])) + (typing ? inlineAnswer(c, c.example.slice(at[0], at[1])) : `<b>${esc(c.example.slice(at[0], at[1]))}</b>`) + esc(c.example.slice(at[1])) : exampleHtml(c, !open);
+      const exBox = ex ? `<div class="tideExample"><div class="ex">${ex}${open ? listenButton(c.example) : ''} </div>${koBox(c.example)}</div>` : '';
+      h += `<div class="ko tideCue">${esc(c.cue || c.ko)}</div>` + (merge ? (targetStatus(c, exBox) || exBox) : exBox);
       if (!open && ex) h += `<div class="hint" style="margin-top:8px">목표 표현 ${answerOf(c).trim().split(/\s+/).length}단어 · 다른 길이의 답도 가능</div>`;
       if (!open && hinted) h += `<div class="pair" style="font-family:monospace;font-size:15px">${esc(hintOf(answerOf(c)))}</div>`;
       if (open) {
-        h += `<hr>` + targetStatus(c) + (c.cue ? `<div class="ko">${esc(c.ko)}</div>` : '');
+        h += (merge ? '' : `<hr>` + targetStatus(c)) + (c.cue ? `<div class="ko">${esc(c.ko)}</div>` : '');
         if (c.accept && c.accept.length) h += `<div class="syn">대체 정답 · ${c.accept.map(esc).join(' / ')}</div>`;
       }
     }
