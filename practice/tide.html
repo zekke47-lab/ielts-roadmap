@@ -1192,6 +1192,10 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
 }
 </style>
 <style id="tide-paraphrase">
+.modebar .fixLink{display:flex;align-items:center;min-height:42px;padding:9px 14px;border-radius:8px;color:#c3d2cf;font-size:14px;text-decoration:none}
+.modebar .fixLink:hover{background:#ffffff0d}
+#addBtn[hidden]{display:none!important}
+@media(max-width:740px){.modebar .fixLink{justify-content:center;min-height:32px;padding:4px 2px;font-size:12px}}
 #notices{font-size:12px;line-height:1.55}
 #notices>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:center;gap:6px;min-height:33px;border:1px solid #5b5236;border-radius:8px;background:#29271f;color:#e9cf8f;font-weight:600}
 #notices>summary::-webkit-details-marker{display:none}
@@ -1292,7 +1296,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
       </details>
     </div>
     <div class="bar">
-      <button id="openBox">검토함 (0)</button><button id="addBtn">오답 추가</button>
+      <button id="openBox" style="grid-column:1/-1">검토함 (0)</button><button id="addBtn" hidden>오답 추가</button>
       <button id="expBtn">기록 내보내기</button>
       <button id="impBtn">기록 가져오기</button>
     </div>
@@ -2005,7 +2009,8 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
   const eligible=c=>!isKnown(c) && (c.kind==='fix' || !reviewOnly || (!!rec(c.id) && legacyIds.has(c.parent||c.id)));
   let exSeen = load('exSeen', {});           // id -> 지금까지 채점한 횟수 (볼 때마다 다음 예문으로 넘어감)
   let dir = load('dir2', 'ko'), typing = load('typing', true), group = '전체';
-  let mode = load('mode', 'write'); if (mode === 'ask') mode = 'fix';   // 질문 카드는 2026-12-21에 없애고 '오답 고치기'로 바꿈          // write: 뜻 보고 쓰기 / say: 한국어 문장 보고 청크 넣어 말하기 / ask: 영어 질문 듣고 알맞은 청크를 골라 대답하기
+  let mode = load('mode', 'write'); if (mode === 'ask' || mode === 'fix') mode = 'write';   // 오답 고치기는 2026-12-22에 Claude '스피킹 복습 퀴즈'의 'IELTS 오답' 탭으로 옮김. 기존 mine·srs2 기록은 지우지 않고 보관만 함
+     // 질문 카드는 2026-12-21에 없애고 '오답 고치기'로 바꿈          // write: 뜻 보고 쓰기 / say: 한국어 문장 보고 청크 넣어 말하기 / ask: 영어 질문 듣고 알맞은 청크를 골라 대답하기
   const modeOf = (c) => c.kind === 'fix' ? 'fix' : c.kind === 'ask' ? 'ask' : c.mode === 'say' ? 'say' : 'write';
   const fixGroup = (m) => m.skill === 'speaking' ? '스피킹 오답' : '라이팅 오답';
   const SUB = {
@@ -2117,7 +2122,6 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     try {
       const need = data.words.filter((w) => w.mode === 'say' && srs[w.id] && (w.drills || []).length < 10 && (exSeen[w.id] || 0) >= (w.drills || []).length);
       if (need.length) lines.push(`▸ 내 문장을 더 넣어야 할 말하기 카드 ${need.length}장: ${need.map((w) => esc(w.word)).join(' / ')} → IELTS 프로젝트에서 <b>/eng-chunk-tide 청크</b>로 내 상황 문장 채우기`);
-      if (!load('fixKey', '')) lines.push("▸ 오답 카드 열쇠가 이 브라우저에 없습니다 → '오답 추가'에서 노션 지침의 열쇠를 한 번 넣기");
       const wait = readBox().filter((x) => !x.sent).length;
       if (wait >= 20) lines.push(`▸ 검토함에 AI 검토를 기다리는 답 ${wait}건 → 검토함에서 'AI 검토용 복사' 후 IELTS 프로젝트에 붙여 넣기`);
     } catch (e) {}
@@ -2335,7 +2339,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
   const show = () => {
     if($('smallSettings').getAttribute?.('aria-expanded')!=='true')compactSettings(false);
     const cnt = (m) => allCards().filter((c) => c.kind!=='retry'&&modeOf(c) === m).length;
-    $('modeBar').innerHTML = `<button data-m="write" aria-pressed="${mode === 'write'}" class="${mode === 'write' ? 'on' : ''}">쓰기 카드 (${cnt('write')})</button><button data-m="say" aria-pressed="${mode === 'say'}" class="${mode === 'say' ? 'on' : ''}">말하기 카드 (${cnt('say')})</button><button data-m="fix" aria-pressed="${mode === 'fix'}" class="${mode === 'fix' ? 'on' : ''}">오답 고치기 (${cnt('fix')})</button>`;
+    $('modeBar').innerHTML = `<button data-m="write" aria-pressed="${mode === 'write'}" class="${mode === 'write' ? 'on' : ''}">쓰기 카드 (${cnt('write')})</button><button data-m="say" aria-pressed="${mode === 'say'}" class="${mode === 'say' ? 'on' : ''}">말하기 카드 (${cnt('say')})</button><a class="fixLink" href="https://claude.ai/artifact/WPfF6iLeZaTTKjHYbpGvCA" target="_blank" rel="noopener">오답 고치기 · 퀴즈 ↗</a>`;
     $('modeBar').querySelectorAll('button').forEach((b) => { b.onclick = () => { if (mode === b.dataset.m && !week) return; week = null; mode = b.dataset.m; save('mode', mode); showLimit(); group = '전체'; save('group', group); compactSettings(false); next(); }; });
     $('subText').innerHTML = SUB[mode];
     $('writeBar').style.display = mode === 'write' ? '' : 'none';
@@ -3399,7 +3403,7 @@ body{background:#101617;--surface:#1a2224;--line:#354245;--muted:#9eafb0}
     const r = await pullFixes();
     $('fKeyMsg').textContent = r.bad ? '열쇠가 맞지 않아 카드를 풀지 못했습니다. 노션의 열쇠를 다시 확인해 주세요.' : `열쇠를 저장했습니다. 새 오답 카드 ${r.n}장을 받았습니다.`;
   };
-  pullFixes();   // 페이지를 열 때 새 묶음 받기
+  // pullFixes() 자동 받기는 2026-12-22에 끔 (새 카드는 퀴즈에 바로 들어감)
   $('fSave').onclick = () => {
     const bulk = $('fBulk').value.trim(), clean = (v) => String(v || '').trim().slice(0, 600);
     let items;
