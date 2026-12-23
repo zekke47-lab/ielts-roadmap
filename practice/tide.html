@@ -1855,7 +1855,9 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     // 짝 카드(put pressure on ↔ under pressure 등)는 같은 날 함께 나오지 않게 함 — 섞여 헷갈리지 않고 따로 떠올리도록
     const usedToday=new Set(pool.filter(c=>rec(c.id)?.last===today).map(c=>c.id));
     const held=c=>{if(c.partner&&usedToday.has(c.partner))return true;usedToday.add(c.id);return false;};
-    const revQ = mix(rev).sort((a,b)=>Number(!!rec(b.id)?.boost)-Number(!!rec(a.id)?.boost)||Number(b.kind==='retry')-Number(a.kind==='retry')).filter(c=>!held(c));
+    // 밀린 카드는 가장 오래 밀린 것부터 맨 앞 (2026-12-24)
+    const lateKey=c=>rec(c.id).due<today?rec(c.id).due:today, byLate=(a,b)=>lateKey(a)<lateKey(b)?-1:lateKey(a)>lateKey(b)?1:0;
+    const revQ = mix(rev).sort((a,b)=>byLate(a,b)||Number(!!rec(b.id)?.boost)-Number(!!rec(a.id)?.boost)||Number(b.kind==='retry')-Number(a.kind==='retry')).filter(c=>!held(c));
     const pick=[];if(!reviewOnly)for(const c of orderedFresh(mix(cards.filter((c) => isNew(c) && c.kind !== 'fix')))){if(pick.length>=newLeft)break;if(!held(c))pick.push(c);}
     const fresh = [...cards.filter((c) => isNew(c) && c.kind === 'fix').slice(0, mode === 'fix' ? newLeft : Infinity), ...(reviewOnly ? [] : pick)];   // 오답 카드도 하루 새 카드 수만큼만 (한꺼번에 많이 넣었을 때 몰리지 않게)   // 오답 카드는 '이전 단어장 복습만'이어도 나옴
     remindersView();
