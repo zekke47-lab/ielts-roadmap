@@ -560,7 +560,9 @@ let test=null,quizOpen={},wrongAt=-1;
 let speed=1,loop=false,dict=false,filter=false,playing=false,waiting=false,timer,alarm,toastTimer,token=0;
 const clamp=(x,l,h)=>Math.min(h,Math.max(l,x)),pad=x=>String(x).padStart(2,'0');
 function fmt(t){let n=Math.round(t*10);return pad(Math.floor(n/600))+':'+pad(Math.floor(n/10)%60)+'.'+n%10}
-function today(){let d=new Date();return [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-')}
+// 하루는 새벽 4시에 바뀜 (2026-12-24, 퀴즈·Tide·루틴 공통)
+function studyNow(){const d=new Date();d.setHours(d.getHours()-4);return d}
+function today(){let d=studyNow();return [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-')}
 function say(s){clearTimeout(toastTimer);$('toast').textContent=s;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3000)}
 function press(id,v){$(id).setAttribute('aria-pressed',String(v))}
 function save(){
@@ -578,7 +580,7 @@ function normalize(data,d){
 }
 const day=today;
 function addDays(n){
- const d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-')
+ const d=studyNow();d.setDate(d.getDate()+n);return [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-')
 }
 function schedule(c,g){
     const today=day();   // g: 1 다시, 2 어려움, 3 알맞음, 4 쉬움

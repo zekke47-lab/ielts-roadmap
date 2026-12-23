@@ -387,7 +387,8 @@ const WD=['일','월','화','수','목','금','토'],pad=n=>String(n).padStart(2
 const keyOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const addDays=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return keyOf(d)};
-const todayKey=(timeZone='Asia/Seoul')=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day};
+/* 학습일은 새벽 4시에 바뀜(2026-12-24, 퀴즈·Tide·구간 연습 공통). 다른 시간대(POE 만료 확인)는 실제 날짜 그대로 */
+const todayKey=(timeZone='Asia/Seoul')=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(Date.now()-(timeZone==='Asia/Seoul'?4*36e5:0))).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day};
 const fmtMin=m=>{m=Math.round(m||0);const h=Math.floor(m/60),r=m%60;return h?h+'시간'+(r?' '+r+'분':''):r+'분'};
 const CHECK='<svg viewBox="0 0 16 16" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8.5 3.2 3L13 4.5"/></svg>';
 let today=todayKey(),cur=today;
