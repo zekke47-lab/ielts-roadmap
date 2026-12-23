@@ -35,7 +35,7 @@
  --serif:"Bricolage Grotesque","Pretendard Variable",Pretendard,system-ui,sans-serif; /* 영어 문장·숫자 글씨체 */
  --edge:#2c574d; /* 둥근 단추 테두리 */
  --mint-soft:#123f35; /* 고른 메뉴 바탕 */
- --gold:#ffe07a; /* 기본 표현(노란색) */
+ --key:#b9dcff; /* 기본 표현(옅은 하늘색) */
  --panel:#0b1e1a; /* 카드·목록 바탕 */
  --glow:#7ff0cd1f; /* 카드 둘레 빛 */
 }
@@ -773,10 +773,10 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
 .answer-tips .tip-notes+.tip-words,.answer-tips .para-ex{border-color:var(--line)}
 .answer-tips :is(.tip-when,.tip-notes i,.para-ex small){color:var(--muted)}
 .answer-tips :is(.tip-words dt,.tip-notes b,.para-list b,.para-ex b){color:var(--accent)}
-.answer-card .baseword{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;border:0;border-radius:12px;background:#ffe07a14;padding:7px 14px;margin:0 0 10px}
-.answer-card .baseword-label{color:var(--gold);opacity:.8;margin:0;flex:none}
-.answer-card .baseword-text{color:var(--gold);font-family:var(--serif);font-weight:650}
-.card.pv-card .w{color:var(--gold)}
+.answer-card .baseword{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;border:0;border-radius:12px;background:#8fc4ff17;padding:7px 14px;margin:0 0 10px}
+.answer-card .baseword-label{color:var(--key);opacity:.8;margin:0;flex:none}
+.answer-card .baseword-text{color:var(--key);font-family:var(--serif);font-weight:650}
+.card.pv-card .w{color:var(--key)}
 /* 지난번에 틀린 곳 */
 .last-wrong{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
 .lw-label{font-size:12px;font-weight:650;color:#ffb5aa}
@@ -806,6 +806,8 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
 .xps details.exko[open]{order:9;flex-basis:100%;display:flex;align-items:baseline;gap:10px}
 .xps details.exko[open]>summary{flex:none}
 .card .xps .exko-ko,.xps .exko-ko{margin:0;padding:0;font-size:14px;line-height:1.45;color:#d5ebe3}
+.xp-fresh{font-size:11px;color:var(--muted)}
+.xp-soon{font-size:13px;color:var(--muted)}
 .xp-more{margin-top:5px;padding:1px 10px;min-height:22px;width:auto;border-radius:999px;border-color:var(--edge);background:transparent;color:#a9cbc0;font-size:11px}
 /* 잘린 상자와 팝업 */
 .cut{position:relative;overflow:hidden!important}
@@ -880,6 +882,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
  .is-deck .answer-side>.last-wrong{flex:none;margin-top:14px;padding-inline:13px}
  .is-deck .answer-main:not(:has(~.answer-side)){grid-column:1/3}
  .is-deck .answer-side{grid-column:2;display:flex;flex-direction:column;min-height:0;margin:0}
+ .is-deck .answer-side>.baseword{flex:none}
  .is-deck .answer-side>.answer-tips{display:flex;flex-direction:column;flex:0 1 auto;min-height:0;margin:0!important}
  .is-deck .answer-side .tip-panel{flex:0 1 auto;min-height:0;overflow:hidden}
  .is-deck .answer-side .tip-panel[data-tip="tip"]{flex-shrink:0;max-height:62%}
@@ -1164,6 +1167,12 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     return `${x.ctx ? contextHtml(x.ctx) : ''}<details class="exko" data-en="${esc(k)}"${koOpen.has(k) ? ' open' : ''}><summary title="단축키 K · 입력칸에서는 Alt+K">한글 뜻 (K)</summary><div class="exko-ko">${esc(x.ko)}</div></details>`; };
 
   const original = data.words;
+  // chunkEx.from(예문 번호)을 문장으로 바꿔 둠: 예문 순서가 바뀌어도 짝이 맞도록. quiz가 있는 add는 빈칸 문제로도 나옴 (2026-12-24)
+  for(const w of original){
+    const en=[w.example,...(w.examples||[]).map(e=>e.en)], x=Object.values(w.chunkEx||{});
+    for(const e of x)e.from=e.from.map(i=>en[i]);
+    w.quizAdds=x.filter(e=>e.add?.quiz).map(({add})=>({en:add.en.replaceAll('*',''),...add.quiz}));
+  }
   const demo = original.find(w=>w.id==='v034');
   if (demo) {
     const forms = demo.examples.find(e=>e.blank.toLowerCase()==='condensation forms');
@@ -1243,27 +1252,32 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
   };
 
   // 표현별 예문 (2026-12-24): '함께 쓰는 표현'과 '앞서 본 예문'을 합침. 표현 하나에 예문을 붙여 정답 둘째 화면에 보여 줌.
-  // 예문은 vocab.json chunkEx에서 고름: 이미 본 문제 예문(최근 것) → 따로 만든 예문(add) → 아직 안 본 문제 예문. 지금 문제의 예문은 되도록 피함
+  // 예문은 vocab.json chunkEx에서 고름
   const splitKo=(t)=>{ const m=t.match(/^(.+?)\s*\((?=[~가-힣]|to는|about |A가)(.+)\)$/)||t.match(/^(.+?) · (.+)$/); return m?[m[1],m[2]]:[t,'']; };
   const showExpressions=(c,list,now,seenN)=>{
     const own=[...(c.chunks||[]).map(t=>[c.levels?.[t]||tier(c),t]),...(c.moreLinks||[]).map(t=>[1,t])].sort((a,b)=>a[0]-b[0]);
     const lines=own.length?own:[[tier(c),c.word+' · '+(data.words.find(w=>w.id===(c.parent||c.id))?.ko||c.ko)]];
-    const n=list.length, seen=new Set(list.map((_,i)=>i).filter(i=>i<seenN&&i!==now)), used=new Set(), next=(now+1)%Math.max(1,n);
-    const quizEx=i=>({en:list[i].en,html:exampleHtml({word:c.word,example:list[i].en,blank:list[i].blank},false)});
-    const line=e=>`<div class="xp-ex"><div class="xp-en">${e.html}</div><div class="xp-meta">${koBox(e.en)}${listenButton(e.en)}</div></div>`;
-    const mapped=new Set(own.flatMap(([,t])=>c.chunkEx?.[t]?.from||[]));
+    const n=list.length, used=new Set(), at=new Map(list.map((e,i)=>[e.en,i]));
+    const seen=i=>i<seenN&&i!==now, next=now>=0?(now+1)%Math.max(1,n):seenN%Math.max(1,n), soon=i=>i===next&&!seen(i)&&i!==now;
+    const quizEx=i=>({en:list[i].en,fresh:!seen(i)&&i!==now,html:exampleHtml({word:c.word,example:list[i].en,blank:list[i].blank},false)});
+    const line=e=>`<div class="xp-ex"><div class="xp-en">${e.html}</div><div class="xp-meta">${koBox(e.en)}${listenButton(e.en)}${e.fresh?'<span class="xp-fresh" title="나중에 빈칸 문제로 나옵니다">아직 안 푼 문장</span>':''}</div></div>`;
+    const ofRow=x=>[...x.from,...(x.add?.quiz?[x.add.en.replaceAll('*','')]:[])].map(en=>at.get(en)).filter(i=>i!==undefined);
+    const mapped=new Set(own.flatMap(([,t])=>c.chunkEx?.[t]?ofRow(c.chunkEx[t]):[]));
     const room=lines.length===1?4:lines.length===2?2:1;
     return `<div class="box xps"><div class="t">함께 쓰는 표현 <small>K · 한글 뜻 모두 보기 / 접기</small></div>`+lines.map(([lv,t],row)=>{
-      const x=own.length?c.chunkEx?.[t]||{from:[]}:{from:list.map((_,i)=>i)};
-      const mine=x.from.filter(i=>seen.has(i)&&!used.has(i)).reverse(), show=mine.slice(0,room).map(i=>{used.add(i);return quizEx(i);});
-      if(show.length<room&&x.add)show.push({en:x.add.en.replaceAll('*',''),html:esc(x.add.en).replace(/\*([^*]+)\*/g,'<b>$1</b>')});
-      if(!show.length){ const rest=x.from.filter(i=>i!==now&&!used.has(i)), i=rest.find(i=>i!==next)??rest[0]??x.from[0]; if(i!==undefined&&list[i]){used.add(i);show.push(quizEx(i));} }
-      // 자리가 모자라 못 보인 '이미 본 예문'은 팝업으로
-      const left=[...mine.slice(room),...(row?[]:[...seen].filter(i=>own.length&&!mapped.has(i)))].map(quizEx);
+      const x=own.length?c.chunkEx?.[t]||{from:[]}:{from:list.map(e=>e.en)}, all=ofRow(x);
+      // 이미 푼 문장(최근 것) → 읽기용 예문 → 아직 안 푼 문장. 바로 다음에 나올 문제는 미리 보여 주지 않음
+      const mine=all.filter(i=>seen(i)&&!used.has(i)).sort((a,b)=>b-a), show=mine.slice(0,room).map(i=>{used.add(i);return quizEx(i);});
+      if(show.length<room&&x.add&&!x.add.quiz)show.push({en:x.add.en.replaceAll('*',''),html:esc(x.add.en).replace(/\*([^*]+)\*/g,'<b>$1</b>')});
+      if(!show.length){
+        const i=all.filter(i=>i!==now&&!soon(i)&&!used.has(i)).sort((a,b)=>b-a)[0]??(all.includes(now)?now:undefined);
+        if(i!==undefined){used.add(i);show.push(quizEx(i));}
+      }
+      const left=[...mine.slice(room),...(row?[]:list.map((_,i)=>i).filter(i=>own.length&&seen(i)&&!mapped.has(i)))].map(quizEx);
       const [en,ko]=splitKo(t);
       return `<div class="xp"><div class="xp-head">${rankMark(lv)}<div class="xp-word">${esc(en)}</div>${ko?`<div class="xp-ko">${esc(ko)}</div>`:''}`
         +(left.length?`<button type="button" class="xp-more">앞서 본 예문 ${left.length}개 더</button><template><div class="box xps"><div class="t">${esc(en)} · 앞서 본 예문</div>${left.map(line).join('')}</div></template>`:'')
-        +`</div><div class="xp-exs">${show.map(line).join('')}</div></div>`;
+        +`</div><div class="xp-exs">${show.map(line).join('')||'<div class="xp-soon">이 표현은 바로 다음 문제로 나옵니다. 풀고 나면 예문이 보입니다.</div>'}</div></div>`;
     }).join('')+'</div>';
   };
   // 지난번에 틀린 곳 (2026-12-24): 이 카드에서 전에 틀린 내 답 하나만 정답 첫 화면 왼쪽 아래에 보여 줌. 틀린 적이 없으면 나오지 않음
@@ -1885,11 +1899,24 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     open = false; typed = ''; hinted = false; said = ''; heard = ''; recErr = ''; vad = null; qShown = false; asking = false; qHint = 0; qRetry = false; skipped = false; reviewing = false; myBuf = null; if (recUrl) { URL.revokeObjectURL(recUrl); recUrl = null; } show(); };
 
   // ---- 예문 돌려 보기: example(첫 예문) + examples(추가 예문, 최대 6개) ----
-  const exList = (c) => (c.kind === 'fix' || c.kind === 'ask') ? [] : modeOf(c) === 'say' ? (c.drills || []) : [{ en: c.example, blank: c.blank, ko: c.exampleKo }, ...(legacyOrder&&c.id==='v034'?[c.examples[1],c.examples[0],...c.examples.slice(2)]:c.examples||[])];
+  // 표현별 새 문제(quizAdds) 섞기: 기록이 있던 카드는 이미 푼 예문(mix개)을 앞에 그대로 두고, 그 뒤부터 새 문제와 남은 예문을 번갈아 냄
+  const mixOf = (id) => srs[id]?.mix ?? (srs[id] ? Math.max(1, exSeen[id] || 0) : 1);
+  const exList = (c) => {
+    if (c.kind === 'fix' || c.kind === 'ask') return [];
+    if (modeOf(c) === 'say') return c.drills || [];
+    const base = [{ en: c.example, blank: c.blank, ko: c.exampleKo }, ...(legacyOrder && c.id === 'v034' ? [c.examples[1], c.examples[0], ...c.examples.slice(2)] : c.examples || [])];
+    if (!c.quizAdds?.length || c.kind === 'retry') return base;
+    const m = Math.min(base.length, mixOf(c.id)), out = base.slice(0, m), rest = base.slice(m), adds = [...c.quizAdds];
+    while (rest.length || adds.length) { if (adds.length) out.push(adds.shift()); if (rest.length) out.push(rest.shift()); }
+    return out;
+  };
+  // 지금까지 지나온 예문 수. 새 문제가 들어오기 전에 이미 한 바퀴 넘게 돈 카드는 그만큼 빼서 새 문제부터 이어지게 함
+  const exPos = (c) => { const seen = exSeen[c.id] || 0; return c.quizAdds?.length && modeOf(c) === 'write' ? seen - Math.max(0, mixOf(c.id) - 1 - (c.examples || []).length) : seen; };
+  const setMix = () => { let on = false; for (const w of data.words) if (w.quizAdds?.length && srs[w.id] && srs[w.id].mix === undefined) { srs[w.id].mix = Math.max(1, exSeen[w.id] || 0); on = true; } return on; };
   if (!groups().includes(group)) group = '전체';
   const replayPrevious=c=>{
     if(!srs[c.id]?.repeatLegacy)return false;
-    const list=exList(c), n=list.length, at=(exSeen[c.id]||0)%n;
+    const list=exList(c), n=list.length, at=exPos(c)%n;
     if(!n||modeOf(c)!=='write')return true;
     const last=list[(at+n-1)%n];
     return !last.blank||norm(last.blank)!==norm(list[at].blank);
@@ -1905,7 +1932,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
   const weekCards = () => { const from = addDays(-6), hsh = (t) => { let h = 2166136261; for (const ch of t) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
     return allCards().filter((c) => c.kind === 'ask' && unlocked(c) && c.targets.some((id) => (data.words.find((w) => w.id === id)?.added || '') >= from)).sort((a, b) => hsh(a.id + today) - hsh(b.id + today)); };
   const runOn = (c) => run && c && run.id === c.id && modeOf(c) === 'say' && c.kind === 'word';
-  const exIdx = (c) => { if (runOn(c)) return run.idxs[run.k]; const n = exList(c).length; let i=n?Math.max(0,(exSeen[c.id]||0)-(replayPrevious(c)?1:0))%n:0;
+  const exIdx = (c) => { if (runOn(c)) return run.idxs[run.k]; const n = exList(c).length; let i=n?Math.max(0,exPos(c)-(replayPrevious(c)?1:0))%n:0;
     if(modeOf(c)==='say'&&c.kind==='word')for(let j=0;j<n&&active(c.id+'::say-'+i);j++)i=(i+1)%n;
     if(modeOf(c)==='write'&&c.kind==='word') for(let j=0;j<n&&active(retryKey(c.id,exList(c)[i].blank));j++) i=(i+1)%n;
     return i; };
@@ -2054,7 +2081,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     const extras = cardEl.querySelector('.answer-extra');
     const tips = extras?.querySelector(':scope > .answer-tips');
     if (tips && mainPanel) {
-      const side = document.createElement('div'); side.className = 'answer-extra answer-side'; side.append(tips); mainPanel.after(side);
+      const side = document.createElement('div'); side.className = 'answer-extra answer-side'; side.append(...[mainPanel.querySelector('.baseword'), tips].filter(Boolean)); mainPanel.after(side);
     }
     if (extras) {
       if (!extras.querySelector(':scope > :not(.answer-section-label)')) extras.remove();
@@ -2144,7 +2171,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     const state = c.kind==='retry' ? '집중 복습 · '+r.stage+'/3' : isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
     let h = `<div class="tag">${c.kind==="fix"?"":rankMark(tier(c))}${esc(c.group)}${c.signal ? ' · ' + esc(c.signal) : ''} · ${state}${list.length > 1 ? ` · 예문 ${exIdx(cur) + 1}/${list.length}${exSeen[cur.id] ? ` · 누적 ${exSeen[cur.id]}회 채점` : ""}` : ''}</div>`;
     let extra = '';
-    // 기본 표현은 정답 첫 화면 맨 위에 노란색으로 (2026-12-24)
+    // 기본 표현은 정답 첫 화면 학습 팁 위에 (2026-12-24, renderCard가 오른쪽 칸으로 옮김)
     if (open && c.kind !== 'fix' && producing(c)) h += '<div class="baseword"><span class="baseword-label">기본 표현</span><div class="baseword-text">'+esc(c.word)+'</div></div>';
     if (c.kind === 'fix') {
       const spk = c.skill === 'speaking';
@@ -2171,7 +2198,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
       if (c.syn && !c.para) h += `<div class="syn">같은 뜻(알아보기용): ${esc(c.syn)}</div>`;
       // 집중 복습 카드는 원래 카드의 예문 목록과 본 횟수를 씀
       const src = c.kind === 'retry' && data.words.find((w) => w.id === c.parent) || c, all = src === c ? list : exList(src);
-      extra += showExpressions({ ...c, word: src.word, chunks: src.chunks, chunkEx: src.chunkEx }, all, src === c ? exIdx(cur) : all.findIndex((e) => e.en === c.example), Math.min(all.length, (exSeen[src.id] || 0) + 1));
+      extra += showExpressions({ ...c, word: src.word, chunks: src.chunks, chunkEx: src.chunkEx }, all, src === c ? exIdx(cur) : all.findIndex((e) => e.en === c.example), Math.min(all.length, exPos(src)));
     }
     if (open && c.kind === 'fix') {
       if (c.syn) extra += `<div class="syn">같은 뜻(알아보기용): ${esc(c.syn)}</div>`;
@@ -2948,11 +2975,12 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
       const vc=view(cur), pid=cur.parent||cur.id;
       if(srs[pid]&&BAD.includes(verdict(vc,typed)))srs[pid].miss=[...(srs[pid].miss||[]),{at:now,a:typed.trim(),k:answerOf(vc),en:vc.example}].slice(-2);
     }
+    if(cur.quizAdds?.length&&cur.kind==='word'&&srs[cur.id])srs[cur.id].mix??=Math.max(1,exSeen[cur.id]||0);
     if(repeat&&srs[cur.id])delete srs[cur.id].repeatLegacy;
     if(srs[cur.id]?.boost)delete srs[cur.id].boost;   // 점검에서 올린 카드는 한 번 채점하면 원래 순서로
     if(askLog&&srs[cur.id])srs[cur.id].hints=[...prevHints,askLog].slice(-10);   // 질문 카드: 최근 10번의 힌트 단계 기록
     save('srs2', srs);   // at: 채점 시각 (기기 간 기록 합치기용)
-    if (!holdPosition && cur.kind==='word' && (g!==1||mode==='say'||(mode==='write'&&producing(cur)))) { exSeen[cur.id] = (exSeen[cur.id] || 0) + 1 + (idx-(exSeen[cur.id]||0)%list.length+list.length)%list.length; save('exSeen', exSeen); }
+    if (!holdPosition && cur.kind==='word' && (g!==1||mode==='say'||(mode==='write'&&producing(cur)))) { exSeen[cur.id] = (exSeen[cur.id] || 0) + 1 + (idx-exPos(cur)%list.length+list.length)%list.length; save('exSeen', exSeen); }
     next();
   };
 
@@ -3291,7 +3319,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     const stash=Object.keys(resultData).map(k=>[localKey+k,localStorage.getItem(localKey+k)]);
     try{for(const [k,v] of Object.entries(resultData))localStorage.setItem(localKey+k,JSON.stringify(v))}
     catch(e){for(const [k,v] of stash.reverse()){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch{}}throw Error('저장 공간이 부족하거나 브라우저 저장이 차단됐습니다.')}
-    srs=records;endAltRetries(srs);exSeen=seen;newDay=day;mine=mistakes;newLimit=limits;legacyOrder=order;boxGone=gone;badge();
+    srs=records;endAltRetries(srs);exSeen=seen;setMix();newDay=day;mine=mistakes;newLimit=limits;legacyOrder=order;boxGone=gone;badge();
     legacyIds=new Set(resultData.legacyIds);
     if(!groups().includes(group))group='전체';
     showLimit();return result;
@@ -3375,6 +3403,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     }
     save('reset1217',true);
   }
+  if(setMix())save("srs2",srs);
   next();
   syncNow();
 })();
