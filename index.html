@@ -126,7 +126,7 @@ h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.035em}h2{font-size:21px;lette
   <section class="card"><h2>공통 논리 확장 · Writing / Speaking</h2><p class="muted">고정 순서는 아닙니다. 주장 뒤에 필요한 설명을 붙이는 연습입니다.</p><div class="logic-flow"><div><b>01 주장</b>디지털 도구는 가족생활을 편리하게 합니다.</div><div><b>02 이유</b>가족 구성원마다 일정이 다릅니다.</div><div><b>03 사례</b>공유 캘린더에 학교 일정을 기록합니다.</div><div><b>04 효과</b>중요한 행사를 놓칠 가능성이 줄어듭니다.</div></div><p><b>This helps them avoid forgetting important events.</b></p></section>
   <section class="card"><h2>03 · 주차별 로드맵</h2><div class="timeline" id="weekRows"></div><p class="muted">첫 시험 2027년 3월, 후속 시험 4~5월을 계획 기준으로 사용합니다(2026-12-18 변경: CAMRT는 2028년 1월 첫 응시). 실제 시험일에 맞춰 조정하세요. (캐나다 로드맵의 IELTS 일정과 함께 확인)</p></section>
   <section class="card"><h2>04 · Writing + Speaking 공용 주제 은행</h2><p>주제마다 한국어로 개념 이해 → 원인/장점/단점/해결 중 필요한 것 2개 → 구체적 사례와 효과 → 핵심 청크 2개. 전체 에세이나 답변은 외우지 않습니다.</p><div class="scroll"><table><thead><tr><th>주제</th><th>알아둘 소재</th><th>연습할 논리 연결</th></tr></thead><tbody id="bankRows"></tbody></table></div><p><b>청크:</b> This helps people + 동사원형 / This allows people to + 동사원형 / As a result, ... / This can lead to ...</p></section>
-  <section class="card"><h2>05 · 기록 및 학습 도구</h2><p><a href="https://ieltslab.app/">IELTSLab</a> · <a href="https://lexoric.com/">Lexoric</a> · <a href="https://ielts.org/">IELTS 공식 홈페이지</a> · <a href="https://zekke47-lab.github.io/pronunciation-recorder/">발음 녹음기</a></p><p>개인 진단 결과와 실제 복습 일정은 본인의 Notion에서 확인합니다. 기존 시트·Notion 도래 복습을 유지하고, 기록 저장 및 복습 단계 변경은 기존 승인 절차를 따릅니다.</p><p><a href="https://github.com/zekke47-lab/ielts-roadmap">공용 원본 저장소</a></p></section>
+  <section class="card"><h2>05 · 기록 및 학습 도구</h2><p><a href="https://ieltslab.app/">IELTSLab</a> · <a href="https://lexoric.com/">Lexoric</a> · <a href="https://ielts.org/">IELTS 공식 홈페이지</a> · <a href="https://zekke47-lab.github.io/pronunciation-recorder/">발음 녹음기</a> · <a href="https://claude.ai/artifact/WPfF6iLeZaTTKjHYbpGvCA">스피킹 복습 퀴즈</a> · <a href="https://zekke47-lab.github.io/ielts-roadmap/practice/tide.html">Tide 단어장</a> · <a href="https://zekke47-lab.github.io/ielts-roadmap/practice/drill.html">구간 연습</a></p><p>개인 진단 결과와 실제 복습 일정은 본인의 Notion에서 확인합니다. 기존 시트·Notion 도래 복습을 유지하고, 기록 저장 및 복습 단계 변경은 기존 승인 절차를 따릅니다.</p><p><a href="https://github.com/zekke47-lab/ielts-roadmap">공용 원본 저장소</a></p></section>
 </div>
 
 <!-- ============ 캐나다 로드맵 ============ -->
@@ -205,11 +205,12 @@ const LK={
  vocab:'https://zekke47-lab.github.io/ielts-roadmap/practice/vocab.html',
  tide:'https://zekke47-lab.github.io/ielts-roadmap/practice/tide.html',
  noah:'https://elevenlabs.io/app/talk-to?agent_id=agent_3701m8tk73wwe81rz3aq9j3rb3z3',
+ quiz:'https://claude.ai/artifact/WPfF6iLeZaTTKjHYbpGvCA',
  cue:'https://claude.ai/artifact/7Qhf7psiPE1s7Ac9jT2VcJ',
  bc:'https://takeielts.britishcouncil.org/prepare-test/practice-tests',
  drill:'https://zekke47-lab.github.io/ielts-roadmap/practice/drill.html'
 };
-const SP_D="IELTS 프로젝트에서 '오늘 뭐 하지?'·'복습'·'스피킹 수업' → Claude가 준 질문 음성 파일을 발음 녹음기에 끌어다 놓고 질문 코드(IQ:…) 붙여넣기 → R로 질문 듣고 바로 답(첫 문장에서 질문에 답하기, 최소 2~3문장·끊기지 않으면 더 길게) → '세트 전체 복사(A)' 붙여넣기 → 판정 뒤 4단계(원인·다시 말하기·새 문맥·저장)";
+const SP_D="IELTS 프로젝트에서 '오늘 뭐 하지?'·'복습'·'스피킹 수업' → Claude가 준 질문 음성 파일을 발음 녹음기 아래 '질문 세트'에 끌어다 놓고 질문 코드(IQ:…) 붙여넣기 → R로 질문 듣고 바로 답(첫 문장에서 질문에 답하기, 최소 2~3문장·끊기지 않으면 더 길게) → '세트 전체 복사(A)' 붙여넣기 → 판정 뒤 4단계(원인·다시 말하기·새 문맥·저장)";
 const L_D="IELTSLab에서 이번 주 집중 파트 1개 풀기(15분, 12/15~21 Part 3 · 12/22~28 Part 4+1 · 12/29~1/4 Part 2) → 틀린 문제마다 구간 연습에서 정답 근거 문장을 구간 저장(M)하고 틀린 원인 버튼 고르기(소리를 못 들음 / 들었지만 뜻을 모름 / 질문·보기를 잘못 읽음 / 바꿔 말하기 연결 못 함 / 철자·답 형식 실수), 문제와 보기는 메모칸에 붙여 넣기(15분) → 원인별 복습: 소리를 못 들음은 대본 없이 받아쓰기·쉐도잉, 나머지는 근거 문장과 정답 보기에서 같은 뜻인 부분 짚기(15분) → 구간 연습 오늘 복습(F): 연습장 리스닝 시험은 Q로 틀린 문제를 다시 풀고(답 → 근거 문장 → 원인) 등급 매기기(5분). 자주 틀리는 원인은 구간 연습 '기록 복사'를 IELTS 프로젝트에 붙여 넣으면 연습장 재훈련 문제를 만듦";
 const R_D="IELTSLab GT 리딩 1섹션 → 정답 근거 문장 표시 → 형식 오류(단어 수·철자·단위) 점검 → 틀린 것만 IELTS 프로젝트에 보고(자주 틀리는 유형은 연습장 재훈련 문제로)";
 const W1_D="Task 1 편지 1편(IELTSLab 문제 은행 또는 연습장 복습 문제, 20분·150단어 이상, 요구 3개 먼저 메모 → 작성) → IELTS 프로젝트 '라이팅 첨삭' → 고친 문장 다시 쓰기·새 문맥 적용";
@@ -225,29 +226,30 @@ const ROUTINE=[
 
  {id:'rv-ielts-rlw',g:'IELTS',t:'IELTS 복습',min:30,d:"노션 'IELTS 복습'의 오늘 복습 탭 확인 → IELTS 프로젝트에 '복습'. 도래한 항목이 없으면 오늘 해당 없음 (청크·단어는 단어장에서)",cond:true,since:'2026-12-08',L:[['IELTS 복습','ieltsRv'],['Claude IELTS','claude']]},
 
- {id:'i6-s',plan:'6',days:WK,g:'IELTS',t:'스피킹',min:90,d:SP_D,L:LS_S},
+ {id:'i6-s',plan:'6',days:WK,g:'IELTS',t:'스피킹',min:75,d:SP_D,L:LS_S},
  {id:'i6-l',plan:'6',days:WK,g:'IELTS',t:'리스닝',min:50,d:L_D,L:LS_LL},
  {id:'i6-r',plan:'6',days:WK,g:'IELTS',t:'리딩',min:50,d:R_D,L:LS_L},
  {id:'i6-w1',plan:'6',days:[1,3,5],g:'IELTS',t:'라이팅 Task 1 (편지)',min:60,d:W1_D,L:LS_W},
  {id:'i6-w2',plan:'6',days:[2,4],g:'IELTS',t:'라이팅 Task 2 (에세이)',min:60,d:W2_D,L:LS_W},
  {id:'i6-v',plan:'6',days:WK,g:'IELTS',t:'마무리',min:10,d:'오늘 판정·저장 확인, 내일 할 일 한 줄'},
 
- {id:'i7-s',plan:'7',days:WK,g:'IELTS',t:'스피킹',min:110,d:SP_D,L:LS_S},
+ {id:'i7-s',plan:'7',days:WK,g:'IELTS',t:'스피킹',min:95,d:SP_D,L:LS_S},
  {id:'i7-l',plan:'7',days:WK,g:'IELTS',t:'리스닝',min:65,d:L_D,L:LS_LL},
  {id:'i7-r',plan:'7',days:WK,g:'IELTS',t:'리딩',min:65,d:R_D,L:LS_L},
  {id:'i7-w1',plan:'7',days:[1,3,5],g:'IELTS',t:'라이팅 Task 1 (편지)',min:70,d:W1_D,L:LS_W},
  {id:'i7-w2',plan:'7',days:[2,4],g:'IELTS',t:'라이팅 Task 2 (에세이)',min:70,d:W2_D,L:LS_W},
  {id:'i7-v',plan:'7',days:WK,g:'IELTS',t:'마무리',min:10,d:'오늘 판정·저장 확인, 내일 할 일 한 줄'},
 
- {id:'i8-s',plan:'8',days:WK,g:'IELTS',t:'스피킹',min:130,d:SP_D,L:LS_S},
+ {id:'i8-s',plan:'8',days:WK,g:'IELTS',t:'스피킹',min:115,d:SP_D,L:LS_S},
  {id:'i8-l',plan:'8',days:WK,g:'IELTS',t:'리스닝',min:75,d:L_D,L:LS_LL},
  {id:'i8-r',plan:'8',days:WK,g:'IELTS',t:'리딩',min:75,d:R_D,L:LS_L},
  {id:'i8-w1',plan:'8',days:[1,3,5],g:'IELTS',t:'라이팅 Task 1 (편지)',min:90,d:W1_D,L:LS_W},
  {id:'i8-w2',plan:'8',days:[2,4],g:'IELTS',t:'라이팅 Task 2 (에세이)',min:90,d:W2_D,L:LS_W},
  {id:'i8-v',plan:'8',days:WK,g:'IELTS',t:'마무리',min:10,d:'오늘 판정·저장 확인, 내일 할 일 한 줄'},
 
- {id:'iv-vocab',g:'IELTS',t:'단어장 플래시카드',min:10,d:'IELTS 단어장(Tide)에서 오늘 쓰기 카드 넘긴 뒤, 스피킹 복습 퀴즈의 IELTS 말하기 탭과 IELTS 오답 탭 풀기',since:'2026-12-11',L:[['Tide','tide']]},
- {id:'iv-chunk',g:'IELTS',t:'오늘의 청크 1개',min:20,d:"'/eng-chunk-tide 청크'로 시작 → 내 상황 문장 10개 만들기(막히면 '문장 줘') → 한 번에 피드백 → 고친 문장 소리 내 3번씩 → Claude가 스피킹 복습 퀴즈의 IELTS 말하기 카드로 추가. 복습은 퀴즈가 알아서 냄",since:'2026-12-16',L:[['Claude IELTS','claude'],['Tide','tide']]},
+ {id:'iv-vocab',g:'IELTS',t:'단어장 플래시카드',min:10,d:'IELTS 단어장(Tide)에서 오늘 쓰기 카드 넘기기',since:'2026-12-11',L:[['Tide','tide']]},
+ {id:'iv-say',g:'IELTS',t:'말하기 카드·오답 카드',min:15,d:"스피킹 복습 퀴즈의 IELTS 말하기 탭에서 R → 발음 녹음기에서 질문 듣고 바로 답하기 → R로 멈춤 → Enter로 보내 채점 → 고친 문장 한 번 소리 내어 말하고 1~4 판정. 끝나면 IELTS 오답 탭도 같은 방법으로(라이팅 오답은 퀴즈 화면에서 쓰기)",since:'2026-12-24',L:[['스피킹 복습 퀴즈','quiz'],['발음 녹음기','rec']]},
+ {id:'iv-chunk',g:'IELTS',t:'오늘의 청크 1개',min:20,d:"'/eng-chunk-tide 청크'로 시작 → 시험 Part 1·2·3 중 어디에 쓰는지 확인 → 내 상황 문장 10개 만들기(막히면 '문장 줘') → 한 번에 피드백 → 고친 문장 소리 내 3번씩 → Claude가 시험 질문을 붙여 스피킹 복습 퀴즈의 IELTS 말하기 카드로 추가. 복습은 퀴즈가 알아서 냄",since:'2026-12-16',L:[['Claude IELTS','claude'],['스피킹 복습 퀴즈','quiz'],['발음 녹음기','rec']]},
 
  {id:'wk-m',days:[6],g:'IELTS 주말',t:'공식 자료 실력 확인 (리스닝·리딩)',min:70,d:'아직 안 푼 공식 자료(Cambridge GT·British Council) 리스닝 1회 + 리딩 1회, 시간 재고 → 점수를 IELTS 프로젝트에 보고(모의고사 기록에 저장)',L:[['British Council','bc'],['Claude IELTS','claude']]},
  {id:'wk-ms',days:[6],g:'IELTS 주말',t:'스피킹 모의 (Noah)',min:30,d:"Noah와 Part 1→2→3 → IELTS 프로젝트에 '시험관 채점'",L:[['Noah','noah'],['큐카드','cue'],['Claude IELTS','claude']]},
@@ -403,7 +405,7 @@ function sum(k){const list=tasksFor(k),r=dayRec(k);let h=0,doneMin=0,plan=0;cons
  return{list,h,total:list.length,ratio:list.length?h/list.length:0,plan,doneMin}}
 function weekIdx(k){return Math.max(0,Math.min(WEEKS.length-1,Math.floor((parse(k)-parse(START))/864e5/7)))}
 const VIS_COLORS={review:'var(--review)',l:'var(--l)',r:'var(--r)',w:'var(--w)',s:'var(--s)',other:'var(--accent)'};
-function visCat(t){if(t.g in GROUP_MIN||t.id.startsWith('rv-'))return'review';if(t.id==='iv-vocab')return'other';const m=t.id.match(/^i[678]-(l|r|w[12]|s|v)$/);return m?m[1][0]==='v'?'other':m[1][0]:t.id==='wk-ms'?'s':'other'}
+function visCat(t){if(t.g in GROUP_MIN||t.id.startsWith('rv-'))return'review';if(t.id==='iv-vocab')return'other';const m=t.id.match(/^i[678]-(l|r|w[12]|s|v)$/);return m?m[1][0]==='v'?'other':m[1][0]:t.id==='wk-ms'||t.id==='iv-say'?'s':'other'}
 function renderToday(){
  const d=parse(cur),diff=Math.round((parse(today)-d)/864e5);
  $('dayTitle').textContent=(d.getMonth()+1)+'월 '+d.getDate()+'일 '+WD[d.getDay()]+'요일';

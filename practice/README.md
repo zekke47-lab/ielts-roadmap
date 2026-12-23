@@ -117,11 +117,13 @@ practice/
 
 사용자 결정으로 Tide 말하기 카드 19장과 복습 기록을 Claude 아티팩트 '스피킹 복습 퀴즈'(https://claude.ai/artifact/WPfF6iLeZaTTKjHYbpGvCA)의 **'IELTS 말하기' 탭**으로 옮겼다. 문법까지 AI가 채점해야 하고, 추가 요금이 드는 API는 쓰지 않기 위해서다. 옮기기 전 카드는 `archive/say-cards-2026-12-22.json`에 보관한다(더 쓰지 않음).
 
-- 쓰는 방법: 한국어를 보고 발음 녹음기(https://zekke47-lab.github.io/pronunciation-recorder/)로 말함 → 일레븐랩스가 받아 적고 문장을 자동 복사 → 퀴즈에서 Ctrl+V → Claude가 청크와 문법을 채점 → 문장마다 1~4 판정.
+- 쓰는 방법(2026-12-23부터): 크롬 확장 프로그램 '녹음기·퀴즈 연결'(소스: pronunciation-recorder 저장소 `extension/`)이 켜져 있으면 퀴즈에서 R → 녹음기가 시험 질문을 읽고 바로 녹음 → Enter로 퀴즈에 보내 채점 → 녹음기에서 1~4 판정. 확장 프로그램이 없을 때는 아래 방법.
+- 확장 프로그램 없이 쓰는 방법: 한국어를 보고 발음 녹음기(https://zekke47-lab.github.io/pronunciation-recorder/)로 말함 → 일레븐랩스가 받아 적고 문장을 자동 복사 → 퀴즈에서 Ctrl+V → Claude가 청크와 문법을 채점 → 문장마다 1~4 판정.
 - 넣을 것: 뜻은 알지만 말할 때 바로 안 나오는 스피킹 틀·문법 틀. 3인칭 -s처럼 규칙은 알고 자동화만 안 된 것은 넣지 않는다.
 - **Claude가 직접 넣는다.** claude-artifacts 도구로 slug `ee02f3c4-450f-4695-a85a-7ad7be3c1843`의 `data/users/<내 id>/lists/say/<새 id>`에 카드 한 장당 문서 하나를 쓴다(`<내 id>`는 `db_whoami`). 새 id는 `s1223-01`처럼 날짜와 번호로 짓는다.
   - 먼저 `db_list`로 같은 청크(`word`)가 있는지 본다. **있으면** 새로 만들지 않고 그 문서의 `drills` 끝에 새 문장을 붙인 전체 배열을 `update`한다(`ifVersion` 필요). 순서를 섞거나 지우지 않는다(`retry`·`gh`가 문장 번호를 가리킴). 다른 필드와 복습 기록은 보내지 않는다.
-  - **없으면** `set`: `{ "word", "ko", "sayCue": "언제 쓰는 말인지", "chunks": [1~3개], "swap": [선택], "tips": { "words", "notes" }, "para": 선택, "drills": [{ "ko": "한국어 문장", "en": "모범 영어 문장" }], "own": true(내 상황 문장일 때), "added": "YYYY-MM-DD", "ord": 가장 큰 ord + 1 }`. 복습 기록 필드(reps·ivl·due·last·seen·retry·gh·lastG 등)는 넣지 않는다. `tips`·`para` 규칙은 위 단어장 형식과 같다.
+  - **없으면** `set`: `{ "word", "ko", "sayCue": "언제 쓰는 말인지", "chunks": [1~3개], "swap": [선택], "tips": { "words", "notes" }, "para": 선택, "drills": [{ "ko": "한국어 문장", "en": "모범 영어 문장", "q": "그 문장이 답이 되는 IELTS 시험 질문(영어)", "part": 1·2·3 }], "own": true(내 상황 문장일 때), "added": "YYYY-MM-DD", "ord": 가장 큰 ord + 1 }`. 복습 기록 필드(reps·ivl·due·last·seen·retry·gh·lastG 등)는 넣지 않는다. `tips`·`para` 규칙은 위 단어장 형식과 같다.
+  - `q`는 실제 시험처럼 자연스러운 질문으로 쓰고, 청크나 답을 질문에 그대로 드러내지 않는다. 퀴즈가 화면에 보여 주고 녹음기가 읽어 준다. 시험에서 쓸 일이 없는 청크·문장은 넣지 않는다(2026-12-23 사용자 결정).
   - 카드당 총 10문장 안팎. 이름·병원 이름은 넣지 않는다.
 - 규칙: 카드 한 장에 이어 말하는 문장 수는 지난 판정으로 정한다(처음 3, 다시·어려움 4, 알맞음 3, 쉬움 2). '다시'를 누른 문장만 오늘 맨 뒤 → 내일 → 3일 뒤로 따로 나오고, 카드 날짜는 묶음에서 가장 낮은 판정(다시는 어려움으로 셈, 모두 다시면 다시)으로 정한다.
 - 말한 문장은 Tide 검토함에 모으지 않는다.
