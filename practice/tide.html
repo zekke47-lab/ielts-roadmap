@@ -35,6 +35,7 @@
  --serif:"Bricolage Grotesque","Pretendard Variable",Pretendard,system-ui,sans-serif; /* 영어 문장·숫자 글씨체 */
  --edge:#2c574d; /* 둥근 단추 테두리 */
  --mint-soft:#123f35; /* 고른 메뉴 바탕 */
+ --gold:#ffe07a; /* 기본 표현(노란색) */
  --panel:#0b1e1a; /* 카드·목록 바탕 */
  --glow:#7ff0cd1f; /* 카드 둘레 빛 */
 }
@@ -605,6 +606,8 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
  .answer-card .box,.answer-card .box.seen,.answer-card .box.chunks,.answer-card .answer-extra>.pair,.answer-card .answer-extra>.syn{padding:8px 10px;margin-bottom:8px;font-size:13px}
  .answer-card .box.related-chunks{margin-bottom:8px;font-size:13px}
  .answer-card .model,.answer-card .ex{font-size:19px}
+ .xp-exs{margin:7px 0 0 34px}
+ .last-wrong{margin-bottom:12px}
  #actions:not(:empty){margin-top:5px;gap:5px}
  #actions .grade button{min-height:42px;font-size:13px}
  #actions :is(.row2,.row3) button{min-height:31px;font-size:12px}
@@ -669,9 +672,6 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
 .answer-tips .tip-words dd{margin:0}
 .answer-tips .tip-notes{text-align:left}
 .answer-tips .tip-notes+.tip-words{margin-top:8px;padding-top:8px;border-top:1px solid #514b6a}
-.answer-tips:not(.show-more) :is(.tip-words,.para-ex){display:none}
-.answer-tips .tip-more{display:block;width:100%;min-height:28px;margin:8px 0 0;padding:3px 10px;border:1px dashed #514b6a;background:transparent;font-size:12px;font-weight:600}
-.pv-card .answer-tips.has-para .tip-more{grid-column:1/-1;margin-top:0}
 .answer-tips .tip-notes>div{display:grid;grid-template-columns:20px 18px minmax(0,1fr);padding:1px 0}
 .answer-tips .tip-notes i{font-style:normal}
 .answer-tips .tip-notes p{margin:0}
@@ -768,15 +768,62 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
 .card.answer-card .box.chunks .t,
 .card.answer-card .box.related-chunks .t{color:var(--accent);border:0;padding-bottom:0}
 .answer-card .answer-tips .tip-heading,.pv-card .answer-tips .tip-heading,.answer-card .box.chunks b{color:var(--accent)}
-.answer-tips .tip-more,.answer-tips .tip-tab{border-color:var(--edge);color:#a9cbc0;border-radius:999px}
-.answer-tips .tip-more{border-style:solid}
+.answer-tips .tip-tab{border-color:var(--edge);color:#a9cbc0;border-radius:999px}
 .answer-tips .tip-tab[aria-pressed="true"]{background:var(--mint-soft);border-color:transparent;color:var(--accent)}
 .answer-tips .tip-notes+.tip-words,.answer-tips .para-ex{border-color:var(--line)}
 .answer-tips :is(.tip-when,.tip-notes i,.para-ex small){color:var(--muted)}
 .answer-tips :is(.tip-words dt,.tip-notes b,.para-list b,.para-ex b){color:var(--accent)}
-.answer-card .baseword{border-color:var(--line)}
-.answer-card .baseword-label{color:var(--muted)}
-.answer-card .baseword-text{color:var(--ink)}
+.answer-card .baseword{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;border:0;border-radius:12px;background:#ffe07a14;padding:7px 14px;margin:0 0 10px}
+.answer-card .baseword-label{color:var(--gold);opacity:.8;margin:0;flex:none}
+.answer-card .baseword-text{color:var(--gold);font-family:var(--serif);font-weight:650}
+.card.pv-card .w{color:var(--gold)}
+/* 지난번에 틀린 곳 */
+.last-wrong{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.lw-label{font-size:12px;font-weight:650;color:#ffb5aa}
+.lw-label small{margin-left:6px;font-weight:400;color:var(--muted)}
+.lw-text{margin-top:4px;font-family:var(--serif);font-size:17px;line-height:1.5;color:var(--ink)}
+.lw-text b{color:var(--accent);font-weight:600}
+/* 함께 쓰는 표현: 왼쪽 표현 | 오른쪽 예문 */
+.card .xps .t{display:flex;align-items:baseline;gap:12px}
+.card .xps .t small{font-weight:400;color:var(--muted)}
+.xp{break-inside:avoid;padding:11px 0;border-top:1px solid var(--line)}
+.xp-head{min-width:0;display:grid;grid-template-columns:34px minmax(0,1fr);align-items:baseline;align-content:start}
+.xp-head>:not(.rank){grid-column:2}
+.xp-head>.xp-more{justify-self:start}
+.xp-word{color:var(--ink);font-family:var(--serif);font-size:17px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}
+.xp-ko{color:var(--muted);font-size:13px;line-height:1.45}
+.xp-head .rank{grid-row:1;font-size:11.5px;margin:0}
+.xp-exs{display:grid;gap:10px;min-width:0;align-content:start}
+.xp-en{color:#d5ebe3;font-family:var(--serif);font-size:17px;line-height:1.45}
+.xp-en b{color:var(--accent);font-weight:650}
+.xp-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:3px}
+.card .xps .xp-meta :is(.exko-ctx,details.exko){margin:0}
+.card .xps details.exko>summary,.xps .exampleListen{font-size:11px;padding:1px 9px;min-height:22px;margin:0}
+:is(.xps,.is-deck .tideExample) .exko-ctx{display:flex;flex-wrap:wrap;gap:0 14px;width:auto;max-width:100%}
+:is(.xps,.is-deck .tideExample) .ctx-row{display:flex;flex-wrap:nowrap;align-items:baseline;gap:8px}
+:is(.xps,.is-deck .tideExample) .ctx-row>*{margin:0;flex:none}
+:is(.xps,.is-deck .tideExample) .ctx-row>.ctx-topic{flex:0 1 auto;font-size:12px}
+.xps details.exko[open]{order:9;flex-basis:100%;display:flex;align-items:baseline;gap:10px}
+.xps details.exko[open]>summary{flex:none}
+.card .xps .exko-ko,.xps .exko-ko{margin:0;padding:0;font-size:14px;line-height:1.45;color:#d5ebe3}
+.xp-more{margin-top:5px;padding:1px 10px;min-height:22px;width:auto;border-radius:999px;border-color:var(--edge);background:transparent;color:#a9cbc0;font-size:11px}
+/* 잘린 상자와 팝업 */
+.cut{position:relative;overflow:hidden!important}
+.cut-more{position:absolute;inset:auto 0 0;display:flex;align-items:flex-end;justify-content:center;width:100%;min-height:58px;padding:0 0 7px;margin:0;border:0!important;border-radius:0 0 14px 14px;background:linear-gradient(transparent,#10302a 62%)!important;color:var(--accent)!important;font-size:12px;font-weight:650}
+#peek{width:min(760px,94vw);max-height:88dvh;padding:0;border:0;border-radius:24px;background:#0c1f1b;color:var(--ink);box-shadow:0 0 0 1px #7ff0cd26,0 30px 90px #000a}
+#peek::backdrop{background:#020807cc}
+.peek-in{display:flex;flex-direction:column;max-height:88dvh;padding:22px 26px 16px;box-sizing:border-box}
+#peekBody{overflow:auto;min-height:0;font-size:16px;line-height:1.6;color:#d3e8e0}
+#peekBody>*+*{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+#peekBody :is(.tip-heading,.t){display:block;margin-bottom:8px;color:var(--accent);font-size:13px;font-weight:700}
+#peekBody .t small{margin-left:10px;font-weight:400;color:var(--muted)}
+#peekBody .xp-ex+.xp-ex{margin-top:14px}
+#peekBody .xp-exs{margin:6px 0 0 34px}
+#peekBody details.exko{margin:0}
+#peekBody details.exko>summary{cursor:pointer;border:1px solid var(--edge);border-radius:999px;color:#b5d6cb;font-size:11px;padding:1px 9px}
+#peekBody .xp-more{display:none}
+#peekBody:focus-visible{outline:0}
+#peekClose{margin:14px auto 0;flex:none;border-radius:999px;padding-inline:20px;border-color:var(--edge);background:transparent}
 .answer-card .box.seen .answer-item{border-color:var(--line)}
 .card .seen .answer-item small,.card .seen .t small{color:var(--muted)}
 .answer-card .comparison>div,.answer-card .comparison>div:has(mark):first-child{background:#ff9d8f12;border:0;border-radius:14px}
@@ -823,6 +870,23 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
 }
 
 @media (min-width:741px){
+ .is-deck .answer-sheet{display:grid;height:100%;column-count:auto;column-gap:26px;grid-template-rows:minmax(0,1fr);grid-template-columns:calc((var(--page) - 26px)/2) calc((var(--page) - 26px)/2) var(--page);align-content:stretch}
+ .is-deck .answer-main{grid-column:1;overflow-y:auto;scrollbar-width:thin}
+ .is-deck .answer-main>.answer-section-label{display:none}
+ .is-deck .tideExample{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+ .is-deck .tideExample>.ex{flex:0 0 100%}
+ .is-deck .tideExample>:is(.exko-ctx,details.exko){margin:0!important}
+ .is-deck .tideExample>details.exko[open]{flex-basis:100%}
+ .is-deck .answer-side>.last-wrong{flex:none;margin-top:14px;padding-inline:13px}
+ .is-deck .answer-main:not(:has(~.answer-side)){grid-column:1/3}
+ .is-deck .answer-side{grid-column:2;display:flex;flex-direction:column;min-height:0;margin:0}
+ .is-deck .answer-side>.answer-tips{display:flex;flex-direction:column;flex:0 1 auto;min-height:0;margin:0!important}
+ .is-deck .answer-side .tip-panel{flex:0 1 auto;min-height:0;overflow:hidden}
+ .is-deck .answer-side .tip-panel[data-tip="tip"]{flex-shrink:0;max-height:62%}
+ .is-deck .answer-extra:not(.answer-side){grid-column:3;display:flex;flex-direction:column;min-height:0;margin:0}
+ .is-deck .answer-extra>.xps{flex:0 1 auto;min-height:0;margin:0;padding:14px 22px;overflow:hidden}
+ .is-deck .xp{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);gap:0 30px}
+ .is-deck .xp-head{padding-right:20px;border-right:1px solid var(--line)}
  .masthead .wrap{min-height:56px}
  .study-layout{gap:0 30px;padding-block:4px 18px}
  .study-sidebar{gap:16px}
@@ -865,6 +929,13 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
  #actions>#ans,#actions:has(>#ans)>:is(#showBtn,#hintBtn){height:44px;min-height:44px}
  #actions:has(#pvNext) button:is(.show,.row2 *){min-height:40px}
  .answer-card .tideExample,.answer-card .model,.answer-card .said{padding:9px 14px}
+ .answer-card .baseword{padding:5px 12px;margin-bottom:7px}
+ .answer-card .baseword-text{font-size:17px}
+ .last-wrong{margin-top:9px;padding-top:8px}
+ .lw-text{margin-top:1px;font-size:15px}
+ .is-deck .xp{padding:6px 0}
+ .is-deck .answer-extra>.xps{padding:9px 18px}
+ .xp-word,.xp-en{font-size:15.5px}
 }
 
 @media (max-width:740px){
@@ -1003,6 +1074,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
 <div class="tools" id="syncOnRow" style="display:none"><button id="syncBtn">지금 동기화</button><button id="syncOff">이 기기 연결 끊기</button></div>
 <div class="explain" id="syncState" role="status"></div>
 </div></dialog>
+<dialog id="peek" aria-label="자세히 보기"><div class="peek-in"><div id="peekBody" tabindex="-1" autofocus></div><button type="button" id="peekClose">닫기 (M · Esc)</button></div></dialog>
 <dialog id="rankPanel" aria-labelledby="rankTitle"><div class="tray">
 <div class="tools"><strong id="rankTitle">연어와 문장 틀</strong><button id="rankClose">닫기</button></div>
 <div class="explain">필수는 기존 독립 카드를 활용하고, 부족한 표현은 ‘쓰기 → 필수 연어’에서 따로 복습합니다. 권장은 관련 카드에서 연습하고, 놓친 표현은 ‘다시’로 집중 복습합니다. 참고는 정답을 볼 때만 읽으세요.</div>
@@ -1040,7 +1112,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
   // 예문 한글 뜻·IELTS 상황: vocab.json의 exampleTrans·exampleCtx / examples[].trans·ctx / retryVariants[].trans·ctx에서 모음. 영어 문장이 열쇠
   let exKoMap = null;
   const exKo = () => { if (exKoMap) return exKoMap; const m = {}, put = (en, ko, ctx) => { if (en && ko) m[String(en).trim()] = { ko, ctx: ctx || '' }; };
-    for (const w of data.words) { if (w.mode === 'say') continue; put(w.example, w.exampleTrans, w.exampleCtx); for (const e of w.examples || []) put(e.en, e.trans, e.ctx); }
+    for (const w of data.words) { if (w.mode === 'say') continue; put(w.example, w.exampleTrans, w.exampleCtx); for (const e of w.examples || []) put(e.en, e.trans, e.ctx); for (const x of Object.values(w.chunkEx || {})) if (x.add) put(x.add.en.replaceAll('*', ''), x.add.trans, x.add.ctx); }
     for (const a of Object.values(data.retryVariants || {})) for (const x of a) put(x.en, x.trans, x.ctx);
     return exKoMap = m; };
   const koOpen = new Set();   // 이번 접속에서 펼쳐 둔 예문 — 화면을 다시 그려도 펼친 상태 유지
@@ -1105,16 +1177,12 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
   const merged = Object.fromEntries(data.words.filter((w) => w.mergedInto).map((w) => [w.id, w.mergedInto]));
   data.words = data.words.filter((w) => !w.mergedInto);
   for (const q of data.questions || []) q.targets = [...new Set(q.targets.map((id) => merged[id] || id))];
-  const ratings={"v001":"22","v002":"2223","v003":"2222","v004":"322","v005":"222","v006":"2222","v007":"2222","v008":"222","v009":"222","v010":"222","v011":"12","v012":"2222","v013":"11","v014":"133","v015":"133","v016":"133","v017":"233","v018":"223","v019":"113","v020":"23","v021":"133","v022":"1","v023":"1","v024":"23","v025":"223","v026":"222","v027":"2222","v028":"222","v029":"2222","v030":"223","v031":"322","v032":"222","v033":"2222","v034":"222","v035":"222","v036":"2223","v037":"2","v038":"2","v039":"2","v040":"2","v041":"2","v042":"133","v043":"222","v044":"223","v045":"233","v046":"133","v047":"233","v048":"133","v049":"113","v050":"132","v051":"123","v052":"133","v053":"232","v054":"222","v055":"222","v056":"222","v057":"111","v058":"133","v059":"233","v060":"233","v061":"223","v062":"222","v063":"233","v064":"233","v065":"222","v066":"222","v067":"223","v068":"223","v069":"131","v070":"223","v078":"123"};
+  const ratings={"v001":"22","v002":"2223","v003":"2222","v004":"322","v005":"222","v006":"2222","v007":"2222","v008":"222","v009":"222","v010":"222","v011":"12","v012":"2222","v013":"11","v014":"133","v015":"133","v016":"133","v017":"233","v018":"223","v019":"113","v020":"23","v021":"133","v022":"1","v023":"1","v024":"23","v025":"223","v026":"222","v027":"2222","v028":"222","v029":"2222","v030":"223","v031":"322","v032":"222","v033":"2222","v034":"222","v035":"222","v036":"2223","v037":"2","v038":"2","v039":"2","v040":"2","v041":"2","v042":"133","v043":"222","v044":"223","v045":"233","v046":"133","v047":"233","v048":"133","v049":"113","v050":"132","v051":"123","v052":"133","v053":"2322","v054":"222","v055":"222","v056":"222","v057":"111","v058":"133","v059":"233","v060":"233","v061":"223","v062":"222","v063":"233","v064":"233","v065":"222","v066":"222","v067":"223","v068":"223","v069":"131","v070":"223","v078":"123"};
   const rankText=['','필수','권장','참고'];
   const rankMark=n=>'<span class="rank rank'+n+'">'+rankText[n]+'</span> ';
   for(const w of data.words){
     if(!ratings[w.id]||!w.chunks)continue;
     if(w.id==='v050')w.chunks[2]='not be very good at + -ing (그다지 잘하지 못하다)';
-    if(w.id==='v054')w.chunks[2]='be + not allowed in / on + 장소 (출입 금지)';
-    if(w.id==='v053')w.chunks[2]='save time (시간을 절약하다) / waste time + -ing (시간을 낭비하다)';
-    if(w.id==='v051')w.chunks[1]='help + 사람 + to 동사원형 (to는 생략 가능)';
-    if(w.id==='v034')w.chunks[0]='condensation on + 표면 (창문·거울 등에 맺힌 결로)';
     w.levels=Object.fromEntries(w.chunks.map((t,i)=>[t,Number(ratings[w.id][i])||3]));
     w.level=ratings[w.id].startsWith('1')?1:2;
   }
@@ -1123,28 +1191,35 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     // 학습 팁 (2026-12-22): vocab.json의 tips. words는 '단어  뜻' 줄, notes는 '📌 1. …' 메모. *맞는 영어* !틀린 영어!
     const tm=t=>esc(t).replace(/\*([^*]+)\*/g,'<b>$1</b>').replace(/!([^!]+)!/g,'<s>$1</s>');
     const tw=c.tips?.words||[], tn=c.tips?.notes||[], points=[...first,...tw,...tn];
-    // 2026-12-22: 한 번에 볼 양을 줄이려고 메모와 바꿔 쓰는 표현만 먼저 보이고, 단어(tip-words)와 지문·문제 문장(para-ex)은 '더 보기 (M)'로 접음
+    // 2026-12-24: 접지 않고 모두 보임. 칸에 다 안 들어가면 잘린 상자에만 '잘린 부분 보기 (M)'가 생기고 팝업으로 뜸 (markCut)
     const lines=first.map(t=>'<div class="tip-when">'+esc(t)+'</div>').join('')
       +(tn.length?'<div class="tip-notes">'+tn.map((t,i)=>`<div><span>${i?'':'📌'}</span><i>${i+1}.</i><p>${tm(t)}</p></div>`).join('')+'</div>':'')
       +(tw.length?'<dl class="tip-words">'+tw.map(x=>`<dt>${esc(x.en)}</dt><dd>${esc(x.ko)}</dd>`).join('')+'</dl>':'');
-    const more=tw.length||c.para?`<button type="button" class="tip-more" aria-expanded="false" title="단축키 M">${c.para?'관련 단어·예문':'관련 단어'} 더 보기 (M)</button>`:'';
-    if(!c.para)return points.length?'<div class="pair answer-tips"><div class="tip-heading">학습 팁</div>'+lines+more+'</div>':'';
+    if(!c.para)return points.length?'<div class="pair answer-tips"><div class="tip-heading">학습 팁</div>'+lines+'</div>':'';
     // 패러프레이징 (2026-12-22): vocab.json의 para. PC에서는 학습 팁과 두 상자로 함께 보이고, 폰에서만 탭(고른 탭은 기억)
     const on=tipTab==='para', mark=t=>esc(t).replace(/\*([^*]+)\*/g,'<b>$1</b>'), p=c.para;
     return '<div class="pair answer-tips has-para"><div class="tip-tabs">'
       +`<button type="button" class="tip-tab" data-tip="tip" aria-pressed="${!on}">학습 팁</button><button type="button" class="tip-tab" data-tip="para" aria-pressed="${on}" title="단축키 P">패러프레이징 (P)</button></div>`
       +`<div class="tip-panel" data-tip="tip"${on?' hidden':''}><div class="tip-heading tip-wide">학습 팁</div>${lines}</div>`
       +`<div class="tip-panel" data-tip="para"${on?'':' hidden'}><div class="tip-heading tip-wide">패러프레이징</div><ul class="para-list">${p.list.map(x=>`<li><b>${esc(x.en)}</b> <span>${esc(x.ko)}</span>${x.miss?'<em title="모의고사에서 못 알아본 표현">내가 놓친 표현</em>':''}</li>`).join('')}</ul>`
-      +`<div class="para-ex"><div><small>지문·음성</small><span>${mark(p.text)}</span></div><div><small>문제</small><span>${mark(p.question)}</span></div><div><small>뜻</small><span>${esc(p.ko)}</span></div></div></div>${more}</div>`;
+      +`<div class="para-ex"><div><small>지문·음성</small><span>${mark(p.text)}</span></div><div><small>문제</small><span>${mark(p.question)}</span></div><div><small>뜻</small><span>${esc(p.ko)}</span></div></div></div></div>`;
   };
-  const toggleMore=()=>{
-    const box=$('card').querySelector('.answer-tips'), b=box?.querySelector('.tip-more'); if(!b)return false;
-    const on=box.classList.toggle('show-more');
-    b.setAttribute('aria-expanded',String(on)); b.textContent=b.textContent.replace(on?'더 보기':'접기',on?'접기':'더 보기');
-    requestAnimationFrame(()=>$('card').classList.contains('pv-card')?fitPv(false):fitAnswer());
-    return true;
+  // 잘린 부분 보기 (2026-12-24): 상자가 칸보다 길 때만 아래쪽을 흐리고 단추를 달아, 전체 내용을 팝업으로 보여 줌
+  const markCut=(el)=>{
+    el.classList.remove('cut'); el.querySelector(':scope > .cut-more')?.remove();
+    if(!el.clientHeight||el.scrollHeight<=el.clientHeight+2)return;
+    const b=document.createElement('button'); b.type='button'; b.className='cut-more'; b.title='단축키 M'; b.textContent='잘린 부분 보기 (M)';
+    el.classList.add('cut'); el.append(b);
   };
-  $('card').addEventListener('click',(e)=>{const b=e.target.closest?.('.tip-more');if(b){toggleMore();b.blur();}});
+  const openPeek=(html)=>{ $('peekBody').innerHTML=html; if(!$('peek').open)$('peek').showModal(); $('peekBody').scrollTop=0; };
+  const peekCut=(els)=>openPeek(els.map(el=>{const k=el.cloneNode(true);k.classList.remove('cut');k.removeAttribute('style');k.querySelector(':scope > .cut-more')?.remove();return k.outerHTML;}).join(''));
+  const cutNow=()=>[...$('card').querySelectorAll('.cut')].filter(el=>!el.closest('[inert]'));
+  $('card').addEventListener('click',(e)=>{
+    const b=e.target.closest?.('.cut-more, .xp-more'); if(!b)return; b.blur();
+    if(b.classList.contains('cut-more'))peekCut([b.parentElement]); else openPeek(b.nextElementSibling.innerHTML);
+  });
+  $('peekClose').onclick=()=>$('peek').close();
+  $('peek').addEventListener('click',(e)=>{ if(e.target===$('peek')){$('peek').close();return;} const b=e.target.closest?.('.exampleListen'); if(b){listenExample(b);b.blur();} });
   let tipTab=load('tipTab','tip');
   const setTipTab=(t)=>{
     tipTab=t; save('tipTab',t);
@@ -1165,6 +1240,41 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     const lines=[...(c.chunks||[]).map(t=>[c.levels?.[t]||tier(c),t]),...(c.moreLinks||[]).map(t=>[1,t])];
     if(!lines.length)return '';
     return '<div class="box chunks related-chunks"><div class="t">함께 쓰는 표현 · 학습 우선순위</div>'+lines.sort((a,b)=>a[0]-b[0]).map(([n,t])=>'<div class="answer-item">'+rankMark(n)+esc(t)+'</div>').join('')+'</div>';
+  };
+
+  // 표현별 예문 (2026-12-24): '함께 쓰는 표현'과 '앞서 본 예문'을 합침. 표현 하나에 예문을 붙여 정답 둘째 화면에 보여 줌.
+  // 예문은 vocab.json chunkEx에서 고름: 이미 본 문제 예문(최근 것) → 따로 만든 예문(add) → 아직 안 본 문제 예문. 지금 문제의 예문은 되도록 피함
+  const splitKo=(t)=>{ const m=t.match(/^(.+?)\s*\((?=[~가-힣]|to는|about |A가)(.+)\)$/)||t.match(/^(.+?) · (.+)$/); return m?[m[1],m[2]]:[t,'']; };
+  const showExpressions=(c,list,now,seenN)=>{
+    const own=[...(c.chunks||[]).map(t=>[c.levels?.[t]||tier(c),t]),...(c.moreLinks||[]).map(t=>[1,t])].sort((a,b)=>a[0]-b[0]);
+    const lines=own.length?own:[[tier(c),c.word+' · '+(data.words.find(w=>w.id===(c.parent||c.id))?.ko||c.ko)]];
+    const n=list.length, seen=new Set(list.map((_,i)=>i).filter(i=>i<seenN&&i!==now)), used=new Set(), next=(now+1)%Math.max(1,n);
+    const quizEx=i=>({en:list[i].en,html:exampleHtml({word:c.word,example:list[i].en,blank:list[i].blank},false)});
+    const line=e=>`<div class="xp-ex"><div class="xp-en">${e.html}</div><div class="xp-meta">${koBox(e.en)}${listenButton(e.en)}</div></div>`;
+    const mapped=new Set(own.flatMap(([,t])=>c.chunkEx?.[t]?.from||[]));
+    const room=lines.length===1?4:lines.length===2?2:1;
+    return `<div class="box xps"><div class="t">함께 쓰는 표현 <small>K · 한글 뜻 모두 보기 / 접기</small></div>`+lines.map(([lv,t],row)=>{
+      const x=own.length?c.chunkEx?.[t]||{from:[]}:{from:list.map((_,i)=>i)};
+      const mine=x.from.filter(i=>seen.has(i)&&!used.has(i)).reverse(), show=mine.slice(0,room).map(i=>{used.add(i);return quizEx(i);});
+      if(show.length<room&&x.add)show.push({en:x.add.en.replaceAll('*',''),html:esc(x.add.en).replace(/\*([^*]+)\*/g,'<b>$1</b>')});
+      if(!show.length){ const rest=x.from.filter(i=>i!==now&&!used.has(i)), i=rest.find(i=>i!==next)??rest[0]??x.from[0]; if(i!==undefined&&list[i]){used.add(i);show.push(quizEx(i));} }
+      // 자리가 모자라 못 보인 '이미 본 예문'은 팝업으로
+      const left=[...mine.slice(room),...(row?[]:[...seen].filter(i=>own.length&&!mapped.has(i)))].map(quizEx);
+      const [en,ko]=splitKo(t);
+      return `<div class="xp"><div class="xp-head">${rankMark(lv)}<div class="xp-word">${esc(en)}</div>${ko?`<div class="xp-ko">${esc(ko)}</div>`:''}`
+        +(left.length?`<button type="button" class="xp-more">앞서 본 예문 ${left.length}개 더</button><template><div class="box xps"><div class="t">${esc(en)} · 앞서 본 예문</div>${left.map(line).join('')}</div></template>`:'')
+        +`</div><div class="xp-exs">${show.map(line).join('')}</div></div>`;
+    }).join('')+'</div>';
+  };
+  // 지난번에 틀린 곳 (2026-12-24): 이 카드에서 전에 틀린 내 답 하나만 정답 첫 화면 왼쪽 아래에 보여 줌. 틀린 적이 없으면 나오지 않음
+  const BAD=['partial','unknown','agreement','typo','miss','wrong'];
+  const lastWrong=(c)=>{
+    const id=c.parent||c.id;
+    const all=[...(srs[id]?.miss||[]),...readBox().filter(x=>x.id===id&&x.goal).map(x=>({at:x.t,a:x.answer,k:x.goal,en:x.original}))]
+      .filter(x=>!(x.en===c.example&&norm(x.a)===norm(typed))).sort((a,b)=>b.at-a.at);
+    const x=all[0]; if(!x)return '';
+    const d=new Date(x.at), body=inlineAnswer({...c,example:x.en,blank:x.k,accept:[]},x.k,x.a);
+    return `<div class="last-wrong"><span class="lw-label">지난번에 틀린 곳 <small>${d.getMonth()+1}월 ${d.getDate()}일</small></span><div class="lw-text">${body}</div></div>`;
   };
 
   // 집중 복습 카드에서 같은 빈칸으로 돌려 쓰는 변형 문장 (vocab.json의 retryVariants)
@@ -1566,8 +1676,8 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
   };
   // 예문 속 채점 (2026-12-22): 내 답·목표 표현·예문을 한 상자로 합침.
   // 맞은 단어는 초록 그대로, 틀리거나 필요 없는 단어는 문장 안에서 빨간 두 줄로 긋고 바로 뒤에 맞는 단어, 빠뜨린 단어는 위에 '빠짐'.
-  const inlineAnswer=(c,key)=>{
-    const mine=typed.trim(), result=mine?verdict(c,mine):'empty';
+  const inlineAnswer=(c,key,mine=typed.trim())=>{
+    const result=mine?verdict(c,mine):'empty';
     if(!mine)return '<b>'+esc(key)+'</b>';
     const plain=t=>t.toLowerCase().replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[.,!?;:]+$/,'');
     const a=mine.match(/\S+/g)||[], b=key.trim().match(/\S+/g)||[], x=a.map(plain), y=b.map(plain);
@@ -1851,6 +1961,33 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     const more = [...sheet.querySelectorAll('.answer-extra')].find((n) => n.moreNodes);
     const spill = (n) => n.getBoundingClientRect().right > main.getBoundingClientRect().left + colW + 4;   // 첫 칸을 넘어 다음 칸으로 밀렸는지
     let colW = 0, pages = 1, pageWidth = 0;
+    // PC (2026-12-24): 첫 화면 = 정답 | 학습 팁·패러프레이징, 둘째 화면 = 함께 쓰는 표현(전체 너비). 넘치는 상자만 잘라 팝업으로
+    const deck = viewport.clientWidth >= 670 && innerWidth > 740;
+    cardEl.classList.toggle('is-deck', deck);
+    for (const n of [main, side, more]) if (n) n.inert = false;
+    if (deck) {
+      cardEl.classList.add('is-paged');
+      if (more) { more.append(...more.moreNodes); more.hidden = false; }
+      if (side) side.style.breakBefore = '';
+      pages = more ? 2 : 1; pager.hidden = pages === 1;
+      answerPage = Math.max(0, Math.min(answerPage, pages - 1));
+      pageWidth = viewport.clientWidth + 26;
+      sheet.style.setProperty('--page', viewport.clientWidth + 'px');
+      sheet.style.transform = answerPage ? `translateX(${-pageWidth}px)` : '';
+      // 왼쪽이 모자라면 '지난번에 틀린 곳'을 자리가 남은 오른쪽 아래로 옮김
+      const lw = sheet.querySelector('.last-wrong');
+      if (lw) { main.append(lw); if (side && main.scrollHeight > main.clientHeight + 2) side.append(lw); }
+      sheet.querySelectorAll('.answer-side .tip-panel, .answer-side > .answer-tips:not(.has-para), .xps').forEach(markCut);
+      main.inert = answerPage > 0; if (side) side.inert = answerPage > 0; if (more) more.inert = answerPage === 0;
+      const [prev, nextB] = [pager.firstElementChild, pager.lastElementChild];
+      prev.disabled = answerPage === 0; nextB.disabled = answerPage === pages - 1;
+      nextB.textContent = '함께 쓰는 표현 →'; prev.textContent = '← 정답';
+      pager.querySelector('output').textContent = `${answerPage + 1} / ${pages}`;
+      return;
+    }
+    const strayed = side?.querySelector(':scope > .last-wrong'); if (strayed) main.append(strayed);
+    sheet.querySelectorAll('.cut, .cut-more').forEach((n) => n.matches('.cut-more') ? n.remove() : n.classList.remove('cut'));
+    pager.firstElementChild.textContent = '← 이전'; pager.lastElementChild.textContent = '다음 →';
     const place = () => {
       const st = getComputedStyle(sheet), gap = parseFloat(st.columnGap) || 0, per = Number(st.columnCount) || 1;
       pageWidth = viewport.clientWidth + gap; colW = pageWidth / per - gap;
@@ -1886,6 +2023,13 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     cardEl.classList.remove('pv1', 'pv2', 'pv3');
     const over = () => cardEl.scrollHeight > cardEl.clientHeight + 1;
     for (const k of ['pv1', 'pv2', 'pv3']) { if (!over()) break; cardEl.classList.add(k); }
+    const tipBoxes = [...cardEl.querySelectorAll('.tip-panel, .answer-tips:not(.has-para)')].filter((n) => n.offsetParent);
+    tipBoxes.forEach((n) => { n.style.maxHeight = ''; });
+    if (over() && innerWidth > 740 && tipBoxes.length) {   // 그래도 넘치면 팁 상자만 줄이고 나머지는 팝업으로
+      const h = Math.max(...tipBoxes.map((n) => n.offsetHeight)), to = Math.max(84, h - (cardEl.scrollHeight - cardEl.clientHeight) - 2);
+      tipBoxes.forEach((n) => { n.style.maxHeight = to + 'px'; });
+    }
+    tipBoxes.forEach(markCut);
     if (again) { requestAnimationFrame(() => fitPv(false)); document.fonts?.ready.then(() => fitPv(false)); }   // 글꼴·화면 배치가 끝난 뒤 한 번 더 맞춤
   };
   addEventListener('resize', () => fitPv(false));
@@ -1893,7 +2037,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     const revealed = extra !== null;
     answerPage = 0;
     cardEl.classList.toggle('answer-card', revealed); cardEl.classList.remove('pv-card', 'pv1', 'pv2', 'pv3');
-    cardEl.classList.remove('is-paged');
+    cardEl.classList.remove('is-paged', 'is-deck');
     cardEl.innerHTML = revealed ? `<div class="answer-viewport"><div class="answer-sheet"><div class="answer-main"><div class="answer-section-label">정답 확인</div>${main}</div>${extra ? `<div class="answer-extra"><div class="answer-section-label">관련 표현 · 학습 자료</div>${extra}</div>` : ''}</div></div><div class="answer-pages" role="group" aria-label="정답 페이지" hidden><button type="button" aria-label="이전 페이지" aria-keyshortcuts="ArrowLeft" title="이전 페이지 (←)">← 이전</button><output aria-live="polite"></output><button type="button" aria-label="다음 페이지" aria-keyshortcuts="ArrowRight" title="다음 페이지 (→)">다음 →</button></div>` : main;
     cardEl.scrollTop = 0;
     if (!revealed) return;
@@ -2000,6 +2144,8 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     const state = c.kind==='retry' ? '집중 복습 · '+r.stage+'/3' : isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
     let h = `<div class="tag">${c.kind==="fix"?"":rankMark(tier(c))}${esc(c.group)}${c.signal ? ' · ' + esc(c.signal) : ''} · ${state}${list.length > 1 ? ` · 예문 ${exIdx(cur) + 1}/${list.length}${exSeen[cur.id] ? ` · 누적 ${exSeen[cur.id]}회 채점` : ""}` : ''}</div>`;
     let extra = '';
+    // 기본 표현은 정답 첫 화면 맨 위에 노란색으로 (2026-12-24)
+    if (open && c.kind !== 'fix' && producing(c)) h += '<div class="baseword"><span class="baseword-label">기본 표현</span><div class="baseword-text">'+esc(c.word)+'</div></div>';
     if (c.kind === 'fix') {
       const spk = c.skill === 'speaking';
       h += (c.ko ? `<div class="hint" style="margin-bottom:6px">하려던 말: ${esc(c.ko)}</div>` : '') + `<div class="wrong">${esc(c.wrong)}</div><div class="hint" style="margin-top:8px">${spk ? '틀린 곳을 찾아, 고친 문장 전체를 소리 내어 말한 뒤 스페이스로 정답을 확인하세요' : '틀린 곳을 찾아, 고친 문장 전체를 쓰세요'}${c.hint ? ' · 힌트: ' + esc(c.hint) : ''}</div>`;
@@ -2020,13 +2166,12 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
       }
     }
     if (open && c.kind !== 'fix') {
-      if(producing(c) && norm(c.word)!==norm(answerOf(c))) extra+='<div class="baseword"><span class="baseword-label">'+(/[a-z]/i.test(c.word)?'기본 표현':'신호 종류')+'</span><div class="baseword-text">'+esc(c.word)+'</div></div>';
-      extra+=showLinks(c);
-      if (c.syn && !c.para) extra += `<div class="syn">같은 뜻(알아보기용): ${esc(c.syn)}</div>`;
+      if (typing && producing(c)) h += lastWrong(c);
       extra += answerTips(c, c.signalRole ? [c.signalRole] : []);
-      const seenN = Math.min(list.length, (exSeen[cur.id] || 0) + 1), now = exIdx(cur);
-      const before = list.slice(0, seenN).map((e, k) => ({ e, k })).filter((o) => o.k !== now);
-      if (before.length) extra += `<div class="box seen"><div class="t">앞서 본 예문 <small>Alt+K · 전체 뜻 보기 / 접기</small></div>${before.map((o,i) => `<div class="answer-item"><small>예문 ${i+1}</small> ${exampleHtml({ word: c.word, example: o.e.en, blank: o.e.blank }, false)}${listenButton(o.e.en)}${koBox(o.e.en)}</div>`).join('')}</div>`;
+      if (c.syn && !c.para) h += `<div class="syn">같은 뜻(알아보기용): ${esc(c.syn)}</div>`;
+      // 집중 복습 카드는 원래 카드의 예문 목록과 본 횟수를 씀
+      const src = c.kind === 'retry' && data.words.find((w) => w.id === c.parent) || c, all = src === c ? list : exList(src);
+      extra += showExpressions({ ...c, word: src.word, chunks: src.chunks, chunkEx: src.chunkEx }, all, src === c ? exIdx(cur) : all.findIndex((e) => e.en === c.example), Math.min(all.length, (exSeen[src.id] || 0) + 1));
     }
     if (open && c.kind === 'fix') {
       if (c.syn) extra += `<div class="syn">같은 뜻(알아보기용): ${esc(c.syn)}</div>`;
@@ -2799,6 +2944,10 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
       if(g===1) lastMiss=cur.id;
     } 
     if(bundled&&srs[cur.id]){srs[cur.id].lastG=g;srs[cur.id].gh=[...(srs[cur.id].gh||[]),{d:today,g,s:[...run.idxs],gs:[...run.gs]}].slice(-6);}   // lastG: 다음 묶음 문장 수 / gh: 문장 추가 추천에 씀
+    if(mode==='write'&&typing&&producing(cur)&&cur.kind!=='fix'&&g<=2&&typed.trim()){   // 틀린 내 답은 최근 2개만 남김 (lastWrong)
+      const vc=view(cur), pid=cur.parent||cur.id;
+      if(srs[pid]&&BAD.includes(verdict(vc,typed)))srs[pid].miss=[...(srs[pid].miss||[]),{at:now,a:typed.trim(),k:answerOf(vc),en:vc.example}].slice(-2);
+    }
     if(repeat&&srs[cur.id])delete srs[cur.id].repeatLegacy;
     if(srs[cur.id]?.boost)delete srs[cur.id].boost;   // 점검에서 올린 카드는 한 번 채점하면 원래 순서로
     if(askLog&&srs[cur.id])srs[cur.id].hints=[...prevHints,askLog].slice(-10);   // 질문 카드: 최근 10번의 힌트 단계 기록
@@ -2911,17 +3060,18 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
   noahLabel();
   $('weekBtn').onclick = () => { if (week) { week = null; next(); return; } const ids = weekCards().map((c) => c.id); week = { ids, total: ids.length, log: [] }; next(); };
   document.addEventListener('keydown', (e) => {
+    if($('peek').open){ if(e.code==='KeyM'&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();if(!e.repeat)$('peek').close();} else if(e.code==='KeyK'&&!e.repeat&&!e.ctrlKey&&!e.metaKey){const d=[...$('peekBody').querySelectorAll('details.exko')],on=d.some(x=>!x.open);e.preventDefault();d.forEach(x=>x.open=on);} return; }
     if(e.target===$('smallSettings')||inbox.open||$('transfer').open||$('rankPanel').open||e.target===$('openBox')||e.target?.closest?.('.deckNav'))return;
     if (!$('sigPanel').hidden) { if (e.key === 'Escape') { e.preventDefault(); closeSig(); } return; }
     if (!$('chunkPanel').hidden) { if (e.key === 'Escape') { e.preventDefault(); closeChunks(); } return; }
     if (!$('knownPanel').hidden) { if (e.key === 'Escape') { e.preventDefault(); closeKnown(); } return; }
     // K: 예문의 '한글 뜻' 펼치기/접기. 빈칸 입력칸에 글자를 쓰는 중에는 Alt+K(맥은 Option+K)
     if (e.code === 'KeyK' && !e.ctrlKey && !e.metaKey && !e.shiftKey && (e.altKey || !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName))) {
-      const boxes=[...cardEl.querySelectorAll('details.exko')];
+      const boxes=[...cardEl.querySelectorAll('details.exko')].filter(d=>e.altKey||!d.closest('[inert]')), second=boxes[0]?.closest('.xps');   // 둘째 화면에서는 K로 그 화면의 뜻을 모두 폄
       if(boxes.length){
         e.preventDefault();
         if(e.repeat)return;
-        const targets=e.altKey&&open?boxes:[boxes[0]];
+        const targets=(e.altKey&&open)||second?boxes:[boxes[0]];
         const expand=targets.some(d=>!d.open);
         targets.forEach(d=>d.open=expand);
         return;
@@ -2929,7 +3079,8 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     }
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
     if (e.ctrlKey || e.altKey || e.metaKey) return;
-    if (e.code === 'KeyM' && !e.shiftKey && cardEl.querySelector('.tip-more')) { e.preventDefault(); if (!e.repeat) toggleMore(); return; }
+    // M: 잘린 상자가 있을 때만 전체 내용을 팝업으로 (한 번 더 누르면 닫힘)
+    if (e.code === 'KeyM' && !e.shiftKey && cutNow().length) { e.preventDefault(); if (!e.repeat) peekCut(cutNow()); return; }
     // P: 학습 팁 ↔ 패러프레이징 탭 (탭이 보이는 좁은 화면에서만)
     if (e.code === 'KeyP' && !e.shiftKey && cardEl.querySelector('.tip-tab')?.offsetParent) { e.preventDefault(); if (!e.repeat) setTipTab(tipTab === 'para' ? 'tip' : 'para'); return; }
     // Left / right arrows navigate explanation pages without grading the card.

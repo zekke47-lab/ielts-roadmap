@@ -176,6 +176,14 @@
      "표지판의 *Reserved*는 정해진 사람만 쓸 수 있다는 뜻",
      "*have reservations about*은 예약이 아니라 ~이 걱정된다는 뜻"
     ]
+   },
+   "chunkEx": {
+    "be reserved for + 사람·용도 (~을 위해 따로 잡아 두다)": {
+     "from": [0, 1, 2, 4, 6]
+    },
+    "reserve a table / room / place (동사: 예약하다)": {
+     "from": [3, 5]
+    }
    }
   },
   {
@@ -257,6 +265,19 @@
      "리스닝 받아쓰기 철자 주의, c와 s가 두 개씩",
      "*access* 동사로 쓰면 to 없음 *access the internet*"
     ]
+   },
+   "chunkEx": {
+    "have access to · ~을 이용할 수 있다": {
+     "from": [0, 1, 2, 3, 4]
+    },
+    "equal access to · ~을 공평하게 이용할 기회": {
+     "from": [],
+     "add": {
+      "en": "Everyone should have *equal access to* fast internet.",
+      "trans": "누구나 빠른 인터넷을 공평하게 이용할 수 있어야 한다.",
+      "ctx": "Writing Task 2 · 기술 에세이"
+     }
+    }
    }
   },
   {
@@ -354,6 +375,30 @@
      "*preserve*는 원래 모습대로 남기는 느낌, *conserve*는 아껴서 지키는 느낌",
      "음식에 쓰면 상하지 않게 저장한다는 뜻 *preserve food*"
     ]
+   },
+   "chunkEx": {
+    "preserve + 명사 (~을 보존하다)": {
+     "from": [3, 4, 5, 6]
+    },
+    "be preserved for future generations (후손을 위해 보존되다)": {
+     "from": [0, 1]
+    },
+    "well preserved (잘 보존된)": {
+     "from": [2],
+     "add": {
+      "en": "The old letters are surprisingly *well preserved*.",
+      "trans": "그 오래된 편지들은 놀랄 만큼 잘 보존되어 있다.",
+      "ctx": "Reading GT Section 1 · 박물관 안내문"
+     }
+    },
+    "help (to) preserve (보존하는 데 도움이 되다)": {
+     "from": [3],
+     "add": {
+      "en": "Local laws *help to preserve* historic buildings.",
+      "trans": "지역 법규는 역사적인 건물을 보존하는 데 도움이 된다.",
+      "ctx": "Writing Task 2 · 도시 에세이"
+     }
+    }
    }
   },
   {
@@ -533,6 +578,25 @@
      "*mainly*와 *mostly*는 예외가 있어서 같은 뜻이 아님",
      "*all-inclusive*는 추가 요금이 없다는 뜻"
     ]
+   },
+   "chunkEx": {
+    "exclusively to + 사람 (~에게만)": {
+     "from": [0, 1]
+    },
+    "exclusively for + 사람·용도 (~만을 위해)": {
+     "from": [2, 4]
+    },
+    "exclusively through + 경로 (~을 통해서만)": {
+     "from": [3, 5]
+    },
+    "almost exclusively (거의 전부)": {
+     "from": [6],
+     "add": {
+      "en": "The café is *almost exclusively* used by students.",
+      "trans": "그 카페는 거의 전부 학생들이 이용한다.",
+      "ctx": "Reading GT Section 1 · 지역 안내문"
+     }
+    }
    }
   },
   {
@@ -709,6 +773,27 @@
      "*conflict*는 일정이 겹친다는 뜻도 있음 *a scheduling conflict*",
      "*resolution*은 새해 결심이라는 뜻도 있음 *a New Year's resolution*"
     ]
+   },
+   "chunkEx": {
+    "training in conflict resolution (갈등 해결 교육)": {
+     "from": [0],
+     "add": {
+      "en": "Supervisors must complete *training in conflict resolution*.",
+      "trans": "관리자는 갈등 해결 교육을 마쳐야 한다.",
+      "ctx": "Reading GT Section 2 · 직장 교육 안내"
+     }
+    },
+    "conflict resolution skills (갈등 해결 능력)": {
+     "from": [1],
+     "add": {
+      "en": "The course will improve your *conflict resolution skills*.",
+      "trans": "이 과정은 갈등 해결 능력을 키워 줄 것이다.",
+      "ctx": "Reading GT Section 2 · 직장 교육 안내"
+     }
+    },
+    "resolve a conflict / dispute (갈등·분쟁을 해결하다)": {
+     "from": [2, 5]
+    }
    }
   },
   {
@@ -887,6 +972,27 @@
      "뒤 문장은 미래 일이어도 현재형 *provided that it arrives tomorrow*",
      "*will*은 안 씀"
     ]
+   },
+   "chunkEx": {
+    "provided that + 주어 + 동사 (~라는 조건으로)": {
+     "from": [0, 1, 2, 3, 4]
+    },
+    "providing that + 주어 + 동사 (같은 뜻)": {
+     "from": [5],
+     "add": {
+      "en": "You can join the tour, *providing that* you book by Thursday.",
+      "trans": "목요일까지 예약하면 투어에 참여할 수 있다.",
+      "ctx": "Reading GT Section 1 · 투어 안내문"
+     }
+    },
+    "as long as + 주어 + 동사 (일상에서 더 흔함)": {
+     "from": [6],
+     "add": {
+      "en": "I don't mind the noise *as long as* it stops by ten.",
+      "trans": "열 시까지만 멈추면 시끄러워도 괜찮아요.",
+      "ctx": "스피킹 Part 1 · 이웃·동네"
+     }
+    }
    }
   },
   {
@@ -1073,6 +1179,35 @@
      "원칙은 안 되지만 예외가 있다는 뜻",
      "문제에 *never*가 있으면 FALSE"
     ]
+   },
+   "chunkEx": {
+    "under / in exceptional circumstances (예외적인 상황에서)": {
+     "from": [0, 1, 2, 5]
+    },
+    "due to unforeseen circumstances (예상치 못한 사정으로)": {
+     "from": [3],
+     "add": {
+      "en": "The library is closed today *due to unforeseen circumstances*.",
+      "trans": "도서관은 예상치 못한 사정으로 오늘 문을 닫습니다.",
+      "ctx": "Reading GT Section 1 · 공지문"
+     }
+    },
+    "under no circumstances (어떤 경우에도 ~않다)": {
+     "from": [4],
+     "add": {
+      "en": "*Under no circumstances* should you share your password.",
+      "trans": "어떤 경우에도 비밀번호를 알려 주면 안 된다.",
+      "ctx": "Reading GT Section 2 · 직장 보안 안내"
+     }
+    },
+    "circumstances beyond our control (어쩔 수 없는 사정)": {
+     "from": [6],
+     "add": {
+      "en": "The delay was caused by *circumstances beyond our control*.",
+      "trans": "그 지연은 저희도 어쩔 수 없는 사정으로 생겼습니다.",
+      "ctx": "Reading GT Section 1 · 사과 안내문"
+     }
+    }
    }
   },
   {
@@ -1251,6 +1386,25 @@
      "*obtain · retain · attain · contain*은 철자가 비슷해서 뜻을 따로 구분",
      "안내문에서 *be obtained from* 뒤는 받는 곳, 장소 문제의 답 자리"
     ]
+   },
+   "chunkEx": {
+    "obtain approval from + 사람 (~에게 승인을 받다)": {
+     "from": [0, 4]
+    },
+    "obtain (written) permission (허락을 받다)": {
+     "from": [1, 6]
+    },
+    "obtain a permit / copy (허가증·사본을 받다)": {
+     "from": [3, 5]
+    },
+    "be obtained from + 장소 (~에서 얻을 수 있다)": {
+     "from": [2],
+     "add": {
+      "en": "Application forms can *be obtained from* reception.",
+      "trans": "신청서는 접수처에서 받을 수 있다.",
+      "ctx": "Reading GT Section 1 · 신청 안내문"
+     }
+    }
    }
   },
   {
@@ -1425,6 +1579,22 @@
      "*set aside*는 미리 떼어 두는 느낌, *spare time*은 쓰고 남은 느낌",
      "*set aside*가 돈에 붙으면 따로 모아 둔다는 뜻"
     ]
+   },
+   "chunkEx": {
+    "set aside (some) time to + 동사원형": {
+     "from": [0, 1, 4]
+    },
+    "set aside time for + 명사": {
+     "from": [2],
+     "add": {
+      "en": "Parents should *set aside time for* family meals.",
+      "trans": "부모는 가족 식사를 위한 시간을 따로 내야 한다.",
+      "ctx": "Writing Task 2 · 가족 에세이"
+     }
+    },
+    "set aside money / funds for + 명사 (~에 쓸 돈을 떼어 두다)": {
+     "from": [3, 6]
+    }
    }
   },
   {
@@ -1507,6 +1677,22 @@
      "회사 사과문에 나오는 말 *Please accept our sincere apologies*",
      "*apology*의 복수는 y가 ies로 *apologies*"
     ]
+   },
+   "chunkEx": {
+    "sincere apologies (진심 어린 사과)": {
+     "from": [0, 2, 5]
+    },
+    "sincere thanks / gratitude (진심 어린 감사)": {
+     "from": [1, 3]
+    },
+    "sincerely hope (진심으로 바라다, 부사)": {
+     "from": [4],
+     "add": {
+      "en": "I *sincerely hope* that you will consider my request.",
+      "trans": "제 요청을 고려해 주시기를 진심으로 바랍니다.",
+      "ctx": "GT 편지 · 정중한 요청"
+     }
+    }
    }
   },
   {
@@ -1608,6 +1794,22 @@
      "규정 글에서는 누가 누구에게 언제까지 알려야 하는지 확인",
      "과거형은 y가 ied로 *notified*"
     ]
+   },
+   "chunkEx": {
+    "notify + 사람 + of + 일": {
+     "from": [0, 1, 3, 4]
+    },
+    "be notified of + 일 (~을 통지받다)": {
+     "from": [2, 5]
+    },
+    "notify + 사람 + in writing (서면으로 알리다)": {
+     "from": [6],
+     "add": {
+      "en": "Tenants must *notify the landlord in writing* before leaving.",
+      "trans": "세입자는 나가기 전에 집주인에게 서면으로 알려야 한다.",
+      "ctx": "Reading GT Section 1 · 임대 규정"
+     }
+    }
    }
   },
   {
@@ -1707,6 +1909,27 @@
      "*prevent A from* 뒤는 막으려는 행동, *protect A from* 뒤는 위험한 것",
      "영국식 글에서는 from이 빠지기도 함 *prevent it happening*"
     ]
+   },
+   "chunkEx": {
+    "prevent + A + from + -ing (A가 ~하지 못하게 막다)": {
+     "from": [1, 2, 3, 4, 5, 6]
+    },
+    "prevent this from happening again (다시 생기지 않게 하다)": {
+     "from": [0],
+     "add": {
+      "en": "What will you do to *prevent this from happening again*?",
+      "trans": "이 일이 다시 생기지 않게 어떻게 하실 건가요?",
+      "ctx": "GT 편지 · 불만 편지"
+     }
+    },
+    "reduce the risk of · ~의 위험을 줄이다": {
+     "from": [],
+     "add": {
+      "en": "Wearing a helmet *reduces the risk of* head injuries.",
+      "trans": "헬멧을 쓰면 머리를 다칠 위험이 줄어든다.",
+      "ctx": "Writing Task 2 · 안전 에세이"
+     }
+    }
    }
   },
   {
@@ -1805,6 +2028,35 @@
      "리스닝에서 *not confirmed yet*이 붙은 날짜는 바뀔 수 있음",
      "마지막에 확정한 정보가 답"
     ]
+   },
+   "chunkEx": {
+    "confirm a booking / reservation (예약을 확정하다)": {
+     "from": [0, 3]
+    },
+    "confirm that + 문장 (~라고 확인해 주다)": {
+     "from": [1],
+     "add": {
+      "en": "Could you *confirm that* you have received my payment?",
+      "trans": "제 돈을 받으셨는지 확인해 주시겠어요?",
+      "ctx": "GT 편지 · 결제 확인 요청"
+     }
+    },
+    "confirm whether + 문장 (~인지 확인해 주다)": {
+     "from": [6],
+     "add": {
+      "en": "Please *confirm whether* breakfast is included.",
+      "trans": "아침 식사가 포함되는지 확인해 주세요.",
+      "ctx": "GT 편지 · 호텔 문의"
+     }
+    },
+    "confirmation email (확인 메일, 명사형)": {
+     "from": [5],
+     "add": {
+      "en": "I still haven't received a *confirmation email*.",
+      "trans": "아직 확인 메일을 받지 못했습니다.",
+      "ctx": "GT 편지 · 예약 문의"
+     }
+    }
    }
   },
   {
@@ -1862,6 +2114,19 @@
      "시험지에 *Dear ~*로 시작하라고 적혀 있으면 그대로 옮겨 씀",
      "주소는 쓸 필요 없음"
     ]
+   },
+   "chunkEx": {
+    "Dear Sir or Madam, → Yours faithfully,": {
+     "from": [0, 1, 2, 3, 4]
+    },
+    "Dear Mr / Ms + 성, → Yours sincerely,": {
+     "from": [],
+     "add": {
+      "en": "*Dear Ms Brown*, Thank you for your reply. … *Yours sincerely*, Alex Kim",
+      "trans": "브라운 씨께, 답장 감사합니다. … 알렉스 김 올림",
+      "ctx": "GT 편지 · 이름을 아는 상대"
+     }
+    }
    }
   },
   {
@@ -1949,6 +2214,27 @@
      "편지 목적이 분명한지도 채점하므로 첫 문장에서 바로 밝힘",
      "화가 나도 격식 유지 !I'm so angry! *I am extremely disappointed*"
     ]
+   },
+   "chunkEx": {
+    "complain about + 명사": {
+     "from": [0, 1, 2, 3, 4, 5]
+    },
+    "complain to + 사람 (~에게 항의하다)": {
+     "from": [],
+     "add": {
+      "en": "I *complained to the manager*, but nothing was done.",
+      "trans": "매니저에게 항의했지만 아무 조치도 없었습니다.",
+      "ctx": "GT 편지 · 호텔 불만"
+     }
+    },
+    "make a complaint about + 명사": {
+     "from": [],
+     "add": {
+      "en": "I would like to *make a complaint about* my recent stay.",
+      "trans": "최근 숙박에 대해 불만을 제기하고 싶습니다.",
+      "ctx": "GT 편지 · 호텔 불만"
+     }
+    }
    }
   },
   {
@@ -2038,6 +2324,27 @@
      "ask와 달리 사람을 바로 못 둠 !enquire you about!",
      "질문을 이어 갈 때 *I would also like to know whether ~*"
     ]
+   },
+   "chunkEx": {
+    "enquire about + 명사": {
+     "from": [0, 1, 2, 3, 4, 5]
+    },
+    "enquire whether / if + 문장 (~인지 문의하다)": {
+     "from": [],
+     "add": {
+      "en": "I am writing to *enquire whether* the room is still available.",
+      "trans": "그 방이 아직 비어 있는지 문의드리려고 편지를 씁니다.",
+      "ctx": "GT 편지 · 방 문의"
+     }
+    },
+    "make an enquiry about + 명사": {
+     "from": [],
+     "add": {
+      "en": "I would like to *make an enquiry about* your swimming lessons.",
+      "trans": "수영 수업에 대해 문의하고 싶습니다.",
+      "ctx": "Listening Section 1 · 강좌 문의 전화"
+     }
+    }
    }
   },
   {
@@ -2128,6 +2435,35 @@
      "요청 뒤에 이유를 한 문장 붙이면 설득력이 생김",
      "문제에 나온 항목 세 개를 모두 다뤄야 함"
     ]
+   },
+   "chunkEx": {
+    "request + 명사 (동사 request 뒤에 for 없음)": {
+     "from": [0, 1, 2, 3, 4, 5]
+    },
+    "a request for + 명사 (명사 request일 때)": {
+     "from": [],
+     "add": {
+      "en": "We have received your *request for* a new parking permit.",
+      "trans": "새 주차 허가증 요청을 받았습니다.",
+      "ctx": "Reading GT Section 1 · 답장 이메일"
+     }
+    },
+    "request that + 주어 + 동사원형": {
+     "from": [],
+     "add": {
+      "en": "I *request that the heater be* repaired this week.",
+      "trans": "이번 주에 히터를 수리해 주시기를 요청합니다.",
+      "ctx": "GT 편지 · 수리 요청"
+     }
+    },
+    "request a full refund · 전액 환불을 요청하다": {
+     "from": [],
+     "add": {
+      "en": "I would like to *request a full refund* for the ticket.",
+      "trans": "표값을 전액 환불해 주시기를 요청합니다.",
+      "ctx": "GT 편지 · 환불 요청"
+     }
+    }
    }
   },
   {
@@ -2220,6 +2556,27 @@
      "목적을 넓게만 밝힌 말이라 다음 문장에서 원하는 것을 분명히 써야 함",
      "광고나 이메일을 보고 쓸 때 잘 맞음 *regarding your advertisement*"
     ]
+   },
+   "chunkEx": {
+    "regarding + 명사 (about 없이)": {
+     "from": [0, 1, 2, 3, 4, 5]
+    },
+    "with regard to + 명사": {
+     "from": [],
+     "add": {
+      "en": "I am writing *with regard to* your job advertisement.",
+      "trans": "귀사의 구인 광고와 관련하여 편지를 씁니다.",
+      "ctx": "GT 편지 · 구직 편지"
+     }
+    },
+    "concerning + 명사": {
+     "from": [],
+     "add": {
+      "en": "I have a question *concerning* my contract.",
+      "trans": "제 계약과 관련해 질문이 있습니다.",
+      "ctx": "GT 편지 · 직장 문의"
+     }
+    }
    }
   },
   {
@@ -2281,6 +2638,35 @@
      "친구 편지에는 !I am writing to inform you! 같은 딱딱한 말이 안 어울림",
      "격식 편지라면 *Thank you for your letter*"
     ]
+   },
+   "chunkEx": {
+    "hear from + 사람 (~에게서 연락을 받다)": {
+     "from": [0, 1, 3]
+    },
+    "It was great to hear from you after such a long time.": {
+     "from": [2],
+     "add": {
+      "en": "*It was great to hear from you after such a long time.* How is your new job?",
+      "trans": "정말 오랜만에 연락 줘서 반가웠어. 새 직장은 어때?",
+      "ctx": "GT 편지 · 친구에게"
+     }
+    },
+    "Sorry for not writing sooner. (늦게 답해서 미안)": {
+     "from": [],
+     "add": {
+      "en": "*Sorry for not writing sooner.* I've been busy with work.",
+      "trans": "더 일찍 편지 못 해서 미안해. 일하느라 바빴어.",
+      "ctx": "GT 편지 · 친구에게"
+     }
+    },
+    "keep in touch with · ~와 연락을 유지하다": {
+     "from": [],
+     "add": {
+      "en": "I still *keep in touch with* my friends from university.",
+      "trans": "저는 아직도 대학 친구들과 연락하고 지내요.",
+      "ctx": "스피킹 Part 1 · 친구"
+     }
+    }
    }
   },
   {
@@ -2376,6 +2762,27 @@
      "철자 주의 !greatful! *grateful*",
      "친구 편지에서는 너무 딱딱함, *Could you ~?*로 낮춤"
     ]
+   },
+   "chunkEx": {
+    "I would be grateful if you could + 동사원형": {
+     "from": [0, 1, 2, 3, 4, 5]
+    },
+    "I would appreciate it if you could + 동사원형": {
+     "from": [],
+     "add": {
+      "en": "*I would appreciate it if you could* reply by Friday.",
+      "trans": "금요일까지 답장해 주시면 감사하겠습니다.",
+      "ctx": "GT 편지 · 정중한 요청"
+     }
+    },
+    "be grateful for + 명사 (~에 감사하다)": {
+     "from": [],
+     "add": {
+      "en": "I *would be grateful for* your help with this matter.",
+      "trans": "이 문제를 도와주시면 감사하겠습니다.",
+      "ctx": "GT 편지 · 정중한 요청"
+     }
+    }
    }
   },
   {
@@ -2439,6 +2846,19 @@
      "마지막 문단에 한 번만",
      "친구 편지에서는 *Just give me a call*"
     ]
+   },
+   "chunkEx": {
+    "do not hesitate to + 동사원형 (주저하지 말고 ~하세요)": {
+     "from": [1, 2, 3, 4]
+    },
+    "If you need any further information, ... (앞에 자주 붙는 말)": {
+     "from": [0],
+     "add": {
+      "en": "*If you need any further information*, please call me on this number.",
+      "trans": "정보가 더 필요하시면 이 번호로 전화 주세요.",
+      "ctx": "GT 편지 · 마무리 문장"
+     }
+    }
    }
   },
   {
@@ -2499,6 +2919,27 @@
      "*I look forward to*는 격식, *I'm looking forward to*는 조금 더 친근한 느낌",
      "끝인사 바로 앞 줄에 씀"
     ]
+   },
+   "chunkEx": {
+    "look forward to + -ing / 명사": {
+     "from": [0, 1, 2]
+    },
+    "I look forward to your reply.": {
+     "from": [],
+     "add": {
+      "en": "Thank you for your time. *I look forward to your reply.*",
+      "trans": "시간 내 주셔서 감사합니다. 답장 기다리겠습니다.",
+      "ctx": "GT 편지 · 마무리 문장"
+     }
+    },
+    "at your earliest convenience (편하신 가장 빠른 때에)": {
+     "from": [3],
+     "add": {
+      "en": "Please contact me *at your earliest convenience*.",
+      "trans": "가능한 한 빨리 편하실 때 연락 주세요.",
+      "ctx": "GT 편지 · 마무리 문장"
+     }
+    }
    }
   },
   {
@@ -2540,6 +2981,11 @@
      "철자는 *faithful*에 ly라 l이 두 개",
      "시작말과 짝이 안 맞으면 말투가 어긋난 편지로 보임"
     ]
+   },
+   "chunkEx": {
+    "Dear Sir or Madam, … Yours faithfully,": {
+     "from": [0, 1, 2]
+    }
    }
   },
   {
@@ -2582,6 +3028,11 @@
      "*Yours*의 Y만 대문자",
      "여성의 결혼 여부를 모르면 *Ms*"
     ]
+   },
+   "chunkEx": {
+    "Dear Mr / Ms + 성, … Yours sincerely,": {
+     "from": [0, 1, 2]
+    }
    }
   },
   {
@@ -2634,6 +3085,19 @@
      "끝말 앞에 *See you soon*을 넣으면 자연스러움",
      "성이 아니라 이름만 적음"
     ]
+   },
+   "chunkEx": {
+    "Dear + 이름, … Best wishes,": {
+     "from": [0, 2]
+    },
+    "Say hello to + 사람 + for me. (~에게 안부 전해 줘)": {
+     "from": [1],
+     "add": {
+      "en": "*Say hello to your parents for me.* I hope to see them soon.",
+      "trans": "부모님께 안부 전해 줘. 곧 뵙고 싶어.",
+      "ctx": "GT 편지 · 친구에게"
+     }
+    }
    }
   },
   {
@@ -2721,6 +3185,22 @@
      "say 뒤에는 사람을 바로 못 둠 !say you that! *tell you that*",
      "*regret to* + 동사원형은 나쁜 소식을 전할 때, *regret -ing*는 지난 일을 후회할 때"
     ]
+   },
+   "chunkEx": {
+    "notify + 사람 + that + 문장": {
+     "from": [0, 3]
+    },
+    "be notified that + 문장 (~라는 통지를 받다)": {
+     "from": [2, 4]
+    },
+    "We regret to notify you that ~ (유감스럽게도 ~를 알려 드립니다)": {
+     "from": [1],
+     "add": {
+      "en": "*We regret to notify you that* your order has been delayed.",
+      "trans": "유감스럽게도 주문하신 물건이 늦어진다는 점을 알려 드립니다.",
+      "ctx": "Reading GT Section 1 · 배송 안내"
+     }
+    }
    }
   },
   {
@@ -2815,6 +3295,27 @@
      "*damp*는 차갑고 불쾌하게 젖은 느낌, *moist*는 알맞게 촉촉한 느낌",
      "끝의 p가 약하게 들려서 받아쓰기 주의"
     ]
+   },
+   "chunkEx": {
+    "damp patch (습기 얼룩)": {
+     "from": [0],
+     "add": {
+      "en": "The *damp patch* on the wall is getting bigger.",
+      "trans": "벽에 있는 습기 얼룩이 점점 커지고 있습니다.",
+      "ctx": "GT 편지 · 집 수리 요청"
+     }
+    },
+    "damp walls / towels / clothes": {
+     "from": [1, 2, 5]
+    },
+    "suffer from damp (습기로 고생하다, 명사 damp)": {
+     "from": [3],
+     "add": {
+      "en": "Many old houses *suffer from damp*.",
+      "trans": "오래된 집은 습기로 고생하는 경우가 많다.",
+      "ctx": "Writing Task 2 · 주거 에세이"
+     }
+    }
    }
   },
   {
@@ -2905,6 +3406,30 @@
      "리스닝 답은 *mould*와 *mold* 둘 다 인정",
      "모양을 뜨는 틀이라는 뜻도 있음"
     ]
+   },
+   "chunkEx": {
+    "mould on + 장소 (~에 생긴 곰팡이)": {
+     "from": [4],
+     "add": {
+      "en": "There is *mould on the ceiling* above the shower.",
+      "trans": "샤워기 위 천장에 곰팡이가 있습니다.",
+      "ctx": "GT 편지 · 집 수리 요청"
+     }
+    },
+    "black mould": {
+     "from": [0, 3]
+    },
+    "mould grows / spreads (곰팡이가 생기다·번지다)": {
+     "from": [1, 5]
+    },
+    "remove the mould": {
+     "from": [2],
+     "add": {
+      "en": "I tried to *remove the mould*, but it came back.",
+      "trans": "곰팡이를 없애 보았지만 다시 생겼습니다.",
+      "ctx": "GT 편지 · 집 수리 요청"
+     }
+    }
    }
   },
   {
@@ -2995,6 +3520,22 @@
      "수리 편지에는 언제부터인지 함께 씀 *has been dripping for a week*",
      "*leak*은 많이 새도 쓰고 *drip*은 한 방울씩 떨어지는 느낌"
     ]
+   },
+   "chunkEx": {
+    "a dripping tap (물이 떨어지는 수도꼭지)": {
+     "from": [0, 1]
+    },
+    "drip from / through + 장소": {
+     "from": [2, 4]
+    },
+    "a leaking pipe (새는 배관)": {
+     "from": [5],
+     "add": {
+      "en": "*A leaking pipe* has damaged the kitchen floor.",
+      "trans": "새는 배관 때문에 부엌 바닥이 상했습니다.",
+      "ctx": "GT 편지 · 집 수리 요청"
+     }
+    }
    }
   },
   {
@@ -3070,6 +3611,35 @@
      "*drained*는 몹시 지쳤다는 뜻도 있음",
      "리스닝에서 *train*과 첫소리 구분"
     ]
+   },
+   "chunkEx": {
+    "the drain is blocked / a blocked drain": {
+     "from": [0, 1]
+    },
+    "unblock the drain (뚫다)": {
+     "from": [4],
+     "add": {
+      "en": "I bought something to *unblock the drain*, but it didn't work.",
+      "trans": "배수구를 뚫으려고 제품을 샀는데 효과가 없었습니다.",
+      "ctx": "GT 편지 · 집 수리 요청"
+     }
+    },
+    "pour ~ down the drain (배수구에 붓다)": {
+     "from": [2],
+     "add": {
+      "en": "Never *pour paint down the drain*.",
+      "trans": "페인트를 절대 배수구에 붓지 마세요.",
+      "ctx": "Reading GT Section 1 · 건물 이용 규칙"
+     }
+    },
+    "drain away (물이 빠지다, 동사)": {
+     "from": [3],
+     "add": {
+      "en": "The rainwater *drained away* within an hour.",
+      "trans": "빗물은 한 시간 안에 빠졌다.",
+      "ctx": "스피킹 Part 2 · 날씨 경험"
+     }
+    }
    }
   },
   {
@@ -3164,6 +3734,27 @@
      "*faulty*는 물건 자체의 결함, *damaged*는 부딪히거나 해서 망가진 상태",
      "보증 안내문에서는 둘을 다르게 처리하기도 해서 구분"
     ]
+   },
+   "chunkEx": {
+    "faulty + 기계·부품 (faulty wiring / goods / part)": {
+     "from": [0, 1, 2, 5]
+    },
+    "turn out to be faulty (고장 난 것으로 드러나다)": {
+     "from": [3],
+     "add": {
+      "en": "The new phone *turned out to be faulty*.",
+      "trans": "새 휴대폰이 알고 보니 고장 난 것이었습니다.",
+      "ctx": "GT 편지 · 제품 불만"
+     }
+    },
+    "return / replace faulty goods": {
+     "from": [4],
+     "add": {
+      "en": "The shop refused to *replace the faulty goods*.",
+      "trans": "그 가게는 불량 제품을 바꿔 주지 않았습니다.",
+      "ctx": "GT 편지 · 제품 불만"
+     }
+    }
    }
   },
   {
@@ -3254,6 +3845,27 @@
      "콘센트는 한국식 표현이라 !concent!로 쓰면 틀림",
      "*eye socket*은 눈구멍이라는 뜻"
     ]
+   },
+   "chunkEx": {
+    "plug ~ into the socket (콘센트에 꽂다)": {
+     "from": [1, 4]
+    },
+    "the socket is not working": {
+     "from": [0],
+     "add": {
+      "en": "*The socket* in the kitchen *is not working* either.",
+      "trans": "부엌 콘센트도 작동하지 않습니다.",
+      "ctx": "GT 편지 · 집 수리 요청"
+     }
+    },
+    "a loose / faulty socket": {
+     "from": [3],
+     "add": {
+      "en": "*A faulty socket* can cause a fire.",
+      "trans": "고장 난 콘센트는 불을 낼 수 있다.",
+      "ctx": "Reading GT Section 2 · 안전 안내문"
+     }
+    }
    }
   },
   {
@@ -3321,6 +3933,27 @@
      "b 소리가 안 들려도 철자에는 씀",
      "리스닝에서 직업 이름을 받아쓸 때 *-er*과 *-ian* 끝 철자 확인"
     ]
+   },
+   "chunkEx": {
+    "call / send a plumber": {
+     "from": [0, 1]
+    },
+    "arrange for a plumber to + 동사원형": {
+     "from": [2],
+     "add": {
+      "en": "I have *arranged for a plumber to come* on Friday.",
+      "trans": "금요일에 배관공이 오도록 해 두었습니다.",
+      "ctx": "GT 편지 · 이웃에게"
+     }
+    },
+    "a qualified plumber (자격 있는 배관공)": {
+     "from": [4],
+     "add": {
+      "en": "Repairs must be done by *a qualified plumber*.",
+      "trans": "수리는 자격 있는 배관공이 해야 한다.",
+      "ctx": "Reading GT Section 1 · 임대 규정"
+     }
+    }
    }
   },
   {
@@ -3412,6 +4045,35 @@
      "계약 글에서는 *notice period*(미리 알려야 하는 기간)를 확인",
      "동사로는 빌려주다와 빌리다 둘 다 됨, 누가 주어인지 확인"
     ]
+   },
+   "chunkEx": {
+    "sign the lease": {
+     "from": [0, 4]
+    },
+    "renew the lease (계약을 연장하다)": {
+     "from": [2],
+     "add": {
+      "en": "We decided not to *renew the lease* this year.",
+      "trans": "저희는 올해 임대 계약을 연장하지 않기로 했습니다.",
+      "ctx": "GT 편지 · 집주인에게"
+     }
+    },
+    "the lease ends / expires": {
+     "from": [1],
+     "add": {
+      "en": "You must return the keys when *the lease expires*.",
+      "trans": "계약이 끝나면 열쇠를 돌려줘야 한다.",
+      "ctx": "Reading GT Section 1 · 임대 규정"
+     }
+    },
+    "under the terms of the lease (계약 조건상)": {
+     "from": [3],
+     "add": {
+      "en": "*Under the terms of the lease*, the landlord must repair the heating.",
+      "trans": "계약 조건상 난방 수리는 집주인이 해야 합니다.",
+      "ctx": "GT 편지 · 집 수리 요청"
+     }
+    }
    }
   },
   {
@@ -3423,7 +4085,7 @@
    "example": "There's a lot of condensation on the windows in winter.",
    "added": "2026-12-11",
    "chunks": [
-    "condensation on + 장소",
+    "condensation on + 표면 (창문·거울 등에 맺힌 결로)",
     "cause / reduce condensation",
     "condensation forms (결로가 생기다)"
    ],
@@ -3487,6 +4149,27 @@
      "물의 순환 지문에서는 응결이라는 뜻",
      "*fog*는 공기 중에 떠 있는 물방울, *condensation*은 표면에 맺힌 물"
     ]
+   },
+   "chunkEx": {
+    "condensation on + 표면 (창문·거울 등에 맺힌 결로)": {
+     "from": [0],
+     "add": {
+      "en": "I wipe the *condensation on the mirror* every morning.",
+      "trans": "저는 매일 아침 거울에 맺힌 물방울을 닦아요.",
+      "ctx": "스피킹 Part 1 · 집"
+     }
+    },
+    "cause / reduce condensation": {
+     "from": [1, 3]
+    },
+    "condensation forms (결로가 생기다)": {
+     "from": [2],
+     "add": {
+      "en": "*Condensation forms* when warm air meets cold glass.",
+      "trans": "따뜻한 공기가 차가운 유리에 닿으면 결로가 생긴다.",
+      "ctx": "Reading GT Section 2 · 주택 관리 안내"
+     }
+    }
    }
   },
   {
@@ -3577,6 +4260,27 @@
      "*ven-ti-la-tion*으로 끊어서 철자 외우기",
      "*ventilator*는 인공호흡기라는 뜻도 있음"
     ]
+   },
+   "chunkEx": {
+    "poor / good ventilation": {
+     "from": [0, 2]
+    },
+    "improve the ventilation": {
+     "from": [3],
+     "add": {
+      "en": "A small fan would *improve the ventilation*.",
+      "trans": "작은 환풍기를 달면 환기가 나아질 것입니다.",
+      "ctx": "GT 편지 · 집 수리 요청"
+     }
+    },
+    "well ventilated (환기가 잘 되는)": {
+     "from": [4],
+     "add": {
+      "en": "Keep the storage room *well ventilated*.",
+      "trans": "창고는 환기가 잘 되게 해 두세요.",
+      "ctx": "Reading GT Section 2 · 직장 안전 안내"
+     }
+    }
    }
   },
   {
@@ -3668,6 +4372,35 @@
      "영국식 *first floor*는 2층, 층수 문제 주의",
      "*share a flat*은 같이 산다는 뜻 *flatmate*"
     ]
+   },
+   "chunkEx": {
+    "Flat + 번호 (주소)": {
+     "from": [0, 5]
+    },
+    "a two-bedroom flat (방 두 개짜리 집)": {
+     "from": [1],
+     "add": {
+      "en": "She shares *a two-bedroom flat* with a friend.",
+      "trans": "그녀는 친구와 방 두 개짜리 집을 함께 쓴다.",
+      "ctx": "Listening Section 1 · 숙소 문의 전화"
+     }
+    },
+    "a flat to rent (세놓는 집)": {
+     "from": [2],
+     "add": {
+      "en": "It is hard to find *a flat to rent* in the city centre.",
+      "trans": "도심에서는 세놓는 집을 구하기 어렵다.",
+      "ctx": "Writing Task 2 · 주거 에세이"
+     }
+    },
+    "move into / out of the flat": {
+     "from": [3],
+     "add": {
+      "en": "I *moved into the flat* three months ago.",
+      "trans": "저는 석 달 전에 이 집에 들어왔습니다.",
+      "ctx": "GT 편지 · 집주인에게"
+     }
+    }
    }
   },
   {
@@ -3726,6 +4459,11 @@
      "*half eight*는 7시 30분이 아니라 8시 30분",
      "답은 *8.30*처럼 숫자로 적으면 철자 실수가 없음"
     ]
+   },
+   "chunkEx": {
+    "at half past + 시 (~시 반에)": {
+     "from": [1, 2, 3, 4]
+    }
    }
   },
   {
@@ -3790,6 +4528,11 @@
      "a가 빠져도 같은 뜻",
      "받아쓸 때 q 뒤의 u를 빼지 않기"
     ]
+   },
+   "chunkEx": {
+    "at (a) quarter past + 시 (~시 15분에)": {
+     "from": [0, 1, 2, 3]
+    }
    }
   },
   {
@@ -3850,6 +4593,11 @@
      "처음 들린 시각이 뒤에서 바뀌기도 함",
      "*actually*나 *sorry* 뒤에 나온 시각이 답"
     ]
+   },
+   "chunkEx": {
+    "at (a) quarter to + 다음 시 (~시 15분 전에)": {
+     "from": [0, 1, 2, 3]
+    }
    }
   },
   {
@@ -3905,6 +4653,11 @@
      "13과 30은 강세로 구분, *thirTEEN*은 뒤 *THIRty*는 앞",
      "50과 15도 같은 방식"
     ]
+   },
+   "chunkEx": {
+    "분 + past + 시 (five / ten / twenty past)": {
+     "from": [0, 1, 2, 3]
+    }
    }
   },
   {
@@ -3964,6 +4717,11 @@
      "시각이 둘 이상 나오면 출발·도착·집합 중 무엇을 묻는지 확인",
      "*due*는 예정된 시각이라 실제 시각과 다를 수 있음"
     ]
+   },
+   "chunkEx": {
+    "분 + to + 다음 시 (five / ten / twenty to)": {
+     "from": [0, 1, 2, 3]
+    }
    }
   },
   {
@@ -3980,7 +4738,7 @@
    ],
    "chunks": [
     "help + 사람 + 동사원형",
-    "help + 사람 + to 동사원형 (같은 뜻, 조금 격식)",
+    "help + 사람 + to 동사원형 (to는 생략 가능)",
     "help + 사람 + with + 명사"
    ],
    "examples": [
@@ -4053,6 +4811,27 @@
      "에세이에서 help만 반복하기 쉬움, *enable*이나 *encourage*로 나눠 씀",
      "*helped* 뒤에도 동사원형 *helped us improve*"
     ]
+   },
+   "chunkEx": {
+    "help + 사람 + 동사원형": {
+     "from": [0, 1, 2, 3, 4, 5]
+    },
+    "help + 사람 + to 동사원형 (to는 생략 가능)": {
+     "from": [],
+     "add": {
+      "en": "The course *helps staff to deal* with complaints.",
+      "trans": "그 과정은 직원이 불만을 처리하도록 도와준다.",
+      "ctx": "Reading GT Section 2 · 직장 교육 안내"
+     }
+    },
+    "help + 사람 + with + 명사": {
+     "from": [],
+     "add": {
+      "en": "My sister *helped me with* my university application.",
+      "trans": "언니가 제 대학 지원을 도와줬어요.",
+      "ctx": "스피킹 Part 2 · 도움받은 경험"
+     }
+    }
    }
   },
   {
@@ -4139,6 +4918,27 @@
      "more를 겹치기 쉬움 !the more easier!",
      "원인과 결과를 한 문장에 보여 줄 수 있어 에세이에 좋음"
     ]
+   },
+   "chunkEx": {
+    "The 비교급 + 주어 + 동사, the 비교급 + 주어 + 동사": {
+     "from": [0, 1, 2, 3, 4, 5]
+    },
+    "the more + 주어 + 동사 (더 많이 ~할수록)": {
+     "from": [],
+     "add": {
+      "en": "*The more people* work from home, *the less* traffic there is.",
+      "trans": "재택근무하는 사람이 많을수록 교통량이 줄어든다.",
+      "ctx": "Writing Task 2 · 재택근무 에세이"
+     }
+    },
+    "the 형용사-er + 주어 + get (더 ~해지다)": {
+     "from": [],
+     "add": {
+      "en": "*The colder it gets*, the more I stay at home.",
+      "trans": "추워질수록 저는 집에 더 있게 돼요.",
+      "ctx": "스피킹 Part 1 · 날씨"
+     }
+    }
    }
   },
   {
@@ -4153,7 +4953,8 @@
    "chunks": [
     "spend + 시간 + -ing",
     "spend + 시간 + on + 명사",
-    "save time (시간을 아끼다, our 없이) / waste time + -ing"
+    "save time (시간을 절약하다)",
+    "waste time + -ing (시간을 낭비하다)"
    ],
    "examples": [
     {
@@ -4225,6 +5026,35 @@
      "for를 붙이기 쉬움 !spend two hours for studying!",
      "과거형은 *spent*"
     ]
+   },
+   "chunkEx": {
+    "spend + 시간 + -ing": {
+     "from": [0, 1, 2, 3]
+    },
+    "spend + 시간 + on + 명사": {
+     "from": [],
+     "add": {
+      "en": "People *spend too much time on* social media.",
+      "trans": "사람들은 소셜 미디어에 시간을 너무 많이 쓴다.",
+      "ctx": "Writing Task 2 · 기술 에세이"
+     }
+    },
+    "save time (시간을 절약하다)": {
+     "from": [4],
+     "add": {
+      "en": "I cook on Sundays to *save time* during the week.",
+      "trans": "평일에 시간을 아끼려고 일요일에 요리해요.",
+      "ctx": "스피킹 Part 1 · 요리·하루 일과"
+     }
+    },
+    "waste time + -ing (시간을 낭비하다)": {
+     "from": [5],
+     "add": {
+      "en": "Many commuters *waste time sitting* in traffic.",
+      "trans": "많은 통근자가 막히는 길에 앉아 시간을 낭비한다.",
+      "ctx": "Writing Task 2 · 교통 에세이"
+     }
+    }
    }
   },
   {
@@ -4240,7 +5070,7 @@
    "chunks": [
     "allow + 사람 + to 동사원형 (~하게 해 주다)",
     "be allowed to + 동사원형 (~해도 된다)",
-    "be not allowed in / on + 장소 (~에 들어가면 안 된다)"
+    "be + not allowed in / on + 장소 (출입 금지)"
    ],
    "examples": [
     {
@@ -4320,6 +5150,27 @@
      "해도 된다는 뜻이지 해야 한다는 뜻이 아님",
      "문제에 *must*가 있으면 같은 뜻이 아님"
     ]
+   },
+   "chunkEx": {
+    "allow + 사람 + to 동사원형 (~하게 해 주다)": {
+     "from": [0, 1, 2, 3]
+    },
+    "be allowed to + 동사원형 (~해도 된다)": {
+     "from": [5],
+     "add": {
+      "en": "Employees *are allowed to* wear casual clothes on Fridays.",
+      "trans": "직원은 금요일에 편한 옷을 입어도 된다.",
+      "ctx": "Reading GT Section 2 · 직장 규정"
+     }
+    },
+    "be + not allowed in / on + 장소 (출입 금지)": {
+     "from": [4],
+     "add": {
+      "en": "Food and drink *are not allowed in* the library.",
+      "trans": "도서관에는 음식과 음료를 가지고 들어갈 수 없다.",
+      "ctx": "Reading GT Section 1 · 이용 규칙"
+     }
+    }
    }
   },
   {
@@ -4411,6 +5262,27 @@
      "안내문의 *recommended*는 권장, *required*는 필수",
      "문제에 *must*가 있으면 같은 뜻이 아님"
     ]
+   },
+   "chunkEx": {
+    "recommend + -ing": {
+     "from": [0, 1, 2, 3]
+    },
+    "recommend that + 사람 + 동사원형": {
+     "from": [4],
+     "add": {
+      "en": "My doctor *recommended that I take* more breaks.",
+      "trans": "의사가 저에게 더 자주 쉬라고 권했어요.",
+      "ctx": "스피킹 Part 1 · 건강"
+     }
+    },
+    "recommend + 명사 (~을 추천하다)": {
+     "from": [5],
+     "add": {
+      "en": "I would *recommend this course* to anyone who is new to cooking.",
+      "trans": "요리가 처음인 분이라면 누구에게나 이 강좌를 추천하고 싶어요.",
+      "ctx": "스피킹 Part 2 · 추천하고 싶은 것"
+     }
+    }
    }
   },
   {
@@ -4482,6 +5354,22 @@
      "지난 일도 for -ing 그대로 *Thank you for helping me last week*",
      "*thanks to*는 고맙다가 아니라 덕분에라는 뜻"
     ]
+   },
+   "chunkEx": {
+    "thank + 사람 + for + -ing": {
+     "from": [0, 2, 3, 5]
+    },
+    "thank + 사람 + for + 명사": {
+     "from": [4],
+     "add": {
+      "en": "I would like to *thank you for your kindness*.",
+      "trans": "친절하게 대해 주셔서 감사드리고 싶습니다.",
+      "ctx": "GT 편지 · 감사 편지"
+     }
+    },
+    "Thank you for + -ing / 명사": {
+     "from": [1, 4]
+    }
    }
   },
   {
@@ -4572,6 +5460,22 @@
      "기간의 길이에는 for !during two hours! *for two hours*",
      "while은 반면에라는 뜻도 있어 두 입장을 비교할 때 씀"
     ]
+   },
+   "chunkEx": {
+    "during + 명사 (the meeting, my break)": {
+     "from": [0, 1, 2, 5]
+    },
+    "while + 주어 + 동사 (while I was working)": {
+     "from": [3, 4]
+    },
+    "during the day / during the week": {
+     "from": [],
+     "add": {
+      "en": "The gym is quiet *during the day*.",
+      "trans": "그 헬스장은 낮에는 한산해요.",
+      "ctx": "스피킹 Part 1 · 운동"
+     }
+    }
    }
   },
   {
@@ -4725,6 +5629,27 @@
      "*interrupt*는 하던 말이나 일을 끊는 느낌, *distract*는 정신이 딴 데로 가는 느낌",
      "재미있는 것 때문에도 *distracted*가 됨"
     ]
+   },
+   "chunkEx": {
+    "distract + 사람 (from + 명사)": {
+     "from": [0, 1, 2, 5]
+    },
+    "be distracted by + 명사 (~ 때문에 집중이 흐트러지다)": {
+     "from": [3],
+     "add": {
+      "en": "Students *are* easily *distracted by* their phones.",
+      "trans": "학생들은 휴대폰 때문에 집중이 쉽게 흐트러진다.",
+      "ctx": "Writing Task 2 · 교육 에세이"
+     }
+    },
+    "a distraction (방해 요소, 명사)": {
+     "from": [4],
+     "add": {
+      "en": "Noise from the street is *a distraction* when I'm studying.",
+      "trans": "공부할 때 길에서 나는 소음이 방해가 돼요.",
+      "ctx": "스피킹 Part 1 · 공부"
+     }
+    }
    }
   },
   {
@@ -4824,6 +5749,27 @@
      "문제가 *prove*로 바뀌면 세기가 달라 같은 뜻이 아님",
      "에세이에 수치를 지어낼 필요 없음"
     ]
+   },
+   "chunkEx": {
+    "Research shows / suggests that + 문장": {
+     "from": [0, 1, 5]
+    },
+    "Studies have shown that + 문장": {
+     "from": [2],
+     "add": {
+      "en": "*Studies have shown that* walking improves mood.",
+      "trans": "여러 연구에서 걷기가 기분을 좋게 한다고 밝혀졌다.",
+      "ctx": "Writing Task 2 · 건강 에세이"
+     }
+    },
+    "According to (recent) research, ~": {
+     "from": [3],
+     "add": {
+      "en": "*According to research*, most people check their phones before bed.",
+      "trans": "연구에 따르면 대부분의 사람이 자기 전에 휴대폰을 본다.",
+      "ctx": "Writing Task 2 · 기술 에세이"
+     }
+    }
    }
   },
   {
@@ -4912,6 +5858,22 @@
      "돈을 내는 쪽과 행사를 여는 쪽(*organiser*)은 다름",
      "리스닝에서 회사 이름 철자를 불러 주면 그대로 받아쓰기"
     ]
+   },
+   "chunkEx": {
+    "agree to sponsor + 대상 (~를 후원하기로 하다)": {
+     "from": [0, 2, 4]
+    },
+    "be sponsored by + 회사 (~의 후원을 받다)": {
+     "from": [1, 3]
+    },
+    "a sponsor (후원자)": {
+     "from": [],
+     "add": {
+      "en": "We need *a sponsor* for the school festival.",
+      "trans": "학교 축제를 후원해 줄 사람이 필요합니다.",
+      "ctx": "Listening Section 1 · 행사 준비 대화"
+     }
+    }
    }
   },
   {
@@ -4999,6 +5961,19 @@
      "명사 *notice*는 공지문이라는 뜻",
      "*notice*는 저절로 눈에 들어오는 느낌, *watch*는 일부러 지켜보는 느낌"
     ]
+   },
+   "chunkEx": {
+    "notice + 물건 + in/on + 장소 (~에서 ~을 보다)": {
+     "from": [0, 1, 2]
+    },
+    "notice that + 문장 (~라는 걸 알아차리다)": {
+     "from": [3],
+     "add": {
+      "en": "I *noticed that* two items were missing from my order.",
+      "trans": "주문한 물건 중 두 개가 빠진 것을 알아차렸습니다.",
+      "ctx": "GT 편지 · 주문 불만"
+     }
+    }
    }
   },
   {
@@ -5086,6 +6061,24 @@
      "*be subject to*는 ~의 적용을 받는다는 전혀 다른 뜻",
      "과목이라는 뜻과 앞뒤 문맥으로 구분"
     ]
+   },
+   "chunkEx": {
+    "research subjects (연구 참가자)": {
+     "from": [4],
+     "add": {
+      "en": "The *research subjects* were divided into two groups.",
+      "trans": "연구 참가자들은 두 집단으로 나뉘었다.",
+      "ctx": "Listening Section 3 · 연구 과제 대화"
+     }
+    },
+    "subjects were asked to + 동사 (참가자들은 ~하도록 요청받았다)": {
+     "from": [1],
+     "add": {
+      "en": "*Subjects were asked to* keep a food diary for a week.",
+      "trans": "참가자들은 일주일 동안 식사 일기를 쓰도록 요청받았다.",
+      "ctx": "Listening Section 3 · 연구 과제 대화"
+     }
+    }
    }
   },
   {
@@ -5173,6 +6166,22 @@
      "리스닝 Part 3의 학생과 교수 대화에 어울리는 단어",
      "누가 준 의견인지와 무엇을 고치라는지 확인"
     ]
+   },
+   "chunkEx": {
+    "give (someone) feedback on + 대상": {
+     "from": [0, 1, 3]
+    },
+    "get feedback from + 사람": {
+     "from": [4],
+     "add": {
+      "en": "I always *get feedback from* my colleagues.",
+      "trans": "저는 항상 동료들에게 의견을 들어요.",
+      "ctx": "스피킹 Part 1 · 일"
+     }
+    },
+    "useful / detailed feedback": {
+     "from": [2, 3]
+    }
    }
   },
   {
@@ -5260,6 +6269,19 @@
      "영국에서는 *faculty*가 주로 단과대학, 교수진은 *academic staff*",
      "미국식 글에서는 주로 교수진"
     ]
+   },
+   "chunkEx": {
+    "faculty members (교수진 개개인)": {
+     "from": [0, 3]
+    },
+    "the faculty of + 학문 (~ 단과대학)": {
+     "from": [2],
+     "add": {
+      "en": "*The faculty of law* has moved to a new building.",
+      "trans": "법학 단과대학이 새 건물로 옮겼다.",
+      "ctx": "Listening Section 3 · 대학 안내 대화"
+     }
+    }
    }
   },
   {
@@ -5348,6 +6370,27 @@
      "*anonymous*는 누군지 모르는 상태, *confidential*은 내용을 밖에 알리지 않는 상태",
      "문제에서 둘이 바뀌어 나오면 같은 뜻이 아님"
     ]
+   },
+   "chunkEx": {
+    "remain / stay anonymous (익명으로 남다)": {
+     "from": [0, 1, 4]
+    },
+    "an anonymous survey (익명 설문)": {
+     "from": [2],
+     "add": {
+      "en": "Please complete this *anonymous survey* by Friday.",
+      "trans": "금요일까지 이 익명 설문을 작성해 주세요.",
+      "ctx": "Reading GT Section 2 · 직장 안내"
+     }
+    },
+    "protect someone's anonymity (~의 익명성을 지켜 주다)": {
+     "from": [3],
+     "add": {
+      "en": "Names are removed to *protect patients' anonymity*.",
+      "trans": "환자의 익명성을 지키기 위해 이름을 지운다.",
+      "ctx": "Listening Section 3 · 연구 과제 대화"
+     }
+    }
    }
   },
   {
@@ -5431,6 +6474,19 @@
      "구어라 격식 편지에는 *contact several companies*가 어울림",
      "*call* 뒤 짧은 말에 따라 뜻이 다 달라짐"
     ]
+   },
+   "chunkEx": {
+    "call around (to + 동사) (~하려고 여기저기 전화하다)": {
+     "from": [0, 2, 3]
+    },
+    "call around + 장소들 (~에 돌아가며 전화하다)": {
+     "from": [1],
+     "add": {
+      "en": "I *called around the local shops*, but nobody had it.",
+      "trans": "동네 가게마다 전화해 봤는데 아무 데도 없었어요.",
+      "ctx": "스피킹 Part 2 · 물건을 찾은 경험"
+     }
+    }
    }
   },
   {
@@ -5515,6 +6571,22 @@
      "*receipt*는 p 소리가 안 나도 철자에는 씀",
      "층·위치 문제에서는 *opposite · next to reception* 같은 기준점으로 나옴"
     ]
+   },
+   "chunkEx": {
+    "at / from reception (접수처에서 / 접수처에서 받아 가다)": {
+     "from": [0, 2]
+    },
+    "the reception desk / reception area (안내 데스크 / 로비 대기 공간)": {
+     "from": [1, 3]
+    },
+    "poor reception (휴대폰·TV 수신 상태가 나쁨)": {
+     "from": [4],
+     "add": {
+      "en": "My phone has *poor reception* in the basement.",
+      "trans": "지하실에서는 제 휴대폰 신호가 잘 안 잡혀요.",
+      "ctx": "스피킹 Part 1 · 휴대폰"
+     }
+    }
    }
   },
   {
@@ -5603,6 +6675,27 @@
      "*complain*은 동사, *complaint*는 명사라 끝의 t 확인",
      "작은 불만에는 *formal*을 빼고 씀"
     ]
+   },
+   "chunkEx": {
+    "make a formal complaint to + 기관 (~에 정식으로 신고·항의하다)": {
+     "from": [0, 1, 2]
+    },
+    "make a complaint about + 문제 (~에 대해 항의하다)": {
+     "from": [3],
+     "add": {
+      "en": "I am writing to *make a complaint about* the noise at night.",
+      "trans": "밤에 나는 소음에 대해 항의하려고 편지를 씁니다.",
+      "ctx": "GT 편지 · 소음 불만"
+     }
+    },
+    "take this matter further (이 일을 더 크게 문제 삼다)": {
+     "from": [4],
+     "add": {
+      "en": "I hope I will not have to *take this matter further*.",
+      "trans": "이 일을 더 크게 문제 삼을 일이 없기를 바랍니다.",
+      "ctx": "GT 편지 · 강한 마무리"
+     }
+    }
    }
   },
   {
@@ -5698,6 +6791,43 @@
      "*by Friday*는 금요일 전에 끝내기, *until Friday*는 금요일까지 계속",
      "원하는 해결책과 기한을 함께 쓰면 요구가 분명해짐"
     ]
+   },
+   "chunkEx": {
+    "give + 사람 + a (full) refund (~에게 (전액) 환불해 주다)": {
+     "from": [0, 1, 3]
+    },
+    "get / receive a refund (내가 환불을 받다)": {
+     "from": [2],
+     "add": {
+      "en": "You will *receive a refund* once we get the item back.",
+      "trans": "물건이 돌아오면 환불을 받게 됩니다.",
+      "ctx": "Reading GT Section 1 · 환불 규정"
+     }
+    },
+    "by + 날짜 (~까지, 기한)": {
+     "from": [],
+     "add": {
+      "en": "Please reply *by 15 March*.",
+      "trans": "3월 15일까지 답장해 주세요.",
+      "ctx": "GT 편지 · 기한 요청"
+     }
+    },
+    "within + 기간 (~ 안에)": {
+     "from": [4],
+     "add": {
+      "en": "Refunds are paid *within ten working days*.",
+      "trans": "환불은 영업일 10일 안에 지급된다.",
+      "ctx": "Reading GT Section 1 · 환불 규정"
+     }
+    },
+    "pay + 사람 + back (~에게 돈을 돌려주다)": {
+     "from": [5],
+     "add": {
+      "en": "I'll *pay you back* next week.",
+      "trans": "다음 주에 돈 갚을게.",
+      "ctx": "GT 편지 · 친구에게"
+     }
+    }
    }
   },
   {
@@ -5788,6 +6918,22 @@
      "강하게 말할 때 *extremely disappointed*",
      "내 감정에는 -ed !I am disappointing!"
     ]
+   },
+   "chunkEx": {
+    "be disappointed that + 주어 + 동사": {
+     "from": [0, 1, 2]
+    },
+    "be disappointed with + 명사 (~에 실망하다)": {
+     "from": [3, 5]
+    },
+    "be disappointed to + 동사원형 (~해서 실망하다)": {
+     "from": [4],
+     "add": {
+      "en": "I *was disappointed to learn* that the pool was closed.",
+      "trans": "수영장이 닫혔다는 걸 알고 실망했습니다.",
+      "ctx": "GT 편지 · 호텔 불만"
+     }
+    }
    }
   },
   {
@@ -5857,6 +7003,27 @@
      "교육·의료 에세이에서 정부의 역할을 말할 때 좋음",
      "기회가 같다는 뜻이지 결과가 같다는 뜻은 아님"
     ]
+   },
+   "chunkEx": {
+    "equal access to · ~을 공평하게 이용할 기회": {
+     "from": [0, 1]
+    },
+    "have access to + 명사 (~을 이용할 수 있다)": {
+     "from": [],
+     "add": {
+      "en": "Many villages do not *have access to* a hospital.",
+      "trans": "많은 마을에서는 병원을 이용할 수 없다.",
+      "ctx": "Writing Task 2 · 의료 에세이"
+     }
+    },
+    "accessible to + 사람 (~가 이용하기 쉬운)": {
+     "from": [],
+     "add": {
+      "en": "Public buildings should be *accessible to* wheelchair users.",
+      "trans": "공공건물은 휠체어 사용자가 이용하기 쉬워야 한다.",
+      "ctx": "Writing Task 2 · 도시 에세이"
+     }
+    }
    }
   },
   {
@@ -5938,6 +7105,35 @@
      "세기는 형용사로 조절 *slight · considerable · serious*",
      "지문에 좋다 나쁘다 말이 없으면 문제의 *negative*는 NOT GIVEN일 수 있음"
     ]
+   },
+   "chunkEx": {
+    "have a negative impact on · ~에 부정적인 영향을 미치다": {
+     "from": [0, 1]
+    },
+    "have a positive / negative effect on (같은 뜻 · effect도 명사)": {
+     "from": [],
+     "add": {
+      "en": "Regular exercise *has a positive effect on* sleep.",
+      "trans": "규칙적인 운동은 잠에 좋은 영향을 준다.",
+      "ctx": "Writing Task 2 · 건강 에세이"
+     }
+    },
+    "have a positive / significant impact on (긍정적인·큰 영향을 미치다)": {
+     "from": [],
+     "add": {
+      "en": "Good teachers can *have a significant impact on* a child's future.",
+      "trans": "좋은 교사는 아이의 미래에 큰 영향을 줄 수 있다.",
+      "ctx": "Writing Task 2 · 교육 에세이"
+     }
+    },
+    "affect + 대상 (동사로 쓸 때는 on 없이)": {
+     "from": [],
+     "add": {
+      "en": "Noise can *affect* children's concentration.",
+      "trans": "소음은 아이들의 집중력에 영향을 줄 수 있다.",
+      "ctx": "Writing Task 2 · 교육 에세이"
+     }
+    }
    }
   },
   {
@@ -6007,6 +7203,27 @@
      "줄인다는 뜻이지 없앤다는 뜻이 아님",
      "문제에 *eliminate*가 있으면 같은 뜻이 아님"
     ]
+   },
+   "chunkEx": {
+    "reduce the risk of · ~의 위험을 줄이다": {
+     "from": [0, 1]
+    },
+    "increase the risk of (~의 위험을 높이다)": {
+     "from": [],
+     "add": {
+      "en": "Smoking *increases the risk of* heart disease.",
+      "trans": "흡연은 심장병 위험을 높인다.",
+      "ctx": "Writing Task 2 · 건강 에세이"
+     }
+    },
+    "be at risk of + 명사 / -ing (~할 위험이 있다)": {
+     "from": [],
+     "add": {
+      "en": "Older workers may *be at risk of* losing their jobs.",
+      "trans": "나이 든 근로자는 일자리를 잃을 위험이 있을 수 있다.",
+      "ctx": "Writing Task 2 · 일자리 에세이"
+     }
+    }
    }
   },
   {
@@ -6075,6 +7292,27 @@
      "*strike*의 과거형은 *struck*",
      "양쪽 입장을 다룬 에세이의 결론에 좋음"
     ]
+   },
+   "chunkEx": {
+    "strike a balance between · 두 가지 사이에서 균형을 잡다": {
+     "from": [0, 1]
+    },
+    "work-life balance (일과 삶의 균형)": {
+     "from": [],
+     "add": {
+      "en": "Flexible hours can improve *work-life balance*.",
+      "trans": "유연 근무는 일과 삶의 균형을 좋게 할 수 있다.",
+      "ctx": "Writing Task 2 · 일 에세이"
+     }
+    },
+    "maintain a healthy balance (건강한 균형을 유지하다)": {
+     "from": [],
+     "add": {
+      "en": "It is hard to *maintain a healthy balance* when you work long hours.",
+      "trans": "오래 일하면 건강한 균형을 유지하기 어렵다.",
+      "ctx": "Writing Task 2 · 일 에세이"
+     }
+    }
    }
   },
   {
@@ -6144,6 +7382,27 @@
      "철자는 *-bility* !responsability!",
      "정부와 개인 중 누구의 책임인지 묻는 Task 2에 맞음"
     ]
+   },
+   "chunkEx": {
+    "take responsibility for · ~에 책임을 지다": {
+     "from": [0, 1]
+    },
+    "be responsible for + 명사 / -ing (~을 책임지다·맡다)": {
+     "from": [],
+     "add": {
+      "en": "I *am responsible for* training new staff.",
+      "trans": "저는 신입 직원 교육을 맡고 있어요.",
+      "ctx": "스피킹 Part 1 · 일"
+     }
+    },
+    "have a responsibility to + 동사원형 (~할 책임이 있다)": {
+     "from": [],
+     "add": {
+      "en": "Companies *have a responsibility to* protect the environment.",
+      "trans": "기업은 환경을 보호할 책임이 있다.",
+      "ctx": "Writing Task 2 · 환경 에세이"
+     }
+    }
    }
   },
   {
@@ -6222,6 +7481,27 @@
      "힘들었다는 뜻이지 못 했다는 뜻이 아님",
      "문제에 *could not*이 있으면 결과까지 확인"
     ]
+   },
+   "chunkEx": {
+    "have difficulty · ~하는 데 어려움을 겪다": {
+     "from": [0, 1]
+    },
+    "have trouble + -ing (~하는 데 애먹다, 더 일상적)": {
+     "from": [],
+     "add": {
+      "en": "I *have trouble waking up* early in winter.",
+      "trans": "저는 겨울에 일찍 일어나는 게 힘들어요.",
+      "ctx": "스피킹 Part 1 · 하루 일과"
+     }
+    },
+    "find it difficult to + 동사원형 (~하기 어렵다고 느끼다)": {
+     "from": [],
+     "add": {
+      "en": "Many people *find it difficult to* save money.",
+      "trans": "많은 사람이 돈을 모으기 어렵다고 느낀다.",
+      "ctx": "Writing Task 2 · 돈·소비 에세이"
+     }
+    }
    }
   },
   {
@@ -6291,6 +7571,27 @@
      "친구 편지 끝에 *Let's keep in touch*",
      "touch 앞에 a나 the 없음"
     ]
+   },
+   "chunkEx": {
+    "keep in touch with · ~와 연락을 유지하다": {
+     "from": [0, 1]
+    },
+    "get in touch with (~에게 연락하다)": {
+     "from": [],
+     "add": {
+      "en": "I *got in touch with* the hotel, but nobody replied.",
+      "trans": "호텔에 연락했지만 아무도 답하지 않았습니다.",
+      "ctx": "GT 편지 · 호텔 불만"
+     }
+    },
+    "lose touch with (~와 연락이 끊기다)": {
+     "from": [],
+     "add": {
+      "en": "I *lost touch with* most of my school friends.",
+      "trans": "저는 학교 친구 대부분과 연락이 끊겼어요.",
+      "ctx": "스피킹 Part 1 · 친구"
+     }
+    }
    }
   },
   {
@@ -6360,6 +7661,27 @@
      "사람뿐 아니라 시설에도 씀 *put pressure on hospitals*",
      "세기는 *enormous*나 *extra*로 조절"
     ]
+   },
+   "chunkEx": {
+    "put pressure on · ~에 압박을 가하다": {
+     "from": [0, 1]
+    },
+    "be under pressure (압박을 받고 있다)": {
+     "from": [],
+     "add": {
+      "en": "Many students *are under pressure* before exams.",
+      "trans": "많은 학생이 시험 전에 압박을 받는다.",
+      "ctx": "Writing Task 2 · 교육 에세이"
+     }
+    },
+    "pressure to + 동사원형 (~하라는 압박)": {
+     "from": [],
+     "add": {
+      "en": "Young people feel *pressure to* buy the latest phone.",
+      "trans": "젊은 사람들은 최신 휴대폰을 사야 한다는 압박을 느낀다.",
+      "ctx": "Writing Task 2 · 소비 에세이"
+     }
+    }
    }
   },
   {
@@ -6428,6 +7750,27 @@
      "환불 안내문에서는 기한과 조건 확인 *within · unless · only if*",
      "*refundable deposit*은 나중에 돌려받는 보증금"
     ]
+   },
+   "chunkEx": {
+    "request a full refund · 전액 환불을 요청하다": {
+     "from": [0, 1]
+    },
+    "ask for a refund (환불을 요청하다, 덜 격식)": {
+     "from": [],
+     "add": {
+      "en": "I *asked for a refund*, but the shop said no.",
+      "trans": "환불을 요청했지만 가게에서 안 된다고 했어요.",
+      "ctx": "스피킹 Part 2 · 쇼핑 경험"
+     }
+    },
+    "be entitled to a refund (환불받을 자격이 있다)": {
+     "from": [],
+     "add": {
+      "en": "Customers *are entitled to a refund* if the item is faulty.",
+      "trans": "물건에 결함이 있으면 고객은 환불받을 자격이 있다.",
+      "ctx": "Reading GT Section 1 · 환불 규정"
+     }
+    }
    }
   },
   {
@@ -6501,6 +7844,27 @@
      "에세이 해결책 문단에서 정부나 학교를 주어로 쓰기 좋음",
      "알게 한다는 뜻이지 행동이 바뀌었다는 뜻은 아님"
     ]
+   },
+   "chunkEx": {
+    "raise awareness of · ~에 대한 인식을 높이다": {
+     "from": [0, 1]
+    },
+    "be aware of (~을 알고 있다)": {
+     "from": [],
+     "add": {
+      "en": "Drivers should *be aware of* cyclists.",
+      "trans": "운전자는 자전거 타는 사람을 의식해야 한다.",
+      "ctx": "Writing Task 2 · 교통 에세이"
+     }
+    },
+    "lack of awareness (인식 부족)": {
+     "from": [],
+     "add": {
+      "en": "There is a *lack of awareness* about food waste.",
+      "trans": "음식물 쓰레기에 대한 인식이 부족하다.",
+      "ctx": "Writing Task 2 · 환경 에세이"
+     }
+    }
    }
   },
   {
@@ -6570,6 +7934,27 @@
      "걸린 시간을 말할 때 *It took me a while to get used to*",
      "진행 중이면 *I'm getting used to*, 끝났으면 *I got used to*"
     ]
+   },
+   "chunkEx": {
+    "get used to + -ing · ~하는 데 익숙해지다": {
+     "from": [0, 1]
+    },
+    "be used to + -ing (이미 익숙하다)": {
+     "from": [],
+     "add": {
+      "en": "I *am used to getting up* early.",
+      "trans": "저는 일찍 일어나는 데 익숙해요.",
+      "ctx": "스피킹 Part 1 · 하루 일과"
+     }
+    },
+    "adjust to + 명사 / -ing (~에 적응하다)": {
+     "from": [],
+     "add": {
+      "en": "Children often *adjust to* a new school quickly.",
+      "trans": "아이들은 새 학교에 빨리 적응하는 경우가 많다.",
+      "ctx": "Writing Task 2 · 교육 에세이"
+     }
+    }
    }
   },
   {
@@ -6676,6 +8061,27 @@
      "현재형으로 쓰기 쉬움 !I work here since 2020!",
      "since는 ~ 때문에라는 뜻도 있어 뒤가 시점인지 이유인지 확인"
     ]
+   },
+   "chunkEx": {
+    "have been + -ing + since + 시작 시점 · 특정 시점부터 여기서 일해 오고 있습니다": {
+     "from": [0, 1]
+    },
+    "have been + -ing + for + 기간 (~ 동안 계속 해 오다)": {
+     "from": [],
+     "add": {
+      "en": "I *have been learning* English *for* three years.",
+      "trans": "저는 3년째 영어를 배우고 있어요.",
+      "ctx": "스피킹 Part 1 · 공부"
+     }
+    },
+    "have worked here since + 시작 시점 (같은 뜻, 상태 강조)": {
+     "from": [],
+     "add": {
+      "en": "I *have worked here since* March.",
+      "trans": "저는 3월부터 여기서 일해 왔어요.",
+      "ctx": "스피킹 Part 1 · 일"
+     }
+    }
    }
   },
   {
@@ -6743,6 +8149,19 @@
      "*work well under pressure*는 채용 공고와 지원 편지에서 장점으로 씀",
      "*water pressure*처럼 물리적인 압력이라는 뜻도 있음"
     ]
+   },
+   "chunkEx": {
+    "under pressure · 압박을 받고 있다": {
+     "from": [0, 1]
+    },
+    "put pressure on · ~에 압박을 가하다": {
+     "from": [],
+     "add": {
+      "en": "Parents should not *put pressure on* their children.",
+      "trans": "부모는 아이에게 압박을 주면 안 된다.",
+      "ctx": "Writing Task 2 · 교육 에세이"
+     }
+    }
    }
   },
   {
@@ -6849,6 +8268,19 @@
      "명사 앞에 쓰면 책임감 있는이라는 뜻 *a responsible employee*",
      "사고 문장에서는 원인이라는 뜻 *responsible for the damage*"
     ]
+   },
+   "chunkEx": {
+    "responsible for · ~을 책임지다·맡다": {
+     "from": [0, 1]
+    },
+    "take responsibility for · ~에 책임을 지다": {
+     "from": [],
+     "add": {
+      "en": "Everyone should *take responsibility for* their own health.",
+      "trans": "누구나 자기 건강에 책임을 져야 한다.",
+      "ctx": "Writing Task 2 · 건강 에세이"
+     }
+    }
    }
   },
   {
@@ -6916,6 +8348,19 @@
      "아직 일어나지 않은 일",
      "문제에 이미 일어났다고 나오면 같은 뜻이 아님"
     ]
+   },
+   "chunkEx": {
+    "at risk of · ~할 위험이 있다": {
+     "from": [0, 1]
+    },
+    "reduce the risk of · ~의 위험을 줄이다": {
+     "from": [],
+     "add": {
+      "en": "Clear road signs can *reduce the risk of* accidents.",
+      "trans": "알아보기 쉬운 도로 표지판은 사고 위험을 줄일 수 있다.",
+      "ctx": "Writing Task 2 · 교통 에세이"
+     }
+    }
    }
   },
   {
@@ -7020,6 +8465,19 @@
      "격식 편지에서는 *contact*가 더 어울림",
      "*in*과 *with* 중 하나를 빼기 쉬움"
     ]
+   },
+   "chunkEx": {
+    "get in touch with · ~에게 연락하다": {
+     "from": [0, 1]
+    },
+    "keep in touch with · ~와 연락을 유지하다": {
+     "from": [],
+     "add": {
+      "en": "Social media helps people *keep in touch with* old friends.",
+      "trans": "소셜 미디어는 옛 친구와 계속 연락하는 데 도움이 된다.",
+      "ctx": "Writing Task 2 · 기술 에세이"
+     }
+    }
    }
   },
   {
@@ -7087,6 +8545,19 @@
      "안내문의 *Please be aware that* 뒤는 꼭 알아야 할 내용, 답의 근거가 되기 쉬움",
      "뒤에 문장이 오면 of 대신 that"
     ]
+   },
+   "chunkEx": {
+    "aware of · ~을 알고 있다": {
+     "from": [0, 1]
+    },
+    "raise awareness of · ~에 대한 인식을 높이다": {
+     "from": [],
+     "add": {
+      "en": "The event aims to *raise awareness of* road safety.",
+      "trans": "이 행사는 교통안전에 대한 인식을 높이는 것이 목적이다.",
+      "ctx": "Reading GT Section 1 · 행사 안내문"
+     }
+    }
    }
   },
   {
@@ -7158,6 +8629,19 @@
      "*adapt*와 *adopt*는 철자가 한 글자 차이라 주의",
      "to 없이 쓰면 조정하다라는 뜻 *adjust the settings*"
     ]
+   },
+   "chunkEx": {
+    "adjust to · ~에 적응하다": {
+     "from": [0, 1]
+    },
+    "get used to + -ing · ~하는 데 익숙해지다": {
+     "from": [],
+     "add": {
+      "en": "It takes time to *get used to living* alone.",
+      "trans": "혼자 사는 데 익숙해지려면 시간이 걸려요.",
+      "ctx": "스피킹 Part 1 · 집"
+     }
+    }
    }
   }
  ],
