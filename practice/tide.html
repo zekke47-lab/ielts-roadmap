@@ -1106,8 +1106,10 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
   const save = (k, v) => { try { localStorage.setItem('ieltsTide:v1:' + k, JSON.stringify(v)); } catch (e) {} if (SYNCED.includes(k)) queueSync(); };
   const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const dayGap = (a, b) => Math.round((new Date(b + 'T00:00') - new Date(a + 'T00:00')) / 864e5);   // a에서 b까지 며칠
-  const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
-  let today = ymd(new Date());
+  // 하루는 새벽 4시에 바뀜 (2026-12-24): 자정 넘어 공부해도 어제 몫만 남게. 스피킹 복습 퀴즈와 같은 규칙
+  const studyNow = () => { const d = new Date(); d.setHours(d.getHours() - 4); return d; };
+  const addDays = (n) => { const d = studyNow(); d.setDate(d.getDate() + n); return ymd(d); };
+  let today = ymd(studyNow());
   const norm = (s) => String(s || '').toLowerCase().replace(/[‘’]/g, "'").replace(/[.,!?;:]+$/g, '').replace(/\s+/g, ' ').trim();
 
   let data;
@@ -2844,7 +2846,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     const id=c.parent||c.id, span=findBlank(c), answer=input.trim();
     const key=JSON.stringify([id,c.example,norm(answer)]);
     const arr=readBox(), prior=arr.find(x=>x.key===key);
-    const entry={key,id,t:Date.now(),group:c.group,date:ymd(new Date()),count:(prior?.count||0)+1,answer,goal:answerOf(c),original:c.example,
+    const entry={key,id,t:Date.now(),group:c.group,date:ymd(studyNow()),count:(prior?.count||0)+1,answer,goal:answerOf(c),original:c.example,
       cue:c.cue||c.ko,question:span?c.example.slice(0,span[0])+'____'+c.example.slice(span[1]):'문장 전체',
       label:result==='unknown'?'미등록':result==='agreement'?'수 일치 확인':'부분 일치'};
     writeBox([entry,...arr.filter(x=>x.key!==key)]);
@@ -2867,7 +2869,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     }
     const key=JSON.stringify([entry.id,entry.original,norm(answer)]);
     const arr=readBox(), prior=arr.find(x=>x.key===key);
-    writeBox([{...entry,key,t:Date.now(),date:ymd(new Date()),count:(prior?.count||0)+1,answer},...arr.filter(x=>x.key!==key)]);
+    writeBox([{...entry,key,t:Date.now(),date:ymd(studyNow()),count:(prior?.count||0)+1,answer},...arr.filter(x=>x.key!==key)]);
   };
   let lastSent=[];
   // 검토 ID: 답 내용을 공개 저장소에 올리지 않도록 key를 짧은 해시로 바꿉니다.
@@ -2926,7 +2928,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     const rows=items.filter(x=>selected.has(x.key)), adv=adviceAll();if(!rows.length&&!adv.length)return;
     const txt=(rows.length?reviewText(rows):'Tide 학습 기록을 보고 처리해 주세요.')+(adv.length?'\n'+adviceText(adv):'');
     const markSent=()=>{
-      const keys=new Set(rows.map(x=>x.key)), day=ymd(new Date());
+      const keys=new Set(rows.map(x=>x.key)), day=ymd(studyNow());
       if(writeBox(readBox().map(x=>keys.has(x.key)?{...x,sent:day}:x))){items=readBox();drawBox()}
       lastSent=[...keys];
     };
