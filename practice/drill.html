@@ -14,20 +14,20 @@
  color-scheme:dark;
  --red:#ff827d; /* 주의(음소거·삭제) */
  --font:"Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif; /* 글씨체(하나만 씀) */
- --bg:#180f13; /* 바탕(짙은 와인색) */
- --paper:#261a1f; /* 창 바탕 */
+ --bg:#18110b; /* 바탕(짙은 갈색) */
+ --paper:#271c13; /* 창 바탕 */
  --fg:#f8f0e6; /* 본문 글자 */
- --muted:#bda9a6; /* 옅은 글자 */
- --line:#3d2a31; /* 가는 구분선 */
+ --muted:#c1afa2; /* 옅은 글자 */
+ --line:#3f2d1f; /* 가는 구분선 */
  --soft:#e6cfa51f; /* 옅은 골드 바탕 */
  --accent:#e6cfa5; /* 샴페인골드(강조색) */
  --hi:#fff1d6; /* 밝은 샴페인(제목) */
  --on:#2a1a12; /* 골드 단추 위 글자 */
  --radius:22px; /* 판 모서리 둥글기 */
- --edge:#5a4346; /* 둥근 단추 테두리 */
- --field:#150c10; /* 입력칸 바탕 */
+ --edge:#5e4a3a; /* 둥근 단추 테두리 */
+ --field:#140e0a; /* 입력칸 바탕 */
  --soft-ink:#e9dccf; /* 단추 글자 */
- --faint:#a8938f; /* 가장 옅은 글자 */
+ --faint:#af9988; /* 가장 옅은 글자 */
 }
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
 [hidden]{display:none!important}
@@ -72,7 +72,7 @@ canvas{display:block;width:100%;touch-action:none;cursor:crosshair}
 #member,#del{font-size:12px;color:var(--muted)}
 #member[aria-pressed=true]{color:var(--accent)}
 #dict{background:none;color:var(--fg);gap:8px;padding-right:0}
-#dict:before{content:'';width:34px;height:20px;border-radius:20px;background:radial-gradient(circle at 10px 50%,#fff 7px,transparent 8px),#5a4650}
+#dict:before{content:'';width:34px;height:20px;border-radius:20px;background:radial-gradient(circle at 10px 50%,#fff 7px,transparent 8px),#604b3b}
 #dict[aria-pressed=true]:before{background:radial-gradient(circle at 24px 50%,white 7px,transparent 8px),#c9aa75}
 #editor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:auto;min-height:0;flex:1;align-content:start}
 #editor>.row,#feedback,#editor>label,#note,#history,#writing:has(+[hidden]),#writing[hidden]+#scriptBox{grid-column:1/-1}
@@ -92,7 +92,7 @@ textarea::placeholder{color:#878f9d}
 summary{cursor:pointer}
 #feedback{font-size:16px;line-height:1.8;overflow-wrap:anywhere;margin:6px 0;max-height:12vh;overflow:auto}
 .miss,.wrong,.extra{padding:1px 4px;border-radius:4px}
-.miss{color:#ffb2aa;background:#542e32}
+.miss{color:#ffb2aa;background:#5a2f2b}
 .wrong{color:#ffd18a;background:#503c25}
 .extra{color:#b7dcff;background:#244565}
 .tailNote{color:#e8d2ac;font-size:13px}
@@ -335,7 +335,7 @@ button,select{font-weight:500}
 .legend b{font-weight:600}
 .legend i{font-style:normal;margin-right:4px;font-weight:600}
 html{background:var(--bg)}
-body{background:radial-gradient(ellipse 60% 46% at 50% 0%,#4a2d33 0%,transparent 100%),radial-gradient(ellipse 50% 50% at 100% 100%,#2b171f 0%,transparent 100%),var(--bg)}
+body{background:radial-gradient(ellipse 60% 46% at 50% 0%,#493424 0%,transparent 100%),radial-gradient(ellipse 50% 50% at 100% 100%,#291d14 0%,transparent 100%),var(--bg)}
 button:hover:not(:disabled){background:#e6cfa514;color:var(--hi)}
 button[aria-pressed=true]{background:#e6cfa514}
 button.primary{background:linear-gradient(160deg,#fbeccd,#e0c390 60%,#c9a468);color:var(--on)}
@@ -374,7 +374,7 @@ canvas,body.full canvas{height:clamp(110px,18.5vh,220px)}
 #mark{order:11;background:none;color:var(--accent);box-shadow:inset 0 0 0 1px #e6cfa580;border-radius:999px;padding:8px 18px}
 #mark:hover:not(:disabled){background:var(--accent);color:var(--on)}
 .grid{gap:clamp(14px,2vw,34px);margin-top:12px}
-.grid>section{background:linear-gradient(170deg,#291b21,#20151a);box-shadow:inset 0 1px 0 #ffe9c414,0 24px 60px -40px #000;border-radius:var(--radius);padding:18px 24px 16px}
+.grid>section{background:linear-gradient(170deg,#2a1e15,#20170f);box-shadow:inset 0 1px 0 #ffe9c414,0 24px 60px -40px #000;border-radius:var(--radius);padding:18px 24px 16px}
 .grid>aside{background:none;box-shadow:none;border-radius:0;padding:18px 0 0}
 #member,#filter{background:none;box-shadow:inset 0 0 0 1px var(--edge);border-radius:999px;padding:6px 14px}
 #filter{color:var(--accent)}
@@ -393,7 +393,7 @@ canvas,body.full canvas{height:clamp(110px,18.5vh,220px)}
 #causes button{background:none;box-shadow:inset 0 0 0 1px var(--edge);border-radius:999px;color:var(--soft-ink)}
 #causes button:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--accent)}
 #causes button[aria-pressed=true]{background:var(--accent);color:var(--on);box-shadow:none}
-#review>.row{gap:0;border-radius:16px;overflow:hidden;background:#180e13;box-shadow:inset 0 0 0 1px var(--line)}
+#review>.row{gap:0;border-radius:16px;overflow:hidden;background:#17100b;box-shadow:inset 0 0 0 1px var(--line)}
 #review>.row button{border-radius:0;background:none;min-height:44px;color:color-mix(in srgb,var(--ink) 72%,#fff);box-shadow:inset 0 -3px 0 var(--ink)}
 #review>.row button+button{border-left:1px solid var(--line)}
 #review>.row button:before{display:none}
@@ -402,7 +402,7 @@ canvas,body.full canvas{height:clamp(110px,18.5vh,220px)}
 #review #memoTab{background:none;box-shadow:inset 0 0 0 1px var(--edge);border-radius:999px;color:var(--soft-ink)}
 #review #memoTab.has{background:var(--accent);color:var(--on);box-shadow:none}
 #review #memoTab.has:hover{background:var(--hi);color:var(--on)}
-#memoPop{background:#33242a;border-radius:18px;box-shadow:inset 0 0 0 1px var(--edge),0 18px 50px #000b}
+#memoPop{background:#36261a;border-radius:18px;box-shadow:inset 0 0 0 1px var(--edge),0 18px 50px #000b}
 .listHint,.legend{color:var(--muted)}
 .entry,.item{border-radius:14px}
 .item:hover:not(:disabled){background:#e6cfa50d}
@@ -415,10 +415,10 @@ canvas,body.full canvas{height:clamp(110px,18.5vh,220px)}
 [data-today=done] .todayBadge,#dailyList [data-today=done] small{color:var(--faint)!important}
 footer{color:var(--faint)}
 kbd{background:none;padding:0;color:var(--accent);font-weight:600}
-dialog::backdrop{background:#0c0609cc}
-dialog button,dialog input:not([type=checkbox]){background:#3a2930;border-radius:12px}
+dialog::backdrop{background:#0b0805cc}
+dialog button,dialog input:not([type=checkbox]){background:#3d2b1e;border-radius:12px}
 select{border-radius:12px}
-select,option{background:#3a2930}
+select,option{background:#3d2b1e}
 #dailyList button{background:#e6cfa50a;border-radius:14px}
 #toast{bottom:auto;top:58px;background:linear-gradient(160deg,#fbeccd,#e0c390);color:var(--on);border-radius:999px;font-weight:600;box-shadow:0 10px 34px #0009}
 
@@ -547,7 +547,7 @@ Tab으로 버튼을 선택하고 Enter로 실행하세요.</p><button class="pri
 <script>
 'use strict';
 const $=id=>document.getElementById(id), a=$('audio'), cv=$('wave'), ctx=cv.getContext('2d'), sc=$('scroll');
-const colors=['#a8979a','#ff8580','#f6b562','#86d2a8','#7abaff'], grades=['미평가','다시','어려움','알맞음','쉬움'];
+const colors=['#b39d8c','#ff8580','#f6b562','#86d2a8','#7abaff'], grades=['미평가','다시','어려움','알맞음','쉬움'];
 let rows=[],cur=null,sel=null,duration=0,key='',title='',url='',version=0,peaks=null,scale=1,drag=null;
 let test=null,quizOpen={},wrongAt=-1;
 let speed=1,loop=false,dict=false,filter=false,playing=false,waiting=false,timer,alarm,toastTimer,token=0;
@@ -598,7 +598,7 @@ const due=r=>r.srs?.due||today();
  // ISO calendar dates are parsed at UTC midnight, so a local DST change does not skew the day count.
  const overdueDays=r=>r.included?Math.max(0,Math.round((Date.parse(today())-Date.parse(due(r)))/86400000))||0:0;
 const gradeName=r=>!r.included?'빠짐':grades[r.grade]||'미평가';
-const paint=r=>!r.included?'#5b474e':colors[r.grade];
+const paint=r=>!r.included?'#614c3c':colors[r.grade];
 
 // One review catalog across this browser's audio library.
 const dueNow=r=>r.included&&(due(r)<=today()||again(r));
@@ -1119,7 +1119,7 @@ function draw(){
  }else{ctx.fillStyle='#e2ceab';ctx.fillText('파형을 계산하고 있습니다…',12,mid)}
  for(let f of folds){
  let x=f.x-off;if(x> w||x+20<0)continue;
- ctx.fillStyle='#38262d';ctx.beginPath();ctx.roundRect(x,0,20,bar,8);ctx.fill();ctx.fillStyle='#d9c8c1';ctx.save();ctx.translate(x+10,mid);ctx.rotate(-Math.PI/2);ctx.textAlign='center';ctx.fillText('··· '+Math.round(f.e-f.s)+'초',0,4);ctx.restore()
+ ctx.fillStyle='#3a291d';ctx.beginPath();ctx.roundRect(x,0,20,bar,8);ctx.fill();ctx.fillStyle='#d9c8c1';ctx.save();ctx.translate(x+10,mid);ctx.rotate(-Math.PI/2);ctx.textAlign='center';ctx.fillText('··· '+Math.round(f.e-f.s)+'초',0,4);ctx.restore()
  }
  const marks=markLabels(),tags=[];
  ctx.save();ctx.font='600 11px Pretendard Variable,Pretendard,Malgun Gothic,system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
