@@ -658,6 +658,8 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
 .answer-tips .tip-notes{text-align:left;display:grid;gap:8px}
 .answer-tips .tip-ex{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 9px;margin-top:3px;padding-left:10px;border-left:2px solid var(--line)}
 .answer-tips .tip-ex small{flex:none;font-size:12px}
+.answer-tips .tip-why{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 9px;align-items:baseline;margin-top:2px;color:#d5e6df;word-break:keep-all}
+.answer-tips .tip-why small{font-size:12px;font-weight:700;color:#9fd0ee}
 .answer-tips .tip-ex span{min-width:0}
 .answer-tips .tip-r{font-style:normal;font-size:12px;font-weight:700;color:#f0c48a}
 .pv-card .answer-tips{width:min(100%,760px);margin-inline:auto;padding:9px 13px;text-align:left}
@@ -1202,14 +1204,14 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
   }
   const tier=c=>c.level||(['필수 연어','핵심 청크'].includes(c.group)?1:2);
   // 학습 팁 (2026-12-24): 메모와 짧은 예문만. 관련 단어·패러프레이징 상자는 없애고, 바꿔 쓰는 말은 둘째 화면 맨 아래 한 줄로 옮김
-  // notes 한 줄은 글자 그대로이거나 {t, ex:[{k:'지문'|'문제', en, ko, r:'FALSE'}]}. *맞는 영어* !틀린 영어!
+  // notes 한 줄은 글자 그대로이거나 {t, why, how, ex:[{k:'지문'|'문제', en, ko, r:'FALSE'}]}. *맞는 영어* !틀린 영어!
   const tm=t=>esc(t).replace(/\*([^*]+)\*/g,'<b>$1</b>').replace(/!([^!]+)!/g,'<s>$1</s>');
   const tipEx=e=>`<div class="tip-ex">${e.k?`<small>${esc(e.k)}</small>`:''}<span>${tm(e.en)}</span>${e.r?`<em class="tip-r">${esc(e.r)}</em>`:''}${e.ko?`<span class="tip-ko">${tm(e.ko)}</span>`:''}</div>`;
   const answerTips=(c,first=[])=>{
     const tn=(c.tips?.notes||[]).map(n=>typeof n==='string'?{t:n}:n);
     if(!first.length&&!tn.length)return '';
     return '<div class="pair answer-tips"><div class="tip-heading">학습 팁</div>'+first.map(t=>'<div class="tip-when">'+esc(t)+'</div>').join('')
-      +(tn.length?'<div class="tip-notes">'+tn.map((n,i)=>`<div><span>${i?'':'📌'}</span><i>${i+1}.</i><div><p>${tm(n.t)}</p>${(n.ex||[]).map(tipEx).join('')}</div></div>`).join('')+'</div>':'')+'</div>';
+      +(tn.length?'<div class="tip-notes">'+tn.map((n,i)=>`<div><span>${i?'':'📌'}</span><i>${i+1}.</i><div><p>${tm(n.t)}</p>${n.why?`<div class="tip-why"><small>이유</small><span>${tm(n.why)}</span></div>`:''}${n.how?`<div class="tip-why"><small>구분</small><span>${tm(n.how)}</span></div>`:''}${(n.ex||[]).map(tipEx).join('')}</div></div>`).join('')+'</div>':'')+'</div>';
   };
   // 잘린 부분 보기 (2026-12-24): 상자가 칸보다 길 때만 아래쪽을 흐리고 단추를 달아, 전체 내용을 팝업으로 보여 줌
   const markCut=(el)=>{

@@ -199,6 +199,8 @@
      },
      {
       "t": "*have reservations about*은 예약이 아니라 ~이 걱정된다는 뜻",
+      "why": "*reserve*의 바탕 뜻은 따로 남겨 두다. 전부 찬성하지 않고 마음 한쪽에 의견을 남겨 둔 것이라 걱정된다는 뜻이 됨",
+      "how": "뒤에 *about*이 오면 걱정, *make a reservation*이면 예약",
       "ex": [
        {
         "en": "I *have reservations about* the plan.",
@@ -356,6 +358,7 @@
      "notes": [
       {
        "t": "*be available to* 뒤는 쓰는 사람, *be available for* 뒤는 용도",
+       "why": "*to*는 닿는 쪽을 가리켜 받는 사람이 오고, *for*는 목적을 가리켜 용도가 옴",
        "ex": [
         {
          "en": "The hall *is available to* residents.",
@@ -448,6 +451,8 @@
     "notes": [
      {
       "t": "*preserve*는 원래 모습대로 남기는 느낌, *conserve*는 아껴서 지키는 느낌",
+      "why": "*preserve*는 변하는 것을 막고, *conserve*는 써서 줄어드는 것을 막음",
+      "how": "뒤에 건물·전통이 오면 주로 *preserve*, 물·에너지가 오면 *conserve*",
       "ex": [
        {
         "en": "They *preserve* old paintings.",
@@ -459,7 +464,10 @@
        }
       ]
      },
-     "음식에 쓰면 상하지 않게 저장한다는 뜻 *preserve food*"
+     {
+      "t": "음식에 쓰면 상하지 않게 저장한다는 뜻 *preserve food*",
+      "why": "원래 상태에서 변하지 않게 한다는 뜻이라, 음식이 상하는 변화를 막는 것도 *preserve*"
+     }
     ]
    },
    "chunkEx": {
@@ -619,7 +627,10 @@
      },
      "notes": [
       1,
-      "부사 *hardly*는 거의 ~않다라는 뜻이라 여기에 못 씀 !make it hardly!"
+      {
+       "t": "부사 *hardly*는 거의 ~않다라는 뜻이라 여기에 못 씀 !make it hardly!",
+       "why": "*hardly*는 원래 힘들게라는 뜻이었고, 겨우 한다는 뜻을 거쳐 거의 ~않다가 됨"
+      }
      ]
     }
    }
@@ -848,6 +859,8 @@
     "notes": [
      {
       "t": "account가 들어간 표현은 뜻이 다 달라서 덩어리로 구분",
+      "why": "*account*의 바탕 뜻은 계산. *take into account*는 계산에 넣다, *account for half*는 계산하면 절반이 되다",
+      "how": "앞뒤 단어로 구분 *take ~ into · ~ for · on ~ of*",
       "ex": [
        {
         "en": "Rent *accounts for* half of my spending.",
@@ -976,6 +989,8 @@
     "notes": [
      {
       "t": "*conflict*는 일정이 겹친다는 뜻도 있음",
+      "why": "*conflict*의 바탕 뜻은 서로 부딪치다. 의견이 부딪치면 갈등, 두 일정이 같은 시간에 부딪치면 일정 겹침",
+      "how": "앞에 *schedule · scheduling*이 있으면 일정",
       "ex": [
        {
         "en": "I have *a scheduling conflict* on Friday.",
@@ -1288,6 +1303,8 @@
       },
       {
        "t": "*as long as*는 ~하는 동안 계속이라는 뜻도 있음",
+       "why": "원래 뜻은 ~하는 시간만큼 길게. 그 시간 동안만 된다는 말이라 ~하기만 하면이라는 조건으로도 쓰임",
+       "how": "뒤에 지켜야 할 일이 오면 조건, 이어지는 상태가 오면 동안",
        "ex": [
         {
          "en": "Stay *as long as* you like.",
@@ -1356,6 +1373,8 @@
     "notes": [
      {
       "t": "*at the company's expense*는 회사가 비용을 낸다는 뜻이라 희생과 다름",
+      "why": "*expense*는 비용. 비용을 치르는 쪽이 회사면 회사 부담, 건강이면 건강을 희생한다는 뜻",
+      "how": "회사나 사람이 돈을 내는 문장인지 확인",
       "ex": [
        {
         "en": "Staff travel *at the company's expense*.",
@@ -1768,6 +1787,8 @@
     "notes": [
      {
       "t": "*obtain · retain*은 철자가 비슷해도 뜻이 다름",
+      "why": "*tain*은 쥐다라는 뜻. *obtain*은 손에 쥐게 되는 것, *retain*은 놓지 않고 계속 쥐는 것",
+      "how": "없던 것이 생기면 *obtain*, 있는 것을 갖고 있으면 *retain*",
       "ex": [
        {
         "en": "You can *obtain* a receipt at the desk.",
@@ -1894,6 +1915,8 @@
     "notes": [
      {
       "t": "*compensation*은 손해를 보상하는 돈이라 쓴 비용을 돌려받는 것과 다름",
+      "why": "*reimburse*는 지갑에서 나간 돈을 다시 넣어 주는 것, *compensate*는 입은 손해를 메워 주는 것",
+      "how": "낸 돈이 있으면 *reimburse*, 불편이나 피해가 있으면 *compensation*",
       "ex": [
        {
         "k": "지문",
@@ -1944,6 +1967,8 @@
      "notes": [
       {
        "t": "*claim*은 주장하다라는 뜻도 있음, 리딩에서는 사실이 아니라 그 사람의 말",
+       "why": "바탕 뜻은 내 권리라고 요구하다. 돈을 요구하면 청구하다, 사실로 인정하라고 요구하면 주장하다",
+       "how": "뒤에 돈이 오면 청구, *that* + 문장이 오면 주장",
        "ex": [
         {
          "en": "The company *claims* that its food is healthy.",
@@ -2029,6 +2054,7 @@
     "notes": [
      {
       "t": "*set aside*는 미리 떼어 두는 느낌, *spare time*은 쓰고 남은 느낌",
+      "why": "*aside*는 옆으로라는 뜻이라 쓰기 전에 옆에 떼어 두는 것, *spare*는 남는다는 뜻",
       "ex": [
        {
         "en": "I *set aside* an hour to study.",
@@ -2447,6 +2473,7 @@
     "notes": [
      {
       "t": "*prevent A from* 뒤는 막으려는 행동, *protect A from* 뒤는 위험한 것",
+      "why": "*prevent*는 일이 생기기 전에 막는 것이라 막을 일이 오고, *protect*는 앞을 가려 지키는 것이라 다가오는 위험이 옴",
       "ex": [
        {
         "en": "The gate *prevents children from leaving* alone.",
@@ -2505,6 +2532,8 @@
      "notes": [
       {
        "t": "*from*을 빼면 뜻이 달라질 수 있음",
+       "why": "*stop -ing*는 주어가 자기 일을 멈추는 것, *stop A from -ing*는 A를 그 일에서 떼어 놓는 것",
+       "how": "*stop* 바로 뒤에 사람이 있으면 못 하게 막다",
        "ex": [
         {
          "en": "I *stopped smoking*.",
@@ -3766,6 +3795,7 @@
      "say 뒤에는 사람을 바로 못 둠 !say you that! *tell you that*",
      {
       "t": "*regret to* + 동사원형은 나쁜 소식을 전할 때, *regret -ing*는 지난 일을 후회할 때",
+      "why": "*to*는 이제 하려는 일을 가리켜 지금부터 나쁜 소식을 말한다는 뜻, *-ing*는 이미 한 일을 가리켜 후회가 됨",
       "ex": [
        {
         "en": "We *regret to say* the show is cancelled.",
@@ -3935,6 +3965,8 @@
     "notes": [
      {
       "t": "*damp*는 차갑고 불쾌하게 젖은 느낌, *moist*는 알맞게 촉촉한 느낌",
+      "why": "*damp*는 말라 있어야 할 것이 덜 마른 상태, *moist*는 물기가 있어야 좋은 것이 촉촉한 상태",
+      "how": "수건·벽·옷은 *damp*, 케이크·흙·피부는 *moist*",
       "ex": [
        {
         "en": "The towels are still *damp*.",
@@ -4192,6 +4224,7 @@
      "수리 편지에는 언제부터인지 함께 씀 *has been dripping for a week*",
      {
       "t": "*leak*은 많이 새도 쓰고 *drip*은 한 방울씩 떨어지는 느낌",
+      "why": "*leak*은 틈으로 새어 나온다는 사실을 말하고, *drip*은 방울로 떨어지는 모습을 말함",
       "ex": [
        {
         "en": "The pipe is *leaking* badly.",
@@ -4810,6 +4843,7 @@
     "notes": [
      {
       "t": "계약 글에서는 *notice*(미리 알려야 하는 기간)를 확인",
+      "why": "*notice*의 바탕 뜻은 알림. 계약에서는 나가겠다고 미리 알리는 기간까지 *notice*라고 함",
       "ex": [
        {
         "en": "You must give two months' *notice*.",
@@ -4819,6 +4853,8 @@
      },
      {
       "t": "동사로는 빌려주다와 빌리다 둘 다 됨",
+      "why": "*lease*는 임대 계약을 맺는다는 뜻이라 빌려주는 쪽과 빌리는 쪽이 모두 씀",
+      "how": "*from*이 오면 빌리는 쪽, *to*가 오면 빌려주는 쪽",
       "ex": [
        {
         "en": "We *lease* the office *from* a local company.",
@@ -5205,6 +5241,7 @@
     "notes": [
      {
       "t": "영국식 *first floor*는 2층, 층수 문제 주의",
+      "why": "영국에서는 땅과 같은 층을 *ground floor*라 하고, 그 위층부터 *first*로 셈",
       "ex": [
        {
         "en": "The flat is on the *first floor*.",
@@ -5258,6 +5295,7 @@
      "notes": [
       {
        "t": "*rent*는 돈을 내고 빌리기, *rent out*은 빌려주기",
+       "why": "*out*은 밖으로라는 뜻이라, 내 집을 밖에 내놓는 쪽이 됨",
        "ex": [
         {
          "en": "I *rent* a flat.",
@@ -6306,6 +6344,8 @@
      "지난 일도 for -ing 그대로 *Thank you for helping me last week*",
      {
       "t": "*thanks to*는 고맙다가 아니라 덕분에라는 뜻",
+      "why": "고마운 대상을 앞세워 그 덕에 좋은 결과가 생겼다고 말하는 표현이라 덕분에가 됨",
+      "how": "*thank you for* 뒤는 고마운 일, *thanks to* 뒤는 좋은 결과의 원인",
       "ex": [
        {
         "en": "*Thanks to* the new bus route, I get home earlier.",
@@ -6427,6 +6467,8 @@
     "notes": [
      {
       "t": "기간의 길이에는 for !during two hours!",
+      "why": "*for*는 길이를 재는 말, *during*은 어떤 일이 진행되는 사이를 가리키는 말",
+      "how": "뒤에 숫자가 오면 *for*, 일이나 행사 이름이 오면 *during*",
       "ex": [
        {
         "en": "I slept *for two hours*.",
@@ -6440,6 +6482,8 @@
      },
      {
       "t": "while은 반면에라는 뜻도 있어 두 입장을 비교할 때 씀",
+      "why": "원래 뜻은 두 일이 동시에 이어진다는 것. 두 사실을 나란히 놓고 견줄 때도 써서 반면에가 됨",
+      "how": "두 내용이 서로 반대되면 반면에, 같은 시간의 일이면 동안",
       "ex": [
        {
         "en": "*While* cars are fast, buses are cheaper.",
@@ -6613,6 +6657,7 @@
     "notes": [
      {
       "t": "*interrupt*는 하던 말이나 일을 끊는 느낌, *distract*는 정신이 딴 데로 가는 느낌",
+      "why": "*interrupt*는 사이를 끊다에서 온 말이라 말이나 일이 멈춤, *distract*는 다른 쪽으로 끌다에서 온 말이라 정신이 끌려감",
       "ex": [
        {
         "en": "Sorry to *interrupt* you.",
@@ -6990,6 +7035,8 @@
      "notes": [
       {
        "t": "동사 *fund*는 돈을 대다, *found*는 세우다, 과거형 철자 주의",
+       "why": "*fund*는 명사로 자금이라 자금을 대다가 되고, *found*는 기초를 놓다라는 뜻이라 세우다가 됨",
+       "how": "*found*는 *find*의 과거형이기도 함, 세웠다는 *founded*",
        "ex": [
         {
          "en": "The council *funded* the school.",
@@ -7075,6 +7122,8 @@
     "notes": [
      {
       "t": "명사 *notice*는 공지문이라는 뜻",
+      "why": "알아차리다라는 동사와 이어서, 사람들이 알아차리게 붙여 둔 글로 기억",
+      "how": "앞에 *a · the*가 있으면 공지문",
       "ex": [
        {
         "en": "Read the *notice* on the door.",
@@ -7084,6 +7133,8 @@
      },
      {
       "t": "*notice*는 저절로 눈에 들어오는 느낌, *watch*는 일부러 지켜보는 느낌",
+      "why": "*notice*는 한순간에 알게 되는 것, *watch*는 시간을 들여 계속 보는 것",
+      "how": "*for an hour*처럼 시간 길이가 붙으면 *watch*",
       "ex": [
        {
         "en": "I *noticed* a bird outside.",
@@ -7206,6 +7257,8 @@
     "notes": [
      {
       "t": "*be subject to*는 ~의 적용을 받는다는 전혀 다른 뜻",
+      "why": "*subject*의 바탕 뜻은 ~ 아래에 놓인. 실험 아래에 놓인 사람은 연구 참가자, 변경의 영향 아래에 놓인 가격은 바뀔 수 있는 가격",
+      "how": "명사는 *a subject · subjects*, ~의 적용을 받는다는 뜻은 *be subject to*",
       "ex": [
        {
         "en": "Prices *are subject to* change.",
@@ -7244,7 +7297,11 @@
       }
      },
      "notes": [
-      "연구 지문에서 *subjects*는 과목이 아니라 실험에 참여한 사람"
+      {
+       "t": "연구 지문에서 *subjects*는 과목이 아니라 실험에 참여한 사람",
+       "why": "*subject*는 다루는 대상이라는 뜻도 있음. 학교에서 다루는 대상은 과목, 실험에서 다루는 대상인 사람은 참가자",
+       "how": "*group · study · test* 같은 말이 옆에 있으면 참가자"
+      }
      ]
     },
     "participants (참가자, 더 흔한 말)": {
@@ -7263,7 +7320,10 @@
       }
      },
      "notes": [
-      "연구한 사람 *researchers*와 참가한 사람 *participants*를 구분, 누가 했는지 묻는 문제에 나옴"
+      {
+       "t": "연구한 사람 *researchers*와 참가한 사람 *participants*를 구분, 누가 했는지 묻는 문제에 나옴",
+       "why": "*research*에 하는 사람 *-er*, *participate*(참가하다)에 사람 *-ant*가 붙은 말"
+      }
      ]
     }
    },
@@ -7593,6 +7653,7 @@
     "notes": [
      {
       "t": "*anonymous*와 *confidential*이 문제에서 바뀌어 나오면 같은 뜻이 아님",
+      "why": "*anonymous*는 이름이 없다는 뜻이라 누구인지 모름, *confidential*은 믿고 맡긴 비밀이라 누구인지는 알지만 말하지 않음",
       "ex": [
        {
         "en": "The survey is *anonymous*.",
@@ -7713,6 +7774,7 @@
     "notes": [
      {
       "t": "*call* 뒤 짧은 말에 따라 뜻이 다 달라짐",
+      "why": "*around*는 여기저기라 여러 곳에 전화하다, *off*는 떨어져 나감이라 예정에서 떼어 내 취소하다",
       "ex": [
        {
         "en": "They *called off* the match.",
@@ -7833,6 +7895,7 @@
     "notes": [
      {
       "t": "*receipt*(영수증)와 헷갈리지 않기, p 소리가 안 나도 철자에는 씀",
+      "why": "둘 다 *receive*(받다)에서 온 말. 돈을 받았다는 증명은 *receipt*, 손님을 받는 곳은 *reception*",
       "ex": [
        {
         "en": "Show your *receipt* at *reception*.",
@@ -7869,7 +7932,11 @@
       "ctx": "스피킹 Part 1 · 휴대폰"
      },
      "notes": [
-      "여기서 *reception*은 접수처가 아니라 전화·TV 신호, 앞뒤 단어로 구분"
+      {
+       "t": "여기서 *reception*은 접수처가 아니라 전화·TV 신호, 앞뒤 단어로 구분",
+       "why": "*reception*은 *receive*(받다)의 명사. 손님을 받는 곳은 접수처, 전파를 받는 상태는 수신 상태",
+       "how": "*phone · signal*이나 *poor · good*과 함께 나오면 수신"
+      }
      ]
     }
    },
@@ -8067,6 +8134,8 @@
     "notes": [
      {
       "t": "*by*는 그때까지 한 번 끝내기, *until*은 그때까지 계속",
+      "why": "*by*는 기한 전 어느 한 시점, *until*은 기한까지 이어지는 시간 전체",
+      "how": "*pay · finish*처럼 한 번에 끝나면 *by*, *stay · be open*처럼 이어지면 *until*",
       "ex": [
        {
         "en": "Pay *by Friday*.",
@@ -8146,6 +8215,7 @@
      "notes": [
       {
        "t": "*within*은 기간, *by*는 날짜",
+       "why": "*within*은 안쪽이라는 뜻이라 기간의 안을 말하고, *by*는 끝나는 날을 말함",
        "ex": [
         {
          "en": "Reply *within ten days*.",
@@ -8253,6 +8323,7 @@
     "notes": [
      {
       "t": "내 감정에는 -ed, 원인에는 -ing",
+      "why": "*-ed*는 그런 감정을 받은 쪽, *-ing*는 그런 감정을 주는 쪽",
       "ex": [
        {
         "en": "*I am disappointed*.",
@@ -9062,7 +9133,10 @@
       }
      },
      "notes": [
-      "과거형은 *lost touch*, *lose*와 *loose* 철자 구분"
+      {
+       "t": "과거형은 *lost touch*, *lose*와 *loose* 철자 구분",
+       "why": "*lose*는 잃다, *loose*는 느슨한이라는 뜻으로 서로 관계없는 말"
+      }
      ]
     },
     "stay in contact with (~와 계속 연락하다)": {
@@ -9405,6 +9479,7 @@
      "걸린 시간을 말할 때 *It took me a while to get used to*",
      {
       "t": "익숙해지는 중과 이미 익숙해진 것 구분",
+      "why": "*get*은 상태가 바뀌는 것. *getting*은 바뀌는 중, *got*은 다 바뀐 것",
       "ex": [
        {
         "en": "I'm *getting used to* the job.",
@@ -9442,6 +9517,8 @@
      "notes": [
       {
        "t": "*used to* + 동사원형은 예전에 했다는 뜻",
+       "why": "*be used to*는 익숙한 상태라 무엇에 익숙한지가 *to* 뒤에 오고, *used to*는 통째로 예전에 ~했다는 한 덩어리",
+       "how": "앞에 *be · get*이 있으면 익숙하다, 없으면 예전에 했다",
        "ex": [
         {
          "en": "I *am used to getting up* early.",
@@ -9564,6 +9641,8 @@
      "현재형으로 쓰기 쉬움 !I work here since 2020! *I have been working here since 2020*",
      {
       "t": "since는 ~ 때문에라는 뜻도 있어 뒤가 시점인지 이유인지 확인",
+      "why": "원래 뜻은 그 일 이후로. 먼저 일어난 일이 뒤의 결과를 낳는다고 보아 ~ 때문에로도 쓰임",
+      "how": "뒤에 연도·시점이 오면 이후로, 이유가 되는 문장이 오면 때문에",
       "ex": [
        {
         "en": "*Since* it was raining, we stayed home.",
@@ -9675,6 +9754,7 @@
      "notes": [
       {
        "t": "내 감정은 -ed, 원인은 -ful",
+       "why": "*-ed*는 스트레스를 받은 쪽, *-ful*은 가득하다는 뜻이라 스트레스가 많은 일",
        "ex": [
         {
          "en": "I *feel stressed*.",
@@ -9772,6 +9852,8 @@
     "notes": [
      {
       "t": "명사 앞에 쓰면 책임감 있는, 사고 문장에서는 원인이라는 뜻",
+      "why": "바탕 뜻은 그 일에 대해 답해야 하는. 맡은 일이면 책임자, 사고라면 그 일을 일으킨 원인이 됨",
+      "how": "주어가 폭풍처럼 사람이 아니면 원인",
       "ex": [
        {
         "en": "She is *a responsible employee*.",
@@ -9809,6 +9891,8 @@
      "notes": [
       {
        "t": "*charge*는 요금이라는 뜻도 있음, *free of charge*는 무료",
+       "why": "바탕 뜻은 짐을 지우다. 일을 지우면 맡기다, 돈을 지우면 요금을 물리다",
+       "how": "*in charge of*는 맡고 있다, *free of charge*는 무료",
        "ex": [
         {
          "en": "Parking is *free of charge*.",
@@ -10150,6 +10234,8 @@
     "notes": [
      {
       "t": "*adapt*와 *adopt*는 철자가 한 글자 차이라 주의",
+      "why": "*adapt*의 *apt*는 알맞은이라는 뜻이라 맞추다, *adopt*의 *opt*는 고르다라는 뜻이라 골라서 받아들이다",
+      "how": "*adapt* 뒤에는 *to*, *adopt* 뒤에는 바로 명사",
       "ex": [
        {
         "en": "We *adapted to* the new system.",
@@ -10161,7 +10247,10 @@
        }
       ]
      },
-     "to 없이 쓰면 조정하다라는 뜻 *adjust the settings*"
+     {
+      "t": "to 없이 쓰면 조정하다라는 뜻 *adjust the settings*",
+      "why": "바탕 뜻은 맞추다. 기계를 맞추면 조정하다, 나를 새 상황에 맞추면 적응하다"
+     }
     ]
    },
    "chunkEx": {
