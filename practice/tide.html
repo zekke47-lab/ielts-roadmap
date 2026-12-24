@@ -1233,10 +1233,17 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
   };
   // 지난번에 틀린 곳 (2026-12-24): 이 카드에서 전에 틀린 내 답 하나만 정답 첫 화면 왼쪽 아래에 보여 줌. 틀린 적이 없으면 나오지 않음
   const BAD=['partial','unknown','agreement','typo','miss','wrong'];
+  // 지난번에 틀린 곳은 지금 문제와 같은 표현(함께 쓰는 표현의 같은 줄)에서 틀린 것만 보임. 같은 카드의 다른 표현 기록은 헷갈려서 뺌 (2026-12-24 사용자 요청)
+  const rowsOf=(w,en,k)=>{
+    const ex=[{en:w.example,blank:w.blank},...(w.examples||[])], plain=t=>t.replaceAll('*','');
+    const hit=(t)=>Object.entries(w.chunkEx||{}).filter(([,x])=>(x.from||[]).some(i=>ex[i]&&t(ex[i]))||(x.add&&t({en:plain(x.add.en),blank:x.add.quiz?.blank}))).map(([n])=>n);
+    const byEn=hit(e=>e.en===en); return byEn.length?byEn:hit(e=>e.blank&&norm(e.blank)===norm(k));
+  };
+  const sameExpr=(w,x,c)=>norm(x.k)===norm(c.blank)||(()=>{const a=rowsOf(w,x.en,x.k), b=rowsOf(w,c.example,c.blank);return a.some(n=>b.includes(n));})();
   const lastWrong=(c)=>{
-    const id=c.parent||c.id;
+    const id=c.parent||c.id, w=data.words.find(x=>x.id===id)||c;
     const all=[...(srs[id]?.miss||[]),...readBox().filter(x=>x.id===id&&x.goal).map(x=>({at:x.t,a:x.answer,k:x.goal,en:x.original}))]
-      .filter(x=>!(x.en===c.example&&norm(x.a)===norm(typed))).sort((a,b)=>b.at-a.at);
+      .filter(x=>!(x.en===c.example&&norm(x.a)===norm(typed))&&sameExpr(w,x,c)).sort((a,b)=>b.at-a.at);
     const x=all[0]; if(!x)return '';
     const d=new Date(x.at), body=inlineAnswer({...c,example:x.en,blank:x.k,accept:[]},x.k,x.a);
     return `<div class="last-wrong"><span class="lw-label">지난번에 틀린 곳 <small>${d.getMonth()+1}월 ${d.getDate()}일</small></span><div class="lw-text">${body}</div></div>`;
@@ -2924,9 +2931,9 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
       if(g===1) lastMiss=cur.id;
     } 
     if(bundled&&srs[cur.id]){srs[cur.id].lastG=g;srs[cur.id].gh=[...(srs[cur.id].gh||[]),{d:today,g,s:[...run.idxs],gs:[...run.gs]}].slice(-6);}   // lastG: 다음 묶음 문장 수 / gh: 문장 추가 추천에 씀
-    if(mode==='write'&&typing&&producing(cur)&&cur.kind!=='fix'&&g<=2&&typed.trim()){   // 틀린 내 답은 최근 2개만 남김 (lastWrong)
+    if(mode==='write'&&typing&&producing(cur)&&cur.kind!=='fix'&&g<=2&&typed.trim()){   // 틀린 내 답은 최근 6개만 남김. 표현이 여러 개라 2개로는 서로 밀어냄 (lastWrong)
       const vc=view(cur), pid=cur.parent||cur.id;
-      if(srs[pid]&&BAD.includes(verdict(vc,typed)))srs[pid].miss=[...(srs[pid].miss||[]),{at:now,a:typed.trim(),k:answerOf(vc),en:vc.example}].slice(-2);
+      if(srs[pid]&&BAD.includes(verdict(vc,typed)))srs[pid].miss=[...(srs[pid].miss||[]),{at:now,a:typed.trim(),k:answerOf(vc),en:vc.example}].slice(-6);
     }
     if(cur.quizAdds?.length&&cur.kind==='word'&&srs[cur.id])srs[cur.id].mix??=Math.max(1,exSeen[cur.id]||0);
     if(repeat&&srs[cur.id])delete srs[cur.id].repeatLegacy;
