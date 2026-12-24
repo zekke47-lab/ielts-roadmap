@@ -780,6 +780,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
 .xps details.exko[open]{order:9;flex-basis:100%;display:flex;align-items:baseline;gap:10px}
 .xps details.exko[open]>summary{flex:none}
 .card .xps .exko-ko,.xps .exko-ko{margin:0;padding:0;font-size:14px;line-height:1.45;color:#d5ebe3}
+.xp-side{display:none;border-left:3px solid #e9cf8f88;border-radius:2px 8px 8px 2px;background:#e9cf8f12;color:#f1dfb6;font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:15px;line-height:1.5;padding:3px 13px;word-break:keep-all}
 .xp-fresh{font-size:11px;color:var(--muted)}
 .xp-soon{font-size:13px;color:var(--muted)}
 .xp-more{margin-top:5px;padding:1px 10px;min-height:22px;width:auto;border-radius:999px;border-color:var(--edge);background:transparent;color:#a9cbc0;font-size:11px}
@@ -860,6 +861,36 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
  .is-deck .answer-extra:not(.answer-side){grid-column:3;display:flex;flex-direction:column;min-height:0;margin:0}
  .is-deck .answer-extra>.xps{flex:0 1 auto;min-height:0;margin:0;padding:14px 22px;overflow:hidden}
  .is-deck .xp{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);gap:0 30px}
+ .is-deck .xps:has(details.exko[open]) .xp{grid-template-columns:minmax(0,25fr) minmax(0,75fr);gap:0 22px}
+ .is-deck .xps:has(details.exko[open]) .xp-ex{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);column-gap:22px}
+ .is-deck .xps:has(details.exko[open]) .xp-ex>:not(.xp-side){grid-column:1}
+ .is-deck .xps .xp-ex:has(details.exko[open])>.xp-side{display:block;grid-column:2;grid-row:1/span 2;align-self:stretch}
+ .is-deck .xps details.exko[open]{order:0;flex:none;gap:0}
+ .is-deck .xps:has(details.exko[open]) .xp-meta{gap:3px 8px}
+ .is-deck .xps:has(details.exko[open]) .exko-ctx{gap:0 10px}
+ .is-deck .xps details.exko[open]>.exko-ko{display:none}
+ .is-deck .xps.tight .xp{padding:6px 0}
+ .is-deck .xps.tight{padding-block:8px}
+ .is-deck .xps.tight .xp-en,.is-deck .xps.tight .xp-word{font-size:15.5px;line-height:1.36}
+ .is-deck .xps.tight .xp-exs{gap:5px}
+ .is-deck .xps.tight .xp-meta{margin-top:1px}
+ .is-deck .xps.tight .xp-side{font-size:14px;line-height:1.4;padding-block:1px}
+ .is-deck .xps.tight .xp-para{padding-top:6px}
+ .is-deck .xps.tighter .xp{padding:3px 0}
+ .is-deck .xps.tighter .xp-en,.is-deck .xps.tighter .xp-word{font-size:14px;line-height:1.3}
+ .is-deck .xps.tighter .xp-head:has(.xp-ko){column-gap:0}
+ .is-deck .xps.tighter .xp-ko{font-size:12px;line-height:1.3}
+ .is-deck .xps.tighter .xp-side{font-size:13px;line-height:1.32;padding-block:0}
+ .is-deck .xps.tighter .xp-more{margin-top:2px;min-height:19px}
+ .is-deck .xps.tighter :is(details.exko>summary,.exampleListen){min-height:19px;padding-block:0}
+ .is-deck .xps.tighter :is(.xp-fresh,.ctx-row+.ctx-row){display:none}
+ .is-deck .xps.tighter .xp-meta{flex-wrap:nowrap}
+ .is-deck .xps.tighter .ctx-topic{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .is-deck .xps.tighter .exko-ctx{flex:0 1 auto;min-width:0;flex-wrap:nowrap}
+ .is-deck .xps.tighter .ctx-row{min-width:0}
+ .is-deck .answer-tips.tight{font-size:12.5px;line-height:1.36;padding-block:7px}
+ .is-deck .answer-tips.tight .tip-notes{gap:4px}
+ .is-deck .answer-tips.tighter{font-size:12px;line-height:1.28;padding-block:5px}
  .is-deck .xp-head{padding-right:20px;border-right:1px solid var(--line)}
  .masthead .wrap{min-height:56px}
  .study-layout{gap:0 30px;padding-block:4px 18px}
@@ -1211,7 +1242,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     const n=list.length, used=new Set(), at=new Map(list.map((e,i)=>[e.en,i]));
     const seen=i=>i<seenN&&i!==now, next=now>=0?(now+1)%Math.max(1,n):seenN%Math.max(1,n), soon=i=>i===next&&!seen(i)&&i!==now;
     const quizEx=i=>({en:list[i].en,fresh:!seen(i)&&i!==now,html:exampleHtml({word:c.word,example:list[i].en,blank:list[i].blank},false)});
-    const line=e=>`<div class="xp-ex"><div class="xp-en">${e.html}</div><div class="xp-meta">${koBox(e.en)}${listenButton(e.en)}${e.fresh?'<span class="xp-fresh" title="나중에 빈칸 문제로 나옵니다">아직 안 푼 문장</span>':''}</div></div>`;
+    const line=e=>`<div class="xp-ex"><div class="xp-en">${e.html}</div><div class="xp-meta">${koBox(e.en)}${listenButton(e.en)}${e.fresh?'<span class="xp-fresh" title="나중에 빈칸 문제로 나옵니다">아직 안 푼 문장</span>':''}</div><div class="xp-side"></div></div>`;
     const ofRow=x=>[...x.from,...(x.add?.quiz?[x.add.en.replaceAll('*','')]:[])].map(en=>at.get(en)).filter(i=>i!==undefined);
     const mapped=new Set(own.flatMap(([,t])=>c.chunkEx?.[t]?ofRow(c.chunkEx[t]):[]));
     const room=lines.length===1?4:lines.length===2?2:1;
@@ -1947,6 +1978,9 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
   const cardEl = $('card');
   let answerPage = 0;
 
+  // PC 둘째 화면의 한글 뜻은 영어 문장 오른쪽 칸에 보임 (2026-12-24 사용자 요청). 넘치면 자르기 전에 글자·간격을 두 단계까지 줄임
+  const sideKo = (sheet) => sheet.querySelectorAll('.xp-ex').forEach((x) => { const b = x.querySelector('.xp-side'); if (b && !b.textContent) b.textContent = x.querySelector('.exko-ko')?.textContent || ''; });
+  const squeeze = (el) => { el.classList.remove('tight', 'tighter'); for (const k of ['tight', 'tighter']) if (el.clientHeight && el.scrollHeight > el.clientHeight + 2) el.classList.add(k); };
   const fitAnswer = () => {
     const viewport = cardEl.querySelector('.answer-viewport');
     if (!viewport || !viewport.clientWidth || !viewport.clientHeight) return;
@@ -1974,7 +2008,8 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
       // 왼쪽이 모자라면 '지난번에 틀린 곳'을 자리가 남은 오른쪽 아래로 옮김
       const lw = sheet.querySelector('.last-wrong');
       if (lw) { main.append(lw); if (side && main.scrollHeight > main.clientHeight + 2) side.append(lw); }
-      sheet.querySelectorAll('.answer-side > .answer-tips, .xps').forEach(markCut);
+      sideKo(sheet);
+      sheet.querySelectorAll('.answer-side > .answer-tips, .xps').forEach((el) => { el.classList.remove('cut'); el.querySelector(':scope > .cut-more')?.remove(); squeeze(el); markCut(el); });
       main.inert = answerPage > 0; if (side) side.inert = answerPage > 0; if (more) more.inert = answerPage === 0;
       const [prev, nextB] = [pager.firstElementChild, pager.lastElementChild];
       prev.disabled = answerPage === 0; nextB.disabled = answerPage === pages - 1;
