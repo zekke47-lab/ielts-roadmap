@@ -2161,7 +2161,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
 
     if (!open) {
       const box = typing && producing(c) && !(c.kind === 'fix' && c.skill === 'speaking') ? `<input type="text" id="ans" placeholder="${c.kind === 'fix' ? '고친 문장을 쓰세요' : '빈칸에 들어갈 영어를 쓰세요'}" autocomplete="off" autocapitalize="off" spellcheck="false">` : '';
-      const hintBtn = producing(c) && !hinted ? `<button id="hintBtn">첫 글자 힌트 보기</button>` : '';
+      const hintBtn = producing(c) && !hinted ? `<button id="hintBtn" title="단축키 Alt+H (맥은 Option+H)">첫 글자 힌트 보기 (Alt+H)</button>` : '';
       $('actions').innerHTML = box + `<button class="show" id="showBtn">정답 보기 (${box ? 'Enter' : '스페이스'})</button>` + hintBtn;
       $('showBtn').onclick = reveal;
       if ($('hintBtn')) $('hintBtn').onclick = () => { const v = $('ans') ? $('ans').value : ''; hinted = true; show(); if ($('ans')) $('ans').value = v; };
@@ -3046,6 +3046,10 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     if (!$('sigPanel').hidden) { if (e.key === 'Escape') { e.preventDefault(); closeSig(); } return; }
     if (!$('chunkPanel').hidden) { if (e.key === 'Escape') { e.preventDefault(); closeChunks(); } return; }
     if (!$('knownPanel').hidden) { if (e.key === 'Escape') { e.preventDefault(); closeKnown(); } return; }
+    // Alt+H: 쓰기 카드의 첫 글자 힌트. 입력칸 밖에서는 H만 눌러도 됨 (2026-12-24)
+    if (e.code === 'KeyH' && !open && modeOf(cur || {}) === 'write' && !e.ctrlKey && !e.metaKey && !e.shiftKey && (e.altKey || !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName))) {
+      const b = $('hintBtn'); if (e.altKey || b) e.preventDefault(); if (b && !e.repeat) { b.click(); $('ans')?.focus(); } return;
+    }
     // K: 예문의 '한글 뜻' 펼치기/접기. 빈칸 입력칸에 글자를 쓰는 중에는 Alt+K(맥은 Option+K)
     if (e.code === 'KeyK' && !e.ctrlKey && !e.metaKey && !e.shiftKey && (e.altKey || !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName))) {
       const boxes=[...cardEl.querySelectorAll('details.exko')].filter(d=>e.altKey||!d.closest('[inert]')), second=boxes[0]?.closest('.xps');   // 둘째 화면에서는 K로 그 화면의 뜻을 모두 폄
