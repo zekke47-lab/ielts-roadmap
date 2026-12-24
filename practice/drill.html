@@ -207,28 +207,13 @@ main>section{flex:none}
 .todayMeta{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none;white-space:nowrap;font-size:11px}
 .todayBadge{font-size:11px;line-height:1.2}
 #dailyList [data-today=done]{opacity:.82}
-#quiz{display:grid}
-.qhead{display:flex;flex-wrap:wrap;gap:10px;font-weight:650;color:var(--accent)}
-.qhead .sub{font-weight:500}
-.qopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:.45em}
-.qopts button b{color:var(--accent);flex:none;min-width:2.2em}
-.qopts button.ghost{color:var(--muted);font-size:.85em;background:none;box-shadow:inset 0 0 0 1px var(--edge)}
-.qinput{flex:1;padding:8px 10px}
-.qres>button{justify-self:start;background:#ffffff0c;margin-top:4px}
-.qev b{color:var(--accent);margin-right:8px}
 .ok{color:#86d2a8}
 .ng{color:#ff8580}
 #causes{flex-wrap:wrap;gap:6px}
 #causeTip{font-size:12px}
 .qBadge{flex:none;border-radius:6px;padding:2px 6px;background:#ffffff14}
-.qBadge.guessed{color:#e8c886;background:#e8c88618}
 #full{font-size:inherit}
 body.full header{padding:6px 0}
-.qopts.one{grid-template-columns:1fr;gap:4px}
-.qtext b{color:var(--accent);margin-right:4px;font-weight:600}
-#editor.hasQuiz #note{height:clamp(64px,10vh,200px)}
-body.full #editor.hasQuiz #note{height:clamp(90px,16vh,300px)}
-.qopts.one button{line-height:1.4;padding:.42em .75em;font-size:.98em;font-weight:400}
 header{padding:clamp(6px,1.1vh,14px) 0}
 #name{font:600 clamp(15px,1.2vw,20px)/1.3 var(--font);border-left:1px solid #3d4149;color:var(--muted);border-color:var(--edge)}
 #scope{margin-top:0}
@@ -266,23 +251,12 @@ footer{padding-top:6px;padding-bottom:8px}
 #memoPop label{display:block;font-size:13px;color:var(--accent);margin-bottom:5px}
 #memoPop #note{height:clamp(110px,20vh,220px);min-height:76px;border:0}
 #history{max-height:20vh;overflow:auto}
-#quiz,#causeBox{grid-column:1/-1;font-size:calc(16px*var(--z,1))}
-#quiz{margin:0;gap:.6em}
-.qhead,.qhead .sub,.qev b,.qres .sub{font-size:max(12px,.8em)}
-.qinst{line-height:1.45;margin-top:.3em}
-.qstep{margin:.55em 0 .45em}
-.qres{display:grid;font-size:1em}
-.qinput{font-size:1.05em}
+#causeBox{grid-column:1/-1;font-size:16px}
 #causes button{font-size:max(12px,.85em);padding:.4em .8em}
-.qfoot{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.qfoot .qstep{margin:0}
-.qfoot button{flex:none;font-size:max(12px,.85em);padding:.35em .9em}
-.qres{gap:.3em;line-height:1.45}
 #causeBox{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-top:.5em}
 #editor #causeBox>label{margin:0;font-size:max(12px,.85em)}
 #causes{margin:0}
 #causeTip{flex-basis:100%}
-#editor.hasQuiz #causeTip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 @media (max-height:760px){
  header{padding:5px 0}
@@ -325,16 +299,7 @@ button,select{font-weight:500}
 #mark{font-size:14px;font-weight:600}
 #rate{font-size:15px;font-weight:500}
 #editor label:not(.row label),#memoPop label,#editor #causeBox>label{font-weight:600}
-#editor.hasQuiz{padding-top:6px}
-.qcard{background:none;box-shadow:none;border-radius:0;padding:0}
-.qcard+.qcard{border-top:1px solid #ffffff14;padding-top:.8em;border-color:var(--line)}
-.qinst,.qstep,.qinst .sub{font-size:max(12.5px,.84em);color:var(--muted)}
-.qtext{font-size:1.36em;font-weight:600;line-height:1.38;letter-spacing:-.012em;margin:.2em 0 .1em;color:var(--hi)}
-.qopts button{justify-content:flex-start;text-align:left;white-space:normal;font-size:1.06em;font-weight:500;line-height:1.42;padding:.62em .8em;gap:.8em}
-.qopts.stack{grid-template-columns:1fr}
-.qopts:not(.one) button b{min-width:0;width:1.75em;height:1.75em;display:grid;place-items:center;font-size:.9em;font-weight:600;background:none;box-shadow:inset 0 0 0 1px #e6cfa580;border-radius:50%}
-.qopts.one button b{font-weight:500}
-.qev b,.ok,.ng,.qBadge,.todayBadge{font-weight:600}
+.ok,.ng,.qBadge,.todayBadge{font-weight:600}
 .qBadge{font-size:12px}
 #review button{font-size:14px;font-weight:500}
 #reviewText{font-size:13px}
@@ -391,14 +356,7 @@ main>section{border:1px solid #ffe9c42b;background:linear-gradient(170deg,#2a1e1
 #dict[aria-pressed=true]{background:none}
 #editor textarea,#editor #note:not(:focus),#memoPop #note{background:var(--field);box-shadow:none;border-radius:14px;padding:10px 14px}
 #editor textarea:focus,#editor #note:focus,#memoPop #note:focus{background:var(--field);box-shadow:0 0 0 1px var(--accent),0 0 0 4px #e6cfa51f}
-.qopts button{background:#e6cfa50d;border-radius:14px}
-.qopts button:hover:not(:disabled){background:#e6cfa524;color:var(--hi)}
-.qopts button:not(.ghost):hover:not(:disabled) b{color:var(--accent)}
-.qopts:not(.one) button:hover:not(:disabled) b{background:var(--accent);color:var(--on)}
-.qinput{background:var(--field);border-radius:14px;padding-inline:14px}
-.qev{background:none;border-left:2px solid var(--accent);border-radius:0;padding:.1em 0 .1em .9em}
-.qfoot button{background:none;box-shadow:inset 0 0 0 1px var(--edge);border-radius:999px}
-.why,.legend b,.legend i,.qBadge{color:#f3e8dc}
+.legend b,.legend i,.qBadge{color:#f3e8dc}
 #causes button{background:none;box-shadow:inset 0 0 0 1px var(--edge);border-radius:999px;color:var(--soft-ink)}
 #causes button:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--accent)}
 #causes button[aria-pressed=true]{background:var(--accent);color:var(--on);box-shadow:none}
@@ -474,10 +432,77 @@ select,option{background:#3d2b1e}
  #review>.row button{min-height:38px}
  #toast{top:70px}
 }
+
+/* ===== 탭 두 개 (2026-12-24): 구간 연습 = 어두운 판, 다시 풀기 = 밝은 시험지 ===== */
+#tabs{display:flex;flex:none;gap:4px;padding:4px;border-radius:999px;background:#120c08;box-shadow:inset 0 0 0 1px var(--edge)}
+#tabs button{font-size:16px;font-weight:600;padding:6px 18px;border-radius:999px;color:var(--muted)}
+#tabs #tabDrill[aria-selected=true]{background:#4a3626;color:var(--hi)}
+#tabs #tabRetry[aria-selected=true]{background:#f6ecdb;color:#2b1c12}
+#tabs small{font-size:12px;font-weight:600;border-radius:999px;padding:1px 8px;background:var(--accent);color:var(--on)}
+#retry{--fg:#2b1c12;--muted:#735d4b;--line:#dfcdb2;--edge:#bfa585;--accent:#8a5525;--hi:#2b1c12;
+ color-scheme:light;color:var(--fg);display:none;flex:1;min-height:0;overflow:auto;margin:10px 0 4px;padding:clamp(14px,2.4vh,28px) clamp(16px,2.4vw,40px);border-radius:var(--radius);background:#f6ecdb;flex-direction:column;gap:clamp(8px,1.5vh,16px);font-size:16px}
+body.retry #retry{display:flex}
+body.retry main>section,body.retry .grid,body.retry #split,body.retry footer>span:not(.rtk),body:not(.retry) .rtk{display:none}
+#retry button:hover:not(:disabled){background:#8a552514;color:var(--fg)}
+#retry button.rtMain,#retry button.rtMain:hover:not(:disabled){background:#4a2f1a;color:#fff3df;font-weight:600;border-radius:999px;padding:10px 24px;font-size:16px}
+#tabs #tabRetry[aria-selected=true] small{background:#4a2f1a;color:#fff3df}
+.rtCard>.rtMain,.rtCard>.rtSub{justify-self:start}
+#retry button.rtSub{box-shadow:inset 0 0 0 1px var(--edge);border-radius:999px;padding:7px 16px;font-size:14px}
+#retry p{color:var(--muted);line-height:1.6}
+#retry a{color:var(--accent)}
+.rtTop,.rtBar,.rtEnd{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;flex:none}
+.rtTop h2{font-size:22px}
+.rtSteps{display:flex;gap:6px 18px;margin-left:auto;font-size:14px;color:var(--muted)}
+.rtSteps b{color:var(--fg);font-weight:700;box-shadow:0 2px 0 var(--accent)}
+.rtBar{padding:10px 16px;border-radius:16px;background:#ead9bd}
+.rtBar .grow{min-width:180px}
+#retry #sound{order:0}
+#retry #volume{accent-color:#8a5525}
+.rtEnd{justify-content:flex-end;margin-top:auto;padding-top:4px}
+.rtCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 28px;align-items:start}
+.rtCard{border-top:2px solid var(--line);padding:12px 0 4px;display:grid;gap:8px;min-width:0}
+.rtCard.on{border-color:var(--accent)}
+.rtTag{font-size:13px;font-weight:600;color:var(--accent)}
+.rtCard:not(.on) .rtTag{color:var(--muted);font-weight:500}
+.rtQ{font-size:19px;font-weight:600;line-height:1.4}
+.rtOpts{display:grid;gap:4px}
+.rtOpts.letters{display:flex;flex-wrap:wrap;gap:8px}
+.rtOpts button{justify-content:flex-start;text-align:left;white-space:normal;font-size:16px;line-height:1.4;padding:7px 8px;gap:10px;border-radius:12px}
+.rtOpts button b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;box-shadow:inset 0 0 0 1px var(--edge)}
+.rtOpts.letters button{padding:4px}
+.rtOpts.letters button b{width:36px;height:36px;font-size:16px}
+#retry .rtOpts button[aria-pressed=true]{background:#ead9bd}
+#retry .rtOpts button[aria-pressed=true] b{background:#4a2f1a;color:#fff3df;box-shadow:none}
+.rtBox{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 20px;padding:10px 16px;border:1px solid var(--edge);border-radius:14px;font-size:16px}
+.rtBox b{margin-right:10px}
+#retry input.rtIn{width:100%;padding:9px 12px;border-radius:12px;background:#fffaf0;box-shadow:inset 0 0 0 1px var(--edge)}
+.rtSplit{display:grid;grid-template-columns:minmax(220px,30%) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:start}
+.rtLines{display:grid;gap:3px}
+.rtLines button{justify-content:flex-start;text-align:left;white-space:normal;font-size:16px;line-height:1.4;padding:6px 12px;border-radius:0 10px 10px 0;border-left:2px solid var(--line)}
+.rtOk{color:#23683f;font-weight:700}
+.rtNg{color:#a92f28;font-weight:700}
+.rtEv{border-left:3px solid var(--accent);padding-left:12px;line-height:1.5}
+.rtCauses{display:flex;flex-wrap:wrap;gap:6px}
+.rtCauses button{font-size:14px;border-radius:999px;padding:5px 12px;box-shadow:inset 0 0 0 1px var(--edge)}
+#retry .rtCauses button[aria-pressed=true]{background:#4a2f1a;color:#fff3df;box-shadow:none}
+.rtNote{font-size:14px;color:var(--muted);line-height:1.5}
+
+@media (max-height:760px){
+ #tabs button{padding:3px 14px;font-size:15px}
+ #retry{margin-top:7px;padding-block:12px}
+ .rtQ{font-size:17px}
+ .rtLines button{padding-block:3px;font-size:15px}
+}
+
+@media (max-width:970px){
+ #tabs button{font-size:14px;padding:5px 11px}
+ .rtSplit{grid-template-columns:1fr}
+ .rtSteps{margin-left:0;font-size:12px}
+}
 </style>
 </head><body>
 <main>
-<header><div class="grow brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 11v2 M6 7v10 M10 2v20 M14 6v12 M18 9v6 M22 11v2"/></svg><h1>구간 연습</h1><b class="grow cut" id="name">음원을 열어 주세요</b></div>
+<header><div class="grow brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 11v2 M6 7v10 M10 2v20 M14 6v12 M18 9v6 M22 11v2"/></svg><div id="tabs" role="tablist" aria-label="연습 종류"><button id="tabDrill" role="tab" aria-selected="true" title="소리를 구간별로 듣고 받아 적습니다">구간 연습</button><button id="tabRetry" role="tab" aria-selected="false" title="틀린 문제를 시험처럼 표시 없이 다시 풉니다 (Q)">다시 풀기<small id="retryDue" hidden></small></button></div><b class="grow cut" id="name">음원을 열어 주세요</b></div>
 <button id="libraryButton">음원 목록</button><button id="openFile">파일 고르기</button><button id="split" title="자동 문장 나누기 (A)">자동 나누기</button><button id="copy">기록 복사</button><button id="full" title="전체화면 (G)">전체화면</button><button id="settings" aria-label="설정" title="설정"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4l1-2h4l1 2 3 2 2 .1 2 3.5-1.6 2.4 1.6 2.4-2 3.5-2 .1-3 2-1 2h-4l-1-2-3-2-2-.1-2-3.5L3.6 12 2 9.6l2-3.5L6 6Z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0"/></svg></button><button id="help" aria-label="단축키 안내">?</button></header>
 <input hidden type="file" id="file" accept=".mp3,.wav,.m4a"><audio id="audio" preload="auto"></audio>
 <div id="warn" role="alert"></div><div class="sub" id="progress"></div>
@@ -504,12 +529,12 @@ select,option{background:#3d2b1e}
 <div class="row"><button id="compare" class="primary">비교</button><span class="sub">Ctrl + Enter</span></div></div>
 <div id="scriptBox"><div class="scriptHead"><label id="reference" for="script">대본</label></div><textarea id="script" rows="2" lang="en"></textarea></div>
 <div id="feedback" hidden></div>
-<div id="quiz" hidden></div>
 <div id="causeBox" hidden><label>틀린 원인</label><div class="row" id="causes"></div><div class="sub" id="causeTip"></div></div>
 </div></section>
-<aside><div class="row"><h2 class="grow" id="count">문장 목록</h2><button id="wrongNext" hidden>틀린 문제</button><button id="undoGrade" hidden>↶ 등급 취소</button><button id="allRows" hidden>전체 문장</button><button id="filter" aria-haspopup="dialog">오늘 복습</button></div><div class="listHint">문장을 클릭한 뒤 Space를 눌러 재생하세요.</div><div class="legend"><span><b>기호 = 연습 이유</b><i>✕</i>틀린 문제　<i>?</i>추측 정답　<i>♪</i>소리 연습</span><span><b>색 = 내 등급</b><i class="dot" style="--color:#ff8580"></i>다시　<i class="dot" style="--color:#f6b562"></i>어려움　<i class="dot" style="--color:#86d2a8"></i>알맞음　<i class="dot" style="--color:#7abaff"></i>쉬움</span></div><div id="items"></div></aside></div>
+<aside><div class="row"><h2 class="grow" id="count">문장 목록</h2><button id="undoGrade" hidden>↶ 등급 취소</button><button id="allRows" hidden>전체 문장</button><button id="filter" aria-haspopup="dialog">오늘 복습</button></div><div class="listHint">문장을 클릭한 뒤 Space를 눌러 재생하세요.</div><div class="legend"><span><b>기호 = 연습 이유</b><i>✕</i>틀린 문제　<i>?</i>추측 정답　<i>♪</i>소리 연습</span><span><b>색 = 내 등급</b><i class="dot" style="--color:#ff8580"></i>다시　<i class="dot" style="--color:#f6b562"></i>어려움　<i class="dot" style="--color:#86d2a8"></i>알맞음　<i class="dot" style="--color:#7abaff"></i>쉬움</span></div><div id="items"></div></aside></div>
+<div id="retry" role="tabpanel" aria-label="다시 풀기"></div>
 </main>
-<footer><span><kbd>Space</kbd>재생</span><span><kbd>M</kbd>구간 저장</span><span><kbd>D</kbd>받아쓰기</span><span><kbd>F</kbd>오늘 복습</span><span><kbd>Q</kbd>틀린 문제</span><span class="optional"><kbd>G</kbd>전체화면</span><span><kbd>1–4</kbd>등급</span><span><kbd>5</kbd>목록 ±</span><span><kbd>A</kbd>자동 나누기</span><span class="optional"><kbd>[ ]</kbd>배속</span><span class="optional"><kbd>?</kbd>도움말</span></footer>
+<footer><span class="rtk"><kbd>Space</kbd>대화 듣기</span><span class="rtk"><kbd>V</kbd>음소거</span><span class="rtk"><kbd>G</kbd>전체화면</span><span class="rtk"><kbd>Q</kbd>구간 연습 탭</span><span><kbd>Space</kbd>재생</span><span><kbd>M</kbd>구간 저장</span><span><kbd>D</kbd>받아쓰기</span><span><kbd>F</kbd>오늘 복습</span><span><kbd>Q</kbd>다시 풀기 탭</span><span class="optional"><kbd>G</kbd>전체화면</span><span><kbd>1–4</kbd>등급</span><span><kbd>5</kbd>목록 ±</span><span><kbd>A</kbd>자동 나누기</span><span class="optional"><kbd>[ ]</kbd>배속</span><span class="optional"><kbd>?</kbd>도움말</span></footer>
 <div id="toast" role="status" hidden></div>
 <dialog id="daily" aria-labelledby="dailyTitle"><div class="row"><h2 class="grow" id="dailyTitle">오늘 복습 · 전체 음원</h2><button id="dailyUndo" hidden>↶ 등급 취소</button><button id="dailyClose">닫기</button></div><div id="dailyInfo" role="status"></div><div id="dailyList"></div></dialog>
 <dialog id="replaceDialog"><form method="dialog"><h2>자동 문장 나누기</h2><p>새 구간을 저장하면 기존 문장과 학습 기록이 삭제됩니다. 같은 음원의 단어 기록이 있으면 무료로 다시 나눕니다.</p><div class="row"><button value="cancel" autofocus>취소</button><button value="replace" class="primary">기존 문장 지우고 새로 나누기</button></div></form></dialog>
@@ -544,8 +569,9 @@ A　자동 문장 나누기 (첫 전송은 유료입니다)
 마우스 휠　포인터 위치에서 확대 / 축소
 T　대본　　N　메모　　Delete　문장 삭제
 D　받아쓰기　　Ctrl + Enter　비교
-Q　모의고사에서 틀린 문제 구간으로 이동　　G　전체화면
-틀린 문제 구간에서는 ① 답 고르기 → ② 근거 문장 고르기 → ③ 결과 확인 뒤 틀린 원인을 고릅니다.
+Q　구간 연습 ↔ 다시 풀기 탭 바꾸기　　G　전체화면
+구간 연습 탭　못 들은 소리를 구간별로 받아 적습니다. M 구간을 고르면 받아쓰기가 저절로 켜집니다.
+다시 풀기 탭　모의고사에서 틀린 문제를 파형·시간·대본 없이 한 번 듣고 다시 풉니다. 답 → 근거 문장 → 결과와 틀린 원인 순서입니다.
 파형 아래 칸의 색은 내가 매긴 등급, 칸 위의 기호는 연습 이유입니다. ✕ 틀린 문제 · ? 추측 정답 · ♪ 소리 연습
 C　기록 복사　　F　전체 음원 복습　　Ctrl+Z　등급 취소　　?　도움말
 Esc　입력 종료 / 창 닫기
@@ -560,7 +586,7 @@ Tab으로 버튼을 선택하고 Enter로 실행하세요.</p><button class="pri
 const $=id=>document.getElementById(id), a=$('audio'), cv=$('wave'), ctx=cv.getContext('2d'), sc=$('scroll');
 const colors=['#b39d8c','#ff8580','#f6b562','#86d2a8','#7abaff'], grades=['미평가','다시','어려움','알맞음','쉬움'];
 let rows=[],cur=null,sel=null,duration=0,key='',title='',url='',version=0,peaks=null,scale=1,drag=null;
-let test=null,quizOpen={},wrongAt=-1;
+let test=null,autoDict=false;
 let speed=1,loop=false,dict=false,filter=false,playing=false,waiting=false,timer,alarm,toastTimer,token=0;
 const clamp=(x,l,h)=>Math.min(h,Math.max(l,x)),pad=x=>String(x).padStart(2,'0');
 function fmt(t){let n=Math.round(t*10);return pad(Math.floor(n/600))+':'+pad(Math.floor(n/10)%60)+'.'+n%10}
@@ -684,12 +710,14 @@ async function openDaily(msg=''){
   let items;
   try{items=dailyRows(k===key?rows:JSON.parse(localStorage.getItem(k))?.segments||[])}
   catch{skipped++;continue}
-  if(!items.length)continue;
-  files++;const done=items.filter(doneToday).length;completed+=done;total+=items.length-done;
+  const again=rtDue(k);
+  if(!items.length&&!again.length)continue;
+  files++;const done=items.filter(doneToday).length;completed+=done;total+=items.length-done+again.length;
   const group=document.createElement('section'),head=document.createElement('h3');
   const need=file&&!stored&&k!==key;
-  head.textContent=name+' · 남음 '+(items.length-done)+' · 완료 '+done+(need?' · 원본 연결 필요':'');
+  head.textContent=name+' · 남음 '+(items.length-done+again.length)+' · 완료 '+done+(need?' · 원본 연결 필요':'');
   group.append(head);
+  for(const x of again){const b=document.createElement('button');b.append(el('strong',null,'풀기'),el('span',null,'다시 풀기 탭'),el('small',null,x.label+' · '+x.round+'차'));b.onclick=()=>rtOpen(entry);group.append(b)}
   for(const r of items){
    const b=document.createElement('button'),label=document.createElement('strong'),time=document.createElement('span'),detail=document.createElement('small');
    label.textContent=r.label;
@@ -727,7 +755,7 @@ async function goDaily(entry,r,seq,original){
   if(key!==k)throw Error();
   const row=rows[r.index];
   if(!row||row.s!==r.s||Math.abs(row.e-r.e)>.5||row.marked!==r.marked||!inToday(row))return openDaily('목록이 바뀌어 갱신했습니다.');
-  d.close();filter=true;choose(row);center(row.s);
+  d.close();setTab('drill');filter=true;choose(row);center(row.s);
   $('items').querySelector('.active')?.scrollIntoView({block:'nearest'})
  }catch{dailyMessage('음원을 열 수 없습니다. 음원 목록에서 원본을 다시 연결해 주세요.')}
 }
@@ -775,10 +803,10 @@ function reviewUI(){
  let t=attempt(cur),f=t.first,can=canGrade(cur,t);
  $('member').textContent=cur.included?'5 목록 빼기':'5 목록 넣기';press('member',cur.included);
  $('reviewText').textContent=gradeName(cur)+(cur.included?' · 다음 복습 '+due(cur):'')+(todayLabel(cur)?' · '+todayLabel(cur):'')+
- (!f&&!t.graded&&quizRec(cur)?' · 문제 결과 추천 '+grades[quizRec(cur)]:'')+(f?' · 첫 '+f.count+'회 · '+(f.rates.map(n=>n+'×').join('/')||'재생 없음')+(t.graded?'':' · 추천 '+grades[f.rec]):dict?' · 재생 '+t.count+'회':'');
+ (f?' · 첫 '+f.count+'회 · '+(f.rates.map(n=>n+'×').join('/')||'재생 없음')+(t.graded?'':' · 추천 '+grades[f.rec]):dict?' · 재생 '+t.count+'회':'');
  for(let i=1;i<=4;i++){
  let b=$('g'+i);b.disabled=!can;
- const qr=f?0:quizRec(cur);b.classList.toggle('suggest',!t.graded&&(f?f.rec:qr)===i);
+ b.classList.toggle('suggest',!t.graded&&f?.rec===i);
  b.title=i===1?'오늘 다시, 내일 복습':proposedGrade(cur,t,i).due+' 복습'
  }
 }
@@ -834,7 +862,8 @@ function list(){
  let panel=document.createElement('div');panel.className='preview';
  let p=document.createElement('p');
  function show(open){
- if(externalQuestion)open=false;b.setAttribute('aria-expanded',String(open));panel.hidden=!open;
+ if(dict&&(r.marked||r.included)&&!(r.session?.date===today()&&r.session.first))open=false;   // 받아쓰기 전에는 대본을 펼치지 않음
+ b.setAttribute('aria-expanded',String(open));panel.hidden=!open;
  p.textContent=open?(part?part.text:r.text||'등록된 대본이 없습니다.') :'';
  }
  show(expanded===r);
@@ -868,7 +897,7 @@ function render(){
  $('writing').hidden=!dict;$('scriptBox').hidden=dict;$('feedback').hidden=true;$('history').open=false;
  press('dict',dict);$('allRows').hidden=!filter;
  $('script').value=dict?'':cur?.text||'';$('note').value=cur?.note||'';$('answer').value=cur?.draft||'';
- if(cur)times();scriptView();reviewUI();quizView();wrongLabel()
+ if(cur)times();scriptView();reviewUI();causeView();tabUI();
  historyView();list();draw();clock()
 }
 function stop(){
@@ -903,9 +932,11 @@ function check(){
  }
  alarm=setTimeout(check,clamp(left*1000-10,4,40))
 }
-a.onended=check;a.ontimeupdate=()=>{clock();if(playing)check()};
+a.onended=check;a.ontimeupdate=()=>{if(tab==='retry')return;clock();if(playing)check()};
 function toggle(){if(playing)stop();else start(true)}
-function choose(r,play=false,keepView=false,keepPreview=false){if(!keepPreview)expanded=null;manualView=false;stop();cue=null;cur=r;sel=null;a.currentTime=r.s;if(keepView){render();if(play)start(true);manualView=true;return}layout();if(play&&$('auto').checked)focusRow(r);else if(project(r.s)<sc.scrollLeft||project(r.s)>sc.scrollLeft+width())center(r.s);render();if(play)start(true)}
+function choose(r,play=false,keepView=false,keepPreview=false){
+ if(r!==cur){const practice=r.marked||r.included;if(practice&&!dict)dict=autoDict=true;else if(!practice&&autoDict)dict=autoDict=false}   // 연습 구간은 받아쓰기로 시작
+ if(!keepPreview)expanded=null;manualView=false;stop();cue=null;cur=r;sel=null;a.currentTime=r.s;if(keepView){render();if(play)start(true);manualView=true;return}layout();if(play&&$('auto').checked)focusRow(r);else if(project(r.s)<sc.scrollLeft||project(r.s)>sc.scrollLeft+width())center(r.s);render();if(play)start(true)}
 // Free listening changes the playback range without rebuilding the pinned editor.
 function refreshRange(){if(cur)clock();else render()}
 function jump(t){
@@ -1458,7 +1489,7 @@ $('libraryButton').onclick=openLibrary;
 $('libraryAdd').onclick=()=>{$('library').close();$('file').click()};
 
 function reset(){
- rememberPosition();openedAt=0;
+ rememberPosition();openedAt=0;rtQuit();
  manualView=false;subpixel=0;
  stop();cue=null;source=transcriptCache=null;version++;drag=null;rows=[];test=null;cur=sel=peaks=rms=cache=null;silences=[];folds=[];startAt=endAt=0;duration=0;scale=1;key='';filter=false;$('progress').textContent='';
  a.removeAttribute('src');a.load();if(url)URL.revokeObjectURL(url);url='';
@@ -1657,16 +1688,14 @@ function move(n){
  else i=clamp(i+n,0,v.length-1);
  choose(v[i],true)
 }
-function focusField(id){if(!cur)return say('문장을 먼저 저장하거나 선택해 주세요.');if(id==='script'&&linked(cur))return say('M 구간은 받아쓰기를 비교할 때 원문을 자동으로 찾습니다.');if(id==='script'&&!dict&&quizFor(cur).length)return say('문제가 있는 구간의 대본은 오른쪽 목록에서 문장을 눌러 펼쳐 보세요.');if(id==='script'&&dict){dict=false;render()}$(id).focus()}
-// 오답 복습 (2026-12-21): 세트와 같은 이름의 모의고사(tests/이름.json)가 있으면, 고른 구간에 걸린 문제를 다시 풀고 근거 문장을 고르게 함.
-// 모의고사 결과(ieltscbt:res:)가 있으면 틀린 문제를 표시함. 틀린 원인은 구간마다 다섯 가지 중 하나로 저장함.
+function focusField(id){if(!cur)return say('문장을 먼저 저장하거나 선택해 주세요.');if(id==='script'&&linked(cur))return say('M 구간은 받아쓰기를 비교할 때 원문을 자동으로 찾습니다.');if(id==='script'&&dict){dict=false;render()}$(id).focus()}
+// 세트와 같은 이름의 모의고사(tests/이름.json)와 그 결과(ieltscbt:res:)가 있으면 틀린 문제를 '다시 풀기' 탭에서 다시 풀게 함 (2026-12-24, 이전에는 구간 안에서 풀었음).
 const CAUSES=['소리를 못 들음','들었지만 뜻을 모름','질문·보기를 잘못 읽음','바꿔 말하기 연결 못 함','철자·답 형식 실수'];
 const CAUSE_TIPS=['받아쓰기(D)로 그 소리를 다시 들어 보세요.','대본을 펼쳐 문장 뜻을 확인한 뒤 다시 들어 보세요.','문제가 무엇을 묻는지 한 줄로 적어 보세요.','근거 문장과 정답 보기에서 같은 뜻인 부분을 짚어 보세요.','그 단어의 철자를 써 보세요.'];
 const qnorm=s=>String(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
 function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;return x}
+// 예전에 구간 안에서 푼 기록. 새로 쓰지 않고 기록 복사와 첫 복습일 계산에만 씀.
 function quizStore(){try{return JSON.parse(localStorage.getItem('drill-ui:quiz:'+test.id))||{}}catch{return {}}}
-function quizSave(all){try{localStorage.setItem('drill-ui:quiz:'+test.id,JSON.stringify(all))}catch{say('문제 기록을 저장하지 못했습니다.')}}
-function lastTry(q){const l=quizStore()[q.n]||[];const t=l.at(-1);return t&&t.date===today()&&!quizOpen[q.n]?t:null}
 const lines=()=>rows.filter(r=>(test?.external||!r.marked)&&r.text);
 function findEvidence(ev){
  const parts=String(ev||'').split(/\.\.\.|…/).map(qnorm).filter(x=>x.length>3),out=[];
@@ -1710,10 +1739,10 @@ function loadExternalTest(){
      opts:options.map((text,i)=>({key:String.fromCharCode(65+i),text})),answer:[answer],evidence:r.text,ev:[[r.s,r.e]],mine:'',taken:recorded,wrong,guessed,
      source:'https://ielts-up.com/listening/ielts-listening-sample-11.3.html',external:true});
  }
- test={id:'ielts-up-11-3:'+key,qs,external:true};wrongAt=-1;quizOpen={};render()
+ test={id:'ielts-up-11-3:'+key,qs,external:true};render();rtArrive()
 }
 async function loadTest(name,id){
- test=null;wrongAt=-1;quizOpen={};
+ test=null;
  try{
   const res=await fetch('tests/'+encodeURIComponent(name)+'.json',{cache:'no-store'});if(!res.ok)return;
   const T=await res.json();if(id!==version||T.skill!=='listening')return;
@@ -1725,95 +1754,219 @@ async function loadTest(name,id){
    const answer=[].concat(it.answer).map(String),mine=String(done?.answers?.[it.n]||'');
    qs.push({n:it.n,text:String(it.text||''),type:g.type,group:g.title||'',inst:new DOMParser().parseFromString(String(g.instructions||'').replace(/<br\s*\/?>/gi,' '),'text/html').body.textContent.replace(/\s+/g,' ').trim(),maxWords:g.maxWords||0,opts,answer,evidence:String(it.evidence||''),skill:String(it.skill||''),ev:findEvidence(it.evidence),mine,taken:!!done,wrong:!!done&&!answer.some(x=>qnorm(x)===qnorm(mine))});
   }
-  test={id:T.id,qs};render()
+  test={id:T.id,qs};render();rtArrive()
  }catch{test=null}
 }
 const optLabel=(q,v)=>{if(!v)return '(빈칸)';const o=q.opts.find(o=>o.key===v);return o?v+' ('+o.text+')':v};
 const isAns=(q,v)=>q.answer.some(x=>qnorm(x)===qnorm(v));
 const hits=(q,s,e)=>q.ev.some(([a,b])=>a<e-.05&&b>s+.05);
 function quizFor(r){return test&&r?test.qs.filter(q=>hits(q,r.s-.3,r.e+.3)):[]}
-function quizRec(r){const qs=quizFor(r);if(!qs.length)return 0;const t=qs.map(lastTry);if(t.some(x=>!x||x.evPick===undefined))return 0;return t.every(x=>x.right&&x.evOk)?3:1}
-function candidates(q){
- const s=Math.min(...q.ev.map(x=>x[0])),e=Math.max(...q.ev.map(x=>x[1])),mid=(s+e)/2;
- return lines().filter(r=>r.s>=s-22&&r.s<=e+12).sort((x,y)=>Math.abs(x.s-mid)-Math.abs(y.s-mid)).slice(0,6).sort((x,y)=>x.s-y.s)
-}
-function record(q,patch){
- const all=quizStore(),l=all[q.n]||(all[q.n]=[]);let t=l.at(-1);
- if(!t||t.date!==today()||quizOpen[q.n]){t={date:today()};l.push(t);delete quizOpen[q.n]}
- Object.assign(t,patch);all[q.n]=l.slice(-30);quizSave(all);quizView();reviewUI()
-}
-function quizView(){
- const box=$('quiz'),here=dict?[]:quizFor(cur);box.replaceChildren();box.hidden=!here.length;
- $('causeBox').hidden=!cur;
- for(const q of here){
-  const t=lastTry(q),card=el('div','qcard'),head=el('div','qhead');
-  head.append(el('span',null,'Q'+q.n+' · '+q.group.replace(/^Questions?\s*/,'문제 ')));
-  if(q.taken)head.append(el('span','why',q.guessed?'? 추측 정답':q.external?'✕ 오답·근거 실패 기록':q.wrong?'✕ 시험에서 틀린 문제':'시험에서 맞힌 문제'));
-  const n=(quizStore()[q.n]||[]).length;if(n)head.append(el('span','sub','다시 푼 횟수 '+n+'회'));
-  if(q.inst&&(!t||t.pick===undefined)){const inst=el('div','qinst',q.inst+(q.maxWords?' (최대 '+q.maxWords+'단어)':''));if(q.source){const link=el('a','sub',' · 원문 ↗');link.href=q.source;link.target='_blank';link.rel='noopener';link.title='원문 문항과 보기 (현재 카드는 의미를 유지해 재구성)';inst.append(link)}card.append(inst)}
-  const qt=el('div','qtext');qt.append(el('b',null,q.n+'. '),document.createTextNode(q.text));card.append(qt);
-  if(!t||t.pick===undefined){
-   card.append(el('div','qstep',q.type==='match'?'① 구간을 듣고(Space) 위 지시문에 맞는 보기를 고르세요.':'① 구간을 듣고(Space) 답을 고르세요.'));
-   if(q.opts.length){const o=el('div','qopts'+(q.opts.length<5&&here.length<2?' stack':''));for(const x of q.opts){const b=el('button');b.append(el('b',null,x.key),el('span',null,x.text));b.onclick=()=>record(q,{pick:x.key,right:isAns(q,x.key)});o.append(b)}card.append(o)}
-   else{const row=el('div','row'),inp=el('input','qinput'),ok=el('button','primary','확인');inp.lang='en';inp.placeholder='들은 답을 적어 주세요';ok.onclick=()=>record(q,{pick:inp.value.trim(),right:isAns(q,inp.value)});inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok.click()}};row.append(inp,ok);card.append(row)}
-  }else if(t.evPick===undefined){
-   card.append(el('div','qres','내 답: '+optLabel(q,t.pick)+' — 맞았는지는 근거를 고른 뒤 보여 드립니다.'),el('div','qstep','② 그 답의 근거가 된 문장을 고르세요.'));
-   const o=el('div','qopts one');
-   for(const r of candidates(q)){const b=el('button');b.append(el('b',null,fmt(r.s)),el('span',null,r.text));b.onclick=()=>record(q,{evPick:r.s,evOk:hits(q,r.s,r.e)});o.append(b)}
-   const none=el('button','ghost','근거를 못 찾겠습니다');none.onclick=()=>record(q,{evPick:null,evOk:false});o.append(none);card.append(o)
-  }else{
-   const res=el('div','qres');
-   const a1=el('div');a1.append(el('span',t.right?'ok':'ng',t.right?'● 답 맞음':'● 답 틀림'),document.createTextNode(' · 내 답 '+optLabel(q,t.pick)+' / 정답 '+q.answer.map(v=>optLabel(q,v)).join(' 또는 ')));
-   const picked=t.evPick==null?null:lines().find(r=>Math.abs(r.s-t.evPick)<.01);
-   const a2=el('div');a2.append(el('span',t.evOk?'ok':'ng',t.evOk?'● 근거 찾음':'● 근거 못 찾음'),document.createTextNode(t.evOk?'':' · 내가 고른 문장: '+(picked?picked.text:'없음')));
-   res.append(a1,a2);
-   const ev=el('div','qev');ev.append(el('b',null,'정답 근거'),el('span',null,q.ev.map(([s])=>lines().find(r=>r.s===s)?.text).filter(Boolean).join(' … ')||q.evidence));res.append(ev);
-   const extra=[q.taken&&!q.external?'시험 때 내 답: '+optLabel(q,q.mine):'',q.skill?'노린 약점: '+q.skill:''].filter(Boolean).join('　·　');if(extra)res.append(el('div','sub',extra));
-   const foot=el('div','qfoot');foot.append(el('div','qstep',t.right&&t.evOk?'③ 맞았습니다. 아래 등급은 3 알맞음을 추천합니다.':'③ 아래에서 틀린 원인을 하나 고르세요. 등급은 1 다시를 추천합니다.'));
-   const again=el('button','ghost','다시 풀기');again.onclick=()=>{quizOpen[q.n]=true;quizView();reviewUI()};foot.append(again);res.append(foot);
-   card.append(res)
-  }
-  box.append(card)
- }
- const pending=!dict&&!!cur&&here.some(q=>{const t=lastTry(q);return !t||t.evPick===undefined});if(!dict&&cur)$('scriptBox').hidden=!!here.length||linked(cur);
- $('editor').classList.toggle('hasQuiz',!!here.length);$('causeBox').hidden=!cur||pending;   // 문제를 다 풀기 전에는 대본을 가림
+function causeView(){
+ $('causeBox').hidden=!cur||!!quizFor(cur).length;   // 문제가 연결된 구간의 원인은 다시 풀기 탭에서 고름
  const c=$('causes');c.replaceChildren();if(!cur)return;
- CAUSES.forEach((name,i)=>{const b=el('button',null,name);press_(b,cur.cause===i+1);b.title=CAUSE_TIPS[i];b.onclick=()=>{cur.cause=cur.cause===i+1?0:i+1;save();quizView();list()};c.append(b)});
- $('note').placeholder=here.length?'더 남길 내용(헷갈린 소리, 바꿔 말한 표현 등)을 적어 주세요.':cur.cause>1?'IELTSLab처럼 문제가 연결되지 않은 음원이면, 여기에 문제와 보기를 붙여 넣어 두고 복습 때 다시 풀어 보세요.':'원인 버튼으로 고른 뒤, 더 남길 내용(헷갈린 소리 등)을 적어 주세요.';
+ CAUSES.forEach((name,i)=>{const b=el('button',null,name);press_(b,cur.cause===i+1);b.title=CAUSE_TIPS[i];b.onclick=()=>{cur.cause=cur.cause===i+1?0:i+1;save();causeView();list()};c.append(b)});
+ $('note').placeholder=quizFor(cur).length?'더 남길 내용(헷갈린 소리, 바꿔 말한 표현 등)을 적어 주세요.':cur.cause>1?'IELTSLab처럼 문제가 연결되지 않은 음원이면, 여기에 문제와 보기를 붙여 넣어 두고 복습 때 다시 풀어 보세요.':'원인 버튼으로 고른 뒤, 더 남길 내용(헷갈린 소리 등)을 적어 주세요.';
  $('causeTip').textContent=cur.cause?'다음 복습: '+CAUSE_TIPS[cur.cause-1]:'이 구간에서 막힌 이유를 하나 고르면 복습 목록과 기록 복사에 함께 남습니다.';
- memoTab();fitQuiz()
+ memoTab()
 }
 // 메모는 평소에 접어 둠. 메모에 정답 힌트가 있을 수 있어 내용 대신 있음 표시만 보임 (2026-12-22)
 function memoTab(){const on=!!cur?.note.trim();$('memoTab').innerHTML='<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v12l-6 6H5Z M13 21v-6h6 M9 8h6 M9 12h3"/></svg>'+(on?'메모 있음':'메모 쓰기');$('memoTab').classList.toggle('has',on)}
-// 문제 칸을 스크롤 없이 채우는 가장 큰 글자 크기를 고름. 아주 작은 창에서만 스크롤이 남음.
-function fitQuiz(){
- const e=$('editor');if(e.hidden||$('quiz').hidden){e.style.removeProperty('--z');return}
- e.scrollTop=0;
- for(let z=1.12;z>=.74;z-=.04){e.style.setProperty('--z',z.toFixed(2));if(e.scrollHeight<=e.clientHeight)return}
- if(innerWidth<=560)e.style.setProperty('--z','.95')   // 휴대폰은 줄여도 스크롤이 남으므로 읽기 쉬운 크기로 둠
-}
-new ResizeObserver(fitQuiz).observe($('editor').parentElement);document.fonts?.ready.then(()=>{fitQuiz();draw()});
+document.fonts?.ready.then(draw);
 $('memoTab').onclick=()=>$('note').focus();
 function quizCopy(){
- if(!test)return '';const all=quizStore(),out=[];
- for(const q of test.qs){const l=all[q.n]||[],t=l.at(-1);if(!t&&!q.wrong)continue;
-  out.push('Q'+q.n+(q.taken?(q.external?' · 기존 기록: '+(q.guessed?'추측 정답':'오답·근거 실패'):' · 시험: '+(q.wrong?'틀림':'맞음')+'(내 답 '+optLabel(q,q.mine)+')'):'')+(t?' · 다시 풀기 '+t.date+': 답 '+(t.right?'맞음':'틀림')+', 근거 '+(t.evOk?'찾음':'못 찾음')+' (총 '+l.length+'회)':' · 아직 다시 풀지 않음')+(q.skill?' · 노린 약점: '+q.skill:''))}
+ if(!test)return '';const old=quizStore(),all=rtStore(),out=[];
+ for(const q of test.qs){
+  const tries=(all[q.group]||[]).filter(x=>x.qs[q.n]),t=tries.at(-1),o=(old[q.n]||[]).at(-1);if(!t&&!o&&!q.wrong)continue;
+  const r=t?.qs[q.n],line=(d,x)=>d+': 답 '+(x.right?'맞음':'틀림')+', 근거 '+(x.evOk?'찾음':'못 찾음');
+  out.push('Q'+q.n+(q.taken?(q.external?' · 기존 기록: '+(q.guessed?'추측 정답':'오답·근거 실패'):' · 시험: '+(q.wrong?'틀림':'맞음')+'(내 답 '+optLabel(q,q.mine)+')'):'')+(t?' · 다시 풀기 '+tries.length+'차 '+line(t.date,r)+(r.cause?', 원인 '+CAUSES[r.cause-1]:'')+(t.plays>1?', '+t.plays+'번 들음':''):' · 표시 없이 다시 풀지 않음')+(o?' · 구간 안에서 푼 기록 '+line(o.date,o):'')+(q.skill?' · 노린 약점: '+q.skill:''))}
  return out.length?'\n[문제 다시 풀기]\n'+out.join('\n'):''
 }
 // 구간 종류: 'q' = 틀린 문제의 근거 구간(또는 소리 외 원인), 's' = 소리 연습 구간
 function kindOf(r){if(!(r.marked||r.included))return '';const w=quizFor(r).filter(q=>q.wrong);if(w.length)return 'q';if(quizFor(r).some(q=>q.guessed))return 'p';if(r.cause>1)return 'q';return 's'}
 function press_(b,v){b.setAttribute('aria-pressed',String(v))}
-function nextWrong(){
- if(!test)return say('이 음원에 연결된 모의고사 문제가 없습니다.');
- const pool=test.qs.filter(q=>q.wrong).length?test.qs.filter(q=>q.wrong):test.qs;
- if(!pool.length)return say('문제가 없습니다.');
- wrongAt=(wrongAt+1)%pool.length;const q=pool[wrongAt];
- if(!q.ev.length)return say('Q'+q.n+'의 근거 문장을 대본에서 찾지 못했습니다.');
- const own=rows.filter(r=>(r.marked||r.included)&&hits(q,r.s,r.e));
- const r=own[0]||rows.find(r=>!r.marked&&hits(q,r.s,r.e));
- filter=false;dict=false;choose(r);center(r.s);say('Q'+q.n+(q.wrong?(q.external?' · 오답·근거 실패 기록':' · 시험에서 틀린 문제'):'')+' ('+(wrongAt+1)+'/'+pool.length+')')
+// ===== 다시 풀기 탭 (2026-12-24) =====
+// 모의고사에서 틀린(또는 찍어서 맞힌) 문제가 있는 묶음만, 파형·M 표시·시간·대본 없이 대화를 끊지 않고 듣고 다시 풂.
+// 맞힌 문제는 시험처럼 함께 띄우기만 하고 채점·기록하지 않음. 1차는 다음 날, 2차는 1차 일주일 뒤, 두 번이면 끝(답을 외우게 되므로).
+// 기록: drill-ui:retry:<시험 id> = { 묶음 이름: [{ date, plays, qs:{ 번호:{pick,right,evPick,evOk,cause} } }] }
+const RT_ROUNDS=2,RT_GAP=7;
+let tab='drill',rt=null,rtTimer=0,rtWant='';
+function rtStore(){try{return JSON.parse(localStorage.getItem('drill-ui:retry:'+test.id))||{}}catch{return {}}}
+function rtSave(all){try{localStorage.setItem('drill-ui:retry:'+test.id,JSON.stringify(all));return true}catch{say('기록을 저장하지 못했습니다.');return false}}
+const rtName=g=>g.id.replace(/^Questions?\s*/,'문제 ')||'문제';
+function rtShift(date,n){const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+n);return [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-')}
+function rtGroups(){
+ if(!test||!duration)return [];
+ const L=rows.filter(r=>!r.marked&&r.text.trim()).sort((x,y)=>x.s-y.s),map=new Map(),blocks=[];
+ // 문제 읽는 시간(8초 넘는 빈 곳)을 기준으로 대화를 나눔
+ for(const r of L){const b=blocks.at(-1);if(b&&r.s-b.e<=8){b.rows.push(r);b.e=Math.max(b.e,r.e)}else blocks.push({rows:[r],e:r.e})}
+ for(const q of test.qs){if(!map.has(q.group))map.set(q.group,{id:q.group,qs:[]});map.get(q.group).qs.push(q)}
+ const all=[...map.values()].map(g=>{const ev=g.qs.flatMap(q=>q.ev);return {...g,targets:g.qs.filter(q=>(q.wrong||q.guessed)&&q.ev.length),from:Math.min(...ev.map(x=>x[0])),to:Math.max(...ev.map(x=>x[1]))}});
+ return all.filter(g=>g.targets.length).map(g=>{
+  // 같은 대화에 다른 묶음이 있으면, 앞 묶음의 마지막 근거 뒤부터 다음 묶음의 첫 근거 앞까지만 들려줌
+  const before=Math.max(-1,...all.filter(x=>x!==g&&x.to<=g.from+.05).map(x=>x.to)),after=Math.min(Infinity,...all.filter(x=>x!==g&&x.from>=g.to-.05).map(x=>x.from));
+  const part=blocks.filter(b=>b.rows.some(r=>r.s<g.to&&r.e>g.from)).flatMap(b=>b.rows).filter(r=>r.s>=before-.05&&r.e<=after+.05);
+  return {...g,rows:part,s:part[0]?.s,e:Math.max(...part.map(r=>r.e))}
+ }).filter(g=>g.rows.length)
 }
-function wrongLabel(){const b=$('wrongNext');b.hidden=!test;if(!test)return;const w=test.qs.filter(q=>q.wrong).length;b.textContent=w?'틀린 문제 ('+w+')':'문제 풀기 ('+test.qs.length+')';b.title=test.external?'기존 오답·근거 파악 실패 구간으로 차례로 이동합니다 (Q)':test.qs.some(q=>q.taken)?'시험에서 틀린 문제의 구간으로 차례로 이동합니다 (Q)':'모의고사 결과가 없어 모든 문제를 차례로 보여 줍니다 (Q)'}
+function rtState(g){
+ const l=rtStore()[g.id]||[];
+ if(l.length>=RT_ROUNDS)return {l,round:RT_ROUNDS,due:''};
+ if(l.length)return {l,round:l.length+1,due:rtShift(l.at(-1).date,RT_GAP)};
+ const seen=g.targets.map(q=>(quizStore()[q.n]||[]).at(-1)?.date||'').sort().at(-1);
+ return {l,round:1,due:seen?rtShift(seen,1):today()}
+}
+function rtDue(k){
+ try{return (JSON.parse(localStorage.getItem('drill-retrydue:'+k))||[]).filter(x=>x.due&&x.due<=today())}catch{return []}
+}
+async function rtOpen(entry){
+ $('daily').close();
+ if(entry.k===key)return setTab('retry');
+ rtWant=entry.k;
+ if(!entry.file)return preset(entry.k.slice(6));
+ try{const f=await audioStore('get',entry.k);if(!f)throw Error();local(f,false)}catch{rtWant='';say('음원 목록에서 원본을 다시 연결해 주세요.')}
+}
+function rtArrive(){if(rtWant&&rtWant===key){rtWant='';setTab('retry')}}
+function rtHush(){clearInterval(rtTimer);rtTimer=0;if(tab==='retry')a.pause();if(rt)rt.playing=false}
+function rtQuit(){rtHush();rt=null}
+function setTab(t){
+ if(t===tab)return;
+ stop();const lost=rt&&rt.step!=='res';rtQuit();tab=t;
+ document.body.classList.toggle('retry',t==='retry');
+ $('tabDrill').setAttribute('aria-selected',String(t==='drill'));$('tabRetry').setAttribute('aria-selected',String(t==='retry'));
+ const u=new URL(location.href);if(t==='retry')u.searchParams.set('tab','retry');else u.searchParams.delete('tab');try{history.replaceState(null,'',u)}catch{}
+ if(t==='drill'){
+  $('loop').before($('sound'));rate(speed);scale=1;layout();
+  if(cur)choose(cur);else if(duration){a.currentTime=startAt;render()}
+  if(lost)say('풀던 문제는 저장하지 않았습니다.')
+ }else tabUI()
+ document.activeElement?.blur?.()
+}
+function tabUI(){
+ const gs=rtGroups(),n=gs.filter(g=>{const d=rtState(g).due;return d&&d<=today()}).length;
+ $('retryDue').hidden=!n;$('retryDue').textContent='오늘 '+n;
+ if(test&&key)try{localStorage.setItem('drill-retrydue:'+key,JSON.stringify(gs.map(g=>{const x=rtState(g);return {label:rtName(g),round:x.round,due:x.due}})))}catch{}
+ if(tab==='retry'&&!rt)rtHome(gs)
+}
+// 새 화면을 그리기 전에 음량 조절 막대를 먼저 빼 둠(지워지지 않게)
+function rtDraw(...nodes){const box=$('retry'),top=box.scrollTop;$('transport').append($('sound'));box.replaceChildren(...nodes.filter(Boolean));box.querySelector('.rtBar')?.append($('sound'));box.scrollTop=top}
+function rtBtn(cls,text,fn){const b=el('button',cls,text);b.onclick=()=>{b.blur();fn()};return b}
+function rtHome(gs=rtGroups()){
+ const top=el('div','rtTop');top.append(el('h2',null,'틀린 문제 다시 풀기'));
+ if(!gs.length){
+  const p=el('p');
+  if(!duration)p.textContent='음원 목록에서 모의고사 음원을 열어 주세요.';
+  else if(!test)p.textContent='이 음원에는 연결된 모의고사 문제가 없습니다.';
+  else if(!test.qs.some(q=>q.taken)){p.append('이 브라우저에 모의고사 결과가 없습니다. ');const l=el('a',null,'연습장에서 먼저 풀어 주세요');l.href='index.html';p.append(l,'.')}
+  else p.textContent='다시 풀 문제가 없습니다.';
+  return rtDraw(top,p)
+ }
+ const cards=el('div','rtCards');
+ for(const g of gs){
+  const x=rtState(g),ready=x.due&&x.due<=today(),c=el('div','rtCard'+(ready?' on':'')),last=x.l.at(-1);
+  c.append(el('div','rtTag',!x.due?'두 번 모두 풀었습니다':x.round+'차 · '+(ready?'오늘 풀기':x.due===addDays(1)?'내일 풀기':x.due+'에 풀기')),el('div','rtQ',rtName(g)),
+   el('div',null,g.targets.map(q=>(q.wrong?'✕ ':'? ')+q.n+'번').join('　')));
+  if(last){const v=Object.values(last.qs);c.append(el('div','rtNote',x.l.length+'차 결과 ('+last.date+') · 답 '+v.filter(q=>q.right).length+'/'+v.length+' · 근거 '+v.filter(q=>q.evOk).length+'/'+v.length))}
+  const row=el('div','rtBar');row.className='row';
+  row.append(rtBtn(ready?'rtMain':'rtSub',ready?'풀기 시작':x.due?'지금 풀기':'한 번 더 풀기',()=>rtBegin(g)));
+  if(last)row.append(rtBtn('rtSub','지난 결과 보기',()=>{rt={g,step:'res',rec:last,index:x.l.length-1};rtView()}));
+  c.append(row);cards.append(c)
+ }
+ rtDraw(top,el('p',null,'시험처럼 대화를 한 번 듣고 답을 고릅니다. 파형, 시간, 대본은 보이지 않습니다. ✕는 틀린 문제, ?는 찍어서 맞힌 문제입니다. 맞힌 문제는 함께 띄우기만 하고 채점하지 않습니다.'),cards)
+}
+function rtBegin(g){rt={g,step:'ask',picks:{},ev:{},plays:0,heard:false,playing:false,i:0,warned:false};$('retry').scrollTop=0;rtView()}
+function rtPlay(s,e,done){
+ stop();rtHush();a.currentTime=Math.max(0,s);a.playbackRate=1;preparePlaybackSound();
+ const mine=rt;mine.playing=true;
+ a.play().catch(()=>{if(rt===mine){rtHush();say('재생할 수 없습니다. 음원을 확인해 주세요.');rtView()}});
+ rtTimer=setInterval(()=>{if(a.ended||a.currentTime>=e){rtHush();done?.()}},40)
+}
+function rtListen(){
+ rt.plays++;rtPlay(rt.g.s-.5,rt.g.e+.3,()=>{rt.heard=true;rtView()});rtView()
+}
+function rtSpace(){
+ if(!rt)return say('풀 문제를 먼저 골라 주세요.');
+ if(rt.step!=='ask')return;
+ if(rt.playing)return say('시험처럼 멈추지 않고 끝까지 듣습니다.');
+ if(rt.heard)return say('이미 들었습니다. 답을 확정해 주세요.');
+ rtListen()
+}
+function rtHead(){
+ const top=el('div','rtTop'),steps=el('div','rtSteps');
+ top.append(rtBtn('rtSub','← 목록',()=>{rtQuit();tabUI()}),el('h2',null,rtName(rt.g)));
+ [['ask','1. 듣고 답하기'],['ev','2. 근거 찾기'],['res','3. 결과와 원인']].forEach(([k,t])=>steps.append(el(k===rt.step?'b':'span',null,t)));
+ top.append(steps);return top
+}
+function rtView(){({ask:rtAsk,ev:rtEvidence,res:rtResult})[rt.step]()}
+function rtAsk(){
+ const g=rt.g,q0=g.qs[0],bar=el('div','rtBar'),cards=el('div','rtCards');
+ if(rt.playing)bar.append(rtBtn('rtSub','그만 듣기',()=>{rtHush();rt.plays--;rtView()}));
+ else if(!rt.heard)bar.append(rtBtn('rtMain','▸ 대화 듣기',rtListen));
+ else bar.append(rtBtn('rtSub','처음부터 다시 듣기',rtListen));
+ bar.append(el('span','grow',rt.playing?'듣는 중입니다. 들으면서 답을 고르세요.':rt.heard?'다 들었습니다. 답을 확정해 주세요.':'문제를 먼저 읽고 시작하세요. 멈추지 않고 한 번에 나옵니다.'));
+ let box=null;
+ if(q0.type==='match'){box=el('div','rtBox');for(const o of q0.opts){const d=el('div');d.append(el('b',null,o.key),o.text);box.append(d)}}
+ for(const q of g.qs){
+  const on=g.targets.includes(q),c=el('div','rtCard'+(on?' on':'')),t=el('div','rtQ',q.n+'. '+q.text);
+  c.append(el('div','rtTag',on?(q.wrong?'✕ 틀린 문제':'? 찍어서 맞힌 문제'):'맞힌 문제 · 비워 둬도 됩니다'),t);
+  if(q.opts.length){
+   const o=el('div','rtOpts'+(q.type==='match'?' letters':''));
+   for(const x of q.opts){const b=rtBtn(null,'',()=>{rt.picks[q.n]=rt.picks[q.n]===x.key?'':x.key;rt.warned=false;rtView()});b.append(el('b',null,x.key));if(q.type!=='match')b.append(el('span',null,x.text));b.setAttribute('aria-label',q.n+'번 '+x.key+' '+x.text);press_(b,rt.picks[q.n]===x.key);o.append(b)}
+   c.append(o)
+  }else{const i=el('input','rtIn');i.lang='en';i.autocomplete='off';i.spellcheck=false;i.placeholder='들은 답을 적어 주세요';i.value=rt.picks[q.n]||'';i.oninput=()=>{rt.picks[q.n]=i.value;rt.warned=false};c.append(i)}
+  cards.append(c)
+ }
+ const end=el('div','rtEnd'),ok=rtBtn('rtMain','답 확정',()=>{
+  const empty=g.targets.filter(q=>!(rt.picks[q.n]||'').trim());
+  if(empty.length&&!rt.warned){rt.warned=true;return say(empty.map(q=>q.n+'번').join(', ')+' 답이 비어 있습니다. 한 번 더 누르면 빈칸으로 확정합니다.')}
+  rtHush();rt.step='ev';$('retry').scrollTop=0;rtView()
+ });
+ ok.disabled=!rt.heard||rt.playing;if(ok.disabled)end.append(el('span','rtNote','대화를 끝까지 들으면 확정할 수 있습니다.'));end.append(ok);
+ rtDraw(rtHead(),bar,q0.inst?el('p',null,q0.inst+(q0.maxWords?' (최대 '+q0.maxWords+'단어)':'')):null,box,cards,end)
+}
+function rtEvidence(){
+ const q=rt.g.targets[rt.i],split=el('div','rtSplit'),left=el('div','rtCard on'),right=el('div','rtLines');
+ left.append(el('div','rtTag','근거 찾기 '+(rt.i+1)+' / '+rt.g.targets.length),el('div','rtQ',q.n+'. '+q.text),el('div',null,'내 답: '+optLabel(q,(rt.picks[q.n]||'').trim())),el('div','rtNote','이 문제의 답을 알려 주는 문장을 고르세요. 맞았는지는 모두 고른 뒤에 보여 드립니다.'));
+ const pick=(r)=>{
+  rt.ev[q.n]=r?{evPick:r.text,evOk:hits(q,r.s,r.e)}:{evPick:'',evOk:false};$('retry').scrollTop=0;
+  if(++rt.i<rt.g.targets.length)return rtView();
+  const rec={date:today(),plays:rt.plays,qs:{}};
+  for(const t of rt.g.targets){const v=(rt.picks[t.n]||'').trim();rec.qs[t.n]={pick:v,right:!!v&&isAns(t,v),...rt.ev[t.n],cause:0}}
+  const all=rtStore(),l=all[rt.g.id]||(all[rt.g.id]=[]);l.push(rec);rtSave(all);
+  rt={g:rt.g,step:'res',rec,index:l.length-1};tabUI();rtView()
+ };
+ for(const r of rt.g.rows)right.append(rtBtn(null,r.text,()=>pick(r)));
+ left.append(rtBtn('rtSub','근거를 못 찾겠습니다',()=>pick(null)));
+ split.append(left,right);rtDraw(rtHead(),split)
+}
+function rtResult(){
+ const cards=el('div','rtCards'),bar=el('div','rtBar'),v=Object.values(rt.rec.qs),x=rtState(rt.g);
+ bar.append(el('span','grow','답 '+v.filter(q=>q.right).length+'/'+v.length+' · 근거 '+v.filter(q=>q.evOk).length+'/'+v.length+' · 들은 횟수 '+rt.rec.plays+'회'+(x.due?' · 다음은 '+x.due:' · 이 묶음은 끝났습니다. 다음에는 새 음원으로 확인하세요.')));
+ for(const q of rt.g.targets){
+  const r=rt.rec.qs[q.n];if(!r)continue;
+  const c=el('div','rtCard on'),a1=el('div'),a2=el('div'),ev=el('div','rtEv',rt.g.rows.filter(l=>hits(q,l.s,l.e)).map(l=>l.text).join(' … ')||q.evidence);
+  a1.append(el('span',r.right?'rtOk':'rtNg',r.right?'✓ 답 맞음':'✕ 답 틀림'),' · 내 답 '+optLabel(q,r.pick)+(r.right?'':' / 정답 '+q.answer.map(k=>optLabel(q,k)).join(' 또는 ')));
+  a2.append(el('span',r.evOk?'rtOk':'rtNg',r.evOk?'✓ 근거 찾음':'✕ 근거 못 찾음'),r.evOk?'':' · 고른 문장: '+(r.evPick||'없음'));
+  c.append(el('div','rtQ',q.n+'. '+q.text),a1,a2,ev);
+  const more=[q.taken&&!q.external?'시험 때 내 답: '+optLabel(q,q.mine):'',q.skill?'노린 약점: '+q.skill:''].filter(Boolean).join(' · ');if(more)c.append(el('div','rtNote',more));
+  const row=el('div','rtCauses');row.append(rtBtn(null,'▸ 근거 문장 듣기',()=>rtPlay(Math.min(...q.ev.map(e=>e[0])),q.ev.length>1?Math.max(...q.ev.map(e=>e[1])):q.ev[0][1])));c.append(row);
+  if(!r.right||!r.evOk){
+   const why=el('div','rtCauses');
+   CAUSES.forEach((name,i)=>{const b=rtBtn(null,name,()=>{r.cause=r.cause===i+1?0:i+1;const all=rtStore(),t=all[rt.g.id]?.[rt.index];if(t?.qs[q.n]){t.qs[q.n].cause=r.cause;rtSave(all)}rtView()});press_(b,r.cause===i+1);why.append(b)});
+   c.append(el('div','rtTag','왜 틀렸는지 하나 고르세요'),why);
+   if(r.cause===1)c.append(rtBtn('rtMain','구간 연습에서 받아쓰기 →',()=>rtDictate(q)));
+   else if(r.cause)c.append(el('div','rtNote',['','대본의 뜻을 확인한 뒤 근거 문장을 다시 들어 보세요.',CAUSE_TIPS[2],CAUSE_TIPS[3],CAUSE_TIPS[4]][r.cause-1]))
+  }
+  cards.append(c)
+ }
+ rtDraw(rtHead(),bar,cards)
+}
+// 소리를 못 들은 문장은 이미 저장한 M 구간이 있으면 그 구간을, 없으면 근거 문장을 연습 목록에 넣고 엶
+function rtDictate(q){
+ const r=rows.find(r=>r.marked&&hits(q,r.s,r.e))||rows.find(r=>hits(q,r.s,r.e));if(!r)return say('근거 문장을 찾지 못했습니다.');
+ const added=!r.included;if(added){r.included=true;if(!r.srs)r.srs=newReview();save()}
+ setTab('drill');filter=false;choose(r);center(r.s);
+ say(added?'연습 목록에 넣었습니다. 듣고 받아 적어 보세요.':'듣고 받아 적어 보세요.')
+}
 function toggleFull(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>say('전체화면을 열 수 없습니다. F11을 눌러 주세요.'))}
 document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'전체화면 끄기':'전체화면';document.body.classList.toggle('full',!!document.fullscreenElement)});
 let buttons={
@@ -1822,20 +1975,23 @@ let buttons={
  slow:()=>rate(speed-.1),fast:()=>rate(speed+.1),rate:()=>speed===1&&lastRate===1?say('먼저 배속을 조절해 주세요.'):rate(speed===1?lastRate:1),
  in:()=>zoom(scale*2),out:()=>zoom(scale/2),fit:()=>{manualView=false;zoom(1)},mark,copy,compare,
  del:()=>{if(cur&&confirm('현재 문장과 받아쓰기 기록을 삭제하시겠습니까?')){stop();rows.splice(rows.indexOf(cur),1);cur=null;layout();save();render()}},
- dict:()=>{expanded=null;dict=!dict;render();if(dict&&cur)$('answer').focus()},
- filter:()=>openDaily(),wrongNext:nextWrong,full:toggleFull
+ dict:()=>{expanded=null;autoDict=false;dict=!dict;render();if(dict&&cur)$('answer').focus()},
+ filter:()=>openDaily(),full:toggleFull
 };
 for(let [id,fn] of Object.entries(buttons))$(id).onclick=fn;
-const shortcuts={Space:'play',KeyR:'again',KeyL:'loop',BracketLeft:'slow',BracketRight:'fast',Backslash:'rate',IntlBackslash:'rate',Equal:'in',NumpadAdd:'in',Minus:'out',NumpadSubtract:'out',Digit0:'fit',KeyM:'mark',KeyD:'dict',Delete:'del',KeyC:'copy',KeyF:'filter',KeyQ:'wrongNext',KeyG:'full'};
+$('tabDrill').onclick=()=>setTab('drill');$('tabRetry').onclick=()=>setTab('retry');
+const shortcuts={Space:'play',KeyR:'again',KeyL:'loop',BracketLeft:'slow',BracketRight:'fast',Backslash:'rate',IntlBackslash:'rate',Equal:'in',NumpadAdd:'in',Minus:'out',NumpadSubtract:'out',Digit0:'fit',KeyM:'mark',KeyD:'dict',Delete:'del',KeyC:'copy',KeyF:'filter',KeyG:'full'};
 document.addEventListener('keydown',e=>{
- if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.code==='KeyZ'&&!e.isComposing&&!e.target.matches('input,textarea,select,[contenteditable]')&&(!document.querySelector('dialog[open]')||$('daily').open)){
+ if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.code==='KeyZ'&&(tab==='drill'||$('daily').open)&&!e.isComposing&&!e.target.matches('input,textarea,select,[contenteditable]')&&(!document.querySelector('dialog[open]')||$('daily').open)){
   e.preventDefault();if(!e.repeat)undoGrade();return
  }
  if(e.isComposing||e.keyCode===229||document.querySelector('dialog[open]'))return;
  let input=e.target.matches('input,textarea,select,[contenteditable]');
  if(e.key==='Escape'){e.target.blur();return}
- if(e.ctrlKey&&e.key==='Enter'){e.preventDefault();if(!e.repeat)compare();return}
+ if(e.ctrlKey&&e.key==='Enter'&&tab==='drill'){e.preventDefault();if(!e.repeat)compare();return}
  if(input||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.code==='KeyQ'){e.preventDefault();if(!e.repeat)setTab(tab==='retry'?'drill':'retry');return}
+ if(tab==='retry'&&!['KeyG','KeyV'].includes(e.code)&&e.key!=='?'){if(e.code==='Space'){e.preventDefault();if(!e.repeat)rtSpace()}return}
  let code=e.code,fn=buttons[shortcuts[code]];
  if(code==='KeyV')fn=toggleMute;
  if(e.key==='?')fn=buttons.help;
@@ -1848,12 +2004,12 @@ document.addEventListener('keydown',e=>{
  if(fn){e.preventDefault();if(!e.repeat||/Arrow|Bracket|Minus|Equal/.test(code))fn()}
 });
 let calendarDay=today();
-function syncDate(){if(calendarDay!==today()){calendarDay=today();syncUndo();reviewUI();list();if($('daily').open)openDaily()}}
+function syncDate(){if(calendarDay!==today()){calendarDay=today();syncUndo();reviewUI();list();tabUI();if($('daily').open)openDaily()}}
 window.addEventListener('focus',syncDate);setInterval(syncDate,30000);
 for(let id of ['auto','compact']){
  try{$(id).checked=localStorage.getItem('drill-ui:'+id)!=='off'}catch{}
  $(id).onchange=()=>{try{localStorage.setItem('drill-ui:'+id,$(id).checked?'on':'off')}catch{}
  if(id==='compact'){scale=1;layout();if(duration&&(a.currentTime<startAt||a.currentTime>endAt))jump(startAt);draw()}}
 }
-render();let setName=new URLSearchParams(location.search).get('set');if(setName)preset(setName);
+render();let setName=new URLSearchParams(location.search).get('set');if(new URLSearchParams(location.search).get('tab')==='retry')setTab('retry');if(setName)preset(setName);
 </script></body></html>
