@@ -671,7 +671,7 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
 .answer-tips .tip-words dt{font-weight:700}
 .answer-tips .tip-words dd{margin:0}
 .answer-tips .tip-notes{text-align:left}
-.answer-tips .tip-notes+.tip-words{margin-top:8px;padding-top:8px;border-top:1px solid #514b6a}
+.answer-tips .tip-more+.tip-words{margin-top:8px;padding-top:8px;border-top:1px solid #514b6a}
 .answer-tips .tip-notes>div{display:grid;grid-template-columns:20px 18px minmax(0,1fr);padding:1px 0}
 .answer-tips .tip-notes i{font-style:normal}
 .answer-tips .tip-notes p{margin:0}
@@ -689,6 +689,9 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
 .pv-card .answer-tips .tip-tab{min-height:26px}
 .pv-card.pv2 .answer-tips .para-list li,.pv-card.pv2 .answer-tips .para-ex>div{padding:0}
 .pv-card.pv2 .answer-tips .para-ex{margin-top:4px;padding-top:4px}
+#peek .tip-more{display:none!important}
+.answer-tips.folded :is(.tip-words,.tip-tabs,.tip-panel[data-tip="para"]){display:none!important}.answer-tips.folded .tip-panel[data-tip="tip"]{display:block!important}.pv-card .answer-tips.folded{grid-template-columns:minmax(0,1fr)!important}
+.answer-tips .tip-more{display:block;width:100%;margin-top:7px;padding:5px 10px;border:1px dashed #7ff0cd55;border-radius:10px;background:none;color:var(--accent);font:inherit;font-size:12.5px;cursor:pointer}.answer-tips .tip-more:hover{background:#7ff0cd14}
 .answer-tips .para-list{list-style:none;margin:0;padding:0}
 .answer-tips .para-list li{padding:2px 0}
 .answer-tips .para-list b,.answer-tips .para-ex b{font-weight:700}
@@ -886,6 +889,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
  .is-deck .answer-side>.answer-tips{display:flex;flex-direction:column;flex:0 1 auto;min-height:0;margin:0!important}
  .is-deck .answer-side .tip-panel{flex:0 1 auto;min-height:0;overflow:hidden}
  .is-deck .answer-side .tip-panel[data-tip="tip"]{flex-shrink:0;max-height:62%}
+ .is-deck .answer-side .answer-tips.folded .tip-panel[data-tip="tip"]{flex-shrink:1;max-height:none}
  .is-deck .answer-extra:not(.answer-side){grid-column:3;display:flex;flex-direction:column;min-height:0;margin:0}
  .is-deck .answer-extra>.xps{flex:0 1 auto;min-height:0;margin:0;padding:14px 22px;overflow:hidden}
  .is-deck .xp{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);gap:0 30px}
@@ -1198,18 +1202,27 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     w.level=ratings[w.id].startsWith('1')?1:2;
   }
   const tier=c=>c.level||(['필수 연어','핵심 청크'].includes(c.group)?1:2);
+  // 관련 단어·패러프레이징 접기 (2026-12-24 사용자 요청)
+  let tipOpen=load('tipOpen',false)===true;
+  const foldText=(n)=>n+(tipOpen?' 접기 (M)':' 보기 (M)');
+  const toggleTips=()=>{
+    tipOpen=!tipOpen; save('tipOpen',tipOpen);
+    $('card').querySelectorAll('.answer-tips').forEach(d=>{const b=d.querySelector('.tip-more'); if(b){d.classList.toggle('folded',!tipOpen); b.textContent=foldText(b.dataset.name);}});
+    requestAnimationFrame(()=>{ if($('card').classList.contains('pv-card'))fitPv(false); else fitAnswer(); });
+  };
   const answerTips=(c,first=[])=>{
     // 학습 팁 (2026-12-22): vocab.json의 tips. words는 '단어  뜻' 줄, notes는 '📌 1. …' 메모. *맞는 영어* !틀린 영어!
     const tm=t=>esc(t).replace(/\*([^*]+)\*/g,'<b>$1</b>').replace(/!([^!]+)!/g,'<s>$1</s>');
     const tw=c.tips?.words||[], tn=c.tips?.notes||[], points=[...first,...tw,...tn];
-    // 2026-12-24: 접지 않고 모두 보임. 칸에 다 안 들어가면 잘린 상자에만 '잘린 부분 보기 (M)'가 생기고 팝업으로 뜸 (markCut)
+    // 2026-12-24: 메모(notes)는 늘 보이고, 관련 단어와 패러프레이징은 접혀 있다가 M으로 폄 (toggleTips, 고른 상태를 기억). 칸에 다 안 들어가면 잘린 상자에만 '잘린 부분 보기 (Shift+M)'가 생기고 팝업으로 뜸 (markCut)
+    const foldName=[tw.length&&'관련 단어',c.para&&'패러프레이징'].filter(Boolean).join('·'), fold=foldName?`<button type="button" class="tip-more" data-name="${foldName}" title="단축키 M">${foldText(foldName)}</button>`:'', fc=foldName&&!tipOpen?' folded':'';
     const lines=first.map(t=>'<div class="tip-when">'+esc(t)+'</div>').join('')
       +(tn.length?'<div class="tip-notes">'+tn.map((t,i)=>`<div><span>${i?'':'📌'}</span><i>${i+1}.</i><p>${tm(t)}</p></div>`).join('')+'</div>':'')
-      +(tw.length?'<dl class="tip-words">'+tw.map(x=>`<dt>${esc(x.en)}</dt><dd>${esc(x.ko)}</dd>`).join('')+'</dl>':'');
-    if(!c.para)return points.length?'<div class="pair answer-tips"><div class="tip-heading">학습 팁</div>'+lines+'</div>':'';
+      +fold+(tw.length?'<dl class="tip-words">'+tw.map(x=>`<dt>${esc(x.en)}</dt><dd>${esc(x.ko)}</dd>`).join('')+'</dl>':'');
+    if(!c.para)return points.length?'<div class="pair answer-tips'+fc+'"><div class="tip-heading">학습 팁</div>'+lines+'</div>':'';
     // 패러프레이징 (2026-12-22): vocab.json의 para. PC에서는 학습 팁과 두 상자로 함께 보이고, 폰에서만 탭(고른 탭은 기억)
     const on=tipTab==='para', mark=t=>esc(t).replace(/\*([^*]+)\*/g,'<b>$1</b>'), p=c.para;
-    return '<div class="pair answer-tips has-para"><div class="tip-tabs">'
+    return '<div class="pair answer-tips has-para'+fc+'"><div class="tip-tabs">'
       +`<button type="button" class="tip-tab" data-tip="tip" aria-pressed="${!on}">학습 팁</button><button type="button" class="tip-tab" data-tip="para" aria-pressed="${on}" title="단축키 P">패러프레이징 (P)</button></div>`
       +`<div class="tip-panel" data-tip="tip"${on?' hidden':''}><div class="tip-heading tip-wide">학습 팁</div>${lines}</div>`
       +`<div class="tip-panel" data-tip="para"${on?'':' hidden'}><div class="tip-heading tip-wide">패러프레이징</div><ul class="para-list">${p.list.map(x=>`<li><b>${esc(x.en)}</b> <span>${esc(x.ko)}</span>${x.miss?'<em title="모의고사에서 못 알아본 표현">내가 놓친 표현</em>':''}</li>`).join('')}</ul>`
@@ -1219,7 +1232,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
   const markCut=(el)=>{
     el.classList.remove('cut'); el.querySelector(':scope > .cut-more')?.remove();
     if(!el.clientHeight||el.scrollHeight<=el.clientHeight+2)return;
-    const b=document.createElement('button'); b.type='button'; b.className='cut-more'; b.title='단축키 M'; b.textContent='잘린 부분 보기 (M)';
+    const b=document.createElement('button'); b.type='button'; b.className='cut-more'; b.title='단축키 Shift+M'; b.textContent='잘린 부분 보기 (Shift+M)';
     el.classList.add('cut'); el.append(b);
   };
   const openPeek=(html)=>{ $('peekBody').innerHTML=html; if(!$('peek').open)$('peek').showModal(); $('peekBody').scrollTop=0; };
@@ -1246,6 +1259,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
       if(at!==answerPage){answerPage=at;fitAnswer();}
     });
   };
+  $('card').addEventListener('click',(e)=>{const b=e.target.closest?.('.tip-more');if(b){toggleTips();b.blur();}});
   $('card').addEventListener('click',(e)=>{const b=e.target.closest?.('.tip-tab');if(!b)return;setTipTab(b.dataset.tip);b.blur();});   // blur: 스페이스·Enter 단축키가 계속 먹도록
   const showLinks=c=>{
     const lines=[...(c.chunks||[]).map(t=>[c.levels?.[t]||tier(c),t]),...(c.moreLinks||[]).map(t=>[1,t])];
@@ -3112,7 +3126,8 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
     if (e.ctrlKey || e.altKey || e.metaKey) return;
     // M: 잘린 상자가 있을 때만 전체 내용을 팝업으로 (한 번 더 누르면 닫힘)
-    if (e.code === 'KeyM' && !e.shiftKey && cutNow().length) { e.preventDefault(); if (!e.repeat) peekCut(cutNow()); return; }
+    if (e.code === 'KeyM' && !e.shiftKey && [...cardEl.querySelectorAll('.tip-more')].some(b => b.offsetParent && !b.closest('[inert]'))) { e.preventDefault(); if (!e.repeat) toggleTips(); return; }
+    if (e.code === 'KeyM' && cutNow().length) { e.preventDefault(); if (!e.repeat) peekCut(cutNow()); return; }
     // P: 학습 팁 ↔ 패러프레이징 탭 (탭이 보이는 좁은 화면에서만)
     if (e.code === 'KeyP' && !e.shiftKey && cardEl.querySelector('.tip-tab')?.offsetParent) { e.preventDefault(); if (!e.repeat) setTipTab(tipTab === 'para' ? 'tip' : 'para'); return; }
     // Left / right arrows navigate explanation pages without grading the card.
