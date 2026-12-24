@@ -1234,10 +1234,20 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
   // 지난번에 틀린 곳 (2026-12-24): 이 카드에서 전에 틀린 내 답 하나만 정답 첫 화면 왼쪽 아래에 보여 줌. 틀린 적이 없으면 나오지 않음
   const BAD=['partial','unknown','agreement','typo','miss','wrong'];
   // 지난번에 틀린 곳은 지금 문제와 같은 표현(함께 쓰는 표현의 같은 줄)에서 틀린 것만 보임. 같은 카드의 다른 표현 기록은 헷갈려서 뺌 (2026-12-24 사용자 요청)
-  const rowsOf=(w,en,k)=>{
+  const rowsOf=(w,en,k)=>{   // chunkEx.from은 위에서 번호 대신 문장으로 바뀌어 있음
     const ex=[{en:w.example,blank:w.blank},...(w.examples||[])], plain=t=>t.replaceAll('*','');
-    const hit=(t)=>Object.entries(w.chunkEx||{}).filter(([,x])=>(x.from||[]).some(i=>ex[i]&&t(ex[i]))||(x.add&&t({en:plain(x.add.en),blank:x.add.quiz?.blank}))).map(([n])=>n);
+    const hit=(t)=>Object.entries(w.chunkEx||{}).filter(([,x])=>(x.from||[]).some(en=>{const e=ex.find(y=>y.en===en);return e&&t(e);})||(x.add&&t({en:plain(x.add.en),blank:x.add.quiz?.blank}))).map(([n])=>n);
     const byEn=hit(e=>e.en===en); return byEn.length?byEn:hit(e=>e.blank&&norm(e.blank)===norm(k));
+  };
+  // 정답 화면의 학습 팁은 방금 푼 표현의 것만 보임 (2026-12-24 사용자 요청). 기본 표현이면 tips.notes, 필수·권장 표현이면 chunkEx[표현].notes
+  // chunkEx의 notes에 숫자를 쓰면 tips.notes의 그 번째 메모를 함께 씀. notes가 없으면 팁 상자를 안 보임
+  const tipsFor=(c)=>{
+    const w=data.words.find(x=>x.id===(c.parent||c.id));
+    if(!w?.levels||modeOf(c)!=='write')return c;
+    const rows=rowsOf(w,c.example,c.blank);
+    if(!rows.length||rows.some(n=>w.levels[n]===0))return c;
+    const all=w.tips?.notes||[], notes=rows.flatMap(n=>w.chunkEx[n].notes||[]).map(n=>typeof n==='number'?all[n]:n).filter(Boolean);
+    return {...c,tips:{notes:notes.filter((n,i)=>notes.indexOf(n)===i)}};
   };
   const sameExpr=(w,x,c)=>norm(x.k)===norm(c.blank)||(()=>{const a=rowsOf(w,x.en,x.k), b=rowsOf(w,c.example,c.blank);return a.some(n=>b.includes(n));})();
   const lastWrong=(c)=>{
@@ -2154,7 +2164,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     }
     if (open && c.kind !== 'fix') {
       if (typing && producing(c)) h += lastWrong(c);
-      extra += answerTips(c, c.signalRole ? [c.signalRole] : []);
+      extra += answerTips(tipsFor(c), c.signalRole ? [c.signalRole] : []);
       if (c.syn && !c.para) h += `<div class="syn">같은 뜻(알아보기용): ${esc(c.syn)}</div>`;
       // 집중 복습 카드는 원래 카드의 예문 목록과 본 횟수를 씀
       const src = c.kind === 'retry' && data.words.find((w) => w.id === c.parent) || c, all = src === c ? list : exList(src);

@@ -237,7 +237,23 @@
         "are reserved for"
        ]
       }
-     }
+     },
+     "notes": [
+      {
+       "t": "그 용도로 정해 두었다는 뜻이라 다른 사람은 쓸 수 없음",
+       "ex": [
+        {
+         "k": "지문",
+         "en": "Two rooms *are set aside for* exam students only."
+        },
+        {
+         "k": "문제",
+         "en": "*Any student* can use these two rooms.",
+         "r": "FALSE"
+        }
+       ]
+      }
+     ]
     }
    },
    "levels": {
@@ -336,7 +352,22 @@
         "is open to"
        ]
       }
-     }
+     },
+     "notes": [
+      {
+       "t": "*be available to* 뒤는 쓰는 사람, *be available for* 뒤는 용도",
+       "ex": [
+        {
+         "en": "The hall *is available to* residents.",
+         "ko": "주민이 쓸 수 있음"
+        },
+        {
+         "en": "The hall *is available for* parties.",
+         "ko": "파티용으로 쓸 수 있음"
+        }
+       ]
+      }
+     ]
     }
    },
    "levels": {
@@ -444,6 +475,9 @@
      "from": [
       0,
       1
+     ],
+     "notes": [
+      "수동태라 be를 빼면 틀림 !must preserved! *must be preserved*"
      ]
     },
     "well preserved (잘 보존된)": {
@@ -582,7 +616,11 @@
         "makes it difficult for"
        ]
       }
-     }
+     },
+     "notes": [
+      1,
+      "부사 *hardly*는 거의 ~않다라는 뜻이라 여기에 못 씀 !make it hardly!"
+     ]
     }
    }
   },
@@ -692,12 +730,31 @@
      "from": [
       2,
       4
+     ],
+     "notes": [
+      0
      ]
     },
     "exclusively through + 경로 (~을 통해서만)": {
      "from": [
       3,
       5
+     ],
+     "notes": [
+      {
+       "t": "그 방법 말고는 없다는 뜻",
+       "ex": [
+        {
+         "k": "지문",
+         "en": "Tickets are sold *exclusively through* our website."
+        },
+        {
+         "k": "문제",
+         "en": "Tickets can also be bought *at the door*.",
+         "r": "FALSE"
+        }
+       ]
+      }
      ]
     },
     "almost exclusively (거의 전부)": {
@@ -712,7 +769,23 @@
        "blank": "almost exclusively",
        "ko": "거의 전부 (학생들)만"
       }
-     }
+     },
+     "notes": [
+      {
+       "t": "*almost*가 붙으면 예외가 조금 있다는 뜻",
+       "ex": [
+        {
+         "k": "지문",
+         "en": "The café is *almost exclusively* used by students."
+        },
+        {
+         "k": "문제",
+         "en": "*Only* students use the café.",
+         "r": "FALSE"
+        }
+       ]
+      }
+     ]
     }
    },
    "levels": {
@@ -820,7 +893,10 @@
         "keep in mind that"
        ]
       }
-     }
+     },
+     "notes": [
+      "안내문에서 이 말 뒤에는 조건이나 예외가 나와 답의 근거가 되기 쉬움"
+     ]
     }
    }
   },
@@ -938,6 +1014,22 @@
      "from": [
       2,
       5
+     ],
+     "notes": [
+      {
+       "t": "해결했다와 해결하려 했다를 구분",
+       "ex": [
+        {
+         "k": "지문",
+         "en": "The manager *tried to resolve* the conflict but failed."
+        },
+        {
+         "k": "문제",
+         "en": "The manager *resolved* the conflict.",
+         "r": "FALSE"
+        }
+       ]
+      }
      ]
     },
     "settle a dispute (분쟁을 해결하다)": {
@@ -1063,7 +1155,10 @@
         "have a greater chance of"
        ]
       }
-     }
+     },
+     "notes": [
+      "of 뒤는 -ing !chance of pass! *chance of passing*"
+     ]
     }
    }
   },
@@ -1180,7 +1275,27 @@
         "so long as"
        ]
       }
-     }
+     },
+     "notes": [
+      {
+       "t": "뒤 문장은 미래 일이어도 현재형, *will*은 안 씀",
+       "ex": [
+        {
+         "en": "I'll help, *as long as I have* time.",
+         "ko": "시간이 있으면 돕겠다"
+        }
+       ]
+      },
+      {
+       "t": "*as long as*는 ~하는 동안 계속이라는 뜻도 있음",
+       "ex": [
+        {
+         "en": "Stay *as long as* you like.",
+         "ko": "있고 싶은 만큼"
+        }
+       ]
+      }
+     ]
     }
    },
    "levels": {
@@ -1282,7 +1397,10 @@
         "at the expense of"
        ]
       }
-     }
+     },
+     "notes": [
+      "앞에 the를 빼기 쉬움 !to detriment of! *to the detriment of*"
+     ]
     }
    }
   },
@@ -1413,7 +1531,10 @@
         "because of unforeseen circumstances"
        ]
       }
-     }
+     },
+     "notes": [
+      "*due to* 뒤에는 명사만 !due to it rained! *due to the rain*"
+     ]
     },
     "under no circumstances (어떤 경우에도 ~않다)": {
      "from": [
@@ -1430,7 +1551,24 @@
         "In no circumstances"
        ]
       }
-     }
+     },
+     "notes": [
+      "문장 맨 앞에 오면 주어와 조동사 순서가 바뀜 !Under no circumstances you should! *Under no circumstances should you*",
+      {
+       "t": "절대 안 된다는 뜻, 예외 없음",
+       "ex": [
+        {
+         "k": "지문",
+         "en": "*Under no circumstances* may guests smoke indoors."
+        },
+        {
+         "k": "문제",
+         "en": "Guests may smoke indoors *in special cases*.",
+         "r": "FALSE"
+        }
+       ]
+      }
+     ]
     },
     "circumstances beyond our control (어쩔 수 없는 사정)": {
      "from": [
@@ -1444,7 +1582,10 @@
        "blank": "circumstances beyond our control",
        "ko": "우리가 어쩔 수 없는 사정"
       }
-     }
+     },
+     "notes": [
+      "복수형 s 주의 *circumstances*"
+     ]
     }
    },
    "levels": {
@@ -1543,7 +1684,10 @@
         "arrange for someone to"
        ]
       }
-     }
+     },
+     "notes": [
+      "*get* 뒤에는 to, *have* 뒤에는 to 없음 *get him to fix it · have him fix it*"
+     ]
     }
    }
   },
@@ -1649,6 +1793,9 @@
      "from": [
       1,
       6
+     ],
+     "notes": [
+      "*permission*은 셀 수 없어서 a도 s도 안 붙음 !a permission!"
      ]
     },
     "be obtained from + 장소 (~에서 얻을 수 있다)": {
@@ -1663,7 +1810,10 @@
        "blank": "be obtained from",
        "ko": "~에서 얻다, 받다 (수동태)"
       }
-     }
+     },
+     "notes": [
+      1
+     ]
     },
     "be granted permission (허락을 받다)": {
      "from": [],
@@ -1678,7 +1828,10 @@
         "was given permission"
        ]
       }
-     }
+     },
+     "notes": [
+      "*permission*은 셀 수 없어서 a도 s도 안 붙음 !a permission!"
+     ]
     }
    },
    "levels": {
@@ -1787,7 +1940,18 @@
         "claim"
        ]
       }
-     }
+     },
+     "notes": [
+      {
+       "t": "*claim*은 주장하다라는 뜻도 있음, 리딩에서는 사실이 아니라 그 사람의 말",
+       "ex": [
+        {
+         "en": "The company *claims* that its food is healthy.",
+         "ko": "회사의 주장"
+        }
+       ]
+      }
+     ]
     }
    }
   },
@@ -1901,7 +2065,10 @@
         "set time aside for"
        ]
       }
-     }
+     },
+     "notes": [
+      "*for* 뒤는 명사, *to* 뒤는 동사원형 *time for study · time to study*"
+     ]
     },
     "set aside money / funds for + 명사 (~에 쓸 돈을 떼어 두다)": {
      "from": [
@@ -1922,7 +2089,10 @@
         "find time to"
        ]
       }
-     }
+     },
+     "notes": [
+      "to 뒤는 동사원형 !make time to reading! *make time to read*"
+     ]
     }
    },
    "levels": {
@@ -2024,7 +2194,10 @@
        "blank": "sincerely hope",
        "ko": "진심으로 바라다"
       }
-     }
+     },
+     "notes": [
+      "끝인사 *Yours sincerely*와 철자가 같음 !sincerly! *sincerely*"
+     ]
     }
    },
    "levels": {
@@ -2139,6 +2312,10 @@
      "from": [
       2,
       5
+     ],
+     "notes": [
+      1,
+      "통지받는 사람이 주어 *You will be notified*"
      ]
     },
     "notify + 사람 + in writing (서면으로 알리다)": {
@@ -2153,7 +2330,23 @@
        "blank": "notify the landlord in writing",
        "ko": "집주인에게 서면으로 알리다"
       }
-     }
+     },
+     "notes": [
+      {
+       "t": "서면으로만 된다는 조건",
+       "ex": [
+        {
+         "k": "지문",
+         "en": "Tenants must give notice *in writing*."
+        },
+        {
+         "k": "문제",
+         "en": "Tenants can give notice *by phone*.",
+         "r": "FALSE"
+        }
+       ]
+      }
+     ]
     },
     "inform A of (A에게 ~을 알리다)": {
      "from": [],
@@ -2168,7 +2361,10 @@
         "notify us of"
        ]
       }
-     }
+     },
+     "notes": [
+      "inform 뒤에 사람이 먼저 !inform the change to us! *inform us of the change*"
+     ]
     }
    },
    "levels": {
@@ -2305,7 +2501,22 @@
         "prevents dogs from"
        ]
       }
-     }
+     },
+     "notes": [
+      {
+       "t": "*from*을 빼면 뜻이 달라질 수 있음",
+       "ex": [
+        {
+         "en": "I *stopped smoking*.",
+         "ko": "내가 끊었다"
+        },
+        {
+         "en": "They *stopped me from smoking*.",
+         "ko": "나를 못 하게 막았다"
+        }
+       ]
+      }
+     ]
     }
    },
    "levels": {
@@ -2420,7 +2631,23 @@
        "blank": "confirm that",
        "ko": "~라고 확인해 주다"
       }
-     }
+     },
+     "notes": [
+      {
+       "t": "확인을 요청한 것과 확인된 것은 다름",
+       "ex": [
+        {
+         "k": "지문",
+         "en": "Please *confirm that* you can attend."
+        },
+        {
+         "k": "문제",
+         "en": "The person *has confirmed* that they will attend.",
+         "r": "NOT GIVEN"
+        }
+       ]
+      }
+     ]
     },
     "confirm whether + 문장 (~인지 확인해 주다)": {
      "from": [
@@ -2437,7 +2664,10 @@
         "confirm if"
        ]
       }
-     }
+     },
+     "notes": [
+      "뒤는 평서문 순서 !confirm whether is breakfast included! *confirm whether breakfast is included*"
+     ]
     },
     "confirmation email (확인 메일, 명사형)": {
      "from": [
@@ -2634,7 +2864,11 @@
         "am not satisfied with"
        ]
       }
-     }
+     },
+     "notes": [
+      1,
+      "뒤에 with !dissatisfied about! *dissatisfied with*"
+     ]
     }
    },
    "levels": {
@@ -3143,7 +3377,10 @@
         "I'd appreciate it if you could"
        ]
       }
-     }
+     },
+     "notes": [
+      "it을 빼기 쉬움 !I would appreciate if you could! *I would appreciate it if you could*"
+     ]
     }
    },
    "levels": {
@@ -3217,7 +3454,10 @@
       "en": "*If you need any further information*, please call me on this number.",
       "trans": "정보가 더 필요하시면 이 번호로 전화 주세요.",
       "ctx": "GT 편지 · 마무리 문장"
-     }
+     },
+     "notes": [
+      "*information*은 셀 수 없음 !informations!"
+     ]
     }
    },
    "levels": {
@@ -3286,7 +3526,10 @@
       "en": "Please contact me *at your earliest convenience*.",
       "trans": "가능한 한 빨리 편하실 때 연락 주세요.",
       "ctx": "GT 편지 · 마무리 문장"
-     }
+     },
+     "notes": [
+      "격식 편지에만 어울림, 친구 편지에서는 *when you're free*"
+     ]
     },
     "I look forward to your reply.": {
      "from": [],
@@ -3547,6 +3790,22 @@
      "from": [
       2,
       4
+     ],
+     "notes": [
+      {
+       "t": "통지받은 내용이 무엇인지까지 확인",
+       "ex": [
+        {
+         "k": "지문",
+         "en": "I was notified that my application *had been received*."
+        },
+        {
+         "k": "문제",
+         "en": "The application *was successful*.",
+         "r": "NOT GIVEN"
+        }
+       ]
+      }
      ]
     },
     "We regret to notify you that ~ (유감스럽게도 ~를 알려 드립니다)": {
@@ -3557,7 +3816,24 @@
       "en": "*We regret to notify you that* your order has been delayed.",
       "trans": "유감스럽게도 주문하신 물건이 늦어진다는 점을 알려 드립니다.",
       "ctx": "Reading GT Section 1 · 배송 안내"
-     }
+     },
+     "notes": [
+      1,
+      {
+       "t": "*regret*이 나오면 뒤는 나쁜 소식",
+       "ex": [
+        {
+         "k": "지문",
+         "en": "*We regret to* inform you that the course is full."
+        },
+        {
+         "k": "문제",
+         "en": "A place on the course *is available*.",
+         "r": "FALSE"
+        }
+       ]
+      }
+     ]
     },
     "inform A that + 문장 (A에게 ~라고 알리다)": {
      "from": [],
@@ -3572,7 +3848,10 @@
         "notify you that"
        ]
       }
-     }
+     },
+     "notes": [
+      "사람을 빼면 틀림 !inform that I will! *inform you that I will*"
+     ]
     }
    },
    "levels": {
@@ -3690,6 +3969,9 @@
       1,
       2,
       5
+     ],
+     "notes": [
+      1
      ]
     },
     "suffer from damp (습기로 고생하다, 명사 damp)": {
@@ -3812,6 +4094,9 @@
      "from": [
       1,
       5
+     ],
+     "notes": [
+      "셀 수 없어서 동사에 s !mould grow! *mould grows*"
      ]
     },
     "remove the mould": {
@@ -4202,7 +4487,10 @@
       "en": "The shop refused to *replace the faulty goods*.",
       "trans": "그 가게는 불량 제품을 바꿔 주지 않았습니다.",
       "ctx": "GT 편지 · 제품 불만"
-     }
+     },
+     "notes": [
+      "*goods*는 항상 복수 !a faulty goods! *a faulty item*"
+     ]
     },
     "not work properly (제대로 작동하지 않다)": {
      "from": [],
@@ -4219,7 +4507,10 @@
         "isn't working properly"
        ]
       }
-     }
+     },
+     "notes": [
+      "부사 자리라 *properly* !doesn't work proper!"
+     ]
     }
    },
    "levels": {
@@ -4405,7 +4696,11 @@
       "en": "I have *arranged for a plumber to come* on Friday.",
       "trans": "금요일에 배관공이 오도록 해 두었습니다.",
       "ctx": "GT 편지 · 이웃에게"
-     }
+     },
+     "notes": [
+      0,
+      "*for*를 빼기 쉬움 !arrange a plumber to come! *arrange for a plumber to come*"
+     ]
     },
     "a qualified plumber (자격 있는 배관공)": {
      "from": [
@@ -4419,7 +4714,23 @@
        "blank": "qualified plumber",
        "ko": "자격 있는 배관공"
       }
-     }
+     },
+     "notes": [
+      {
+       "t": "자격이 조건이면 아무나 할 수 없음",
+       "ex": [
+        {
+         "k": "지문",
+         "en": "Repairs must be done by *a qualified plumber*."
+        },
+        {
+         "k": "문제",
+         "en": "Tenants can do the repairs *themselves*.",
+         "r": "FALSE"
+        }
+       ]
+      }
+     ]
     }
    },
    "levels": {
@@ -4553,7 +4864,10 @@
         "lease ends"
        ]
       }
-     }
+     },
+     "notes": [
+      "*expire*는 수동태로 안 씀 !is expired! *has expired*"
+     ]
     },
     "under the terms of the lease (계약 조건상)": {
      "from": [
@@ -4567,7 +4881,10 @@
        "blank": "Under the terms of the lease",
        "ko": "임대 계약 조건에 따라"
       }
-     }
+     },
+     "notes": [
+      "계약 글에서 누가 무엇을 해야 하는지 확인, 집주인은 *landlord* 세입자는 *tenant*"
+     ]
     }
    },
    "levels": {
@@ -4769,7 +5086,10 @@
         "improve ventilation"
        ]
       }
-     }
+     },
+     "notes": [
+      0
+     ]
     },
     "well ventilated (환기가 잘 되는)": {
      "from": [
@@ -4786,7 +5106,10 @@
         "well-ventilated"
        ]
       }
-     }
+     },
+     "notes": [
+      "명사 앞에서는 하이픈 *a well-ventilated room*"
+     ]
     },
     "let fresh air in (신선한 공기를 들이다)": {
      "from": [],
@@ -4914,6 +5237,9 @@
      "from": [
       0,
       5
+     ],
+     "notes": [
+      "리스닝 주소는 숫자와 알파벳을 함께 받아쓰기 *12B*"
      ]
     },
     "a flat to rent (세놓는 집)": {
@@ -4928,7 +5254,22 @@
        "blank": "flat to rent",
        "ko": "세놓는 집"
       }
-     }
+     },
+     "notes": [
+      {
+       "t": "*rent*는 돈을 내고 빌리기, *rent out*은 빌려주기",
+       "ex": [
+        {
+         "en": "I *rent* a flat.",
+         "ko": "빌려 산다"
+        },
+        {
+         "en": "I *rent out* my flat.",
+         "ko": "세를 놓는다"
+        }
+       ]
+      }
+     ]
     },
     "move into / out of the flat": {
      "from": [
@@ -5597,7 +5938,10 @@
        "blank": "waste time sitting",
        "ko": "앉아서 시간을 낭비하다"
       }
-     }
+     },
+     "notes": [
+      "뒤는 -ing !waste time to sit! *waste time sitting*"
+     ]
     }
    },
    "levels": {
@@ -5717,7 +6061,11 @@
         "are permitted to"
        ]
       }
-     }
+     },
+     "notes": [
+      0,
+      "부정은 금지라는 뜻 *are not allowed to = must not*"
+     ]
     },
     "enable A to do (A가 ~할 수 있게 하다)": {
      "from": [],
@@ -5732,7 +6080,10 @@
         "allow people to"
        ]
       }
-     }
+     },
+     "notes": [
+      "사람 뒤에 to를 빼기 쉬움 !enable people study! *enable people to study*"
+     ]
     }
    },
    "levels": {
@@ -5848,7 +6199,10 @@
         "recommended I take"
        ]
       }
-     }
+     },
+     "notes": [
+      "뒤 동사는 원형으로 쓰면 안전 *recommended that he take more breaks*"
+     ]
     },
     "recommend + 명사 (~을 추천하다)": {
      "from": [
@@ -5862,7 +6216,10 @@
        "blank": "recommend this course",
        "ko": "이 강좌를 추천하다"
       }
-     }
+     },
+     "notes": [
+      "사람을 바로 뒤에 못 둠 !recommend you this course! *recommend this course to you*"
+     ]
     },
     "suggest + -ing (~하자고·하라고 제안하다)": {
      "from": [],
@@ -5877,7 +6234,10 @@
         "recommend going"
        ]
       }
-     }
+     },
+     "notes": [
+      "사람을 바로 뒤에 못 둠 !suggest you to go! *suggest that you go*"
+     ]
     }
    },
    "levels": {
@@ -5976,12 +6336,18 @@
        "blank": "thank you for your kindness",
        "ko": "친절하게 대해 주셔서 감사하다"
       }
-     }
+     },
+     "notes": [
+      "for 대신 about이나 to를 쓰기 쉬움 !thank you about! *thank you for*"
+     ]
     },
     "Thank you for + -ing / 명사": {
      "from": [
       1,
       4
+     ],
+     "notes": [
+      0
      ]
     }
    },
@@ -6096,6 +6462,10 @@
      "from": [
       3,
       4
+     ],
+     "notes": [
+      1,
+      "while 뒤는 주어와 동사, during 뒤는 명사 !during I was working! *while I was working*"
      ]
     },
     "during the day / during the week": {
@@ -6273,7 +6643,10 @@
       "en": "Students *are* easily *distracted by* their phones.",
       "trans": "학생들은 휴대폰 때문에 집중이 쉽게 흐트러진다.",
       "ctx": "Writing Task 2 · 교육 에세이"
-     }
+     },
+     "notes": [
+      "사람이 주어면 수동태 !Students distract by! *Students are distracted by*"
+     ]
     },
     "a distraction (방해 요소, 명사)": {
      "from": [
@@ -6304,7 +6677,10 @@
         "makes it difficult to focus"
        ]
       }
-     }
+     },
+     "notes": [
+      "it을 빼기 쉬움 !makes hard to concentrate! *makes it hard to concentrate*"
+     ]
     }
    },
    "levels": {
@@ -6438,7 +6814,10 @@
        "blank": "According to research",
        "ko": "연구에 따르면"
       }
-     }
+     },
+     "notes": [
+      "뒤에 *say*를 또 붙이지 않음 !According to research says that! *According to research, most people ~*"
+     ]
     },
     "There is evidence that + 문장 (~라는 근거가 있다)": {
      "from": [
@@ -6456,7 +6835,24 @@
         "Evidence shows that"
        ]
       }
-     }
+     },
+     "notes": [
+      "*evidence*는 셀 수 없음 !evidences! !an evidence!",
+      {
+       "t": "근거가 있다는 말은 증명됐다는 말보다 약함",
+       "ex": [
+        {
+         "k": "지문",
+         "en": "*There is some evidence that* tea helps sleep."
+        },
+        {
+         "k": "문제",
+         "en": "Tea *has been proved* to help sleep.",
+         "r": "같은 뜻이 아님"
+        }
+       ]
+      }
+     ]
     }
    },
    "levels": {
@@ -6558,6 +6954,9 @@
      "from": [
       1,
       3
+     ],
+     "notes": [
+      0
      ]
     },
     "a sponsor (후원자)": {
@@ -6587,7 +6986,22 @@
         "finance"
        ]
       }
-     }
+     },
+     "notes": [
+      {
+       "t": "동사 *fund*는 돈을 대다, *found*는 세우다, 과거형 철자 주의",
+       "ex": [
+        {
+         "en": "The council *funded* the school.",
+         "ko": "돈을 댔다"
+        },
+        {
+         "en": "He *founded* the school.",
+         "ko": "학교를 세웠다"
+        }
+       ]
+      }
+     ]
     }
    },
    "levels": {
@@ -6828,7 +7242,10 @@
        "blank": "Subjects were asked to",
        "ko": "참가자들은 ~하도록 요청받았다"
       }
-     }
+     },
+     "notes": [
+      "연구 지문에서 *subjects*는 과목이 아니라 실험에 참여한 사람"
+     ]
     },
     "participants (참가자, 더 흔한 말)": {
      "from": [],
@@ -6844,7 +7261,10 @@
         "research subjects"
        ]
       }
-     }
+     },
+     "notes": [
+      "연구한 사람 *researchers*와 참가한 사람 *participants*를 구분, 누가 했는지 묻는 문제에 나옴"
+     ]
     }
    },
    "levels": {
@@ -6941,12 +7361,18 @@
         "receive feedback from"
        ]
       }
-     }
+     },
+     "notes": [
+      "*feedback*은 셀 수 없음 !a feedback! !feedbacks!"
+     ]
     },
     "useful / detailed feedback": {
      "from": [
       2,
       3
+     ],
+     "notes": [
+      "*feedback*은 셀 수 없음 !a useful feedback! *some useful feedback*"
      ]
     },
     "comment on (~에 의견을 말하다)": {
@@ -6963,7 +7389,10 @@
         "give me feedback on"
        ]
       }
-     }
+     },
+     "notes": [
+      "on을 빼기 쉬움 !comment my essay! *comment on my essay*"
+     ]
     }
    },
    "levels": {
@@ -7057,7 +7486,10 @@
        "blank": "faculty of law",
        "ko": "법학 단과대학"
       }
-     }
+     },
+     "notes": [
+      0
+     ]
     },
     "teaching staff (교수진·교사진, 영국식)": {
      "from": [],
@@ -7072,7 +7504,23 @@
         "academic staff"
        ]
       }
-     }
+     },
+     "notes": [
+      {
+       "t": "*staff*가 모두 교사는 아님, *teaching*이 붙었는지 확인",
+       "ex": [
+        {
+         "k": "지문",
+         "en": "The school has 40 *staff*."
+        },
+        {
+         "k": "문제",
+         "en": "The school has 40 *teachers*.",
+         "r": "NOT GIVEN"
+        }
+       ]
+      }
+     ]
     }
    },
    "levels": {
@@ -7313,7 +7761,10 @@
         "phoned several"
        ]
       }
-     }
+     },
+     "notes": [
+      "*contact* 뒤에 with나 to 없음 !contacted with! *contacted several hotels*"
+     ]
     }
    },
    "levels": {
@@ -7403,6 +7854,9 @@
      "from": [
       1,
       3
+     ],
+     "notes": [
+      1
      ]
     },
     "poor reception (휴대폰·TV 수신 상태가 나쁨)": {
@@ -7413,7 +7867,10 @@
       "en": "My phone has *poor reception* in the basement.",
       "trans": "지하실에서는 제 휴대폰 신호가 잘 안 잡혀요.",
       "ctx": "스피킹 Part 1 · 휴대폰"
-     }
+     },
+     "notes": [
+      "여기서 *reception*은 접수처가 아니라 전화·TV 신호, 앞뒤 단어로 구분"
+     ]
     }
    },
    "levels": {
@@ -7508,7 +7965,11 @@
        "blank": "make a complaint about",
        "ko": "~에 대해 항의하다, 불만을 제기하다"
       }
-     }
+     },
+     "notes": [
+      0,
+      "동사는 make !do a complaint!"
+     ]
     },
     "take this matter further (이 일을 더 크게 문제 삼다)": {
      "from": [
@@ -7643,7 +8104,10 @@
         "get a refund"
        ]
       }
-     }
+     },
+     "notes": [
+      "철자 주의 !recieve! *receive*"
+     ]
     },
     "by + 날짜 (~까지, 기한)": {
      "from": [],
@@ -7658,7 +8122,10 @@
         "by March 15"
        ]
       }
-     }
+     },
+     "notes": [
+      0
+     ]
     },
     "within + 기간 (~ 안에)": {
      "from": [
@@ -7675,7 +8142,23 @@
         "within 10 working days"
        ]
       }
-     }
+     },
+     "notes": [
+      {
+       "t": "*within*은 기간, *by*는 날짜",
+       "ex": [
+        {
+         "en": "Reply *within ten days*.",
+         "ko": "열흘 안에"
+        },
+        {
+         "en": "Reply *by 10 May*.",
+         "ko": "5월 10일까지"
+        }
+       ]
+      },
+      "*working days*는 주말과 공휴일을 뺀 날"
+     ]
     },
     "pay + 사람 + back (~에게 돈을 돌려주다)": {
      "from": [
@@ -7689,7 +8172,10 @@
        "blank": "pay you back",
        "ko": "너에게 돈을 갚다"
       }
-     }
+     },
+     "notes": [
+      "과거형은 *paid* !payed!"
+     ]
     }
    },
    "levels": {
@@ -7793,6 +8279,9 @@
      "from": [
       3,
       5
+     ],
+     "notes": [
+      0
      ]
     },
     "be disappointed to + 동사원형 (~해서 실망하다)": {
@@ -7811,7 +8300,10 @@
         "was disappointed to hear"
        ]
       }
-     }
+     },
+     "notes": [
+      "to 뒤는 동사원형 !disappointed to learned! *disappointed to learn*"
+     ]
     },
     "be unhappy about (~이 불만이다)": {
      "from": [],
@@ -7926,7 +8418,11 @@
         "be equally accessible to"
        ]
       }
-     }
+     },
+     "notes": [
+      1,
+      "형용사 앞이라 부사 *equally* !be equal available!"
+     ]
     }
    }
   },
@@ -8030,7 +8526,11 @@
         "influence"
        ]
       }
-     }
+     },
+     "notes": [
+      "affect는 동사, effect는 주로 명사 !Noise can effect children! *Noise can affect children*",
+      "동사 뒤에 on 없음 !affect on sleep! *affect sleep*"
+     ]
     },
     "have a positive / negative effect on (같은 뜻 · effect도 명사)": {
      "from": [],
@@ -8045,7 +8545,10 @@
         "has a good effect on"
        ]
       }
-     }
+     },
+     "notes": [
+      "명사는 *effect* !have a positive affect on! *have a positive effect on*"
+     ]
     }
    }
   },
@@ -8128,7 +8631,24 @@
         "raises the risk of"
        ]
       }
-     }
+     },
+     "notes": [
+      {
+       "t": "위험이 커진다는 뜻이지 반드시 생긴다는 뜻이 아님",
+       "ex": [
+        {
+         "k": "지문",
+         "en": "Smoking *increases the risk of* heart disease, but not every smoker gets it."
+        },
+        {
+         "k": "문제",
+         "en": "*All* smokers get heart disease.",
+         "r": "FALSE"
+        }
+       ]
+      },
+      "of 뒤 동사는 -ing *the risk of getting ill*"
+     ]
     },
     "lower the chance of (~할 가능성을 낮추다)": {
      "from": [],
@@ -8145,7 +8665,10 @@
         "lowers the risk of"
        ]
       }
-     }
+     },
+     "notes": [
+      "of 뒤는 -ing !the chance of catch! *the chance of catching*"
+     ]
     }
    }
   },
@@ -8227,7 +8750,10 @@
        "blank": "balance",
        "ko": "균형을 맞추다 (동사)"
       }
-     }
+     },
+     "notes": [
+      "between 없이 씀 !balance between work and family! *balance work and family*"
+     ]
     }
    }
   },
@@ -8295,7 +8821,11 @@
        "blank": "have a responsibility to",
        "ko": "~할 책임이 있다"
       }
-     }
+     },
+     "notes": [
+      0,
+      "to 뒤는 동사원형 *a responsibility to protect*"
+     ]
     },
     "be accountable for (~에 책임이 있다, 격식)": {
      "from": [],
@@ -8405,7 +8935,10 @@
         "find it hard to"
        ]
       }
-     }
+     },
+     "notes": [
+      "it을 빼기 쉬움 !find difficult to! *find it difficult to*"
+     ]
     },
     "have trouble + -ing (~하는 데 애먹다, 더 일상적)": {
      "from": [],
@@ -8420,7 +8953,10 @@
         "have trouble getting up"
        ]
       }
-     }
+     },
+     "notes": [
+      "뒤는 -ing !have trouble to wake up! *have trouble waking up*"
+     ]
     },
     "struggle to + 동사원형 (~하느라 애를 먹다)": {
      "from": [],
@@ -8436,7 +8972,24 @@
         "find it difficult to"
        ]
       }
-     }
+     },
+     "notes": [
+      "뒤에 명사가 오면 with *struggle with maths*",
+      {
+       "t": "애를 먹는다는 뜻이지 못 한다는 뜻이 아님",
+       "ex": [
+        {
+         "k": "지문",
+         "en": "Most families *struggle to* pay their rent but manage to do so."
+        },
+        {
+         "k": "문제",
+         "en": "Most families *cannot* pay their rent.",
+         "r": "FALSE"
+        }
+       ]
+      }
+     ]
     }
    }
   },
@@ -8507,7 +9060,10 @@
         "lost contact with"
        ]
       }
-     }
+     },
+     "notes": [
+      "과거형은 *lost touch*, *lose*와 *loose* 철자 구분"
+     ]
     },
     "stay in contact with (~와 계속 연락하다)": {
      "from": [],
@@ -8695,7 +9251,11 @@
        "blank": "asked for a refund",
        "ko": "환불을 요청했다 (ask 사용)"
       }
-     }
+     },
+     "notes": [
+      0,
+      "for를 빼기 쉬움 !ask a refund! *ask for a refund*"
+     ]
     }
    }
   },
@@ -8791,7 +9351,11 @@
         "raised awareness of"
        ]
       }
-     }
+     },
+     "notes": [
+      0,
+      "aware 뒤는 of !aware about! *aware of*"
+     ]
     }
    }
   },
@@ -8874,7 +9438,22 @@
         "am used to waking up"
        ]
       }
-     }
+     },
+     "notes": [
+      {
+       "t": "*used to* + 동사원형은 예전에 했다는 뜻",
+       "ex": [
+        {
+         "en": "I *am used to getting up* early.",
+         "ko": "이제 익숙하다"
+        },
+        {
+         "en": "I *used to get up* early.",
+         "ko": "예전에는 그랬다"
+        }
+       ]
+      }
+     ]
     },
     "become accustomed to (~에 익숙해지다, 격식)": {
      "from": [],
@@ -8891,7 +9470,10 @@
         "become used to"
        ]
       }
-     }
+     },
+     "notes": [
+      "to 뒤는 -ing나 명사 *accustomed to working at night*"
+     ]
     }
    }
   },
@@ -9089,7 +9671,22 @@
         "feel under pressure"
        ]
       }
-     }
+     },
+     "notes": [
+      {
+       "t": "내 감정은 -ed, 원인은 -ful",
+       "ex": [
+        {
+         "en": "I *feel stressed*.",
+         "ko": "내가 스트레스를 받음"
+        },
+        {
+         "en": "My job is *stressful*.",
+         "ko": "일이 스트레스를 줌"
+        }
+       ]
+      }
+     ]
     }
    }
   },
@@ -9208,7 +9805,18 @@
         "is responsible for"
        ]
       }
-     }
+     },
+     "notes": [
+      {
+       "t": "*charge*는 요금이라는 뜻도 있음, *free of charge*는 무료",
+       "ex": [
+        {
+         "en": "Parking is *free of charge*.",
+         "ko": "주차는 무료"
+        }
+       ]
+      }
+     ]
     }
    }
   },
@@ -9289,7 +9897,23 @@
         "at risk of"
        ]
       }
-     }
+     },
+     "notes": [
+      {
+       "t": "아직 일어나지 않은 일",
+       "ex": [
+        {
+         "k": "지문",
+         "en": "Some languages are *in danger of* disappearing."
+        },
+        {
+         "k": "문제",
+         "en": "These languages *have disappeared*.",
+         "r": "FALSE"
+        }
+       ]
+      }
+     ]
     }
    }
   },
@@ -9395,7 +10019,10 @@
         "get in touch with"
        ]
       }
-     }
+     },
+     "notes": [
+      "with를 붙이기 쉬움 !contact with the office! *contact the office*"
+     ]
     }
    }
   },
@@ -9557,7 +10184,11 @@
         "adjust to"
        ]
       }
-     }
+     },
+     "notes": [
+      0,
+      "to 뒤는 명사나 -ing *adapt to living alone*"
+     ]
     }
    }
   }
