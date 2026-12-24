@@ -62,6 +62,16 @@
    "tips": {
     "notes": [
      {
+      "t": "*key*는 여기서 열쇠가 아니라 핵심적인이라는 형용사",
+      "why": "닫힌 문을 여는 데 꼭 필요한 것이 열쇠라서 꼭 필요한, 핵심적인이 됨. *play a role*은 배우가 배역을 맡듯 역할을 맡아 하다",
+      "ex": [
+       {
+        "en": "Price is *a key factor*.",
+        "ko": "핵심적인 요소"
+       }
+      ]
+     },
+     {
       "t": "여러 중요한 역할 중 하나라는 뜻이지 가장 중요하다는 뜻이 아님",
       "ex": [
        {
@@ -243,6 +253,7 @@
      "notes": [
       {
        "t": "그 용도로 정해 두었다는 뜻이라 다른 사람은 쓸 수 없음",
+       "why": "*aside*는 옆으로라는 뜻. 다른 데 쓰지 않게 옆에 떼어 둔 것이라 전용이 됨",
        "ex": [
         {
          "k": "지문",
@@ -502,7 +513,13 @@
      },
      {
       "t": "음식에 쓰면 상하지 않게 저장한다는 뜻 *preserve food*",
-      "why": "원래 상태에서 변하지 않게 한다는 뜻이라, 음식이 상하는 변화를 막는 것도 *preserve*"
+      "why": "원래 상태에서 변하지 않게 한다는 뜻이라, 음식이 상하는 변화를 막는 것도 *preserve*",
+      "ex": [
+       {
+        "en": "Salt helps *preserve* meat.",
+        "ko": "고기가 상하지 않게 함"
+       }
+      ]
      }
     ]
    },
@@ -665,7 +682,13 @@
       1,
       {
        "t": "부사 *hardly*는 거의 ~않다라는 뜻이라 여기에 못 씀 !make it hardly!",
-       "why": "*hardly*는 원래 힘들게라는 뜻이었고, 겨우 한다는 뜻을 거쳐 거의 ~않다가 됨"
+       "why": "*hardly*는 원래 힘들게라는 뜻이었고, 겨우 한다는 뜻을 거쳐 거의 ~않다가 됨",
+       "ex": [
+        {
+         "en": "I could *hardly* sleep.",
+         "ko": "거의 못 잤다"
+        }
+       ]
       }
      ]
     }
@@ -752,6 +775,7 @@
     "notes": [
      {
       "t": "*mainly*와 *mostly*는 예외가 있어서 같은 뜻이 아님",
+      "why": "*ex*는 밖, *clude*는 닫다. 다른 사람은 밖에 두고 문을 닫는다는 말이라 오직이 됨",
       "ex": [
        {
         "k": "지문",
@@ -761,6 +785,24 @@
         "k": "문제",
         "en": "The course is *exclusively* for beginners.",
         "r": "FALSE"
+       }
+      ],
+      "root": [
+       {
+        "r": "clude",
+        "m": "닫다",
+        "w": [
+         {
+          "en": "include",
+          "from": "안에 넣고 닫다",
+          "ko": "포함하다"
+         },
+         {
+          "en": "conclude",
+          "from": "완전히 닫다",
+          "ko": "끝맺다"
+         }
+        ]
        }
       ]
      }
@@ -921,7 +963,15 @@
        }
       ]
      },
-     "it은 가운데에 *take it into account*"
+     {
+      "t": "it은 가운데에 *take it into account*",
+      "ex": [
+       {
+        "en": "My budget is small, so please *take it into account*.",
+        "ko": "그 점을 고려해 주세요"
+       }
+      ]
+     }
     ]
    },
    "chunks": [
@@ -968,7 +1018,20 @@
         }
        ]
       },
-      "안내문에서 이 말 뒤에는 조건이나 예외가 나와 답의 근거가 되기 쉬움"
+      {
+       "t": "안내문에서 이 말 뒤에는 조건이나 예외가 나와서 답이 여기서 갈리기 쉬움",
+       "ex": [
+        {
+         "k": "지문",
+         "en": "You can use the pool any time, but *bear in mind that* children must be with an adult."
+        },
+        {
+         "k": "문제",
+         "en": "Children can use the pool *alone*.",
+         "r": "FALSE"
+        }
+       ]
+      }
      ]
     }
    }
@@ -1133,7 +1196,23 @@
         "resolved the dispute"
        ]
       }
-     }
+     },
+     "notes": [
+      {
+       "t": "*settle*은 해결하다도 되고 정착하다도 됨",
+       "why": "바탕 뜻은 자리를 잡게 하다. 다툼이 가라앉아 자리를 잡으면 해결, 사람이 한곳에 자리를 잡으면 정착",
+       "ex": [
+        {
+         "en": "They *settled* the dispute.",
+         "ko": "다툼을 해결함"
+        },
+        {
+         "en": "They *settled* in Canada.",
+         "ko": "캐나다에 정착함"
+        }
+       ]
+      }
+     ]
     }
    },
    "levels": {
@@ -1208,7 +1287,15 @@
        }
       ]
      },
-     "에세이에서 단정을 피할 때 좋음"
+     {
+      "t": "에세이에서 단정을 피할 때 좋음",
+      "ex": [
+       {
+        "en": "Active children *are more likely to* be healthy.",
+        "ko": "모두 건강하다고 단정하지 않음"
+       }
+      ]
+     }
     ]
    },
    "chunks": [
@@ -1327,6 +1414,17 @@
    },
    "tips": {
     "notes": [
+     {
+      "t": "*provided*는 제공된이라는 뜻도 있음",
+      "why": "*provide*에는 계약에서 미리 정해 두다라는 뜻도 있음. 그 조건이 정해져 있다면이라는 말이라 ~라는 조건으로",
+      "how": "뒤에 *that* + 문장이 오면 조건, *by*나 *with*가 오면 제공",
+      "ex": [
+       {
+        "en": "Meals are *provided by* the hotel.",
+        "ko": "호텔이 제공함"
+       }
+      ]
+     },
      {
       "t": "뒤 문장은 미래 일이어도 현재형, *will*은 안 씀",
       "ex": [
@@ -1473,7 +1571,15 @@
        }
       ]
      },
-     "Task 2에서 얻는 것과 잃는 것을 한 문장에 담을 때 좋음"
+     {
+      "t": "Task 2에서 얻는 것과 잃는 것을 한 문장에 담을 때 좋음",
+      "ex": [
+       {
+        "en": "Cities are growing *at the expense of* green spaces.",
+        "ko": "도시가 커지는 대신 녹지를 잃음"
+       }
+      ]
+     }
     ]
    },
    "chunks": [
@@ -1509,7 +1615,10 @@
       }
      },
      "notes": [
-      "앞에 the를 빼기 쉬움 !to detriment of! *to the detriment of*"
+      {
+       "t": "앞에 the를 빼기 쉬움 !to detriment of! *to the detriment of*",
+       "why": "*detriment*는 닳아 없어짐에서 온 말이라 손해라는 뜻"
+      }
      ]
     }
    }
@@ -1603,6 +1712,7 @@
     "notes": [
      {
       "t": "원칙은 안 되지만 예외가 있다는 뜻",
+      "why": "*circum*은 둘레, *stance*는 서 있는 것. 나를 둘러싸고 있는 것들이라 상황이 됨",
       "ex": [
        {
         "k": "지문",
@@ -1643,7 +1753,10 @@
       }
      },
      "notes": [
-      "*due to* 뒤에는 명사만 !due to it rained! *due to the rain*"
+      {
+       "t": "*due to* 뒤에는 명사만 !due to it rained! *due to the rain*",
+       "why": "*unforeseen*은 *un*(아닌) + *fore*(미리) + *seen*(본), 미리 보지 못한이라 예상치 못한"
+      }
      ]
     },
     "under no circumstances (어떤 경우에도 ~않다)": {
@@ -1694,7 +1807,10 @@
       }
      },
      "notes": [
-      "복수형 s 주의 *circumstances*"
+      {
+       "t": "복수형 s 주의 *circumstances*",
+       "why": "*beyond*는 ~을 넘어선. 우리가 다스릴 수 있는 범위를 넘어섰다는 말이라 어쩔 수 없는"
+      }
      ]
     }
    },
@@ -1909,7 +2025,20 @@
        }
       ]
      },
-     "안내문에서 *be obtained from* 뒤는 받는 곳, 장소 문제의 답 자리"
+     {
+      "t": "안내문에서 *be obtained from* 뒤는 받는 곳, 장소 문제의 답 자리",
+      "ex": [
+       {
+        "k": "지문",
+        "en": "Application forms can *be obtained from* the front desk."
+       },
+       {
+        "k": "문제",
+        "en": "Where can you get an application form?",
+        "r": "the front desk"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -1925,7 +2054,15 @@
       6
      ],
      "notes": [
-      "*permission*은 셀 수 없어서 a도 s도 안 붙음 !a permission!"
+      {
+       "t": "*permission*은 셀 수 없어서 a도 s도 안 붙음 !a permission!",
+       "ex": [
+        {
+         "en": "You need *permission* to park here.",
+         "ko": "허가가 필요함"
+        }
+       ]
+      }
      ]
     },
     "be obtained from + 장소 (~에서 얻을 수 있다)": {
@@ -1960,7 +2097,15 @@
       }
      },
      "notes": [
-      "*permission*은 셀 수 없어서 a도 s도 안 붙음 !a permission!"
+      {
+       "t": "*permission*은 셀 수 없어서 a도 s도 안 붙음 !a permission!",
+       "ex": [
+        {
+         "en": "You need *permission* to park here.",
+         "ko": "허가가 필요함"
+        }
+       ]
+      }
      ]
     }
    },
@@ -2038,7 +2183,20 @@
        }
       ]
      },
-     "영수증을 내야 돌려준다는 조건이 붙기 쉬움"
+     {
+      "t": "영수증을 내야 돌려준다는 조건이 붙기 쉬움",
+      "ex": [
+       {
+        "k": "지문",
+        "en": "We will reimburse taxi fares *only if you provide a receipt*."
+       },
+       {
+        "k": "문제",
+        "en": "Taxi fares are paid back *without a receipt*.",
+        "r": "FALSE"
+       }
+      ]
+     }
     ]
    },
    "chunks": [
@@ -2468,7 +2626,15 @@
      ],
      "notes": [
       1,
-      "통지받는 사람이 주어 *You will be notified*"
+      {
+       "t": "통지받는 사람이 주어 *You will be notified*",
+       "ex": [
+        {
+         "en": "*You will be notified* by email.",
+         "ko": "이메일로 통지를 받게 됨"
+        }
+       ]
+      }
      ]
     },
     "notify + 사람 + in writing (서면으로 알리다)": {
@@ -2783,10 +2949,24 @@
     "notes": [
      {
       "t": "리스닝에서는 마지막에 확정한 정보가 답",
+      "why": "*firm*은 단단한. 말로만 한 약속을 단단하게 만든다는 말이라 확정하다가 됨",
       "ex": [
        {
         "en": "I said Tuesday, but it's now *confirmed for* Thursday.",
         "ko": "답은 Thursday"
+       }
+      ],
+      "root": [
+       {
+        "r": "firm",
+        "m": "단단한",
+        "w": [
+         {
+          "en": "affirm",
+          "from": "단단하게 말하다",
+          "ko": "단언하다"
+         }
+        ]
        }
       ]
      }
@@ -3006,7 +3186,15 @@
    },
    "tips": {
     "notes": [
-     "편지 목적이 분명한지도 채점하므로 첫 문장에서 바로 밝힘",
+     {
+      "t": "편지 목적이 분명한지도 채점하므로 첫 문장에서 바로 밝힘",
+      "ex": [
+       {
+        "en": "I am writing to *complain about* the noise from the flat above.",
+        "ko": "첫 문장에 목적이 보임"
+       }
+      ]
+     },
      "화가 나도 격식 유지 !I'm so angry! *I am extremely disappointed*"
     ]
    },
@@ -3124,8 +3312,37 @@
    },
    "tips": {
     "notes": [
-     "ask와 달리 사람을 바로 못 둠 !enquire you about!",
-     "질문을 이어 갈 때 *I would also like to know whether ~*"
+     {
+      "t": "ask와 달리 사람을 바로 못 둠 !enquire you about!",
+      "why": "*quire*는 구하다. 정보를 구하는 것이라 문의하다가 됨",
+      "root": [
+       {
+        "r": "quire",
+        "m": "구하다",
+        "w": [
+         {
+          "en": "require",
+          "from": "꼭 구하다",
+          "ko": "필요로 하다"
+         },
+         {
+          "en": "acquire",
+          "from": "구해서 갖다",
+          "ko": "얻다"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "질문을 이어 갈 때 *I would also like to know whether ~*",
+      "ex": [
+       {
+        "en": "*I would also like to know whether* parking is free.",
+        "ko": "두 번째 질문"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -3227,7 +3444,15 @@
    },
    "tips": {
     "notes": [
-     "요청 뒤에 이유를 한 문장 붙이면 설득력이 생김",
+     {
+      "t": "요청 뒤에 이유를 한 문장 붙이면 설득력이 생김",
+      "ex": [
+       {
+        "en": "I would like to request a quiet room, *as I have an early flight*.",
+        "ko": "이유를 붙임"
+       }
+      ]
+     },
      "문제에 나온 항목 세 개를 모두 다뤄야 함"
     ]
    },
@@ -3327,8 +3552,41 @@
    },
    "tips": {
     "notes": [
-     "목적을 넓게만 밝힌 말이라 다음 문장에서 원하는 것을 분명히 써야 함",
-     "광고나 이메일을 보고 쓸 때 잘 맞음 *regarding your advertisement*"
+     {
+      "t": "*regard*의 바탕 뜻은 보다",
+      "why": "어떤 일을 바라보면서 말한다는 뜻이라 ~에 관하여가 됨",
+      "root": [
+       {
+        "r": "gard",
+        "m": "지켜보다",
+        "w": [
+         {
+          "en": "disregard",
+          "from": "보지 않다",
+          "ko": "무시하다"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "목적을 넓게만 밝힌 말이라 다음 문장에서 원하는 것을 분명히 써야 함",
+      "ex": [
+       {
+        "en": "I am writing regarding my booking. *I would like to change the date*.",
+        "ko": "둘째 문장에서 원하는 것을 밝힘"
+       }
+      ]
+     },
+     {
+      "t": "광고나 이메일을 보고 쓸 때 잘 맞음 *regarding your advertisement*",
+      "ex": [
+       {
+        "en": "I am writing *regarding your advertisement* for a part-time cook.",
+        "ko": "광고를 보고 씀"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -3356,7 +3614,23 @@
       "en": "I have a question *concerning* my contract.",
       "trans": "제 계약과 관련해 질문이 있습니다.",
       "ctx": "GT 편지 · 직장 문의"
-     }
+     },
+     "notes": [
+      {
+       "t": "*concerning*은 걱정스러운이라는 뜻도 있음",
+       "why": "*concern*의 바탕 뜻은 관계가 있다. 나와 관계있는 일이라 마음이 쓰이면 걱정이 됨",
+       "ex": [
+        {
+         "en": "I am writing *concerning* my order.",
+         "ko": "주문에 관하여"
+        },
+        {
+         "en": "The results are *concerning*.",
+         "ko": "걱정스러움"
+        }
+       ]
+      }
+     ]
     }
    },
    "levels": {
@@ -3404,7 +3678,15 @@
    "exampleCtx": "GT 편지 · 친구에게 쓰는 비격식 편지 첫 문장",
    "tips": {
     "notes": [
-     "친구 편지에는 !I am writing to inform you! 같은 딱딱한 말이 안 어울림",
+     {
+      "t": "친구 편지에는 !I am writing to inform you! 같은 딱딱한 말이 안 어울림",
+      "ex": [
+       {
+        "en": "*I just wanted to let you know* that I've moved.",
+        "ko": "친구에게는 이렇게"
+       }
+      ]
+     },
      "격식 편지라면 *Thank you for your letter*"
     ]
    },
@@ -3522,7 +3804,15 @@
    "tips": {
     "notes": [
      "철자 주의 !greatful! *grateful*",
-     "친구 편지에서는 너무 딱딱함, *Could you ~?*로 낮춤"
+     {
+      "t": "친구 편지에서는 너무 딱딱함, *Could you ~?*로 낮춤",
+      "ex": [
+       {
+        "en": "*Could you* pick me up at six?",
+        "ko": "친구에게는 이렇게"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -3559,7 +3849,28 @@
       }
      },
      "notes": [
-      "it을 빼기 쉬움 !I would appreciate if you could! *I would appreciate it if you could*"
+      {
+       "t": "it을 빼기 쉬움 !I would appreciate if you could! *I would appreciate it if you could*",
+       "why": "*preci*는 값. 값어치를 알아본다는 말이라 고맙게 여기다가 됨",
+       "root": [
+        {
+         "r": "preci",
+         "m": "값",
+         "w": [
+          {
+           "en": "precious",
+           "from": "값이 나가는",
+           "ko": "소중한"
+          },
+          {
+           "en": "depreciation",
+           "from": "값이 내려감",
+           "ko": "감가상각"
+          }
+         ]
+        }
+       ]
+      }
      ]
     }
    },
@@ -3614,7 +3925,15 @@
    "tips": {
     "notes": [
      "마지막 문단에 한 번만",
-     "친구 편지에서는 *Just give me a call*"
+     {
+      "t": "친구 편지에서는 *Just give me a call*",
+      "ex": [
+       {
+        "en": "*Just give me a call* if you need anything.",
+        "ko": "필요하면 전화해"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -3686,7 +4005,23 @@
    "exampleCtx": "GT 편지 · 격식 편지 마지막 문장",
    "tips": {
     "notes": [
-     "*I look forward to*는 격식, *I'm looking forward to*는 조금 더 친근한 느낌",
+     {
+      "t": "*look forward to*의 to 뒤는 -ing나 명사 !forward to hear! *forward to hearing*",
+      "why": "*forward*는 앞으로. 앞으로 올 일을 바라본다는 말이라 기대하다. 여기서 *to*는 ~ 쪽을 가리키는 말이라 뒤에 명사 모양이 옴"
+     },
+     {
+      "t": "*I look forward to*는 격식, *I'm looking forward to*는 조금 더 친근한 느낌",
+      "ex": [
+       {
+        "en": "*I look forward to* your reply.",
+        "ko": "격식"
+       },
+       {
+        "en": "*I'm looking forward to* seeing you!",
+        "ko": "친구에게"
+       }
+      ]
+     },
      "끝인사 바로 앞 줄에 씀"
     ]
    },
@@ -3708,7 +4043,20 @@
       "ctx": "GT 편지 · 마무리 문장"
      },
      "notes": [
-      "격식 편지에만 어울림, 친구 편지에서는 *when you're free*"
+      {
+       "t": "격식 편지에만 어울림, 친구 편지에서는 *when you're free*",
+       "why": "*convenience*는 편한 때. 편하신 때 중 가장 이른 때라는 말이라 되도록 빨리가 됨",
+       "ex": [
+        {
+         "en": "Please reply *at your earliest convenience*.",
+         "ko": "격식"
+        },
+        {
+         "en": "Call me *when you're free*.",
+         "ko": "친구에게"
+        }
+       ]
+      }
      ]
     },
     "I look forward to your reply.": {
@@ -3756,8 +4104,24 @@
    "exampleCtx": "GT 편지 · 받는 사람 이름을 모르는 격식 편지 끝맺음",
    "tips": {
     "notes": [
+     {
+      "t": "*Yours*는 당신의 것이 아니라 당신의 사람이라는 뜻",
+      "why": "*faithfully*는 충실하게. 당신에게 충실한 사람이 드린다는 옛 편지 인사가 그대로 남은 말"
+     },
      "철자는 *faithful*에 ly라 l이 두 개",
-     "시작말과 짝이 안 맞으면 말투가 어긋난 편지로 보임"
+     {
+      "t": "시작말과 짝이 안 맞으면 말투가 어긋난 편지로 보임",
+      "ex": [
+       {
+        "en": "*Dear Sir or Madam* → *Yours faithfully*",
+        "ko": "이름을 모를 때"
+       },
+       {
+        "en": "*Dear Mr Smith* → *Yours sincerely*",
+        "ko": "이름을 알 때"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -3803,6 +4167,10 @@
    "exampleCtx": "GT 편지 · 이름을 아는 격식 편지 끝맺음",
    "tips": {
     "notes": [
+     {
+      "t": "*Yours*는 당신의 것이 아니라 당신의 사람이라는 뜻",
+      "why": "*sincerely*는 진심으로. 진심으로 당신을 대하는 사람이 드린다는 옛 편지 인사가 남은 말"
+     },
      "철자 주의 !sincerly! *sincerely*",
      "*Yours*의 Y만 대문자",
      "여성의 결혼 여부를 모르면 *Ms*"
@@ -4372,7 +4740,15 @@
    },
    "tips": {
     "notes": [
-     "수리 편지에는 언제부터인지 함께 씀 *has been dripping for a week*",
+     {
+      "t": "수리 편지에는 언제부터인지 함께 씀 *has been dripping for a week*",
+      "ex": [
+       {
+        "en": "The kitchen tap *has been dripping for a week*.",
+        "ko": "일주일째 떨어지고 있음"
+       }
+      ]
+     },
      {
       "t": "*leak*은 많이 새도 쓰고 *drip*은 한 방울씩 떨어지는 느낌",
       "why": "*leak*은 틈으로 새어 나온다는 사실을 말하고, *drip*은 방울로 떨어지는 모습을 말함",
@@ -4661,7 +5037,19 @@
        "blank": "turned out to be faulty",
        "ko": "알고 보니 고장 난 것이었다"
       }
-     }
+     },
+     "notes": [
+      {
+       "t": "*turn out*은 돌아서 나가다가 아니라 알고 보니 ~이다",
+       "why": "안쪽이 밖(*out*)으로 돌려져 보이게 된다는 말. 숨어 있던 사실이 드러나 알고 보니가 됨",
+       "ex": [
+        {
+         "en": "The cheap phone *turned out to be* faulty.",
+         "ko": "알고 보니 불량이었다"
+        }
+       ]
+      }
+     ]
     },
     "return / replace faulty goods": {
      "from": [
@@ -4861,7 +5249,10 @@
    "exampleCtx": "Listening Section 1 · 집 수리 일정 통화 / GT 편지",
    "tips": {
     "notes": [
-     "b 소리가 안 들려도 철자에는 씀",
+     {
+      "t": "b 소리가 안 들려도 철자에는 씀",
+      "why": "*plumb*은 납에서 온 말. 옛날 수도관을 납으로 만들어서 수도관 고치는 사람이 *plumber*, 그래서 b가 남아 있음"
+     },
      "리스닝에서 직업 이름을 받아쓸 때 *-er*과 *-ian* 끝 철자 확인"
     ]
    },
@@ -5070,7 +5461,21 @@
       }
      },
      "notes": [
-      "계약 글에서 누가 무엇을 해야 하는지 확인, 집주인은 *landlord* 세입자는 *tenant*"
+      {
+       "t": "계약 글에서 누가 무엇을 해야 하는지 확인, 집주인은 *landlord* 세입자는 *tenant*",
+       "why": "*landlord*는 땅의 주인, *tenant*의 *ten*은 쥐다라는 뜻이라 집을 쥐고 쓰는 사람",
+       "ex": [
+        {
+         "k": "지문",
+         "en": "*Under the terms of the lease*, the landlord pays for repairs."
+        },
+        {
+         "k": "문제",
+         "en": "The *tenant* pays for repairs.",
+         "r": "FALSE"
+        }
+       ]
+      }
      ]
     }
    },
@@ -5136,6 +5541,12 @@
     "notes": [
      {
       "t": "물의 순환 지문에서는 응결이라는 뜻",
+      "ex": [
+       {
+        "en": "Clouds form through *condensation*.",
+        "ko": "응결로 구름이 생김"
+       }
+      ],
       "root": [
        {
         "r": "dens",
@@ -5155,7 +5566,19 @@
        }
       ]
      },
-     "*fog*는 공기 중에 떠 있는 물방울, *condensation*은 표면에 맺힌 물"
+     {
+      "t": "*fog*는 공기 중에 떠 있는 물방울, *condensation*은 표면에 맺힌 물",
+      "ex": [
+       {
+        "en": "There is *condensation* on the window.",
+        "ko": "창문에 맺힘"
+       },
+       {
+        "en": "Thick *fog* covered the road.",
+        "ko": "공기 중에 떠 있음"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -5268,7 +5691,10 @@
    },
    "tips": {
     "notes": [
-     "*ven-ti-la-tion*으로 끊어서 철자 외우기"
+     {
+      "t": "*ven-ti-la-tion*으로 끊어서 철자 외우기",
+      "why": "*vent*는 바람에서 온 말. 바람이 통하게 한다는 말이라 환기"
+     }
     ]
    },
    "chunkEx": {
@@ -5420,7 +5846,15 @@
        }
       ]
      },
-     "*share a flat*은 같이 산다는 뜻 *flatmate*"
+     {
+      "t": "*share a flat*은 같이 산다는 뜻 *flatmate*",
+      "ex": [
+       {
+        "en": "I *share a flat* with two *flatmates*.",
+        "ko": "두 사람과 함께 산다"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -5447,7 +5881,19 @@
       5
      ],
      "notes": [
-      "리스닝 주소는 숫자와 알파벳을 함께 받아쓰기 *12B*"
+      {
+       "t": "리스닝 주소는 숫자와 알파벳을 함께 받아쓰기 *12B*",
+       "ex": [
+        {
+         "k": "음성",
+         "en": "It's *Flat twelve B*, Park Street."
+        },
+        {
+         "k": "답",
+         "en": "*12B*"
+        }
+       ]
+      }
      ]
     },
     "a flat to rent (세놓는 집)": {
@@ -5545,7 +5991,20 @@
    "exampleCtx": "Listening Section 1 · 방문 시간 정하기",
    "tips": {
     "notes": [
-     "*half eight*는 7시 30분이 아니라 8시 30분",
+     {
+      "t": "*half eight*는 7시 30분이 아니라 8시 30분",
+      "why": "*half past eight*에서 *past*(지난)가 빠진 말이라, 8시에서 30분 지난 때",
+      "ex": [
+       {
+        "k": "음성",
+        "en": "Let's meet at *half eight*."
+       },
+       {
+        "k": "답",
+        "en": "*8.30*"
+       }
+      ]
+     },
      "답은 *8.30*처럼 숫자로 적으면 철자 실수가 없음"
     ]
    },
@@ -5612,7 +6071,10 @@
    "exampleCtx": "Listening Section 1·2 · 교통 시간 받아 적기",
    "tips": {
     "notes": [
-     "a가 빠져도 같은 뜻",
+     {
+      "t": "a가 빠져도 같은 뜻",
+      "why": "*quarter*는 4분의 1. 한 시간 60분의 4분의 1이라 15분"
+     },
      "받아쓸 때 q 뒤의 u를 빼지 않기"
     ]
    },
@@ -5680,7 +6142,20 @@
    "tips": {
     "notes": [
      "처음 들린 시각이 뒤에서 바뀌기도 함",
-     "*actually*나 *sorry* 뒤에 나온 시각이 답"
+     {
+      "t": "*actually*나 *sorry* 뒤에 나온 시각이 답",
+      "why": "*quarter to nine*은 9시 쪽으로(*to*) 15분 남았다는 말이라 8시 45분",
+      "ex": [
+       {
+        "k": "음성",
+        "en": "It starts at quarter to nine. *Sorry*, quarter to ten."
+       },
+       {
+        "k": "답",
+        "en": "*9.45*"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -5795,8 +6270,30 @@
    "exampleCtx": "Listening Section 1 · 운영 시간 문의",
    "tips": {
     "notes": [
-     "시각이 둘 이상 나오면 출발·도착·집합 중 무엇을 묻는지 확인",
-     "*due*는 예정된 시각이라 실제 시각과 다를 수 있음"
+     {
+      "t": "시각이 둘 이상 나오면 출발·도착·집합 중 무엇을 묻는지 확인",
+      "ex": [
+       {
+        "k": "음성",
+        "en": "The coach leaves at ten to nine, so *please be here* by half past eight."
+       },
+       {
+        "k": "문제",
+        "en": "Meeting time",
+        "r": "8.30"
+       }
+      ]
+     },
+     {
+      "t": "*due*는 예정된 시각이라 실제 시각과 다를 수 있음",
+      "why": "*due*는 그렇게 하기로 되어 있는이라는 뜻이라 예정과 마감에 모두 쓰임",
+      "ex": [
+       {
+        "en": "The train was *due at* 6.20 but arrived at 6.40.",
+        "ko": "예정은 6.20, 실제는 6.40"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -5880,7 +6377,15 @@
    },
    "tips": {
     "notes": [
-     "에세이에서 help만 반복하기 쉬움, *enable*이나 *encourage*로 나눠 씀",
+     {
+      "t": "에세이에서 help만 반복하기 쉬움, *enable*이나 *encourage*로 나눠 씀",
+      "ex": [
+       {
+        "en": "Parks *encourage* people to exercise.",
+        "ko": "help 대신 쓸 수 있음"
+       }
+      ]
+     },
      "*helped* 뒤에도 동사원형, to는 붙여도 되고 빼도 됨 *helped us (to) improve*"
     ]
    },
@@ -5994,7 +6499,16 @@
    "tips": {
     "notes": [
      "more를 겹치기 쉬움 !the more easier! *the easier*",
-     "원인과 결과를 한 문장에 보여 줄 수 있어 에세이에 좋음"
+     {
+      "t": "원인과 결과를 한 문장에 보여 줄 수 있어 에세이에 좋음",
+      "why": "여기서 *the*는 그가 아니라 그만큼이라는 옛말. 더 많이 하면 그만큼 더 ~해진다는 뜻",
+      "ex": [
+       {
+        "en": "*The more* people drive, *the worse* the air becomes.",
+        "ko": "차를 많이 탈수록 공기가 나빠짐"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -6273,7 +6787,20 @@
      },
      "notes": [
       0,
-      "부정은 금지라는 뜻 *are not allowed to = must not*"
+      {
+       "t": "부정은 금지라는 뜻 *are not allowed to = must not*",
+       "ex": [
+        {
+         "k": "지문",
+         "en": "Guests *are not allowed to* smoke."
+        },
+        {
+         "k": "문제",
+         "en": "Guests *must not* smoke.",
+         "r": "TRUE"
+        }
+       ]
+      }
      ]
     },
     "enable A to do (A가 ~할 수 있게 하다)": {
@@ -6291,7 +6818,28 @@
       }
      },
      "notes": [
-      "사람 뒤에 to를 빼기 쉬움 !enable people study! *enable people to study*"
+      {
+       "t": "사람 뒤에 to를 빼기 쉬움 !enable people study! *enable people to study*",
+       "why": "*en*은 ~하게 만들다, *able*은 할 수 있는. 할 수 있게 만들다",
+       "root": [
+        {
+         "r": "en",
+         "m": "~하게 만들다",
+         "w": [
+          {
+           "en": "ensure",
+           "from": "확실하게 만들다",
+           "ko": "보장하다"
+          },
+          {
+           "en": "enlarge",
+           "from": "크게 만들다",
+           "ko": "확대하다"
+          }
+         ]
+        }
+       ]
+      }
      ]
     }
    },
@@ -7017,7 +7565,15 @@
        }
       ]
      },
-     "에세이에 수치를 지어낼 필요 없음"
+     {
+      "t": "에세이에 수치를 지어낼 필요 없음",
+      "ex": [
+       {
+        "en": "*Research shows that* exercise improves sleep.",
+        "ko": "숫자가 없어도 충분함"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -7179,7 +7735,19 @@
        }
       ]
      },
-     "리스닝에서 회사 이름 철자를 불러 주면 그대로 받아쓰기"
+     {
+      "t": "리스닝에서 회사 이름 철자를 불러 주면 그대로 받아쓰기",
+      "ex": [
+       {
+        "k": "음성",
+        "en": "Our sponsor is Brayne. That's *B-R-A-Y-N-E*."
+       },
+       {
+        "k": "답",
+        "en": "*Brayne*"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -7415,7 +7983,23 @@
         "found"
        ]
       }
-     }
+     },
+     "notes": [
+      {
+       "t": "*spot*은 명사로 점, 동사로 발견하다",
+       "why": "작은 점처럼 눈에 잘 안 띄는 것을 찾아낸다는 말이라 발견하다가 됨",
+       "ex": [
+        {
+         "en": "There is *a spot* on my shirt.",
+         "ko": "얼룩"
+        },
+        {
+         "en": "I *spotted* a mistake.",
+         "ko": "발견했다"
+        }
+       ]
+      }
+     ]
     }
    },
    "levels": {
@@ -7549,7 +8133,17 @@
       {
        "t": "연구 지문에서 *subjects*는 과목이 아니라 실험에 참여한 사람",
        "why": "*subject*는 다루는 대상이라는 뜻도 있음. 학교에서 다루는 대상은 과목, 실험에서 다루는 대상인 사람은 참가자",
-       "how": "*group · study · test* 같은 말이 옆에 있으면 참가자"
+       "how": "*group · study · test* 같은 말이 옆에 있으면 참가자",
+       "ex": [
+        {
+         "en": "My favourite *subject* is history.",
+         "ko": "과목"
+        },
+        {
+         "en": "The *subjects* slept for six hours.",
+         "ko": "참가자"
+        }
+       ]
       }
      ]
     },
@@ -7571,7 +8165,13 @@
      "notes": [
       {
        "t": "연구한 사람 *researchers*와 참가한 사람 *participants*를 구분, 누가 했는지 묻는 문제에 나옴",
-       "why": "*research*에 하는 사람 *-er*, *participate*(참가하다)에 사람 *-ant*가 붙은 말"
+       "why": "*research*에 하는 사람 *-er*, *participate*(참가하다)에 사람 *-ant*가 붙은 말",
+       "ex": [
+        {
+         "en": "*Researchers* gave the *participants* a test.",
+         "ko": "연구자가 참가자에게 시험을 냄"
+        }
+       ]
       }
      ]
     }
@@ -7644,7 +8244,20 @@
    },
    "tips": {
     "notes": [
-     "리스닝 Part 3에서는 누가 준 의견인지와 무엇을 고치라는지 확인"
+     {
+      "t": "리스닝 Part 3에서는 누가 준 의견인지와 무엇을 고치라는지 확인",
+      "ex": [
+       {
+        "k": "음성",
+        "en": "*My tutor* liked the introduction but said I should *shorten the conclusion*."
+       },
+       {
+        "k": "문제",
+        "en": "What should be changed?",
+        "r": "the conclusion"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -7672,7 +8285,10 @@
       }
      },
      "notes": [
-      "*feedback*은 셀 수 없음 !a feedback! !feedbacks!"
+      {
+       "t": "*feedback*은 셀 수 없음 !a feedback! !feedbacks!",
+       "why": "*feed*는 넣어 주다, *back*은 되돌려. 결과를 본 사람이 의견을 되돌려 준다는 말"
+      }
      ]
     },
     "useful / detailed feedback": {
@@ -7681,7 +8297,10 @@
       3
      ],
      "notes": [
-      "*feedback*은 셀 수 없음 !a useful feedback! *some useful feedback*"
+      {
+       "t": "*feedback*은 셀 수 없음 !a useful feedback! *some useful feedback*",
+       "why": "*feed*는 넣어 주다, *back*은 되돌려. 결과를 본 사람이 의견을 되돌려 준다는 말"
+      }
      ]
     },
     "comment on (~에 의견을 말하다)": {
@@ -7773,7 +8392,20 @@
    },
    "tips": {
     "notes": [
-     "영국에서는 *faculty*가 주로 단과대학, 미국식 글에서는 주로 교수진"
+     {
+      "t": "영국에서는 *faculty*가 주로 단과대학, 미국식 글에서는 주로 교수진",
+      "why": "원래 뜻은 할 수 있는 능력. 한 분야를 가르칠 능력, 그 분야의 단과대학, 그곳의 교수진으로 뜻이 넓어짐",
+      "ex": [
+       {
+        "en": "She studies in *the Faculty of Law*.",
+        "ko": "영국식, 법과대학"
+       },
+       {
+        "en": "*The faculty* met on Monday.",
+        "ko": "미국식, 교수진"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -8098,7 +8730,23 @@
       }
      },
      "notes": [
-      "*contact* 뒤에 with나 to 없음 !contacted with! *contacted several hotels*"
+      {
+       "t": "*contact* 뒤에 with나 to 없음 !contacted with! *contacted several hotels*",
+       "why": "*con*은 함께, *tact*는 닿다. 이미 ~와 닿다라는 뜻이라 *with*가 필요 없음",
+       "root": [
+        {
+         "r": "tact",
+         "m": "닿다",
+         "w": [
+          {
+           "en": "intact",
+           "from": "아무도 닿지 않은",
+           "ko": "온전한"
+          }
+         ]
+        }
+       ]
+      }
      ]
     }
    },
@@ -8194,7 +8842,15 @@
        }
       ]
      },
-     "층·위치 문제에서는 *opposite · next to reception* 같은 기준점으로 나옴"
+     {
+      "t": "층·위치 문제에서는 *opposite · next to reception* 같은 기준점으로 나옴",
+      "ex": [
+       {
+        "en": "The café is *opposite reception*.",
+        "ko": "접수처 맞은편"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -8226,7 +8882,13 @@
       {
        "t": "여기서 *reception*은 접수처가 아니라 전화·TV 신호, 앞뒤 단어로 구분",
        "why": "*reception*은 *receive*(받다)의 명사. 손님을 받는 곳은 접수처, 전파를 받는 상태는 수신 상태",
-       "how": "*phone · signal*이나 *poor · good*과 함께 나오면 수신"
+       "how": "*phone · signal*이나 *poor · good*과 함께 나오면 수신",
+       "ex": [
+        {
+         "en": "Phone *reception* is poor in the mountains.",
+         "ko": "산에서는 신호가 약함"
+        }
+       ]
       }
      ]
     }
@@ -8299,8 +8961,28 @@
    },
    "tips": {
     "notes": [
-     "*complain*은 동사, *complaint*는 명사라 끝의 t 확인",
-     "작은 불만에는 *formal*을 빼고 씀"
+     {
+      "t": "*complain*은 동사, *complaint*는 명사라 끝의 t 확인",
+      "ex": [
+       {
+        "en": "I want to *complain*.",
+        "ko": "동사"
+       },
+       {
+        "en": "I want to make a *complaint*.",
+        "ko": "명사"
+       }
+      ]
+     },
+     {
+      "t": "작은 불만에는 *formal*을 빼고 씀",
+      "ex": [
+       {
+        "en": "I'd like to *make a complaint* about my room.",
+        "ko": "formal 없이"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -8341,7 +9023,19 @@
        "blank": "take this matter further",
        "ko": "이 일을 더 크게 문제 삼다"
       }
-     }
+     },
+     "notes": [
+      {
+       "t": "*take ~ further*는 더 멀리 데려가다가 아니라 다음 단계로 넘기다",
+       "why": "이 문제를 지금 담당자보다 더 먼 곳, 곧 상급 기관까지 가져간다는 말",
+       "ex": [
+        {
+         "en": "If I do not hear from you, I will *take this matter further*.",
+         "ko": "윗선이나 기관에 알리겠다"
+        }
+       ]
+      }
+     ]
     }
    },
    "levels": {
@@ -8438,7 +9132,15 @@
        }
       ]
      },
-     "원하는 해결책과 기한을 함께 쓰면 요구가 분명해짐"
+     {
+      "t": "원하는 해결책과 기한을 함께 쓰면 요구가 분명해짐",
+      "ex": [
+       {
+        "en": "Please *give me a full refund by 10 May*.",
+        "ko": "해결책과 기한이 함께 있음"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -8518,7 +9220,15 @@
         }
        ]
       },
-      "*working days*는 주말과 공휴일을 뺀 날"
+      {
+       "t": "*working days*는 주말과 공휴일을 뺀 날",
+       "ex": [
+        {
+         "en": "Refunds take *five working days*.",
+         "ko": "월요일에 신청하면 다음 주 월요일"
+        }
+       ]
+      }
      ]
     },
     "pay + 사람 + back (~에게 돈을 돌려주다)": {
@@ -8626,7 +9336,15 @@
        }
       ]
      },
-     "강하게 말할 때 *extremely disappointed*"
+     {
+      "t": "강하게 말할 때 *extremely disappointed*",
+      "ex": [
+       {
+        "en": "I was *extremely disappointed* with the service.",
+        "ko": "매우 실망했다"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -8735,7 +9453,15 @@
    },
    "tips": {
     "notes": [
-     "교육·의료 에세이에서 정부의 역할을 말할 때 좋음",
+     {
+      "t": "교육·의료 에세이에서 정부의 역할을 말할 때 좋음",
+      "ex": [
+       {
+        "en": "*Governments* should give everyone *equal access to* healthcare.",
+        "ko": "정부가 주어"
+       }
+      ]
+     },
      {
       "t": "기회가 같다는 뜻이지 결과가 같다는 뜻은 아님",
       "ex": [
@@ -8848,8 +9574,30 @@
    },
    "tips": {
     "notes": [
-     "세기는 형용사로 조절 *slight · considerable · serious*",
-     "지문에 좋다 나쁘다 말이 없으면 문제의 *negative*는 NOT GIVEN일 수 있음"
+     {
+      "t": "세기는 형용사로 조절 *slight · considerable · serious*",
+      "why": "*impact*의 바탕 뜻은 세게 부딪침. 부딪쳐서 생긴 변화라 영향이 됨",
+      "ex": [
+       {
+        "en": "Noise has *a serious* negative impact on sleep.",
+        "ko": "심각한 영향"
+       }
+      ]
+     },
+     {
+      "t": "지문에 좋다 나쁘다 말이 없으면 문제의 *negative*는 NOT GIVEN일 수 있음",
+      "ex": [
+       {
+        "k": "지문",
+        "en": "Tourism has *changed* the village."
+       },
+       {
+        "k": "문제",
+        "en": "Tourism has had *a negative impact on* the village.",
+        "r": "NOT GIVEN"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -9077,7 +9825,17 @@
    "tips": {
     "notes": [
      "*strike*의 과거형은 *struck*",
-     "양쪽 입장을 다룬 에세이의 결론에 좋음"
+     {
+      "t": "양쪽 입장을 다룬 에세이의 결론에 좋음",
+      "why": "장부 끝에 줄을 긋고 양쪽 금액을 맞추던 일에서 온 말. 양쪽을 알맞게 맞추다가 됨",
+      "how": "*strike* 뒤에 사람이나 물건이 오면 치다",
+      "ex": [
+       {
+        "en": "Governments should *strike a balance between* growth and the environment.",
+        "ko": "결론 문장"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -9163,7 +9921,15 @@
    "tips": {
     "notes": [
      "철자는 *-bility* !responsability! *responsibility*",
-     "정부와 개인 중 누구의 책임인지 묻는 Task 2에 맞음"
+     {
+      "t": "정부와 개인 중 누구의 책임인지 묻는 Task 2에 맞음",
+      "ex": [
+       {
+        "en": "*Individuals* should also *take responsibility for* their health.",
+        "ko": "개인의 책임을 말함"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -9203,7 +9969,13 @@
         "take responsibility for"
        ]
       }
-     }
+     },
+     "notes": [
+      {
+       "t": "*account*는 계산이나 설명이라는 뜻",
+       "why": "쓴 돈을 하나하나 설명해야 하는 처지라는 말. 자기가 한 일을 설명해야 하므로 책임이 있는이 됨"
+      }
+     ]
     }
    }
   },
@@ -9399,7 +10171,11 @@
    "tips": {
     "notes": [
      "친구 편지 끝에 *Let's keep in touch*",
-     "touch 앞에 a나 the 없음"
+     {
+      "t": "touch 앞에 a나 the 없음",
+      "why": "*touch*는 닿다. 서로 닿아 있는 상태를 유지한다는 말이라 계속 연락하다가 됨",
+      "how": "*keep*은 유지, *lose*는 잃음, *get*은 새로 닿게 됨"
+     }
     ]
    },
    "chunkEx": {
@@ -9513,7 +10289,15 @@
        }
       ]
      },
-     "세기는 *enormous*나 *extra*로 조절"
+     {
+      "t": "세기는 *enormous*나 *extra*로 조절",
+      "ex": [
+       {
+        "en": "This puts *enormous* pressure on hospitals.",
+        "ko": "엄청난 압박"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -9608,7 +10392,15 @@
        }
       ]
      },
-     "*refundable deposit*은 나중에 돌려받는 보증금"
+     {
+      "t": "*refundable deposit*은 나중에 돌려받는 보증금",
+      "ex": [
+       {
+        "en": "You pay *a refundable deposit* of £50.",
+        "ko": "나중에 돌려받음"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -9624,7 +10416,24 @@
       "en": "Customers *are entitled to a refund* if the item is faulty.",
       "trans": "물건에 결함이 있으면 고객은 환불받을 자격이 있다.",
       "ctx": "Reading GT Section 1 · 환불 규정"
-     }
+     },
+     "notes": [
+      {
+       "t": "*entitled*는 책 이름 앞에서는 ~라는 제목의라는 뜻",
+       "why": "*title*은 이름표나 자격. 자격을 붙여 주면 ~할 자격이 있는, 책에 이름을 붙이면 ~라는 제목의",
+       "how": "뒤에 *to*가 오면 자격, 이름이 오면 제목",
+       "ex": [
+        {
+         "en": "You *are entitled to* a refund.",
+         "ko": "환불받을 자격이 있음"
+        },
+        {
+         "en": "She read a book *entitled* Home.",
+         "ko": "Home이라는 제목의 책"
+        }
+       ]
+      }
+     ]
     },
     "ask for a refund (환불을 요청하다, 덜 격식)": {
      "from": [],
@@ -9692,6 +10501,21 @@
    "tips": {
     "notes": [
      {
+      "t": "*raise*는 높이다, *rise*는 오르다",
+      "why": "*raise*는 들어 올리다. 사람들이 아는 정도를 끌어올린다는 말이라 인식을 높이다가 됨",
+      "how": "뒤에 높일 대상이 있으면 *raise*, 없으면 *rise*",
+      "ex": [
+       {
+        "en": "The campaign *raised* awareness.",
+        "ko": "캠페인이 높였다"
+       },
+       {
+        "en": "Prices *rose* last year.",
+        "ko": "가격이 올랐다"
+       }
+      ]
+     },
+     {
       "t": "알게 한다는 뜻이지 행동이 바뀌었다는 뜻은 아님",
       "ex": [
        {
@@ -9705,7 +10529,15 @@
        }
       ]
      },
-     "에세이 해결책 문단에서 정부나 학교를 주어로 쓰기 좋음"
+     {
+      "t": "에세이 해결책 문단에서 정부나 학교를 주어로 쓰기 좋음",
+      "ex": [
+       {
+        "en": "*Schools* should *raise awareness of* healthy eating.",
+        "ko": "학교가 주어"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -9738,7 +10570,7 @@
       }
      },
      "notes": [
-      0,
+      1,
       "aware 뒤는 of !aware about! *aware of*"
      ]
     }
@@ -9787,6 +10619,10 @@
    },
    "tips": {
     "notes": [
+     {
+      "t": "*used*는 여기서 사용된이 아니라 익숙한이라는 뜻",
+      "why": "*use*에는 습관처럼 하다라는 옛 뜻이 있음. 습관이 되었다는 말이라 익숙한이 됨. *get*은 그런 상태가 되다"
+     },
      "걸린 시간을 말할 때 *It took me a while to get used to*",
      {
       "t": "익숙해지는 중과 이미 익숙해진 것 구분",
@@ -10051,6 +10887,7 @@
     "notes": [
      {
       "t": "채용 공고와 지원 편지에서는 장점으로 씀",
+      "why": "*under*는 아래. 누르는 힘 아래에 있다는 말이라 압박을 받는",
       "ex": [
        {
         "en": "I *work well under pressure*.",
@@ -10428,8 +11265,23 @@
    },
    "tips": {
     "notes": [
-     "격식 편지에서는 *contact*가 더 어울림",
-     "*in*과 *with* 중 하나를 빼기 쉬움 *get in touch with me*"
+     {
+      "t": "격식 편지에서는 *contact*가 더 어울림",
+      "ex": [
+       {
+        "en": "Please *contact* me by email.",
+        "ko": "격식"
+       },
+       {
+        "en": "*Get in touch* when you arrive!",
+        "ko": "친구에게"
+       }
+      ]
+     },
+     {
+      "t": "*in*과 *with* 중 하나를 빼기 쉬움 *get in touch with me*",
+      "why": "*touch*는 닿다. 닿은 상태가 된다는 말이라 연락하다가 됨"
+     }
     ]
    },
    "chunkEx": {
@@ -10454,7 +11306,10 @@
       }
      },
      "notes": [
-      "with를 붙이기 쉬움 !contact with the office! *contact the office*"
+      {
+       "t": "with를 붙이기 쉬움 !contact with the office! *contact the office*",
+       "why": "*con*은 함께, *tact*는 닿다. 이미 ~와 닿다라는 뜻이라 *with*가 필요 없음"
+      }
      ]
     }
    }
@@ -10509,7 +11364,19 @@
        }
       ]
      },
-     "뒤에 문장이 오면 of 대신 that"
+     {
+      "t": "뒤에 문장이 오면 of 대신 that",
+      "ex": [
+       {
+        "en": "I was *aware of* the risk.",
+        "ko": "뒤에 명사"
+       },
+       {
+        "en": "I was *aware that* it was risky.",
+        "ko": "뒤에 문장"
+       }
+      ]
+     }
     ]
    },
    "chunkEx": {
@@ -10622,7 +11489,17 @@
      },
      {
       "t": "to 없이 쓰면 조정하다라는 뜻 *adjust the settings*",
-      "why": "바탕 뜻은 맞추다. 기계를 맞추면 조정하다, 나를 새 상황에 맞추면 적응하다"
+      "why": "바탕 뜻은 맞추다. 기계를 맞추면 조정하다, 나를 새 상황에 맞추면 적응하다",
+      "ex": [
+       {
+        "en": "*Adjust the settings* on your phone.",
+        "ko": "설정을 조정하다"
+       },
+       {
+        "en": "I *adjusted to* the new job.",
+        "ko": "적응했다"
+       }
+      ]
      }
     ]
    },
