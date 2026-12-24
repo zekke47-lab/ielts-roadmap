@@ -327,6 +327,24 @@
         "en": "You can *access the internet* in the library.",
         "ko": "도서관에서 인터넷을 쓸 수 있다"
        }
+      ],
+      "root": [
+       {
+        "r": "cess",
+        "m": "가다",
+        "w": [
+         {
+          "en": "process",
+          "from": "앞으로 가는 것",
+          "ko": "과정"
+         },
+         {
+          "en": "excess",
+          "from": "밖으로 넘어간 것",
+          "ko": "초과"
+         }
+        ]
+       }
       ]
      }
     ]
@@ -461,6 +479,24 @@
        {
         "en": "We should *conserve* water.",
         "ko": "아껴서 씀"
+       }
+      ],
+      "root": [
+       {
+        "r": "serve",
+        "m": "지키다",
+        "w": [
+         {
+          "en": "reserve",
+          "from": "뒤에 지켜 두다",
+          "ko": "예약하다"
+         },
+         {
+          "en": "observe",
+          "from": "지켜보다",
+          "ko": "관찰하다"
+         }
+        ]
        }
       ]
      },
@@ -870,6 +906,19 @@
         "en": "The match was cancelled *on account of* rain.",
         "ko": "비 때문에"
        }
+      ],
+      "root": [
+       {
+        "r": "count",
+        "m": "세다",
+        "w": [
+         {
+          "en": "discount",
+          "from": "빼고 세다",
+          "ko": "할인하다"
+         }
+        ]
+       }
       ]
      },
      "it은 가운데에 *take it into account*"
@@ -995,6 +1044,19 @@
        {
         "en": "I have *a scheduling conflict* on Friday.",
         "ko": "금요일에 일정이 겹친다"
+       }
+      ],
+      "root": [
+       {
+        "r": "flict",
+        "m": "치다",
+        "w": [
+         {
+          "en": "inflict",
+          "from": "~에 치다",
+          "ko": "피해를 입히다"
+         }
+        ]
        }
       ]
      }
@@ -1379,6 +1441,24 @@
        {
         "en": "Staff travel *at the company's expense*.",
         "ko": "출장비는 회사가 낸다"
+       }
+      ],
+      "root": [
+       {
+        "r": "pens",
+        "m": "돈을 치르다",
+        "w": [
+         {
+          "en": "expensive",
+          "from": "돈이 많이 드는",
+          "ko": "비싼"
+         },
+         {
+          "en": "pension",
+          "from": "정해진 때마다 치르는 돈",
+          "ko": "연금"
+         }
+        ]
        }
       ]
      },
@@ -1798,6 +1878,24 @@
         "en": "Please *retain* your receipt.",
         "ko": "버리지 말고 보관하다"
        }
+      ],
+      "root": [
+       {
+        "r": "tain",
+        "m": "쥐다",
+        "w": [
+         {
+          "en": "contain",
+          "from": "안에 쥐다",
+          "ko": "포함하다"
+         },
+         {
+          "en": "maintain",
+          "from": "손에 쥐고 있다",
+          "ko": "유지하다"
+         }
+        ]
+       }
       ]
      },
      "안내문에서 *be obtained from* 뒤는 받는 곳, 장소 문제의 답 자리"
@@ -1973,6 +2071,24 @@
         {
          "en": "The company *claims* that its food is healthy.",
          "ko": "회사의 주장"
+        }
+       ],
+       "root": [
+        {
+         "r": "claim",
+         "m": "외치다",
+         "w": [
+          {
+           "en": "reclaim",
+           "from": "도로 달라고 외치다",
+           "ko": "되찾다"
+          },
+          {
+           "en": "exclaim",
+           "from": "밖으로 외치다",
+           "ko": "소리치다"
+          }
+         ]
         }
        ]
       }
@@ -2482,6 +2598,30 @@
        {
         "en": "Sun cream *protects* skin *from the sun*.",
         "ko": "햇볕에서 지킴"
+       }
+      ],
+      "root": [
+       {
+        "r": "ven(t)",
+        "m": "오다",
+        "w": [
+         {
+          "en": "intervene",
+          "from": "사이에 오다",
+          "ko": "끼어들다"
+         }
+        ]
+       },
+       {
+        "r": "tect",
+        "m": "덮다",
+        "w": [
+         {
+          "en": "detect",
+          "from": "덮개를 벗기다",
+          "ko": "발견하다"
+         }
+        ]
        }
       ]
      }
@@ -4983,7 +5123,27 @@
    },
    "tips": {
     "notes": [
-     "물의 순환 지문에서는 응결이라는 뜻",
+     {
+      "t": "물의 순환 지문에서는 응결이라는 뜻",
+      "root": [
+       {
+        "r": "dens",
+        "m": "빽빽한",
+        "w": [
+         {
+          "en": "dense",
+          "from": "빽빽한",
+          "ko": "밀집한"
+         },
+         {
+          "en": "density",
+          "from": "빽빽한 정도",
+          "ko": "밀도"
+         }
+        ]
+       }
+      ]
+     },
      "*fog*는 공기 중에 떠 있는 물방울, *condensation*은 표면에 맺힌 물"
     ]
    },
@@ -6667,6 +6827,30 @@
         "en": "The TV *distracts* me.",
         "ko": "집중이 흐트러짐"
        }
+      ],
+      "root": [
+       {
+        "r": "tract",
+        "m": "끌다",
+        "w": [
+         {
+          "en": "attract",
+          "from": "~ 쪽으로 끌다",
+          "ko": "마음을 끌다"
+         }
+        ]
+       },
+       {
+        "r": "rupt",
+        "m": "끊다",
+        "w": [
+         {
+          "en": "disrupt",
+          "from": "끊어 흩다",
+          "ko": "지장을 주다"
+         }
+        ]
+       }
       ]
      }
     ]
@@ -7046,6 +7230,24 @@
          "en": "He *founded* the school.",
          "ko": "학교를 세웠다"
         }
+       ],
+       "root": [
+        {
+         "r": "fund · found",
+         "m": "바닥, 기초",
+         "w": [
+          {
+           "en": "foundation",
+           "from": "기초",
+           "ko": "토대, 재단"
+          },
+          {
+           "en": "fundamental",
+           "from": "기초가 되는",
+           "ko": "근본적인"
+          }
+         ]
+        }
        ]
       }
      ]
@@ -7128,6 +7330,24 @@
        {
         "en": "Read the *notice* on the door.",
         "ko": "문에 붙은 공지문"
+       }
+      ],
+      "root": [
+       {
+        "r": "not",
+        "m": "알다",
+        "w": [
+         {
+          "en": "notify",
+          "from": "알게 하다",
+          "ko": "알리다"
+         },
+         {
+          "en": "notable",
+          "from": "알아볼 만한",
+          "ko": "주목할 만한"
+         }
+        ]
        }
       ]
      },
@@ -7263,6 +7483,24 @@
        {
         "en": "Prices *are subject to* change.",
         "ko": "가격은 바뀔 수 있음"
+       }
+      ],
+      "root": [
+       {
+        "r": "ject",
+        "m": "던지다",
+        "w": [
+         {
+          "en": "reject",
+          "from": "뒤로 던지다",
+          "ko": "거절하다"
+         },
+         {
+          "en": "inject",
+          "from": "안으로 던지다",
+          "ko": "주입하다"
+         }
+        ]
        }
       ]
      }
@@ -7663,6 +7901,30 @@
         "en": "Your details are *confidential*.",
         "ko": "알지만 밖에 알리지 않음"
        }
+      ],
+      "root": [
+       {
+        "r": "onym",
+        "m": "이름",
+        "w": [
+         {
+          "en": "synonym",
+          "from": "같은 이름",
+          "ko": "동의어"
+         }
+        ]
+       },
+       {
+        "r": "fid",
+        "m": "믿다",
+        "w": [
+         {
+          "en": "confident",
+          "from": "굳게 믿는",
+          "ko": "자신 있는"
+         }
+        ]
+       }
       ]
      }
     ]
@@ -7900,6 +8162,24 @@
        {
         "en": "Show your *receipt* at *reception*.",
         "ko": "접수처에서 영수증을 보여 주세요"
+       }
+      ],
+      "root": [
+       {
+        "r": "cept",
+        "m": "잡다",
+        "w": [
+         {
+          "en": "accept",
+          "from": "~ 쪽으로 잡다",
+          "ko": "받아들이다"
+         },
+         {
+          "en": "except",
+          "from": "밖으로 빼다",
+          "ko": "~을 제외하고"
+         }
+        ]
        }
       ]
      },
@@ -9201,7 +9481,27 @@
    },
    "tips": {
     "notes": [
-     "사람뿐 아니라 시설에도 씀 *put pressure on hospitals*",
+     {
+      "t": "사람뿐 아니라 시설에도 씀 *put pressure on hospitals*",
+      "root": [
+       {
+        "r": "press",
+        "m": "누르다",
+        "w": [
+         {
+          "en": "impress",
+          "from": "안에 눌러 새기다",
+          "ko": "깊은 인상을 주다"
+         },
+         {
+          "en": "depress",
+          "from": "아래로 누르다",
+          "ko": "우울하게 하다"
+         }
+        ]
+       }
+      ]
+     },
      "세기는 *enormous*나 *extra*로 조절"
     ]
    },
@@ -9549,7 +9849,27 @@
       }
      },
      "notes": [
-      "to 뒤는 -ing나 명사 *accustomed to working at night*"
+      {
+       "t": "to 뒤는 -ing나 명사 *accustomed to working at night*",
+       "root": [
+        {
+         "r": "custom",
+         "m": "습관",
+         "w": [
+          {
+           "en": "customary",
+           "from": "습관이 된",
+           "ko": "관례적인"
+          },
+          {
+           "en": "customer",
+           "from": "습관처럼 찾아오는 사람",
+           "ko": "손님"
+          }
+         ]
+        }
+       ]
+      }
      ]
     }
    }
@@ -9862,6 +10182,24 @@
        {
         "en": "The storm was *responsible for the damage*.",
         "ko": "폭풍이 피해의 원인"
+       }
+      ],
+      "root": [
+       {
+        "r": "spond",
+        "m": "답하다",
+        "w": [
+         {
+          "en": "respond",
+          "from": "답하다",
+          "ko": "응답하다"
+         },
+         {
+          "en": "correspond",
+          "from": "서로 답하다",
+          "ko": "편지를 주고받다"
+         }
+        ]
        }
       ]
      }
@@ -10244,6 +10582,30 @@
        {
         "en": "We *adopted* a new system.",
         "ko": "도입했다"
+       }
+      ],
+      "root": [
+       {
+        "r": "apt",
+        "m": "알맞은",
+        "w": [
+         {
+          "en": "aptitude",
+          "from": "알맞은 성질",
+          "ko": "적성"
+         }
+        ]
+       },
+       {
+        "r": "opt",
+        "m": "고르다",
+        "w": [
+         {
+          "en": "option",
+          "from": "고를 수 있는 것",
+          "ko": "선택지"
+         }
+        ]
        }
       ]
      },
