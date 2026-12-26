@@ -489,6 +489,7 @@ body.retry main>section,body.retry .grid,body.retry #split,body.retry footer>spa
 .rtPick:empty:before{content:'오른쪽 대본에서 근거가 되는 부분을 드래그하세요. 한 번 누르면 그 문장이 표시됩니다.';color:var(--muted)}
 .rtOk{color:#23683f;font-weight:700}
 .rtNg{color:#a92f28;font-weight:700}
+.rtClock{font-size:20px;white-space:nowrap}
 .rtEv{border-left:3px solid var(--accent);padding-left:12px;line-height:1.5}
 .rtCauses{display:flex;flex-wrap:wrap;gap:6px}
 .rtCauses button{font-size:14px;border-radius:999px;padding:5px 12px;box-shadow:inset 0 0 0 1px var(--edge)}
@@ -542,7 +543,7 @@ body.retry main>section,body.retry .grid,body.retry #split,body.retry footer>spa
 <aside><div class="row"><h2 class="grow" id="count">문장 목록</h2><button id="undoGrade" hidden>↶ 등급 취소</button><button id="allRows" hidden>전체 문장</button><button id="filter" aria-haspopup="dialog">오늘 복습</button></div><div class="listHint">문장을 클릭한 뒤 Space를 눌러 재생하세요.</div><div class="legend"><span><b>기호 = 연습 이유</b><i>✕</i>틀린 문제　<i>?</i>추측 정답　<i>♪</i>소리 연습</span><span><b>색 = 내 등급</b><i class="dot" style="--color:#ff8580"></i>다시　<i class="dot" style="--color:#f6b562"></i>어려움　<i class="dot" style="--color:#86d2a8"></i>알맞음　<i class="dot" style="--color:#7abaff"></i>쉬움</span></div><div id="items"></div></aside></div>
 <div id="retry" role="tabpanel" aria-label="다시 풀기"></div>
 </main>
-<footer><span class="rtk"><kbd>Space</kbd>대화 듣기</span><span class="rtk"><kbd>V</kbd>음소거</span><span class="rtk"><kbd>G</kbd>전체화면</span><span class="rtk"><kbd>Q</kbd>구간 연습 탭</span><span><kbd>Space</kbd>재생</span><span><kbd>M</kbd>구간 저장</span><span><kbd>D</kbd>받아쓰기</span><span><kbd>F</kbd>오늘 복습</span><span><kbd>Q</kbd>다시 풀기 탭</span><span class="optional"><kbd>G</kbd>전체화면</span><span><kbd>1–4</kbd>등급</span><span><kbd>5</kbd>목록 ±</span><span><kbd>A</kbd>자동 나누기</span><span class="optional"><kbd>[ ]</kbd>배속</span><span class="optional"><kbd>?</kbd>도움말</span></footer>
+<footer><span class="rtk"><kbd>Space</kbd>시작 · 바로 듣기</span><span class="rtk"><kbd>V</kbd>음소거</span><span class="rtk"><kbd>G</kbd>전체화면</span><span class="rtk"><kbd>Q</kbd>구간 연습 탭</span><span><kbd>Space</kbd>재생</span><span><kbd>M</kbd>구간 저장</span><span><kbd>D</kbd>받아쓰기</span><span><kbd>F</kbd>오늘 복습</span><span><kbd>Q</kbd>다시 풀기 탭</span><span class="optional"><kbd>G</kbd>전체화면</span><span><kbd>1–4</kbd>등급</span><span><kbd>5</kbd>목록 ±</span><span><kbd>A</kbd>자동 나누기</span><span class="optional"><kbd>[ ]</kbd>배속</span><span class="optional"><kbd>?</kbd>도움말</span></footer>
 <div id="toast" role="status" hidden></div>
 <dialog id="daily" aria-labelledby="dailyTitle"><div class="row"><h2 class="grow" id="dailyTitle">오늘 복습 · 전체 음원</h2><button id="dailyUndo" hidden>↶ 등급 취소</button><button id="dailyClose">닫기</button></div><div id="dailyInfo" role="status"></div><div id="dailyList"></div></dialog>
 <dialog id="memoPop" aria-labelledby="memoTitle"><div class="row"><h2 id="memoTitle">메모</h2><span class="sub grow">적는 대로 저장됩니다. Esc를 누르거나 창 밖을 누르면 닫힙니다.</span><button id="memoClose">닫기</button></div><textarea id="note" aria-label="메모" placeholder="원인 버튼으로 고른 뒤, 더 남길 내용(헷갈린 소리, 바꿔 말한 표현 등)을 적어 주세요."></textarea><details id="history"><summary>받아쓰기 기록</summary><div id="attempts"></div></details></dialog>
@@ -1804,8 +1805,8 @@ function press_(b,v){b.setAttribute('aria-pressed',String(v))}
 // 모의고사에서 틀린(또는 찍어서 맞힌) 문제가 있는 묶음만, 파형·M 표시·시간·대본 없이 대화를 끊지 않고 듣고 다시 풂.
 // 맞힌 문제는 시험처럼 함께 띄우기만 하고 채점·기록하지 않음. 1차는 다음 날, 2차는 1차 일주일 뒤, 두 번이면 끝(답을 외우게 되므로).
 // 기록: drill-ui:retry:<시험 id> = { 묶음 이름: [{ date, plays, qs:{ 번호:{pick,right,evPick,evOk,cause} } }] }
-const RT_ROUNDS=2,RT_GAP=7;
-let tab='drill',rt=null,rtTimer=0,rtWant='';
+const RT_ROUNDS=2,RT_GAP=7,RT_READ=10,RT_CHECK=10;   // 문제 하나에 읽기 10초, 답 정리 10초
+let tab='drill',rt=null,rtTimer=0,rtClock=0,rtWant='';
 function rtStore(){try{return JSON.parse(localStorage.getItem('drill-ui:retry:'+test.id))||{}}catch{return {}}}
 function rtSave(all){try{localStorage.setItem('drill-ui:retry:'+test.id,JSON.stringify(all));return true}catch{say('기록을 저장하지 못했습니다.');return false}}
 const rtName=g=>g.id.replace(/^Questions?\s*/,'문제 ')||'문제';
@@ -1845,7 +1846,7 @@ async function rtOpen(entry){
 }
 function rtArrive(){if(rtWant&&rtWant===key){rtWant='';setTab('retry')}}
 function rtHush(){clearInterval(rtTimer);rtTimer=0;if(tab==='retry')a.pause();if(rt)rt.playing=false}
-function rtQuit(){rtHush();rt=null}
+function rtQuit(){rtHush();clearInterval(rtClock);rt=null}
 function setTab(t){
  if(t===tab)return;
  stop();const lost=rt&&rt.step!=='res';rtQuit();tab=t;
@@ -1866,7 +1867,7 @@ function tabUI(){
  if(tab==='retry'&&!rt)rtHome(gs)
 }
 // 새 화면을 그리기 전에 음량 조절 막대를 먼저 빼 둠(지워지지 않게)
-function rtDraw(...nodes){const box=$('retry'),top=box.scrollTop;$('transport').append($('sound'));box.replaceChildren(...nodes.filter(Boolean));box.querySelector('.rtBar')?.append($('sound'));box.scrollTop=top}
+function rtDraw(...nodes){const box=$('retry'),top=box.scrollTop,ins=()=>[...box.querySelectorAll('.rtIn')],at=ins().indexOf(document.activeElement),pos=at<0?0:document.activeElement.selectionStart;$('transport').append($('sound'));box.replaceChildren(...nodes.filter(Boolean));box.querySelector('.rtBar')?.append($('sound'));box.scrollTop=top;const i=ins()[at];if(i){i.focus();i.setSelectionRange(pos,pos)}}   // 적는 도중 다시 그려도 커서를 지킴
 function rtBtn(cls,text,fn){const b=el('button',cls,text);b.onclick=()=>{b.blur();fn()};return b}
 function rtHome(gs=rtGroups()){
  const top=el('div','rtTop');top.append(el('h2',null,'틀린 문제 다시 풀기'));
@@ -1889,14 +1890,39 @@ function rtHome(gs=rtGroups()){
   if(last)row.append(rtBtn('rtSub','지난 결과 보기',()=>{rt={g,step:'res',rec:last,index:x.l.length-1};rtView()}));
   c.append(row);cards.append(c)
  }
- rtDraw(top,el('p',null,'시험처럼 대화를 한 번 듣고 답을 고릅니다. 파형, 시간, 대본은 보이지 않습니다. ✕는 틀린 문제, ?는 찍어서 맞힌 문제입니다. 맞힌 문제는 함께 띄우기만 하고 채점하지 않습니다.'),cards)
+ rtDraw(top,el('p',null,'시험처럼 제한 시간 안에 대화를 한 번 듣고 답을 고릅니다. 파형, 시간, 대본은 보이지 않습니다. ✕는 틀린 문제, ?는 찍어서 맞힌 문제입니다. 맞힌 문제는 함께 띄우기만 하고 채점하지 않습니다.'),cards)
 }
-function rtBegin(g){rt={g,step:'ask',picks:{},ev:{},plays:0,heard:false,playing:false,i:0,warned:false};$('retry').scrollTop=0;rtView()}
+function rtBegin(g){rt={g,step:'ask',picks:{},ev:{},plays:0,heard:false,playing:false,i:0,warned:false,t0:0,limit:rtLimit(g)};$('retry').scrollTop=0;rtView()}
 function rtPlay(s,e,done){
  stop();rtHush();a.currentTime=Math.max(0,s);a.playbackRate=1;preparePlaybackSound();
  const mine=rt;mine.playing=true;
  a.play().catch(()=>{if(rt===mine){rtHush();say('재생할 수 없습니다. 음원을 확인해 주세요.');rtView()}});
  rtTimer=setInterval(()=>{if(a.ended||a.currentTime>=e){rtHush();done?.()}},40)
+}
+// 제한 시간 = 대화 길이 + 문제 수 × (읽기 + 답 정리), 5초 단위로 올림 (2026-12-26)
+const rtLimit=g=>Math.ceil((g.e-g.s+.8+g.qs.length*(RT_READ+RT_CHECK))/5)*5;
+const rtMin=n=>{n=Math.max(0,Math.ceil(n));return Math.floor(n/60)+':'+pad(n%60)};
+const rtUsed=()=>(Date.now()-rt.t0)/1000;
+function rtStart(){
+ if(rt.t0)return;
+ rt.t0=Date.now();clearInterval(rtClock);rtClock=setInterval(rtTick,200);rtView()
+}
+function rtTick(){
+ if(!rt?.t0||rt.step!=='ask')return clearInterval(rtClock);
+ const left=rt.limit-rtUsed();
+ if(left<=0){rtToEvidence(true);return say('시간이 끝나 지금까지 고른 답으로 확정했습니다.')}
+ if(!rt.plays&&rtUsed()>=rt.g.qs.length*RT_READ)rtListen();
+ rtTime()
+}
+function rtTime(){
+ const c=$('retry').querySelector('.rtClock'),m=$('retry').querySelector('.rtMsg');if(!c||!m)return;
+ const left=rt.limit-rtUsed();c.textContent='남은 시간 '+rtMin(left);c.classList.toggle('rtNg',left<=10);
+ const text=rt.playing?'듣는 중입니다. 들으면서 답을 고르세요.':rt.heard?'다 들었습니다. 남은 시간 안에 답을 확정해 주세요.':'문제를 읽으세요. '+Math.max(0,Math.ceil(rt.g.qs.length*RT_READ-rtUsed()))+'초 뒤에 대화가 나옵니다.';
+ if(m.textContent!==text)m.textContent=text
+}
+function rtToEvidence(late=false){
+ clearInterval(rtClock);rt.used=Math.min(rt.limit,Math.round(rtUsed()));rt.late=late;
+ rtHush();rt.step='ev';$('retry').scrollTop=0;rtView()
 }
 function rtListen(){
  rt.plays++;rtPlay(rt.g.s-.5,rt.g.e+.3,()=>{rt.heard=true;rtView()});rtView()
@@ -1904,6 +1930,7 @@ function rtListen(){
 function rtSpace(){
  if(!rt)return say('풀 문제를 먼저 골라 주세요.');
  if(rt.step!=='ask')return;
+ if(!rt.t0)return rtStart();
  if(rt.playing)return say('시험처럼 멈추지 않고 끝까지 듣습니다.');
  if(rt.heard)return say('이미 들었습니다. 답을 확정해 주세요.');
  rtListen()
@@ -1917,10 +1944,14 @@ function rtHead(){
 function rtView(){({ask:rtAsk,ev:rtEvidence,res:rtResult})[rt.step]()}
 function rtAsk(){
  const g=rt.g,q0=g.qs[0],bar=el('div','rtBar'),cards=el('div','rtCards');
- if(rt.playing)bar.append(rtBtn('rtSub','그만 듣기',()=>{rtHush();rt.plays--;rtView()}));
- else if(!rt.heard)bar.append(rtBtn('rtMain','▸ 대화 듣기',rtListen));
- else bar.append(rtBtn('rtSub','처음부터 다시 듣기',rtListen));
- bar.append(el('span','grow',rt.playing?'듣는 중입니다. 들으면서 답을 고르세요.':rt.heard?'다 들었습니다. 답을 확정해 주세요.':'문제를 먼저 읽고 시작하세요. 멈추지 않고 한 번에 나옵니다.'));
+ if(!rt.t0){   // 시작을 누르기 전에는 문제를 보여 주지 않음(미리 읽으면 제한 시간이 뜻이 없음)
+  const n=g.qs.length,c=el('div','rtCard on');
+  c.append(el('div','rtQ','제한 시간 '+rtMin(rt.limit)),el('div',null,'대화 '+rtMin(g.e-g.s)+' + 문제 '+n+'개 × '+(RT_READ+RT_CHECK)+'초'),
+   el('p',null,'시작을 누르면 문제가 보이고 시간이 흐릅니다. '+n*RT_READ+'초 동안 문제를 읽으면 대화가 저절로 나옵니다. 시간이 끝나면 그때까지 고른 답으로 확정됩니다.'),rtBtn('rtMain','시작 (Space)',rtStart));
+  return rtDraw(rtHead(),c)
+ }
+ if(!rt.playing)bar.append(rtBtn(rt.heard?'rtSub':'rtMain',rt.heard?'처음부터 다시 듣기':'▸ 바로 듣기',rtListen));
+ bar.append(el('span','grow rtMsg'),el('b','rtClock'));
  let box=null;
  if(q0.type==='match'){box=el('div','rtBox');for(const o of q0.opts){const d=el('div');d.append(el('b',null,o.key),o.text);box.append(d)}}
  for(const q of g.qs){
@@ -1936,10 +1967,10 @@ function rtAsk(){
  const end=el('div','rtEnd'),ok=rtBtn('rtMain','답 확정',()=>{
   const empty=g.targets.filter(q=>!(rt.picks[q.n]||'').trim());
   if(empty.length&&!rt.warned){rt.warned=true;return say(empty.map(q=>q.n+'번').join(', ')+' 답이 비어 있습니다. 한 번 더 누르면 빈칸으로 확정합니다.')}
-  rtHush();rt.step='ev';$('retry').scrollTop=0;rtView()
+  rtToEvidence()
  });
- ok.disabled=!rt.heard||rt.playing;if(ok.disabled)end.append(el('span','rtNote','대화를 끝까지 들으면 확정할 수 있습니다.'));end.append(ok);
- rtDraw(rtHead(),bar,q0.inst?el('p',null,q0.inst+(q0.maxWords?' (최대 '+q0.maxWords+'단어)':'')):null,box,cards,end)
+ ok.disabled=!rt.heard;if(ok.disabled)end.append(el('span','rtNote','대화를 끝까지 들으면 확정할 수 있습니다.'));end.append(ok);
+ rtDraw(rtHead(),bar,q0.inst?el('p',null,q0.inst+(q0.maxWords?' (최대 '+q0.maxWords+'단어)':'')):null,box,cards,end);rtTime()
 }
 // 근거는 줄 전체가 아니라 드래그한 낱말만큼 표시함 (2026-12-26). 대본을 낱말로 나누고 문장 번호를 붙임
 const rtKey=w=>w.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -1976,7 +2007,7 @@ function rtEvidence(){
  const pick=v=>{
   rt.ev[q.n]=v;$('retry').scrollTop=0;
   if(++rt.i<rt.g.targets.length)return rtView();
-  const rec={date:today(),plays:rt.plays,qs:{}};
+  const rec={date:today(),plays:rt.plays,limit:rt.limit,used:rt.used,late:rt.late,qs:{}};
   for(const t of rt.g.targets){const v=(rt.picks[t.n]||'').trim();rec.qs[t.n]={pick:v,right:!!v&&isAns(t,v),...rt.ev[t.n],cause:0}}
   const all=rtStore(),l=all[rt.g.id]||(all[rt.g.id]=[]);l.push(rec);rtSave(all);
   rt={g:rt.g,step:'res',rec,index:l.length-1};tabUI();rtView()
@@ -2024,7 +2055,7 @@ function rtShowEv(W,q,r){
 }
 function rtResult(){
  const W=rtWords(rt.g),cards=el('div','rtCards'),bar=el('div','rtBar'),v=Object.values(rt.rec.qs),x=rtState(rt.g);
- bar.append(el('span','grow','답 '+v.filter(q=>q.right).length+'/'+v.length+' · 근거 '+v.filter(q=>q.evOk).length+'/'+v.length+' · 들은 횟수 '+rt.rec.plays+'회'+(x.due?' · 다음은 '+x.due:' · 이 묶음은 끝났습니다. 다음에는 새 음원으로 확인하세요.')));
+ bar.append(el('span','grow','답 '+v.filter(q=>q.right).length+'/'+v.length+' · 근거 '+v.filter(q=>q.evOk).length+'/'+v.length+' · 들은 횟수 '+rt.rec.plays+'회'+(rt.rec.limit?' · 시간 '+(rt.rec.late?'초과 ('+rtMin(rt.rec.limit)+')':rtMin(rt.rec.used)+' / '+rtMin(rt.rec.limit)):'')+(x.due?' · 다음은 '+x.due:' · 이 묶음은 끝났습니다. 다음에는 새 음원으로 확인하세요.')));
  for(const q of rt.g.targets){
   const r=rt.rec.qs[q.n];if(!r)continue;
   const c=el('div','rtCard on'),a1=el('div'),a2=el('div'),ev=rtShowEv(W,q,r);
