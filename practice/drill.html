@@ -246,10 +246,11 @@ footer{padding-top:6px;padding-bottom:8px}
  #dailyList small{grid-column:2}
  #daily{padding:12px}
 }
-#memoPop{position:absolute;right:0;bottom:100%;z-index:5;width:min(620px,82vw);padding:12px 14px;opacity:0;pointer-events:none;transition:opacity .12s}
-#memo:hover #memoPop,#memo:focus-within #memoPop{opacity:1;pointer-events:auto}
-#memoPop label{display:block;font-size:13px;color:var(--accent);margin-bottom:5px}
-#memoPop #note{height:clamp(110px,20vh,220px);min-height:76px;border:0}
+/* 메모: 화면을 거의 채우는 창 (2026-12-26) */
+#memoPop{width:96vw;max-width:1660px;height:94dvh;max-height:94dvh;padding:20px 24px}
+#memoPop[open]{display:flex;flex-direction:column;gap:12px}
+#memoPop #note{flex:1;min-height:0;resize:none;border:0;font-size:19px;line-height:1.7}
+#memoPop #history{flex:none;margin:0;font-size:14px}
 #history{max-height:20vh;overflow:auto}
 #causeBox{grid-column:1/-1;font-size:16px}
 #causes button{font-size:max(12px,.85em);padding:.4em .8em}
@@ -298,7 +299,7 @@ button,select{font-weight:500}
 .markBadge{font-size:12px;font-weight:600}
 #mark{font-size:14px;font-weight:600}
 #rate{font-size:15px;font-weight:500}
-#editor label:not(.row label),#memoPop label,#editor #causeBox>label{font-weight:600}
+#editor label:not(.row label),#editor #causeBox>label{font-weight:600}
 .ok,.ng,.qBadge,.todayBadge{font-weight:600}
 .qBadge{font-size:12px}
 #review button{font-size:14px;font-weight:500}
@@ -355,6 +356,7 @@ main>section{border:1px solid #ffe9c42b;background:linear-gradient(170deg,#2a1e1
 #editor input[type=number]{padding:3px 6px;background:none;border-radius:0;box-shadow:inset 0 -1px 0 var(--edge);color:var(--fg)}
 #dict[aria-pressed=true]{background:none}
 #editor textarea,#editor #note:not(:focus),#memoPop #note{background:var(--field);box-shadow:none;border-radius:14px;padding:10px 14px}
+#memoPop #note{padding:16px 22px}
 #editor textarea:focus,#editor #note:focus,#memoPop #note:focus{background:var(--field);box-shadow:0 0 0 1px var(--accent),0 0 0 4px #e6cfa51f}
 .legend b,.legend i,.qBadge{color:#f3e8dc}
 #causes button{background:none;box-shadow:inset 0 0 0 1px var(--edge);border-radius:999px;color:var(--soft-ink)}
@@ -369,7 +371,6 @@ main>section{border:1px solid #ffe9c42b;background:linear-gradient(170deg,#2a1e1
 #review #memoTab{background:none;box-shadow:inset 0 0 0 1px var(--edge);border-radius:999px;color:var(--soft-ink)}
 #review #memoTab.has{background:var(--accent);color:var(--on);box-shadow:none}
 #review #memoTab.has:hover{background:var(--hi);color:var(--on)}
-#memoPop{background:#36261a;border-radius:18px;box-shadow:inset 0 0 0 1px var(--edge),0 18px 50px #000b}
 .listHint,.legend{color:var(--muted)}
 .entry,.item{border-radius:14px}
 .item:hover:not(:disabled){background:#e6cfa50d}
@@ -478,7 +479,14 @@ body.retry main>section,body.retry .grid,body.retry #split,body.retry footer>spa
 #retry input.rtIn{width:100%;padding:9px 12px;border-radius:12px;background:#fffaf0;box-shadow:inset 0 0 0 1px var(--edge)}
 .rtSplit{display:grid;grid-template-columns:minmax(220px,30%) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:start}
 .rtLines{display:grid;gap:3px}
-.rtLines button{justify-content:flex-start;text-align:left;white-space:normal;font-size:16px;line-height:1.4;padding:6px 12px;border-radius:0 10px 10px 0;border-left:2px solid var(--line)}
+.rtLines p{font-size:17px;line-height:1.55;padding:3px 12px;border-left:2px solid var(--line)}
+#retry .rtLines p{color:var(--fg)}
+.rtLines{cursor:text;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.rtLines .rtSent:focus-visible{outline:2px solid var(--accent);border-radius:4px}
+.rtMine{background:#f3cd72} /* 내가 표시한 부분 */
+.rtCore{text-decoration:underline;text-decoration-color:#23683f;text-decoration-thickness:2px;text-underline-offset:4px} /* 정답 근거 */
+.rtPick{min-height:4.6em;padding:10px 14px;border-radius:12px;background:#fffaf0;box-shadow:inset 0 0 0 1px var(--edge);line-height:1.5}
+.rtPick:empty:before{content:'오른쪽 대본에서 근거가 되는 부분을 드래그하세요. 한 번 누르면 그 문장이 표시됩니다.';color:var(--muted)}
 .rtOk{color:#23683f;font-weight:700}
 .rtNg{color:#a92f28;font-weight:700}
 .rtEv{border-left:3px solid var(--accent);padding-left:12px;line-height:1.5}
@@ -491,7 +499,7 @@ body.retry main>section,body.retry .grid,body.retry #split,body.retry footer>spa
  #tabs button{padding:3px 14px;font-size:15px}
  #retry{margin-top:7px;padding-block:12px}
  .rtQ{font-size:17px}
- .rtLines button{padding-block:3px;font-size:15px}
+ .rtLines p{padding-block:1px;font-size:15px}
 }
 
 @media (max-width:970px){
@@ -522,7 +530,7 @@ body.retry main>section,body.retry .grid,body.retry #split,body.retry footer>spa
 <div id="spanBox" hidden><label>시작 <input id="start" type="number" min="0" step=".1" aria-label="시작(초)"></label><label>끝 <input id="end" type="number" min="0" step=".1" aria-label="끝(초)"></label><span class="sub">초</span></div><div class="grow"></div>
 <button hidden id="member">5 목록 넣기</button>
 <button id="dict" aria-pressed="false">받아쓰기</button><button hidden id="del">삭제</button></div>
-<div id="review" hidden><div id="reviewTop"><span id="reviewText" class="grow cut"></span><div id="memo"><button id="memoTab" type="button" aria-controls="memoPop" title="마우스를 올리면 열리고, 누르면(N) 바로 적을 수 있습니다">메모</button><div id="memoPop"><label for="note">메모</label><textarea id="note" rows="5" placeholder="원인 버튼으로 고른 뒤, 더 남길 내용(헷갈린 소리, 바꿔 말한 표현 등)을 적어 주세요."></textarea><details id="history"><summary>받아쓰기 기록</summary><div id="attempts"></div></details></div></div></div><div class="row"><button id="g1">1 다시</button><button id="g2">2 어려움</button><button id="g3">3 알맞음</button><button id="g4">4 쉬움</button></div></div>
+<div id="review" hidden><div id="reviewTop"><span id="reviewText" class="grow cut"></span><div id="memo"><button id="memoTab" type="button" aria-haspopup="dialog" title="화면 전체 크기로 메모를 엽니다 (N)">메모</button></div></div><div class="row"><button id="g1">1 다시</button><button id="g2">2 어려움</button><button id="g3">3 알맞음</button><button id="g4">4 쉬움</button></div></div>
 <div id="hint">파형에서 연습할 부분을 드래그한 뒤 ‘구간 저장’을 눌러 주세요.</div>
 <div id="editor" hidden>
 <div id="writing"><label for="answer">내 받아쓰기</label><textarea id="answer" rows="2" lang="en" autocomplete="off" spellcheck="false"></textarea>
@@ -537,6 +545,7 @@ body.retry main>section,body.retry .grid,body.retry #split,body.retry footer>spa
 <footer><span class="rtk"><kbd>Space</kbd>대화 듣기</span><span class="rtk"><kbd>V</kbd>음소거</span><span class="rtk"><kbd>G</kbd>전체화면</span><span class="rtk"><kbd>Q</kbd>구간 연습 탭</span><span><kbd>Space</kbd>재생</span><span><kbd>M</kbd>구간 저장</span><span><kbd>D</kbd>받아쓰기</span><span><kbd>F</kbd>오늘 복습</span><span><kbd>Q</kbd>다시 풀기 탭</span><span class="optional"><kbd>G</kbd>전체화면</span><span><kbd>1–4</kbd>등급</span><span><kbd>5</kbd>목록 ±</span><span><kbd>A</kbd>자동 나누기</span><span class="optional"><kbd>[ ]</kbd>배속</span><span class="optional"><kbd>?</kbd>도움말</span></footer>
 <div id="toast" role="status" hidden></div>
 <dialog id="daily" aria-labelledby="dailyTitle"><div class="row"><h2 class="grow" id="dailyTitle">오늘 복습 · 전체 음원</h2><button id="dailyUndo" hidden>↶ 등급 취소</button><button id="dailyClose">닫기</button></div><div id="dailyInfo" role="status"></div><div id="dailyList"></div></dialog>
+<dialog id="memoPop" aria-labelledby="memoTitle"><div class="row"><h2 id="memoTitle">메모</h2><span class="sub grow">적는 대로 저장됩니다. Esc를 누르거나 창 밖을 누르면 닫힙니다.</span><button id="memoClose">닫기</button></div><textarea id="note" aria-label="메모" placeholder="원인 버튼으로 고른 뒤, 더 남길 내용(헷갈린 소리, 바꿔 말한 표현 등)을 적어 주세요."></textarea><details id="history"><summary>받아쓰기 기록</summary><div id="attempts"></div></details></dialog>
 <dialog id="replaceDialog"><form method="dialog"><h2>자동 문장 나누기</h2><p>새 구간을 저장하면 기존 문장과 학습 기록이 삭제됩니다. 같은 음원의 단어 기록이 있으면 무료로 다시 나눕니다.</p><div class="row"><button value="cancel" autofocus>취소</button><button value="replace" class="primary">기존 문장 지우고 새로 나누기</button></div></form></dialog>
 <dialog id="pending">음원과 단어 기록을 확인하고 있습니다. 잠시 기다려 주세요.</dialog>
 <input id="linkFile" hidden type="file" accept=".mp3,.wav,.m4a">
@@ -571,7 +580,7 @@ T　대본　　N　메모　　Delete　문장 삭제
 D　받아쓰기　　Ctrl + Enter　비교
 Q　구간 연습 ↔ 다시 풀기 탭 바꾸기　　G　전체화면
 구간 연습 탭　못 들은 소리를 구간별로 받아 적습니다. M 구간을 고르면 받아쓰기가 저절로 켜집니다.
-다시 풀기 탭　모의고사에서 틀린 문제를 파형·시간·대본 없이 한 번 듣고 다시 풉니다. 답 → 근거 문장 → 결과와 틀린 원인 순서입니다.
+다시 풀기 탭　모의고사에서 틀린 문제를 파형·시간·대본 없이 한 번 듣고 다시 풉니다. 답 → 근거 찾기(대본에서 드래그) → 결과와 틀린 원인 순서입니다.
 파형 아래 칸의 색은 내가 매긴 등급, 칸 위의 기호는 연습 이유입니다. ✕ 틀린 문제 · ? 추측 정답 · ♪ 소리 연습
 C　기록 복사　　F　전체 음원 복습　　Ctrl+Z　등급 취소　　?　도움말
 Esc　입력 종료 / 창 닫기
@@ -1772,7 +1781,14 @@ function causeView(){
 // 메모는 평소에 접어 둠. 메모에 정답 힌트가 있을 수 있어 내용 대신 있음 표시만 보임 (2026-12-22)
 function memoTab(){const on=!!cur?.note.trim();$('memoTab').innerHTML='<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v12l-6 6H5Z M13 21v-6h6 M9 8h6 M9 12h3"/></svg>'+(on?'메모 있음':'메모 쓰기');$('memoTab').classList.toggle('has',on)}
 document.fonts?.ready.then(draw);
-$('memoTab').onclick=()=>$('note').focus();
+function openMemo(){
+ if(!cur)return say('문장을 먼저 저장하거나 선택해 주세요.');
+ stop();$('memoTitle').textContent=$('current').textContent+' 메모 · '+fmt(cur.s)+' ~ '+fmt(cur.e);
+ $('memoPop').showModal();const n=$('note');n.focus();n.setSelectionRange(n.value.length,n.value.length);n.scrollTop=0
+}
+$('memoTab').onclick=openMemo;$('memoClose').onclick=()=>$('memoPop').close();
+$('memoPop').onpointerdown=e=>{if(e.target!==$('memoPop'))return;const b=$('memoPop').getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('memoPop').close()};
+$('memoPop').onclose=()=>document.activeElement?.blur?.();   // 닫은 뒤 Space가 메모 단추를 다시 누르지 않게
 function quizCopy(){
  if(!test)return '';const old=quizStore(),all=rtStore(),out=[];
  for(const q of test.qs){
@@ -1796,7 +1812,9 @@ const rtName=g=>g.id.replace(/^Questions?\s*/,'문제 ')||'문제';
 function rtShift(date,n){const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+n);return [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-')}
 function rtGroups(){
  if(!test||!duration)return [];
- const L=rows.filter(r=>!r.marked&&r.text.trim()).sort((x,y)=>x.s-y.s),map=new Map(),blocks=[];
+ const T=rows.filter(r=>!r.marked&&r.text.trim()).sort((x,y)=>x.s-y.s);
+ // 긴 문장 안에서 따로 저장한 짧은 구간은 같은 말이 두 번 나오므로 뺌
+ const L=T.filter(r=>!T.some(o=>o!==r&&o.e-o.s>r.e-r.s&&o.s<=r.s+.3&&o.e>=r.e-.3&&qnorm(o.text).includes(qnorm(r.text)))),map=new Map(),blocks=[];
  // 문제 읽는 시간(8초 넘는 빈 곳)을 기준으로 대화를 나눔
  for(const r of L){const b=blocks.at(-1);if(b&&r.s-b.e<=8){b.rows.push(r);b.e=Math.max(b.e,r.e)}else blocks.push({rows:[r],e:r.e})}
  for(const q of test.qs){if(!map.has(q.group))map.set(q.group,{id:q.group,qs:[]});map.get(q.group).qs.push(q)}
@@ -1923,29 +1941,95 @@ function rtAsk(){
  ok.disabled=!rt.heard||rt.playing;if(ok.disabled)end.append(el('span','rtNote','대화를 끝까지 들으면 확정할 수 있습니다.'));end.append(ok);
  rtDraw(rtHead(),bar,q0.inst?el('p',null,q0.inst+(q0.maxWords?' (최대 '+q0.maxWords+'단어)':'')):null,box,cards,end)
 }
+// 근거는 줄 전체가 아니라 드래그한 낱말만큼 표시함 (2026-12-26). 대본을 낱말로 나누고 문장 번호를 붙임
+const rtKey=w=>w.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
+const rtKeys=t=>String(t||'').split(/\s+/).map(rtKey).filter(Boolean);
+function rtWords(g){
+ const W=[];let sent=0;
+ for(const r of g.rows){
+  for(const t of r.text.trim().split(/\s+/)){W.push({t,k:rtKey(t),r,sent});if(/[.!?]["'’”)\]]*$/.test(t)&&!/^(Mr|Mrs|Ms|Dr|Prof|St|vs|etc)\.$/i.test(t))sent++}
+  if(W.at(-1)?.sent===sent)sent++
+ }
+ return W
+}
+// 이어진 낱말이 대본 어디에 있는지 찾음
+function rtSeq(W,text,ok=()=>true){
+ const want=rtKeys(text),idx=W.map((w,i)=>i).filter(i=>W[i].k);if(!want.length)return [];
+ for(let i=0;i+want.length<=idx.length;i++)if(want.every((k,j)=>W[idx[i+j]].k===k&&ok(W[idx[i+j]])))return idx.slice(i,i+want.length);
+ return []
+}
+function rtCores(W,q){
+ const near=w=>hits(q,w.r.s,w.r.e),out=String(q.evidence||'').split(/\.\.\.|…/).map(p=>{const m=rtSeq(W,p,near);return m.length?m:rtSeq(W,p)}).filter(m=>m.length);
+ if(out.length)return out;
+ const all=W.map((w,i)=>i).filter(i=>near(W[i]));return all.length?[all]:[]
+}
+// 정답 근거와 낱말이 2개 이상 겹치고, 표시한 부분의 절반이 그 문장 안이거나 근거의 절반을 덮으면 찾은 것으로 봄
+function rtJudge(W,q,a,b){
+ return rtCores(W,q).some(core=>{
+  const same=core.filter(i=>i>=a&&i<=b).length,sents=new Set(core.map(i=>W[i].sent));let inside=0;for(let i=a;i<=b;i++)if(sents.has(W[i].sent))inside++;
+  return same>=Math.min(2,core.length)&&(inside*2>=b-a+1||same*2>=core.length)
+ })
+}
 function rtEvidence(){
- const q=rt.g.targets[rt.i],split=el('div','rtSplit'),left=el('div','rtCard on'),right=el('div','rtLines');
- left.append(el('div','rtTag','근거 찾기 '+(rt.i+1)+' / '+rt.g.targets.length),el('div','rtQ',q.n+'. '+q.text),el('div',null,'내 답: '+optLabel(q,(rt.picks[q.n]||'').trim())),el('div','rtNote','이 문제의 답을 알려 주는 문장을 고르세요. 맞았는지는 모두 고른 뒤에 보여 드립니다.'));
- const pick=(r)=>{
-  rt.ev[q.n]=r?{evPick:r.text,evOk:hits(q,r.s,r.e)}:{evPick:'',evOk:false};$('retry').scrollTop=0;
+ const q=rt.g.targets[rt.i],W=rtWords(rt.g),split=el('div','rtSplit'),left=el('div','rtCard on'),right=el('div','rtLines'),spans=[],shown=el('div','rtPick');
+ left.append(el('div','rtTag','근거 찾기 '+(rt.i+1)+' / '+rt.g.targets.length),el('div','rtQ',q.n+'. '+q.text),el('div',null,'내 답: '+optLabel(q,(rt.picks[q.n]||'').trim())),el('div','rtTag','내가 표시한 근거'),shown);
+ const pick=v=>{
+  rt.ev[q.n]=v;$('retry').scrollTop=0;
   if(++rt.i<rt.g.targets.length)return rtView();
   const rec={date:today(),plays:rt.plays,qs:{}};
   for(const t of rt.g.targets){const v=(rt.picks[t.n]||'').trim();rec.qs[t.n]={pick:v,right:!!v&&isAns(t,v),...rt.ev[t.n],cause:0}}
   const all=rtStore(),l=all[rt.g.id]||(all[rt.g.id]=[]);l.push(rec);rtSave(all);
   rt={g:rt.g,step:'res',rec,index:l.length-1};tabUI();rtView()
  };
- for(const r of rt.g.rows)right.append(rtBtn(null,r.text,()=>pick(r)));
- left.append(rtBtn('rtSub','근거를 못 찾겠습니다',()=>pick(null)));
+ let from=-1,to=-1,down=null;
+ const ok=rtBtn('rtMain','근거 확정',()=>{
+  if(from<0)return;
+  if(W[to].sent-W[from].sent>1)return say('표시한 부분이 너무 깁니다. 두 문장 안으로 줄여 주세요.');
+  pick({evPick:W.slice(from,to+1).map(w=>w.t).join(' '),evOk:rtJudge(W,q,from,to)})
+ });ok.disabled=true;
+ const mark=(x,y)=>{from=Math.min(x,y);to=Math.max(x,y);spans.forEach((n,i)=>n.classList.toggle('rtMine',i>=from&&i<=to));shown.textContent=W.slice(from,to+1).map(w=>w.t).join(' ');ok.disabled=false};
+ const sentence=i=>mark(W.findIndex(w=>w.sent===W[i].sent),W.findLastIndex(w=>w.sent===W[i].sent));
+ let p=null,sp=null,row=null,sent=-1;
+ W.forEach((w,i)=>{
+  if(w.r!==row){row=w.r;p=el('p');right.append(p)}
+  if(w.sent!==sent){sent=w.sent;sp=el('span','rtSent');sp.tabIndex=0;sp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();sentence(i)}};p.append(sp)}
+  const n=el('span',null,w.t+' ');spans.push(n);sp.append(n)
+ });
+ // 낱말 사이나 줄 끝 빈 곳에서도 가장 가까운 낱말을 잡음
+ const at=e=>{
+  let best=-1,score=Infinity;
+  spans.forEach((n,i)=>{for(const b of n.getClientRects()){const dx=Math.max(b.left-e.clientX,0,e.clientX-b.right),dy=Math.max(b.top-e.clientY,0,e.clientY-b.bottom),d=dx+dy*20;if(d<score){score=d;best=i}}});
+  return best
+ };
+ right.onpointerdown=e=>{if(e.button)return;e.preventDefault();document.activeElement?.blur?.();down={i:at(e),x:e.clientX,y:e.clientY,moved:false,old:[from,to]};right.setPointerCapture(e.pointerId)};
+ right.onpointermove=e=>{if(!down)return;if(Math.hypot(e.clientX-down.x,e.clientY-down.y)>5)down.moved=true;if(down.moved)mark(down.i,at(e))};
+ right.onpointerup=()=>{if(down&&!down.moved)sentence(down.i);down=null};
+ right.onpointercancel=()=>{if(down?.moved){if(down.old[0]<0){from=to=-1;spans.forEach(n=>n.classList.remove('rtMine'));shown.textContent='';ok.disabled=true}else mark(...down.old)}down=null};
+ const act=el('div','rtCauses');act.append(ok,rtBtn('rtSub','근거를 못 찾겠습니다',()=>pick({evPick:'',evOk:false})));
+ left.append(act,el('div','rtNote','다시 드래그하면 새로 표시됩니다. 맞았는지는 모두 고른 뒤에 보여 드립니다.'));
  split.append(left,right);rtDraw(rtHead(),split)
 }
+// 결과: 정답 근거에는 밑줄, 내가 표시한 부분에는 칠
+function rtShowEv(W,q,r){
+ const box=el('div','rtEv'),core=new Set(rtCores(W,q).flat()),mine=new Set();
+ const m=rtSeq(W,r.evPick,w=>hits(q,w.r.s,w.r.e));if(m.length)for(let i=m[0];i<=m.at(-1);i++)mine.add(i);
+ let row=null;
+ W.forEach((w,i)=>{
+  if(!hits(q,w.r.s,w.r.e))return;
+  if(row&&row!==w.r)box.append('… ');row=w.r;
+  const n=el('span',[core.has(i)?'rtCore':'',mine.has(i)?'rtMine':''].filter(Boolean).join(' '),w.t+' ');box.append(n)
+ });
+ if(!row)box.textContent=q.evidence;
+ return box
+}
 function rtResult(){
- const cards=el('div','rtCards'),bar=el('div','rtBar'),v=Object.values(rt.rec.qs),x=rtState(rt.g);
+ const W=rtWords(rt.g),cards=el('div','rtCards'),bar=el('div','rtBar'),v=Object.values(rt.rec.qs),x=rtState(rt.g);
  bar.append(el('span','grow','답 '+v.filter(q=>q.right).length+'/'+v.length+' · 근거 '+v.filter(q=>q.evOk).length+'/'+v.length+' · 들은 횟수 '+rt.rec.plays+'회'+(x.due?' · 다음은 '+x.due:' · 이 묶음은 끝났습니다. 다음에는 새 음원으로 확인하세요.')));
  for(const q of rt.g.targets){
   const r=rt.rec.qs[q.n];if(!r)continue;
-  const c=el('div','rtCard on'),a1=el('div'),a2=el('div'),ev=el('div','rtEv',rt.g.rows.filter(l=>hits(q,l.s,l.e)).map(l=>l.text).join(' … ')||q.evidence);
+  const c=el('div','rtCard on'),a1=el('div'),a2=el('div'),ev=rtShowEv(W,q,r);
   a1.append(el('span',r.right?'rtOk':'rtNg',r.right?'✓ 답 맞음':'✕ 답 틀림'),' · 내 답 '+optLabel(q,r.pick)+(r.right?'':' / 정답 '+q.answer.map(k=>optLabel(q,k)).join(' 또는 ')));
-  a2.append(el('span',r.evOk?'rtOk':'rtNg',r.evOk?'✓ 근거 찾음':'✕ 근거 못 찾음'),r.evOk?'':' · 고른 문장: '+(r.evPick||'없음'));
+  a2.append(el('span',r.evOk?'rtOk':'rtNg',r.evOk?'✓ 근거 찾음':'✕ 근거 못 찾음'),r.evOk?'':' · 내가 표시한 부분: '+(r.evPick||'없음'));
   c.append(el('div','rtQ',q.n+'. '+q.text),a1,a2,ev);
   const more=[q.taken&&!q.external?'시험 때 내 답: '+optLabel(q,q.mine):'',q.skill?'노린 약점: '+q.skill:''].filter(Boolean).join(' · ');if(more)c.append(el('div','rtNote',more));
   const row=el('div','rtCauses');row.append(rtBtn(null,'▸ 근거 문장 듣기',()=>rtPlay(Math.min(...q.ev.map(e=>e[0])),q.ev.length>1?Math.max(...q.ev.map(e=>e[1])):q.ev[0][1])));c.append(row);
@@ -1958,7 +2042,8 @@ function rtResult(){
   }
   cards.append(c)
  }
- rtDraw(rtHead(),bar,cards)
+ const key=el('div','rtNote');key.append(el('span','rtMine','노란 칠'),' 내가 표시한 부분　',el('span','rtCore','초록 밑줄'),' 정답 근거');
+ rtDraw(rtHead(),bar,key,cards)
 }
 // 소리를 못 들은 문장은 이미 저장한 M 구간이 있으면 그 구간을, 없으면 근거 문장을 연습 목록에 넣고 엶
 function rtDictate(q){
@@ -2000,7 +2085,7 @@ document.addEventListener('keydown',e=>{
  if(/^Digit[1234]$/.test(code))fn=()=>grade(Number(code.at(-1)));
  if(code==='Digit5')fn=toggleMember;
  if(code==='KeyA')fn=autoSplit;
- if(code==='KeyT'||code==='KeyN')fn=()=>focusField(code==='KeyT'?'script':'note');
+ if(code==='KeyT'||code==='KeyN')fn=code==='KeyN'?openMemo:()=>focusField('script');
  if(fn){e.preventDefault();if(!e.repeat||/Arrow|Bracket|Minus|Equal/.test(code))fn()}
 });
 let calendarDay=today();
