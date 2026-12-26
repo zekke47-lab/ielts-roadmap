@@ -1265,7 +1265,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
       const [en,ko]=splitKo(t);
       return `<div class="xp"><div class="xp-head">${rankMark(lv)}<div class="xp-word">${esc(en)}</div>${ko?`<div class="xp-ko">${esc(ko)}</div>`:''}`
         +(left.length?`<button type="button" class="xp-more">앞서 본 예문 ${left.length}개 더</button><template><div class="box xps"><div class="t">${esc(en)} · 앞서 본 예문</div>${left.map(line).join('')}</div></template>`:'')
-        +`</div><div class="xp-exs">${show.map(line).join('')||'<div class="xp-soon">이 표현은 바로 다음 문제로 나옵니다. 풀고 나면 예문이 보입니다.</div>'}</div></div>`;
+        +`</div><div class="xp-exs">${show.map(line).join('')||`<div class="xp-soon">${lv===0?'이 표현은 바로 다음 문제로 나옵니다. 풀고 나면 예문이 보입니다.':'다음에 이 카드가 나오면 이 표현을 먼저 배운 뒤 풉니다.'}</div>`}</div></div>`;
     }).join('')+(c.para?.list?.length?`<div class="xp-para"><span>바꿔 쓰는 말</span><div>${c.para.list.map(x=>`<b title="${esc(x.ko)}">${esc(x.en)}</b> <small>${esc(x.ko)}</small>`).join('<i>/</i>')}</div></div>`:'')+'</div>';
   };
   // 지난번에 틀린 곳 (2026-12-24): 이 카드에서 전에 틀린 내 답 하나만 정답 첫 화면 왼쪽 아래에 보여 줌. 틀린 적이 없으면 나오지 않음
@@ -1871,7 +1871,9 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     noticesView();
     $('sNew').textContent = fresh.length; $('sLearn').textContent = learn.length; $('sRev').textContent = revQ.length;
     // '다시'를 누른 카드는 방금 본 기억으로 맞히지 않도록 남은 카드 맨 뒤로 보냄 (먼저 틀린 카드가 먼저, 방금 틀린 카드가 가장 마지막)
-    queue = [...revQ, ...fresh, ...learn.sort((a,b)=>rec(a.id).at-rec(b.id).at)];
+    // 오늘 먼저 배운 표현의 문제도 맨 뒤로 (2026-12-26). '다시' 카드와 함께 본 시각 순서로 섞음
+    const waitAt = new Map(revQ.map((c) => [c.id, xpWaiting(c)]).filter(([, t]) => t)), backAt = (c) => waitAt.get(c.id) || rec(c.id).at || 0;
+    queue = [...revQ.filter((c) => !waitAt.has(c.id)), ...fresh, ...[...learn, ...revQ.filter((c) => waitAt.has(c.id))].sort((a,b)=>backAt(a)-backAt(b))];
     const studied=pool.filter(c=>inGroup(c)&&rec(c.id)?.last===today);
     const uniqueCount=rows=>new Set(rows.map(c=>c.id)).size;
     $('dayNew').textContent=uniqueCount([...studied.filter(c=>newDay.ids.includes(c.id)),...pick]);
@@ -2150,6 +2152,41 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     $('pvPrev').onclick = () => pvGo(-1); $('pvNext').onclick = () => pvGo(1); $('pvListen').onclick = () => speakQ(e.en);
     addKnownBtn(c.id);
   };
+  // ---- 함께 쓰는 표현 먼저 배우기 (2026-12-26) ----
+  // 이미 배운 카드에서 필수·권장 표현이 처음 문제로 나올 차례면, 표현·뜻·예문·팁을 먼저 보여 주고 문제는 오늘 남은 카드 맨 뒤로 보냄.
+  // 본 표시는 오늘 하루, 이 기기에만 남김(xpSeen). 복습 기록(srs2)과 예문 순서(exSeen)는 바꾸지 않음. 보기만 하고 못 풀면 다음 날 다시 보여 줌
+  let xpSeen = load('xpSeen', { date: today, at: {} });
+  const xpAt = (k) => xpSeen.date === today ? xpSeen.at[k] || 0 : 0;
+  // 지금 차례의 문제가 처음 보는 표현이면 그 표현을, 아니면 null
+  const xpFirst = (c) => {
+    if (!c || c.kind !== 'word' || modeOf(c) !== 'write' || !producing(c) || isNew(c) || !c.levels) return null;
+    const list = exList(c), idx = exIdx(c), e = list[idx], pos = exPos(c);
+    if (!e || idx < pos) return null;
+    const rows = rowsOf(c, e.en, e.blank || c.blank);
+    if (!rows.length || rows.some((n) => c.levels[n] === 0)) return null;
+    const sents = (n) => { const x = c.chunkEx[n]; return [...x.from, ...(x.add ? [x.add.en.replaceAll('*', '')] : [])]; };
+    const known = (n) => list.some((y, i) => (i < pos || !!srs[retryKey(c.id, y.blank || c.blank)]) && rowsOf(c, y.en, y.blank || c.blank).includes(n));   // 앞서 이 표현의 문제를 이미 풀었는지
+    const name = rows.find((n) => !known(n)); if (!name) return null;
+    const en = sents(name).find((t) => t !== e.en) || e.en, add = c.chunkEx[name].add, item = list.find((y) => y.en === en);
+    const html = add && add.en.replaceAll('*', '') === en ? esc(add.en).replace(/\*([^*]+)\*/g, '<b>$1</b>') : exampleHtml({ word: c.word, example: en, blank: item?.blank || c.blank }, false);
+    return { key: c.id + '|' + name, name, en, html };
+  };
+  const xpWaiting = (c) => { const x = xpFirst(c); return x ? xpAt(x.key) : 0; };   // 오늘 먼저 본 시각 (0이면 해당 없음)
+  const xpOn = () => { if (week || open || mode !== 'write') return null; const x = xpFirst(cur); return x && !xpAt(x.key) ? x : null; };
+  const xpDone = () => { const x = xpOn(); if (!x) return; if (xpSeen.date !== today) xpSeen = { date: today, at: {} }; xpSeen.at[x.key] = Date.now(); save('xpSeen', xpSeen); next(); };
+  const showXp = (x) => {
+    const [en, ko] = splitKo(x.name), only = queue.length < 2;
+    renderCard(`<div class="tag">${rankMark(cur.levels[x.name])}${esc(cur.group)} · 새 표현 먼저 배우기</div>`
+      + `<div class="w" style="font-size:30px">${esc(en)}</div>` + (ko ? `<div class="ko" style="font-size:19px;margin-top:6px">${esc(ko)}</div>` : '')
+      + `<div class="small">이미 배운 기본 표현 · ${esc(cur.word)} (${esc(cur.ko)})</div>`
+      + `<hr><div class="small">예문</div><div class="ex">${x.html}</div>` + koBox(x.en)
+      + answerTips(tipsFor(view(cur)))
+      + `<div class="small">${only ? '남은 카드가 이것뿐이라 바로 문제로 나옵니다.' : '문제는 오늘 남은 카드 맨 뒤에 나옵니다.'}</div>`, null);
+    fitPv();
+    $('actions').innerHTML = `<div class="row2"><button id="pvListen" style="grid-column:1/-1">예문 듣기 (L)</button></div><div class="row2"><button class="show" id="pvNext" style="grid-column:1/-1">${only ? '봤습니다 · 문제 풀기 (Enter)' : '봤습니다 · 다음 카드 (Enter)'}</button></div>`;
+    $('pvNext').onclick = xpDone; $('pvListen').onclick = () => speakQ(x.en);
+    addKnownBtn();
+  };
   const show = () => {
     if($('smallSettings').getAttribute?.('aria-expanded')!=='true')compactSettings(false);
     const cnt = (m) => allCards().filter((c) => c.kind!=='retry'&&modeOf(c) === m).length;
@@ -2178,6 +2215,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     if (modeOf(cur) === 'say') { showSay(); return; }
     if (modeOf(cur) === 'ask') { showAsk(); return; }
     if (pvOn()) { showPreview(); return; }
+    { const x = xpOn(); if (x) { showXp(x); return; } }
     const c = view(cur), r = rec(c.id), list = exList(cur);
     const state = c.kind==='retry' ? '집중 복습 · '+r.stage+'/3' : isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
     let h = `<div class="tag">${c.kind==="fix"?"":rankMark(tier(c))}${esc(c.group)}${c.signal ? ' · ' + esc(c.signal) : ''} · ${state}${list.length > 1 ? ` · 예문 ${exIdx(cur) + 1}/${list.length}${exSeen[cur.id] ? ` · 누적 ${exSeen[cur.id]}회 채점` : ""}` : ''}</div>`;
@@ -3184,6 +3222,11 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
       else if (e.code === 'KeyL') { e.preventDefault(); speakQ(pvEx(pvCard()).en); }
       return;
     }
+    { const x = xpOn(); if (x) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); if (!e.repeat) xpDone(); }
+      else if (e.code === 'KeyL') { e.preventDefault(); if (!e.repeat) speakQ(x.en); }
+      return;
+    } }
     if (e.code === 'KeyL' && cardEl.querySelector('.exampleListen')) { e.preventDefault(); if(!e.repeat)cardEl.querySelector('.exampleListen').click(); return; }
     if (!open && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); reveal(); }
     if (open && ['1', '2', '3', '4'].includes(e.key)) { e.preventDefault(); grade(+e.key); }   // 숫자가 다음 카드 입력칸에 남지 않게
