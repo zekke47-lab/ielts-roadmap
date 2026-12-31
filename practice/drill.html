@@ -653,7 +653,7 @@ const paint=r=>!r.included?'#614c3c':colors[r.grade];
 const dueNow=r=>r.included&&(due(r)<=today()||again(r));
 const doneToday=r=>r.included&&r.srs?.last===today()&&!dueNow(r);
  const inToday=r=>dueNow(r)||doneToday(r);
- const reviewOrder=(a,b)=>Number(doneToday(a))-Number(doneToday(b))||(again(a)?a.retryAt:0)-(again(b)?b.retryAt:0);
+ const reviewOrder=(a,b)=>Number(doneToday(a))-Number(doneToday(b))||(again(a)?a.retryAt:0)-(again(b)?b.retryAt:0)||overdueDays(b)-overdueDays(a);   // 오래 밀린 것부터, 같으면 음원 순서 (2026-12-31)
  const todayState=r=>again(r)&&r.included?'retry':doneToday(r)?'done':dueNow(r)?(overdueDays(r)>0?'overdue':'pending'):'';
  const todayLabel=r=>({retry:'↻ 다시 필요',done:'✓ 오늘 완료',overdue:overdueDays(r)+'일 밀림',pending:'오늘 미완료'})[todayState(r)]||'';
 const undoKey='drill-ui:gradeUndo';
@@ -714,7 +714,7 @@ async function openDaily(msg=''){
  box.replaceChildren();$('dailyInfo').textContent='전체 음원 확인 중…';
  const entries=await audioEntries();
  if(seq!==dailySeq||!d.open)return;
- let files=0,total=0,completed=0,skipped=0;
+ let files=0,total=0,completed=0,skipped=0;const groups=[];
  for(const entry of entries){
   const {k,name,file,stored}=entry;
   let items;
@@ -727,7 +727,7 @@ async function openDaily(msg=''){
   const need=file&&!stored&&k!==key;
   head.textContent=name+' · 남음 '+(items.length-done+again.length)+' · 완료 '+done+(need?' · 원본 연결 필요':'');
   group.append(head);
-  for(const x of again){const b=document.createElement('button');b.append(el('strong',null,'풀기'),el('span',null,'다시 풀기 탭'),el('small',null,x.label+' · '+x.round+'차'));b.onclick=()=>rtOpen(entry);group.append(b)}
+  for(const x of again){const b=document.createElement('button');b.append(el('strong',null,'풀기'),el('span',null,'다시 풀기 탭'),el('small',null,x.label+' · '+x.round+'차'+(x.due<today()?' · '+Math.round((Date.parse(today())-Date.parse(x.due))/86400000)+'일 밀림':'')));b.onclick=()=>rtOpen(entry);group.append(b)}
   for(const r of items){
    const b=document.createElement('button'),label=document.createElement('strong'),time=document.createElement('span'),detail=document.createElement('small');
    label.textContent=r.label;
@@ -736,8 +736,11 @@ async function openDaily(msg=''){
     b.dataset.today=todayState(r);
    b.append(label,time,detail);b.onclick=()=>goDaily(entry,r,seq);group.append(b);
   }
-  box.append(group)
+  // 가장 오래 밀린 복습이 든 음원부터. 오늘 '다시'를 누른 구간과 끝난 구간만 남은 음원은 뒤로
+  const dues=[...items.filter(r=>dueNow(r)&&due(r)<=today()).map(due),...again.map(x=>x.due)].sort();
+  groups.push({group,first:dues[0]||(items.length>done?'9998':'9999')})
  }
+ groups.sort((a,b)=>a.first<b.first?-1:a.first>b.first?1:0);box.append(...groups.map(g=>g.group));
  $('dailyInfo').textContent=[msg,total||completed?files+'개 음원 · 남음 '+total+'개 · 완료 '+completed+'개':'오늘 복습할 구간이 없습니다.',skipped?'확인 불가 '+skipped+'개':''].filter(Boolean).join('　');
  box.scrollTop=0
 }
@@ -1838,7 +1841,7 @@ function rtState(g){
  return {l,round:1,due:seen?rtShift(seen,1):today()}
 }
 function rtDue(k){
- try{return (JSON.parse(localStorage.getItem('drill-retrydue:'+k))||[]).filter(x=>x.due&&x.due<=today())}catch{return []}
+ try{return (JSON.parse(localStorage.getItem('drill-retrydue:'+k))||[]).filter(x=>x.due&&x.due<=today()).sort((x,y)=>x.due<y.due?-1:x.due>y.due?1:0)}catch{return []}
 }
 async function rtOpen(entry){
  $('daily').close();
@@ -1883,7 +1886,8 @@ function rtHome(gs=rtGroups()){
   return rtDraw(top,p)
  }
  const cards=el('div','rtCards');
- for(const g of gs){
+ const rank=g=>{const d=rtState(g).due;return d&&d<=today()?d:'9999'},order=gs.map(g=>[g,rank(g)]).sort((a,b)=>a[1]<b[1]?-1:a[1]>b[1]?1:0).map(v=>v[0]);   // 오늘 풀 묶음을 오래 밀린 것부터 앞에
+ for(const g of order){
   const x=rtState(g),ready=x.due&&x.due<=today(),c=el('div','rtCard'+(ready?' on':'')),last=x.l.at(-1);
   c.append(el('div','rtTag',!x.due?(x.miss.length?'새 음원으로 연습할 차례입니다':'끝났습니다'):x.round+'차 · '+(ready?'오늘 풀기':x.due===addDays(1)?'내일 풀기':x.due+'에 풀기')),el('div','rtQ',rtName(g)),
    el('div',null,g.targets.map(q=>(q.wrong?'✕ ':'? ')+q.n+'번').join('　')));
