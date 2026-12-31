@@ -341,11 +341,13 @@
         "w": [
          {
           "en": "process",
+          "by": "pro(앞으로) + cess(가다)",
           "from": "앞으로 가는 것",
           "ko": "과정"
          },
          {
           "en": "excess",
+          "by": "ex(밖으로) + cess(가다)",
           "from": "한도 밖으로 나간 것",
           "ko": "초과"
          }
@@ -490,11 +492,13 @@
         "w": [
          {
           "en": "reserve",
+          "by": "re(뒤에) + serve(지키다)",
           "from": "뒤에 지켜 두다",
           "ko": "예약하다"
          },
          {
           "en": "observe",
+          "by": "ob(~을 향해) + serve(지키다)",
           "from": "지켜보다",
           "ko": "관찰하다"
          }
@@ -784,11 +788,13 @@
         "w": [
          {
           "en": "include",
+          "by": "in(안에) + clude(닫다)",
           "from": "안에 넣고 닫다",
           "ko": "포함하다"
          },
          {
           "en": "conclude",
+          "by": "con(완전히) + clude(닫다)",
           "from": "완전히 닫다",
           "ko": "끝맺다"
          }
@@ -947,6 +953,7 @@
         "w": [
          {
           "en": "discount",
+          "by": "dis(빼고) + count(세다)",
           "from": "빼고 세다",
           "ko": "할인하다"
          }
@@ -1122,6 +1129,7 @@
         "w": [
          {
           "en": "inflict",
+          "by": "in(~에) + flict(치다)",
           "from": "~에게 타격을 주다",
           "ko": "피해를 입히다"
          }
@@ -1544,9 +1552,8 @@
    "tips": {
     "notes": [
      {
-      "t": "*at the company's expense*는 회사가 비용을 낸다는 뜻이라 희생과 다름",
-      "why": "*ex*(밖으로) + *pens*(돈을 치르다)라 밖으로 나가는 돈, 곧 비용. 비용을 치르는 쪽이 회사면 회사 부담, 건강이면 건강을 희생한다는 뜻",
-      "how": "회사나 사람이 돈을 내는 문장인지 확인",
+      "t": "*expense*의 바탕 뜻은 비용",
+      "why": "*ex*(밖으로) + *pens*(돈을 치르다)라 밖으로 나가는 돈, 곧 비용. *at the expense of green spaces*는 녹지를 비용으로 치른다는 말이라 녹지를 희생하면서가 됨",
       "root": [
        {
         "r": "pens",
@@ -1554,17 +1561,23 @@
         "w": [
          {
           "en": "expensive",
-          "from": "돈이 많이 드는",
+          "by": "ex(밖으로) + pens(돈을 치르다) + ive(~하는)",
+          "from": "돈이 많이 나가는",
           "ko": "비싼"
          },
          {
           "en": "pension",
-          "from": "정해진 때마다 치르는 돈",
+          "by": "pens(돈을 치르다) + ion(~하는 것)",
+          "from": "일을 그만둔 뒤 때마다 치러 주는 돈",
           "ko": "연금"
          }
         ]
        }
-      ],
+      ]
+     },
+     {
+      "t": "*at the company's expense*는 회사가 비용을 낸다는 뜻이라 희생과 다름",
+      "how": "*of* 뒤에 잃는 것이 오면 희생, 앞에 *company’s*처럼 돈을 내는 쪽이 오면 부담",
       "ex": [
        {
         "en": "Staff travel *at the company's expense*.",
@@ -2021,11 +2034,13 @@
         "w": [
          {
           "en": "contain",
-          "from": "안에 쥐다",
+          "by": "con(함께) + tain(쥐다)",
+          "from": "안에 함께 쥐고 있다",
           "ko": "포함하다"
          },
          {
           "en": "maintain",
+          "by": "main(손) + tain(쥐다)",
           "from": "손에 쥐고 있다",
           "ko": "유지하다"
          }
@@ -2251,11 +2266,13 @@
          "w": [
           {
            "en": "reclaim",
+           "by": "re(도로) + claim(외치다)",
            "from": "도로 달라고 외치다",
            "ko": "되찾다"
           },
           {
            "en": "exclaim",
+           "by": "ex(밖으로) + claim(외치다)",
            "from": "밖으로 외치다",
            "ko": "소리치다"
           }
@@ -2782,6 +2799,7 @@
         "w": [
          {
           "en": "intervene",
+          "by": "inter(사이) + ven(오다)",
           "from": "사이에 오다",
           "ko": "끼어들다"
          }
@@ -2793,6 +2811,7 @@
         "w": [
          {
           "en": "detect",
+          "by": "de(벗겨 내다) + tect(덮다)",
           "from": "덮개를 벗기다",
           "ko": "발견하다"
          }
@@ -2956,14 +2975,8 @@
    "tips": {
     "notes": [
      {
-      "t": "리스닝에서는 마지막에 확정한 정보가 답",
-      "why": "*firm*은 단단한. 말로만 한 약속을 단단하게 만든다는 말이라 확정하다가 됨",
-      "ex": [
-       {
-        "en": "I said Tuesday, but it's now *confirmed for* Thursday.",
-        "ko": "답은 Thursday"
-       }
-      ],
+      "t": "*confirm*의 바탕 뜻은 단단하게 만들다",
+      "why": "*con*(강조) + *firm*(단단한). 말로만 한 약속을 단단하게 만든다는 말이라 확정하다가 됨",
       "root": [
        {
         "r": "firm",
@@ -2971,10 +2984,20 @@
         "w": [
          {
           "en": "affirm",
+          "by": "af(~ 쪽으로) + firm(단단한)",
           "from": "단단하게 말하다",
           "ko": "단언하다"
          }
         ]
+       }
+      ]
+     },
+     {
+      "t": "리스닝에서는 마지막에 확정한 정보가 답",
+      "ex": [
+       {
+        "en": "I said Tuesday, but it's now *confirmed for* Thursday.",
+        "ko": "답은 Thursday"
        }
       ]
      }
@@ -3322,7 +3345,7 @@
     "notes": [
      {
       "t": "ask와 달리 사람을 바로 못 둠 !enquire you about!",
-      "why": "*enquire*는 정보를 구하다라는 뜻이라 사람이 아니라 궁금한 일이 목적. 그래서 사람 없이 *about* + 궁금한 일을 씀. *quire*가 구하다라는 뜻",
+      "why": "*en*(안으로) + *quire*(구하다)라 정보를 구하다, 곧 문의하다. 구하는 것은 사람이 아니라 정보라서 사람 없이 *about* + 궁금한 일을 씀",
       "root": [
        {
         "r": "quire",
@@ -3330,11 +3353,13 @@
         "w": [
          {
           "en": "require",
-          "from": "꼭 구하다",
+          "by": "re(거듭) + quire(구하다)",
+          "from": "거듭 구할 만큼 꼭 있어야 하다",
           "ko": "필요로 하다"
          },
          {
           "en": "acquire",
+          "by": "ac(~ 쪽으로) + quire(구하다)",
           "from": "구해서 갖다",
           "ko": "얻다"
          }
@@ -3570,6 +3595,7 @@
         "w": [
          {
           "en": "disregard",
+          "by": "dis(반대) + regard(눈여겨보다)",
           "from": "눈여겨보지 않다",
           "ko": "무시하다"
          }
@@ -3871,11 +3897,13 @@
          "w": [
           {
            "en": "precious",
+           "by": "preci(값) + ous(가득한)",
            "from": "값이 나가는",
            "ko": "소중한"
           },
           {
            "en": "depreciation",
+           "by": "de(아래로) + preci(값) + ation(~하는 것)",
            "from": "값이 내려감",
            "ko": "감가상각"
           }
@@ -5566,6 +5594,7 @@
          },
          {
           "en": "density",
+          "by": "dens(빽빽한) + ity(~한 정도)",
           "from": "빽빽한 정도",
           "ko": "밀도"
          }
@@ -6840,8 +6869,8 @@
      },
      "notes": [
       {
-       "t": "사람 뒤에 to를 빼기 쉬움 !enable people study! *enable people to study*",
-       "why": "*en*은 ~하게 만들다, *able*은 할 수 있는. 할 수 있게 만들다",
+       "t": "*enable*은 할 수 있게 만들다라는 뜻",
+       "why": "*en*(~하게 만들다) + *able*(할 수 있는)",
        "root": [
         {
          "r": "en",
@@ -6849,18 +6878,21 @@
          "w": [
           {
            "en": "ensure",
+           "by": "en(~하게 만들다) + sure(확실한)",
            "from": "확실하게 만들다",
            "ko": "보장하다"
           },
           {
            "en": "enlarge",
+           "by": "en(~하게 만들다) + large(큰)",
            "from": "크게 만들다",
            "ko": "확대하다"
           }
          ]
         }
        ]
-      }
+      },
+      "사람 뒤에 to를 빼기 쉬움 !enable people study! *enable people to study*"
      ]
     }
    },
@@ -7405,6 +7437,7 @@
         "w": [
          {
           "en": "attract",
+          "by": "at(~ 쪽으로) + tract(끌다)",
           "from": "~ 쪽으로 끌다",
           "ko": "마음을 끌다"
          }
@@ -7416,6 +7449,7 @@
         "w": [
          {
           "en": "disrupt",
+          "by": "dis(흩어지게) + rupt(끊다)",
           "from": "끊어 흩다",
           "ko": "지장을 주다"
          }
@@ -7838,11 +7872,13 @@
          "w": [
           {
            "en": "foundation",
+           "by": "found(기초를 놓다) + ation(~한 것)",
            "from": "기초",
            "ko": "토대, 재단"
           },
           {
            "en": "fundamental",
+           "by": "fundament(기초) + al(~의)",
            "from": "기초가 되는",
            "ko": "근본적인"
           }
@@ -7933,11 +7969,13 @@
         "w": [
          {
           "en": "notify",
+          "by": "not(알다) + ify(~하게 하다)",
           "from": "알게 하다",
           "ko": "알리다"
          },
          {
           "en": "notable",
+          "by": "not(알다) + able(~할 만한)",
           "from": "알아볼 만한",
           "ko": "주목할 만한"
          }
@@ -8102,11 +8140,13 @@
         "w": [
          {
           "en": "reject",
+          "by": "re(뒤로) + ject(던지다)",
           "from": "뒤로 던지다",
           "ko": "거절하다"
          },
          {
           "en": "inject",
+          "by": "in(안으로) + ject(던지다)",
           "from": "안으로 던지다",
           "ko": "주입하다"
          }
@@ -8567,6 +8607,7 @@
         "w": [
          {
           "en": "synonym",
+          "by": "syn(같은) + onym(이름)",
           "from": "같은 이름",
           "ko": "동의어"
          }
@@ -8578,6 +8619,7 @@
         "w": [
          {
           "en": "confident",
+          "by": "con(강조) + fid(믿다)",
           "from": "굳게 믿는",
           "ko": "자신 있는"
          }
@@ -8765,6 +8807,7 @@
          "w": [
           {
            "en": "intact",
+           "by": "in(아닌) + tact(닿다)",
            "from": "아무도 닿지 않은",
            "ko": "온전한"
           }
@@ -8849,12 +8892,14 @@
         "w": [
          {
           "en": "accept",
+          "by": "ac(~ 쪽으로) + cept(잡다)",
           "from": "~ 쪽으로 잡다",
           "ko": "받아들이다"
          },
          {
           "en": "except",
-          "from": "밖으로 잡아내다",
+          "by": "ex(밖으로) + cept(잡다)",
+          "from": "밖으로 잡아내어 뺀",
           "ko": "~을 제외하고"
          }
         ]
@@ -10309,11 +10354,13 @@
         "w": [
          {
           "en": "impress",
+          "by": "im(안에) + press(누르다)",
           "from": "안에 눌러 새기다",
           "ko": "깊은 인상을 주다"
          },
          {
           "en": "depress",
+          "by": "de(아래로) + press(누르다)",
           "from": "아래로 누르다",
           "ko": "우울하게 하다"
          }
@@ -10738,11 +10785,13 @@
          "w": [
           {
            "en": "customary",
+           "by": "custom(습관) + ary(~에 따른)",
            "from": "습관이 된",
            "ko": "관례적인"
           },
           {
            "en": "customer",
+           "by": "custom(습관) + er(사람)",
            "from": "습관처럼 찾아오는 사람",
            "ko": "손님"
           }
@@ -11065,12 +11114,14 @@
         "w": [
          {
           "en": "responsive",
+          "by": "respons(답하다) + ive(~하는)",
           "from": "바로바로 답하는",
           "ko": "반응이 빠른"
          },
          {
           "en": "correspond",
-          "from": "서로 답하다",
+          "by": "cor(서로) + respond(답하다)",
+          "from": "편지로 서로 답하다",
           "ko": "편지를 주고받다"
          }
         ]
@@ -11505,6 +11556,7 @@
         "w": [
          {
           "en": "aptitude",
+          "by": "apt(알맞은) + itude(~한 성질)",
           "from": "알맞은 성질",
           "ko": "적성"
          }
@@ -11516,6 +11568,7 @@
         "w": [
          {
           "en": "option",
+          "by": "opt(고르다) + ion(~하는 것)",
           "from": "고를 수 있는 것",
           "ko": "선택지"
          }
