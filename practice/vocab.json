@@ -272,7 +272,7 @@
    "levels": {
     "be reserved for + 사람·용도 (~을 위해 따로 잡아 두다)": 0,
     "reserve a table / room / place (동사: 예약하다)": 1,
-    "be set aside for + 사람·용도 (~용으로 따로 떼어 두다)": 2
+    "be set aside for + 사람·용도 (~용으로 따로 떼어 두다)": 3
    }
   },
   {
@@ -405,7 +405,7 @@
    },
    "levels": {
     "have access to · ~을 이용할 수 있다": 0,
-    "be available to + 사람 (~가 이용할 수 있다, 시설이 주어)": 2
+    "be available to + 사람 (~가 이용할 수 있다, 시설이 주어)": 3
    }
   },
   {
@@ -653,7 +653,7 @@
    ],
    "levels": {
     "make it difficult for A to do · A가 ~하기 어렵게 만들다": 0,
-    "make it hard for A to do (A가 ~하기 힘들게 하다, 더 일상적)": 2
+    "make it hard for A to do (A가 ~하기 힘들게 하다, 더 일상적)": 3
    },
    "chunkEx": {
     "make it difficult for A to do · A가 ~하기 어렵게 만들다": {
@@ -882,7 +882,7 @@
     "exclusively to + 사람 (~에게만)": 0,
     "exclusively for + 사람·용도 (~만을 위해)": 1,
     "exclusively through + 경로 (~을 통해서만)": 1,
-    "almost exclusively (거의 전부)": 2
+    "almost exclusively (거의 전부)": 3
    }
   },
   {
@@ -981,7 +981,7 @@
    ],
    "levels": {
     "take A into account · ~을 고려하다": 0,
-    "bear in mind that + 문장 (~라는 점을 염두에 두다)": 2
+    "bear in mind that + 문장 (~라는 점을 염두에 두다)": 3
    },
    "chunkEx": {
     "take A into account · ~을 고려하다": {
@@ -1220,7 +1220,7 @@
     "training in conflict resolution (갈등 해결 교육)": 0,
     "conflict resolution skills (갈등 해결 능력)": 1,
     "resolve a conflict / dispute (갈등·분쟁을 해결하다)": 1,
-    "settle a dispute (분쟁을 해결하다)": 2
+    "settle a dispute (분쟁을 해결하다)": 3
    }
   },
   {
@@ -1305,7 +1305,7 @@
    ],
    "levels": {
     "be more likely to · ~할 가능성이 더 높다": 0,
-    "have a higher chance of + -ing (~할 확률이 더 높다)": 2
+    "have a higher chance of + -ing (~할 확률이 더 높다)": 3
    },
    "chunkEx": {
     "be more likely to · ~할 가능성이 더 높다": {
@@ -1589,7 +1589,7 @@
    ],
    "levels": {
     "at the expense of · ~을 희생하면서": 0,
-    "to the detriment of (~에 해를 끼치면서, 격식)": 2
+    "to the detriment of (~에 해를 끼치면서, 격식)": 3
    },
    "chunkEx": {
     "at the expense of · ~을 희생하면서": {
@@ -1826,7 +1826,7 @@
     "under / in exceptional circumstances (예외적인 상황에서)": 0,
     "due to unforeseen circumstances (예상치 못한 사정으로)": 1,
     "under no circumstances (어떤 경우에도 ~않다)": 1,
-    "circumstances beyond our control (어쩔 수 없는 사정)": 2
+    "circumstances beyond our control (어쩔 수 없는 사정)": 3
    }
   },
   {
@@ -2121,7 +2121,7 @@
     "obtain approval from + 사람 (~에게 승인을 받다)": 0,
     "obtain (written) permission (허락을 받다)": 1,
     "be obtained from + 장소 (~에서 얻을 수 있다)": 1,
-    "be granted permission (허락을 받다)": 2
+    "be granted permission (허락을 받다)": 3
    }
   },
   {
@@ -2213,7 +2213,7 @@
    ],
    "levels": {
     "reimburse someone for · 누군가에게 ~에 쓴 비용을 돌려주다": 0,
-    "claim back + 돈 (쓴 돈을 돌려받다, 받는 쪽이 주어)": 2
+    "claim back + 돈 (쓴 돈을 돌려받다, 받는 쪽이 주어)": 3
    },
    "chunkEx": {
     "reimburse someone for · 누군가에게 ~에 쓴 비용을 돌려주다": {
@@ -2418,7 +2418,7 @@
     "set aside (some) time to + 동사원형": 0,
     "set aside time for + 명사": 1,
     "set aside money / funds for + 명사 (~에 쓸 돈을 떼어 두다)": 1,
-    "make time to + 동사원형 (~할 시간을 내다)": 2
+    "make time to + 동사원형 (~할 시간을 내다)": 3
    }
   },
   {
@@ -2698,7 +2698,7 @@
     "notify + 사람 + of + 일": 0,
     "be notified of + 일 (~을 통지받다)": 1,
     "notify + 사람 + in writing (서면으로 알리다)": 1,
-    "inform A of (A에게 ~을 알리다)": 2
+    "inform A of (A에게 ~을 알리다)": 3
    }
   },
   {
@@ -2876,7 +2876,7 @@
    "levels": {
     "prevent + A + from + -ing (A가 ~하지 못하게 막다)": 0,
     "prevent this from happening again (다시 생기지 않게 하다)": 1,
-    "stop A from + -ing (A가 ~하지 못하게 막다)": 2
+    "stop A from + -ing (A가 ~하지 못하게 막다)": 3
    }
   },
   {
@@ -3056,7 +3056,7 @@
     "confirm a booking / reservation (예약을 확정하다)": 0,
     "confirm that + 문장 (~라고 확인해 주다)": 1,
     "confirm whether + 문장 (~인지 확인해 주다)": 1,
-    "confirmation email (확인 메일, 명사형)": 2
+    "confirmation email (확인 메일, 명사형)": 3
    }
   },
   {
@@ -3384,7 +3384,7 @@
    "levels": {
     "enquire about + 명사": 0,
     "enquire whether / if + 문장 (~인지 문의하다)": 1,
-    "make an enquiry about + 명사": 2
+    "make an enquiry about + 명사": 3
    }
   },
   {
@@ -3495,7 +3495,7 @@
    "levels": {
     "request + 명사 (동사 request 뒤에 for 없음)": 0,
     "a request for + 명사 (명사 request일 때)": 1,
-    "request that + 주어 + 동사원형": 2
+    "request that + 주어 + 동사원형": 3
    }
   },
   {
@@ -3643,8 +3643,8 @@
    },
    "levels": {
     "regarding + 명사 (about 없이)": 0,
-    "with regard to + 명사": 2,
-    "concerning + 명사": 2
+    "with regard to + 명사": 3,
+    "concerning + 명사": 3
    }
   },
   {
@@ -4083,7 +4083,7 @@
    "levels": {
     "look forward to + -ing / 명사": 0,
     "at your earliest convenience (편하신 가장 빠른 때에)": 1,
-    "I look forward to your reply.": 2
+    "I look forward to your reply.": 3
    }
   },
   {
@@ -5780,7 +5780,7 @@
     "poor / good ventilation": 0,
     "improve the ventilation": 1,
     "well ventilated (환기가 잘 되는)": 1,
-    "let fresh air in (신선한 공기를 들이다)": 2
+    "let fresh air in (신선한 공기를 들이다)": 3
    }
   },
   {
@@ -6445,7 +6445,7 @@
    "levels": {
     "help + 사람 + 동사원형": 0,
     "help + 사람 + with + 명사": 1,
-    "assist A with (A가 ~하는 것을 돕다, 격식)": 2
+    "assist A with (A가 ~하는 것을 돕다, 격식)": 3
    }
   },
   {
@@ -7496,7 +7496,7 @@
     "distract + 사람 (from + 명사)": 0,
     "be distracted by + 명사 (~ 때문에 집중이 흐트러지다)": 1,
     "a distraction (방해 요소, 명사)": 1,
-    "make it hard to concentrate (집중하기 어렵게 하다)": 2
+    "make it hard to concentrate (집중하기 어렵게 하다)": 3
    }
   },
   {
@@ -7857,7 +7857,7 @@
     "agree to sponsor + 대상 (~를 후원하기로 하다)": 0,
     "be sponsored by + 회사 (~의 후원을 받다)": 1,
     "a sponsor (후원자)": 1,
-    "fund + 대상 (~에 자금을 대다)": 2
+    "fund + 대상 (~에 자금을 대다)": 3
    }
   },
   {
@@ -8026,7 +8026,7 @@
    "levels": {
     "notice + 물건 + in/on + 장소 (~에서 ~을 보다)": 0,
     "notice that + 문장 (~라는 걸 알아차리다)": 1,
-    "spot + 명사 (~을 발견하다)": 2
+    "spot + 명사 (~을 발견하다)": 3
    }
   },
   {
@@ -8200,7 +8200,7 @@
    "levels": {
     "research subjects (연구 참가자)": 0,
     "subjects were asked to + 동사 (참가자들은 ~하도록 요청받았다)": 1,
-    "participants (참가자, 더 흔한 말)": 2
+    "participants (참가자, 더 흔한 말)": 3
    }
   },
   {
@@ -8352,7 +8352,7 @@
     "give (someone) feedback on + 대상": 0,
     "get feedback from + 사람": 1,
     "useful / detailed feedback": 1,
-    "comment on (~에 의견을 말하다)": 2
+    "comment on (~에 의견을 말하다)": 3
    }
   },
   {
@@ -8492,7 +8492,7 @@
    "levels": {
     "faculty members (교수진 개개인)": 0,
     "the faculty of + 학문 (~ 단과대학)": 1,
-    "teaching staff (교수진·교사진, 영국식)": 2
+    "teaching staff (교수진·교사진, 영국식)": 3
    }
   },
   {
@@ -8778,7 +8778,7 @@
    "levels": {
     "call around (to + 동사) (~하려고 여기저기 전화하다)": 0,
     "call around + 장소들 (~에 돌아가며 전화하다)": 1,
-    "contact several + 장소들 (여러 곳에 연락하다, 격식)": 2
+    "contact several + 장소들 (여러 곳에 연락하다, 격식)": 3
    }
   },
   {
@@ -9279,7 +9279,7 @@
     "get / receive a refund (내가 환불을 받다)": 1,
     "by + 날짜 (~까지, 기한)": 1,
     "within + 기간 (~ 안에)": 1,
-    "pay + 사람 + back (~에게 돈을 돌려주다)": 2
+    "pay + 사람 + back (~에게 돈을 돌려주다)": 3
    }
   },
   {
@@ -9432,7 +9432,7 @@
     "be disappointed that + 주어 + 동사": 0,
     "be disappointed with + 명사 (~에 실망하다)": 1,
     "be disappointed to + 동사원형 (~해서 실망하다)": 1,
-    "be unhappy about (~이 불만이다)": 2
+    "be unhappy about (~이 불만이다)": 3
    }
   },
   {
@@ -9461,7 +9461,7 @@
    "levels": {
     "equal access to · ~을 공평하게 이용할 기회": 0,
     "accessible to + 사람 (~가 이용하기 쉬운)": 1,
-    "be equally available to (~가 똑같이 이용할 수 있다)": 2
+    "be equally available to (~가 똑같이 이용할 수 있다)": 3
    },
    "sourceId": "v054",
    "partner": "focus02",
@@ -9716,7 +9716,7 @@
    "levels": {
     "reduce the risk of · ~의 위험을 줄이다": 0,
     "increase the risk of (~의 위험을 높이다)": 1,
-    "lower the chance of (~할 가능성을 낮추다)": 2
+    "lower the chance of (~할 가능성을 낮추다)": 3
    },
    "sourceId": "v011",
    "partner": "plus-at-risk",
@@ -9934,7 +9934,7 @@
    "levels": {
     "take responsibility for · ~에 책임을 지다": 0,
     "have a responsibility to + 동사원형 (~할 책임이 있다)": 1,
-    "be accountable for (~에 책임이 있다, 격식)": 2
+    "be accountable for (~에 책임이 있다, 격식)": 3
    },
    "sourceId": "v067",
    "partner": "plus-responsible-for",
@@ -10047,7 +10047,7 @@
    "levels": {
     "have difficulty · ~하는 데 어려움을 겪다": 0,
     "find it difficult to + 동사원형 (~하기 어렵다고 느끼다)": 1,
-    "have trouble + -ing (~하는 데 애먹다, 더 일상적)": 2,
+    "have trouble + -ing (~하는 데 애먹다, 더 일상적)": 3,
     "struggle to + 동사원형 (~하느라 애를 먹다)": 2
    },
    "sourceId": "v044",
@@ -10184,7 +10184,7 @@
    "levels": {
     "keep in touch with · ~와 연락을 유지하다": 0,
     "lose touch with (~와 연락이 끊기다)": 1,
-    "stay in contact with (~와 계속 연락하다)": 2
+    "stay in contact with (~와 계속 연락하다)": 3
    },
    "sourceId": "v018",
    "partner": "plus-get-in-touch",
@@ -10282,7 +10282,7 @@
    "levels": {
     "put pressure on · ~에 압박을 가하다": 0,
     "pressure to + 동사원형 (~하라는 압박)": 1,
-    "push A to do (A에게 ~하라고 압박하다)": 2
+    "push A to do (A에게 ~하라고 압박하다)": 3
    },
    "sourceId": "v054",
    "partner": "plus-under-pressure",
@@ -10395,7 +10395,7 @@
    "levels": {
     "request a full refund · 전액 환불을 요청하다": 0,
     "be entitled to a refund (환불받을 자격이 있다)": 1,
-    "ask for a refund (환불을 요청하다, 덜 격식)": 2
+    "ask for a refund (환불을 요청하다, 덜 격식)": 3
    },
    "sourceId": "v016",
    "tideOnly": true,
@@ -10515,7 +10515,7 @@
    "levels": {
     "raise awareness of · ~에 대한 인식을 높이다": 0,
     "lack of awareness (인식 부족)": 1,
-    "make people more aware of (사람들이 ~을 더 잘 알게 하다)": 2
+    "make people more aware of (사람들이 ~을 더 잘 알게 하다)": 3
    },
    "sourceId": "v066",
    "partner": "plus-be-aware",
@@ -10634,7 +10634,7 @@
    "levels": {
     "get used to + -ing · ~하는 데 익숙해지다": 0,
     "be used to + -ing (이미 익숙하다)": 1,
-    "become accustomed to (~에 익숙해지다, 격식)": 2
+    "become accustomed to (~에 익숙해지다, 격식)": 3
    },
    "sourceId": "v057",
    "partner": "plus-adjust-to",
@@ -10901,7 +10901,7 @@
    ],
    "levels": {
     "under pressure · 압박을 받고 있다": 0,
-    "feel stressed (스트레스를 받다)": 2
+    "feel stressed (스트레스를 받다)": 3
    },
    "sourceId": "v054",
    "partner": "plus-pressure",
@@ -11037,7 +11037,7 @@
    ],
    "levels": {
     "responsible for · ~을 책임지다·맡다": 0,
-    "be in charge of (~을 맡고 있다)": 2
+    "be in charge of (~을 맡고 있다)": 3
    },
    "sourceId": "v067",
    "partner": "plus-responsibility",
@@ -11150,7 +11150,7 @@
    ],
    "levels": {
     "at risk of · ~할 위험이 있다": 0,
-    "in danger of (~할 위험에 처한)": 2
+    "in danger of (~할 위험에 처한)": 3
    },
    "sourceId": "v011",
    "partner": "plus-risk",
@@ -11374,7 +11374,7 @@
    ],
    "levels": {
     "aware of · ~을 알고 있다": 0,
-    "be conscious of (~을 의식하고 있다)": 2
+    "be conscious of (~을 의식하고 있다)": 3
    },
    "sourceId": "v066",
    "partner": "plus-awareness",
@@ -11467,7 +11467,7 @@
    ],
    "levels": {
     "adjust to · ~에 적응하다": 0,
-    "adapt to (~에 적응하다)": 2
+    "adapt to (~에 적응하다)": 3
    },
    "sourceId": "v057",
    "partner": "plus-adjust",

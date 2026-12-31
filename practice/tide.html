@@ -769,6 +769,9 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
 .xp-head{min-width:0;display:grid;grid-template-columns:34px minmax(0,1fr);align-items:baseline;align-content:start}
 .xp-head>:not(.rank){grid-column:2}
 .xp-head>.xp-more{justify-self:start}
+.xp-read-head{margin-top:5px;padding-top:7px;border-top:1px dashed var(--line);color:var(--muted);font-size:12.5px;font-weight:600}
+.xp-read-head small{margin-left:8px;font-size:12px;font-weight:400}
+.xp-read{opacity:.72}
 .xp-word{color:var(--ink);font-family:var(--serif);font-size:17px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}
 .xp-ko{color:var(--muted);font-size:13px;line-height:1.45}
 .xp-head .rank{grid-row:1;font-size:11.5px;margin:0}
@@ -1089,9 +1092,9 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
 <dialog id="peek" aria-label="자세히 보기"><div class="peek-in"><div id="peekBody" tabindex="-1" autofocus></div><button type="button" id="peekClose">닫기 (M · Esc)</button></div></dialog>
 <dialog id="rankPanel" aria-labelledby="rankTitle"><div class="tray">
 <div class="tools"><strong id="rankTitle">연어와 문장 틀</strong><button id="rankClose">닫기</button></div>
-<div class="explain">필수는 기존 독립 카드를 활용하고, 부족한 표현은 ‘쓰기 → 필수 연어’에서 따로 복습합니다. 권장은 관련 카드에서 연습하고, 놓친 표현은 ‘다시’로 집중 복습합니다. 참고는 정답을 볼 때만 읽으세요.</div>
+<div class="explain">필수는 기존 독립 카드를 활용하고, 부족한 표현은 ‘쓰기 → 필수 연어’에서 따로 복습합니다. 권장은 관련 카드에서 연습하고, 놓친 표현은 ‘다시’로 집중 복습합니다. 읽기는 문제로 나오지 않습니다. 정답 화면에서 뜻만 알아보고 넘어가도 됩니다.</div>
 <div class="explain">여러 주제에서의 활용도, GT 편지와 말하기에서의 쓰임, 자주 틀리는 구조를 고려했습니다. 실제 시험 출제 횟수를 나타내는 등급은 아닙니다. <a href="https://www.pearsonpte.com/teachers/academic-collocation/" target="_blank" rel="noopener">Pearson 학술 연어</a> · <a href="https://ielts.org/cdn/Guides/ielts-writing-band-descriptors.pdf" target="_blank" rel="noopener">IELTS 쓰기 기준</a> · <a href="https://dictionary.cambridge.org/" target="_blank" rel="noopener">Cambridge 사전</a></div>
-<div class="tools"><input type="search" placeholder="영어·한국어 검색" id="rankQuery" aria-label="표현 검색"><select id="rankSelect" aria-label="등급 선택"><option value="">전체</option><option value="0">기본</option><option value="1">필수</option><option value="2">권장</option><option value="new">추가 학습</option></select><span id="rankCount"></span></div>
+<div class="tools"><input type="search" placeholder="영어·한국어 검색" id="rankQuery" aria-label="표현 검색"><select id="rankSelect" aria-label="등급 선택"><option value="">전체</option><option value="0">기본</option><option value="1">필수</option><option value="2">권장</option><option value="3">읽기 (넘어가도 됨)</option><option value="new">추가 학습</option></select><span id="rankCount"></span></div>
 <div id="rankRows"></div>
 </div></dialog><dialog id="inbox" aria-labelledby="boxTitle">
   <div class="tray">
@@ -1182,7 +1185,11 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
   for(const w of original){
     const en=[w.example,...(w.examples||[]).map(e=>e.en)], x=Object.values(w.chunkEx||{});
     for(const e of x)e.from=e.from.map(i=>en[i]);
-    w.quizAdds=x.filter(e=>e.add?.quiz).map(({add})=>({en:add.en.replaceAll('*',''),...add.quiz}));
+    // 읽기만(levels 3) 표현의 문장에는 read를 달아 문제로 내지 않고 건너뜀. 목록에서 빼면 예문 번호(exSeen)가 밀리므로 자리는 그대로 둠 (2026-12-31)
+    const lv=e=>w.levels?.[Object.keys(w.chunkEx).find(k=>w.chunkEx[k]===e)];
+    const only=new Set(x.filter(e=>lv(e)===3).flatMap(e=>e.from)); for(const e of x)if(lv(e)!==3)e.from.forEach(t=>only.delete(t));
+    for(const e of w.examples||[])if(only.has(e.en))e.read=true;
+    w.quizAdds=x.filter(e=>e.add?.quiz).map(e=>({en:e.add.en.replaceAll('*',''),...e.add.quiz,...(lv(e)===3?{read:true}:{})}));
   }
   const demo = original.find(w=>w.id==='v034');
   if (demo) {
@@ -1198,7 +1205,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
   data.words = data.words.filter((w) => !w.mergedInto);
   for (const q of data.questions || []) q.targets = [...new Set(q.targets.map((id) => merged[id] || id))];
   const ratings={"v001":"22","v002":"2223","v003":"2222","v004":"322","v005":"222","v006":"2222","v007":"2222","v008":"222","v009":"222","v010":"222","v011":"12","v012":"2222","v013":"11","v014":"133","v015":"133","v016":"133","v017":"233","v018":"223","v019":"113","v020":"23","v021":"133","v022":"1","v023":"1","v024":"23","v025":"223","v026":"222","v027":"2222","v028":"222","v029":"2222","v030":"223","v031":"322","v032":"222","v033":"2222","v034":"222","v035":"222","v036":"2223","v037":"2","v038":"2","v039":"2","v040":"2","v041":"2","v042":"133","v043":"222","v044":"223","v045":"233","v046":"133","v047":"233","v048":"133","v049":"113","v050":"132","v051":"123","v052":"133","v053":"2322","v054":"222","v055":"222","v056":"222","v057":"111","v058":"133","v059":"233","v060":"233","v061":"223","v062":"222","v063":"233","v064":"233","v065":"222","v066":"222","v067":"223","v068":"223","v069":"131","v070":"223","v078":"123"};
-  const rankText=['기본','필수','권장','참고'];
+  const rankText=['기본','필수','권장','읽기'];
   const rankMark=n=>'<span class="rank rank'+n+'">'+rankText[n]+'</span> ';
   for(const w of data.words){
     if(!ratings[w.id]||!w.chunks)continue;
@@ -1248,13 +1255,14 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     const own=[...(c.chunks||[]).map(t=>[c.levels?.[t]??tier(c),t]),...(c.moreLinks||[]).map(t=>[1,t])].sort((a,b)=>a[0]-b[0]);
     const lines=own.length?own:[[tier(c),c.word+' · '+(data.words.find(w=>w.id===(c.parent||c.id))?.ko||c.ko)]];
     const n=list.length, used=new Set(), at=new Map(list.map((e,i)=>[e.en,i]));
-    const seen=i=>i<seenN&&i!==now, next=now>=0?(now+1)%Math.max(1,n):seenN%Math.max(1,n), soon=i=>i===next&&!seen(i)&&i!==now;
-    const quizEx=i=>({en:list[i].en,fresh:!seen(i)&&i!==now,html:exampleHtml({word:c.word,example:list[i].en,blank:list[i].blank},false)});
+    const seen=i=>i<seenN&&i!==now, next=(i=>{for(let j=0;j<n&&list[i]?.read;j++)i=(i+1)%n;return i;})(now>=0?(now+1)%Math.max(1,n):seenN%Math.max(1,n)), soon=i=>i===next&&!seen(i)&&i!==now;
+    const quizEx=i=>({en:list[i].en,fresh:!list[i].read&&!seen(i)&&i!==now,html:exampleHtml({word:c.word,example:list[i].en,blank:list[i].blank},false)});
     const line=e=>`<div class="xp-ex"><div class="xp-en">${e.html}</div><div class="xp-meta">${koBox(e.en)}${listenButton(e.en)}${e.fresh?'<span class="xp-fresh" title="나중에 빈칸 문제로 나옵니다">아직 안 푼 문장</span>':''}</div><div class="xp-side"></div></div>`;
     const ofRow=x=>[...x.from,...(x.add?.quiz?[x.add.en.replaceAll('*','')]:[])].map(en=>at.get(en)).filter(i=>i!==undefined);
     const mapped=new Set(own.flatMap(([,t])=>c.chunkEx?.[t]?ofRow(c.chunkEx[t]):[]));
     const room=lines.length===1?4:lines.length===2?2:1;
     return `<div class="box xps"><div class="t">함께 쓰는 표현 <small>K · 한글 뜻 모두 보기 / 접기</small></div>`+lines.map(([lv,t],row)=>{
+      const readHead=lv===3&&lines[row-1]?.[0]!==3?'<div class="xp-read-head">읽고 넘어가도 되는 표현 <small>문제로 나오지 않으니 뜻만 알아보면 됩니다</small></div>':'';
       const x=own.length?c.chunkEx?.[t]||{from:[]}:{from:list.map(e=>e.en)}, all=ofRow(x);
       // 이미 푼 문장(최근 것) → 읽기용 예문 → 아직 안 푼 문장. 바로 다음에 나올 문제는 미리 보여 주지 않음
       const mine=all.filter(i=>seen(i)&&!used.has(i)).sort((a,b)=>b-a), show=mine.slice(0,room).map(i=>{used.add(i);return quizEx(i);});
@@ -1265,7 +1273,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
       }
       const left=[...mine.slice(room),...(row?[]:list.map((_,i)=>i).filter(i=>own.length&&seen(i)&&!mapped.has(i)))].map(quizEx);
       const [en,ko]=splitKo(t);
-      return `<div class="xp"><div class="xp-head">${rankMark(lv)}<div class="xp-word">${esc(en)}</div>${ko?`<div class="xp-ko">${esc(ko)}</div>`:''}`
+      return `${readHead}<div class="xp${lv===3?' xp-read':''}"><div class="xp-head">${rankMark(lv)}<div class="xp-word">${esc(en)}</div>${ko?`<div class="xp-ko">${esc(ko)}</div>`:''}`
         +(left.length?`<button type="button" class="xp-more">앞서 본 예문 ${left.length}개 더</button><template><div class="box xps"><div class="t">${esc(en)} · 앞서 본 예문</div>${left.map(line).join('')}</div></template>`:'')
         +`</div><div class="xp-exs">${show.map(line).join('')||`<div class="xp-soon">${lv===0?'이 표현은 바로 다음 문제로 나옵니다. 풀고 나면 예문이 보입니다.':'다음에 이 카드가 나오면 이 표현을 먼저 배운 뒤 풉니다.'}</div>`}</div></div>`;
     }).join('')+(c.para?.list?.length?`<div class="xp-para"><span>바꿔 쓰는 말</span><div>${c.para.list.map(x=>`<b title="${esc(x.ko)}">${esc(x.en)}</b> <small>${esc(x.ko)}</small>`).join('<i>/</i>')}</div></div>`:'')+'</div>';
@@ -1314,7 +1322,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
       }
       for(const e of exList(w)){
         const id=retryKey(w.id,e.blank);
-        if(!active(id)||seen.has(id)) continue;
+        if(e.read||!active(id)||seen.has(id)) continue;
         seen.add(id);
         const r=srs[id], saved=r.source||e;
         const base=exList(w).find(t=>t.en===saved.en)||e;
@@ -1844,7 +1852,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     return regular;
   };
   const build = () => {
-    const available=c=>c.kind!=='word'||(modeOf(c)==='say'?c.drills.some((d,i)=>!active(c.id+'::say-'+i)):exList(c).some(e=>!active(retryKey(c.id,e.blank))));
+    const available=c=>c.kind!=='word'||(modeOf(c)==='say'?c.drills.some((d,i)=>!active(c.id+'::say-'+i)):exList(c).some(e=>!e.read&&!active(retryKey(c.id,e.blank))));
     const pool=allCards();
     const cards=pool.filter(inGroup).filter(available);
     const due=pool.filter(c=>eligible(c)&&unlocked(c)&&(inLearning(c)||isReview(c))&&available(c));
@@ -1948,7 +1956,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
   const runOn = (c) => run && c && run.id === c.id && modeOf(c) === 'say' && c.kind === 'word';
   const exIdx = (c) => { if (runOn(c)) return run.idxs[run.k]; const n = exList(c).length; let i=n?Math.max(0,exPos(c)-(replayPrevious(c)?1:0))%n:0;
     if(modeOf(c)==='say'&&c.kind==='word')for(let j=0;j<n&&active(c.id+'::say-'+i);j++)i=(i+1)%n;
-    if(modeOf(c)==='write'&&c.kind==='word') for(let j=0;j<n&&active(retryKey(c.id,exList(c)[i].blank));j++) i=(i+1)%n;
+    if(modeOf(c)==='write'&&c.kind==='word') for(let j=0,l=exList(c);j<n&&(l[i].read||active(retryKey(c.id,l[i].blank)));j++) i=(i+1)%n;
     return i; };
   const view = (c) => {
     if (c.kind === 'fix' || c.kind === 'ask') return c;
@@ -2266,7 +2274,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     { const x = xpOn(); if (x) { showXp(x); return; } }
     const c = view(cur), r = rec(c.id), list = exList(cur);
     const state = c.kind==='retry' ? '집중 복습 · '+r.stage+'/3' : isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
-    let h = `<div class="tag">${c.kind==="fix"?"":rankMark(tier(c))}${esc(c.group)}${c.signal ? ' · ' + esc(c.signal) : ''} · ${state}${list.length > 1 ? ` · 예문 ${exIdx(cur) + 1}/${list.length}${exSeen[cur.id] ? ` · 누적 ${exSeen[cur.id]}회 채점` : ""}` : ''}</div>`;
+    let h = `<div class="tag">${c.kind==="fix"?"":rankMark(tier(c))}${esc(c.group)}${c.signal ? ' · ' + esc(c.signal) : ''} · ${state}${list.length > 1 ? ` · 예문 ${list.slice(0, exIdx(cur) + 1).filter((e) => !e.read).length}/${list.filter((e) => !e.read).length}${exSeen[cur.id] ? ` · 누적 ${exSeen[cur.id]}회 채점` : ""}` : ''}</div>`;
     let extra = '';
     // 기본 표현은 정답 첫 화면 학습 팁 위에 (2026-12-24, renderCard가 오른쪽 칸으로 옮김)
     if (open && c.kind !== 'fix' && producing(c)) h += '<div class="baseword"><span class="baseword-label">기본 표현</span><div class="baseword-text">'+esc(c.word)+'</div></div>';
