@@ -333,12 +333,7 @@
      "리스닝 받아쓰기 철자 주의, c와 s가 두 개씩",
      {
       "t": "*access*를 동사로 쓰면 to 없음",
-      "ex": [
-       {
-        "en": "You can *access the internet* in the library.",
-        "ko": "도서관에서 인터넷을 쓸 수 있다"
-       }
-      ],
+      "why": "*ac*(~ 쪽으로) + *cess*(가다)라 다가갈 수 있음, 곧 이용할 수 있음. 동사 *access*에는 ~ 쪽으로가 이미 들어 있어 to를 또 쓰지 않음",
       "root": [
        {
         "r": "cess",
@@ -351,10 +346,16 @@
          },
          {
           "en": "excess",
-          "from": "밖으로 넘어간 것",
+          "from": "한도 밖으로 나간 것",
           "ko": "초과"
          }
         ]
+       }
+      ],
+      "ex": [
+       {
+        "en": "You can *access the internet* in the library.",
+        "ko": "도서관에서 인터넷을 쓸 수 있다"
        }
       ]
      }
@@ -480,18 +481,8 @@
     "notes": [
      {
       "t": "*preserve*는 원래 모습대로 남기는 느낌, *conserve*는 아껴서 지키는 느낌",
-      "why": "*preserve*는 변하는 것을 막고, *conserve*는 써서 줄어드는 것을 막음",
+      "why": "둘 다 *serve*(지키다)가 들어 있음. *preserve*는 *pre*(미리)가 붙어 변하기 전에 미리 지키는 것, *conserve*는 써서 줄어들지 않게 지키는 것",
       "how": "뒤에 건물·전통이 오면 주로 *preserve*, 물·에너지가 오면 *conserve*",
-      "ex": [
-       {
-        "en": "They *preserve* old paintings.",
-        "ko": "원래 모습대로 남김"
-       },
-       {
-        "en": "We should *conserve* water.",
-        "ko": "아껴서 씀"
-       }
-      ],
       "root": [
        {
         "r": "serve",
@@ -508,6 +499,16 @@
           "ko": "관찰하다"
          }
         ]
+       }
+      ],
+      "ex": [
+       {
+        "en": "They *preserve* old paintings.",
+        "ko": "원래 모습대로 남김"
+       },
+       {
+        "en": "We should *conserve* water.",
+        "ko": "아껴서 씀"
        }
       ]
      },
@@ -775,18 +776,7 @@
     "notes": [
      {
       "t": "*mainly*와 *mostly*는 예외가 있어서 같은 뜻이 아님",
-      "why": "*ex*는 밖, *clude*는 닫다. 다른 사람은 밖에 두고 문을 닫는다는 말이라 오직이 됨",
-      "ex": [
-       {
-        "k": "지문",
-        "en": "The course is *mainly* for beginners, but others may join."
-       },
-       {
-        "k": "문제",
-        "en": "The course is *exclusively* for beginners.",
-        "r": "FALSE"
-       }
-      ],
+      "why": "*exclusively*는 *ex*(밖) + *clude*(닫다). 다른 사람은 밖에 두고 문을 닫는다는 말이라 예외가 하나도 없음. *mainly · mostly*는 대부분이라는 뜻이라 나머지가 남아 있음",
       "root": [
        {
         "r": "clude",
@@ -803,6 +793,17 @@
           "ko": "끝맺다"
          }
         ]
+       }
+      ],
+      "ex": [
+       {
+        "k": "지문",
+        "en": "The course is *mainly* for beginners, but others may join."
+       },
+       {
+        "k": "문제",
+        "en": "The course is *exclusively* for beginners.",
+        "r": "FALSE"
        }
       ]
      }
@@ -937,18 +938,8 @@
     "notes": [
      {
       "t": "account가 들어간 표현은 뜻이 다 달라서 덩어리로 구분",
-      "why": "*account*의 바탕 뜻은 계산. *take into account*는 계산에 넣다, *account for half*는 계산하면 절반이 되다",
-      "how": "앞뒤 단어로 구분 *take ~ into · ~ for · on ~ of*",
-      "ex": [
-       {
-        "en": "Rent *accounts for* half of my spending.",
-        "ko": "절반을 차지한다"
-       },
-       {
-        "en": "The match was cancelled *on account of* rain.",
-        "ko": "비 때문에"
-       }
-      ],
+      "why": "*account*에는 *count*(세다)가 들어 있어 바탕 뜻은 계산. *take into account*는 계산에 넣다라서 고려하다, *account for half*는 계산하면 절반이 되다라서 차지하다",
+      "how": "*take ~ into account*는 고려하다, *account for*는 차지하다, *on account of*는 ~ 때문에",
       "root": [
        {
         "r": "count",
@@ -960,6 +951,16 @@
           "ko": "할인하다"
          }
         ]
+       }
+      ],
+      "ex": [
+       {
+        "en": "Rent *accounts for* half of my spending.",
+        "ko": "절반을 차지한다"
+       },
+       {
+        "en": "The match was cancelled *on account of* rain.",
+        "ko": "비 때문에"
        }
       ]
      },
@@ -1112,14 +1113,8 @@
     "notes": [
      {
       "t": "*conflict*는 일정이 겹친다는 뜻도 있음",
-      "why": "*conflict*의 바탕 뜻은 서로 부딪치다. 의견이 부딪치면 갈등, 두 일정이 같은 시간에 부딪치면 일정 겹침",
+      "why": "*con*(서로) + *flict*(치다)라 바탕 뜻은 서로 부딪치다. 의견이 부딪치면 갈등, 두 일정이 같은 시간에 부딪치면 일정 겹침",
       "how": "앞에 *schedule · scheduling*이 있으면 일정",
-      "ex": [
-       {
-        "en": "I have *a scheduling conflict* on Friday.",
-        "ko": "금요일에 일정이 겹친다"
-       }
-      ],
       "root": [
        {
         "r": "flict",
@@ -1127,10 +1122,16 @@
         "w": [
          {
           "en": "inflict",
-          "from": "~에 치다",
+          "from": "~에게 타격을 주다",
           "ko": "피해를 입히다"
          }
         ]
+       }
+      ],
+      "ex": [
+       {
+        "en": "I have *a scheduling conflict* on Friday.",
+        "ko": "금요일에 일정이 겹친다"
        }
       ]
      }
@@ -1544,14 +1545,8 @@
     "notes": [
      {
       "t": "*at the company's expense*는 회사가 비용을 낸다는 뜻이라 희생과 다름",
-      "why": "*expense*는 비용. 비용을 치르는 쪽이 회사면 회사 부담, 건강이면 건강을 희생한다는 뜻",
+      "why": "*ex*(밖으로) + *pens*(돈을 치르다)라 밖으로 나가는 돈, 곧 비용. 비용을 치르는 쪽이 회사면 회사 부담, 건강이면 건강을 희생한다는 뜻",
       "how": "회사나 사람이 돈을 내는 문장인지 확인",
-      "ex": [
-       {
-        "en": "Staff travel *at the company's expense*.",
-        "ko": "출장비는 회사가 낸다"
-       }
-      ],
       "root": [
        {
         "r": "pens",
@@ -1568,6 +1563,12 @@
           "ko": "연금"
          }
         ]
+       }
+      ],
+      "ex": [
+       {
+        "en": "Staff travel *at the company's expense*.",
+        "ko": "출장비는 회사가 낸다"
        }
       ]
      },
@@ -1616,8 +1617,11 @@
      },
      "notes": [
       {
-       "t": "앞에 the를 빼기 쉬움 !to detriment of! *to the detriment of*",
-       "why": "*detriment*는 닳아 없어짐에서 온 말이라 손해라는 뜻"
+       "t": "앞에 the를 빼기 쉬움 !to detriment of! *to the detriment of*"
+      },
+      {
+       "t": "*detriment*는 손해라는 뜻",
+       "why": "닳아 없어짐에서 온 말. 무언가를 닳게 만든다는 말이라 ~에 해를 끼치면서가 됨"
       }
      ]
     }
@@ -1712,7 +1716,7 @@
     "notes": [
      {
       "t": "원칙은 안 되지만 예외가 있다는 뜻",
-      "why": "*circum*은 둘레, *stance*는 서 있는 것. 나를 둘러싸고 있는 것들이라 상황이 됨",
+      "why": "*circumstances*는 *circum*(둘레) + *stance*(서 있는 것). 나를 둘러싸고 있는 것들이라 상황. 앞에 *exceptional*(예외적인)이 붙어 보통 때는 안 되고 특별한 상황에서만 된다는 말",
       "ex": [
        {
         "k": "지문",
@@ -1754,8 +1758,11 @@
      },
      "notes": [
       {
-       "t": "*due to* 뒤에는 명사만 !due to it rained! *due to the rain*",
-       "why": "*unforeseen*은 *un*(아닌) + *fore*(미리) + *seen*(본), 미리 보지 못한이라 예상치 못한"
+       "t": "*due to* 뒤에는 명사만 !due to it rained! *due to the rain*"
+      },
+      {
+       "t": "*unforeseen*은 예상치 못한이라는 뜻",
+       "why": "*un*(아닌) + *fore*(미리) + *seen*(본)이라 미리 보지 못한"
       }
      ]
     },
@@ -1808,9 +1815,10 @@
      },
      "notes": [
       {
-       "t": "복수형 s 주의 *circumstances*",
-       "why": "*beyond*는 ~을 넘어선. 우리가 다스릴 수 있는 범위를 넘어섰다는 말이라 어쩔 수 없는"
-      }
+       "t": "*beyond our control*은 우리가 어쩔 수 없다는 뜻",
+       "why": "*beyond*는 ~을 넘어선. 우리가 다스릴 수 있는 범위를 넘어섰다는 말"
+      },
+      "사정을 말할 때는 끝에 s를 붙인 *circumstances*"
      ]
     }
    },
@@ -2234,14 +2242,8 @@
      "notes": [
       {
        "t": "*claim*은 주장하다라는 뜻도 있음, 리딩에서는 사실이 아니라 그 사람의 말",
-       "why": "바탕 뜻은 내 권리라고 요구하다. 돈을 요구하면 청구하다, 사실로 인정하라고 요구하면 주장하다",
+       "why": "바탕 뜻은 내 것이라고 외치다, 곧 요구하다. 돈을 달라고 요구하면 청구하다, 사실로 인정하라고 요구하면 주장하다",
        "how": "뒤에 돈이 오면 청구, *that* + 문장이 오면 주장",
-       "ex": [
-        {
-         "en": "The company *claims* that its food is healthy.",
-         "ko": "회사의 주장"
-        }
-       ],
        "root": [
         {
          "r": "claim",
@@ -2258,6 +2260,12 @@
            "ko": "소리치다"
           }
          ]
+        }
+       ],
+       "ex": [
+        {
+         "en": "The company *claims* that its food is healthy.",
+         "ko": "회사의 주장"
         }
        ]
       }
@@ -2766,17 +2774,7 @@
     "notes": [
      {
       "t": "*prevent A from* 뒤는 막으려는 행동, *protect A from* 뒤는 위험한 것",
-      "why": "*prevent*는 일이 생기기 전에 막는 것이라 막을 일이 오고, *protect*는 앞을 가려 지키는 것이라 다가오는 위험이 옴",
-      "ex": [
-       {
-        "en": "The gate *prevents children from leaving* alone.",
-        "ko": "나가는 행동을 막음"
-       },
-       {
-        "en": "Sun cream *protects* skin *from the sun*.",
-        "ko": "햇볕에서 지킴"
-       }
-      ],
+      "why": "*prevent*는 *pre*(먼저) + *vent*(오다). 일이 생기기 전에 먼저 와서 막는 것이라 뒤에 막을 행동이 옴. *protect*는 *pro*(앞) + *tect*(덮다). 앞을 덮어 지키는 것이라 뒤에 다가오는 위험이 옴",
       "root": [
        {
         "r": "ven(t)",
@@ -2799,6 +2797,16 @@
           "ko": "발견하다"
          }
         ]
+       }
+      ],
+      "ex": [
+       {
+        "en": "The gate *prevents children from leaving* alone.",
+        "ko": "나가는 행동을 막음"
+       },
+       {
+        "en": "Sun cream *protects* skin *from the sun*.",
+        "ko": "햇볕에서 지킴"
        }
       ]
      }
@@ -3314,7 +3322,7 @@
     "notes": [
      {
       "t": "ask와 달리 사람을 바로 못 둠 !enquire you about!",
-      "why": "*quire*는 구하다. 정보를 구하는 것이라 문의하다가 됨",
+      "why": "*enquire*는 정보를 구하다라는 뜻이라 사람이 아니라 궁금한 일이 목적. 그래서 사람 없이 *about* + 궁금한 일을 씀. *quire*가 구하다라는 뜻",
       "root": [
        {
         "r": "quire",
@@ -3553,8 +3561,8 @@
    "tips": {
     "notes": [
      {
-      "t": "*regard*의 바탕 뜻은 보다",
-      "why": "어떤 일을 바라보면서 말한다는 뜻이라 ~에 관하여가 됨",
+      "t": "*regard*의 바탕 뜻은 눈여겨보다",
+      "why": "*re*(강조) + *gard*(지켜보다)라 눈여겨보다가 됨. 어떤 일을 눈여겨보며 말한다는 뜻이라 ~에 관하여가 됨",
       "root": [
        {
         "r": "gard",
@@ -3562,7 +3570,7 @@
         "w": [
          {
           "en": "disregard",
-          "from": "보지 않다",
+          "from": "눈여겨보지 않다",
           "ko": "무시하다"
          }
         ]
@@ -3851,7 +3859,11 @@
      "notes": [
       {
        "t": "it을 빼기 쉬움 !I would appreciate if you could! *I would appreciate it if you could*",
-       "why": "*preci*는 값. 값어치를 알아본다는 말이라 고맙게 여기다가 됨",
+       "why": "*appreciate* 뒤에는 고마운 일이 와야 하는데 *if* 문장은 조건이라 그 자리에 못 들어감. 그래서 *it*으로 자리를 채움"
+      },
+      {
+       "t": "*appreciate*의 바탕 뜻은 값을 알아보다",
+       "why": "*preci*는 값. 상대가 해 준 일의 값어치를 알아본다는 말이라 고맙게 여기다가 됨",
        "root": [
         {
          "r": "preci",
@@ -4007,7 +4019,7 @@
     "notes": [
      {
       "t": "*look forward to*의 to 뒤는 -ing나 명사 !forward to hear! *forward to hearing*",
-      "why": "*forward*는 앞으로. 앞으로 올 일을 바라본다는 말이라 기대하다. 여기서 *to*는 ~ 쪽을 가리키는 말이라 뒤에 명사 모양이 옴"
+      "why": "*forward*는 앞으로. 앞으로 올 일을 바라본다는 말이라 기대하다가 됨. 여기서 *to*는 ~ 쪽을 가리키는 말이라 뒤에 명사가 오고, 동사는 명사처럼 -ing를 붙임"
      },
      {
       "t": "*I look forward to*는 격식, *I'm looking forward to*는 조금 더 친근한 느낌",
@@ -5541,12 +5553,7 @@
     "notes": [
      {
       "t": "물의 순환 지문에서는 응결이라는 뜻",
-      "ex": [
-       {
-        "en": "Clouds form through *condensation*.",
-        "ko": "응결로 구름이 생김"
-       }
-      ],
+      "why": "*con*(강조) + *dens*(빽빽한)이라 빽빽하게 모이는 것. 공기 중의 수증기가 빽빽하게 모여 물방울이 되는 일이라 응결, 창문에 생기면 결로",
       "root": [
        {
         "r": "dens",
@@ -5563,6 +5570,12 @@
           "ko": "밀도"
          }
         ]
+       }
+      ],
+      "ex": [
+       {
+        "en": "Clouds form through *condensation*.",
+        "ko": "응결로 구름이 생김"
        }
       ]
      },
@@ -5692,8 +5705,11 @@
    "tips": {
     "notes": [
      {
-      "t": "*ven-ti-la-tion*으로 끊어서 철자 외우기",
-      "why": "*vent*는 바람에서 온 말. 바람이 통하게 한다는 말이라 환기"
+      "t": "*ven-ti-la-tion*으로 끊어서 철자 외우기"
+     },
+     {
+      "t": "*vent*는 바람에서 온 말",
+      "why": "바람이 통하게 한다는 말이라 환기가 됨"
      }
     ]
    },
@@ -5847,7 +5863,7 @@
       ]
      },
      {
-      "t": "*share a flat*은 같이 산다는 뜻 *flatmate*",
+      "t": "*share a flat*은 한집에 같이 산다는 뜻, 같이 사는 사람은 *flatmate*",
       "ex": [
        {
         "en": "I *share a flat* with two *flatmates*.",
@@ -6072,7 +6088,7 @@
    "tips": {
     "notes": [
      {
-      "t": "a가 빠져도 같은 뜻",
+      "t": "*quarter*는 15분, 앞에 a를 붙인 *a quarter past*도 같은 뜻",
       "why": "*quarter*는 4분의 1. 한 시간 60분의 4분의 1이라 15분"
      },
      "받아쓸 때 q 뒤의 u를 빼지 않기"
@@ -6141,10 +6157,12 @@
    "exampleCtx": "Listening Section 2 · 행사·여행 안내",
    "tips": {
     "notes": [
-     "처음 들린 시각이 뒤에서 바뀌기도 함",
      {
-      "t": "*actually*나 *sorry* 뒤에 나온 시각이 답",
-      "why": "*quarter to nine*은 9시 쪽으로(*to*) 15분 남았다는 말이라 8시 45분",
+      "t": "*to* 뒤의 시각은 아직 안 된 시각",
+      "why": "*quarter to nine*은 9시 쪽으로(*to*) 가는데 15분 남았다는 말이라 8시 45분"
+     },
+     {
+      "t": "처음 들린 시각이 바뀌기도 함, *actually*나 *sorry* 뒤에 나온 시각이 답",
       "ex": [
        {
         "k": "음성",
@@ -6212,8 +6230,8 @@
    "exampleCtx": "Listening Section 1·2 · 시간 받아 적기",
    "tips": {
     "notes": [
-     "13과 30은 강세로 구분, *thirTEEN*은 뒤 *THIRty*는 앞",
-     "50과 15도 같은 방식"
+     "13과 30은 세게 읽는 자리로 구분, *thirTEEN*은 뒤가 세고 *THIRty*는 앞이 셈",
+     "15와 50도 같은 방식, *fifTEEN*은 뒤가 세고 *FIFty*는 앞이 셈"
     ]
    },
    "chunkEx": {
@@ -6501,13 +6519,16 @@
      "more를 겹치기 쉬움 !the more easier! *the easier*",
      {
       "t": "원인과 결과를 한 문장에 보여 줄 수 있어 에세이에 좋음",
-      "why": "여기서 *the*는 그가 아니라 그만큼이라는 옛말. 더 많이 하면 그만큼 더 ~해진다는 뜻",
       "ex": [
        {
         "en": "*The more* people drive, *the worse* the air becomes.",
         "ko": "차를 많이 탈수록 공기가 나빠짐"
        }
       ]
+     },
+     {
+      "t": "여기서 *the*는 그가 아니라 그만큼이라는 뜻",
+      "why": "~한 만큼을 뜻하던 옛말이 *the*로 남은 것. 더 많이 하면 그만큼 더 ~해진다는 말이라 ~할수록 더가 됨"
      }
     ]
    },
@@ -7376,17 +7397,7 @@
     "notes": [
      {
       "t": "*interrupt*는 하던 말이나 일을 끊는 느낌, *distract*는 정신이 딴 데로 가는 느낌",
-      "why": "*interrupt*는 사이를 끊다에서 온 말이라 말이나 일이 멈춤, *distract*는 다른 쪽으로 끌다에서 온 말이라 정신이 끌려감",
-      "ex": [
-       {
-        "en": "Sorry to *interrupt* you.",
-        "ko": "말을 끊음"
-       },
-       {
-        "en": "The TV *distracts* me.",
-        "ko": "집중이 흐트러짐"
-       }
-      ],
+      "why": "*interrupt*는 *inter*(사이) + *rupt*(끊다). 사이에 들어와 끊는 것이라 말이나 일이 멈춤. *distract*는 *dis*(다른 데로) + *tract*(끌다). 다른 데로 끄는 것이라 정신이 끌려감",
       "root": [
        {
         "r": "tract",
@@ -7409,6 +7420,16 @@
           "ko": "지장을 주다"
          }
         ]
+       }
+      ],
+      "ex": [
+       {
+        "en": "Sorry to *interrupt* you.",
+        "ko": "말을 끊음"
+       },
+       {
+        "en": "The TV *distracts* me.",
+        "ko": "집중이 흐트러짐"
        }
       ]
      }
@@ -7903,14 +7924,8 @@
     "notes": [
      {
       "t": "명사 *notice*는 공지문이라는 뜻",
-      "why": "알아차리다라는 동사와 이어서, 사람들이 알아차리게 붙여 둔 글로 기억",
+      "why": "*not*(알다)에서 온 말이라 동사는 알아차리다, 명사는 알림. 사람들에게 알리려고 붙여 둔 글이라 공지문이 됨",
       "how": "앞에 *a · the*가 있으면 공지문",
-      "ex": [
-       {
-        "en": "Read the *notice* on the door.",
-        "ko": "문에 붙은 공지문"
-       }
-      ],
       "root": [
        {
         "r": "not",
@@ -7927,6 +7942,12 @@
           "ko": "주목할 만한"
          }
         ]
+       }
+      ],
+      "ex": [
+       {
+        "en": "Read the *notice* on the door.",
+        "ko": "문에 붙은 공지문"
        }
       ]
      },
@@ -8072,14 +8093,8 @@
     "notes": [
      {
       "t": "*be subject to*는 ~의 적용을 받는다는 전혀 다른 뜻",
-      "why": "*subject*의 바탕 뜻은 ~ 아래에 놓인. 실험 아래에 놓인 사람은 연구 참가자, 변경의 영향 아래에 놓인 가격은 바뀔 수 있는 가격",
+      "why": "*sub*(아래) + *ject*(던지다)라 아래에 던져진, 곧 ~ 아래에 놓인. 실험 아래에 놓인 사람은 연구 참가자, 변경의 영향 아래에 놓인 가격은 바뀔 수 있는 가격",
       "how": "명사는 *a subject · subjects*, ~의 적용을 받는다는 뜻은 *be subject to*",
-      "ex": [
-       {
-        "en": "Prices *are subject to* change.",
-        "ko": "가격은 바뀔 수 있음"
-       }
-      ],
       "root": [
        {
         "r": "ject",
@@ -8096,6 +8111,12 @@
           "ko": "주입하다"
          }
         ]
+       }
+      ],
+      "ex": [
+       {
+        "en": "Prices *are subject to* change.",
+        "ko": "가격은 바뀔 수 있음"
        }
       ]
      }
@@ -8287,7 +8308,11 @@
      "notes": [
       {
        "t": "*feedback*은 셀 수 없음 !a feedback! !feedbacks!",
-       "why": "*feed*는 넣어 주다, *back*은 되돌려. 결과를 본 사람이 의견을 되돌려 준다는 말"
+       "why": "의견 하나하나가 아니라 돌려받은 의견 전체를 한 덩어리로 보기 때문"
+      },
+      {
+       "t": "*feedback*은 되돌려 주는 의견",
+       "why": "*feed*(넣어 주다) + *back*(되돌려). 결과를 본 사람이 의견을 되돌려 준다는 말"
       }
      ]
     },
@@ -8299,7 +8324,7 @@
      "notes": [
       {
        "t": "*feedback*은 셀 수 없음 !a useful feedback! *some useful feedback*",
-       "why": "*feed*는 넣어 주다, *back*은 되돌려. 결과를 본 사람이 의견을 되돌려 준다는 말"
+       "why": "의견 하나하나가 아니라 돌려받은 의견 전체를 한 덩어리로 보기 때문. 그래서 *a* 대신 *some*을 씀"
       }
      ]
     },
@@ -8534,17 +8559,7 @@
     "notes": [
      {
       "t": "*anonymous*와 *confidential*이 문제에서 바뀌어 나오면 같은 뜻이 아님",
-      "why": "*anonymous*는 이름이 없다는 뜻이라 누구인지 모름, *confidential*은 믿고 맡긴 비밀이라 누구인지는 알지만 말하지 않음",
-      "ex": [
-       {
-        "en": "The survey is *anonymous*.",
-        "ko": "누가 답했는지 모름"
-       },
-       {
-        "en": "Your details are *confidential*.",
-        "ko": "알지만 밖에 알리지 않음"
-       }
-      ],
+      "why": "*anonymous*는 *an*(없는) + *onym*(이름). 이름이 없다는 뜻이라 누구인지 모름. *confidential*은 *fid*(믿다)가 들어 있어 믿고 맡긴 비밀. 누구인지는 알지만 말하지 않음",
       "root": [
        {
         "r": "onym",
@@ -8567,6 +8582,16 @@
           "ko": "자신 있는"
          }
         ]
+       }
+      ],
+      "ex": [
+       {
+        "en": "The survey is *anonymous*.",
+        "ko": "누가 답했는지 모름"
+       },
+       {
+        "en": "Your details are *confidential*.",
+        "ko": "알지만 밖에 알리지 않음"
        }
       ]
      }
@@ -8816,13 +8841,7 @@
     "notes": [
      {
       "t": "*receipt*(영수증)와 헷갈리지 않기, p 소리가 안 나도 철자에는 씀",
-      "why": "둘 다 *receive*(받다)에서 온 말. 돈을 받았다는 증명은 *receipt*, 손님을 받는 곳은 *reception*",
-      "ex": [
-       {
-        "en": "Show your *receipt* at *reception*.",
-        "ko": "접수처에서 영수증을 보여 주세요"
-       }
-      ],
+      "why": "둘 다 *receive*(받다)에서 온 말. *re*(도로) + *cept*(잡다)라 건네준 것을 잡다, 곧 받다. 돈을 받았다는 증명은 *receipt*, 손님을 받는 곳은 *reception*",
       "root": [
        {
         "r": "cept",
@@ -8835,10 +8854,16 @@
          },
          {
           "en": "except",
-          "from": "밖으로 빼다",
+          "from": "밖으로 잡아내다",
           "ko": "~을 제외하고"
          }
         ]
+       }
+      ],
+      "ex": [
+       {
+        "en": "Show your *receipt* at *reception*.",
+        "ko": "접수처에서 영수증을 보여 주세요"
        }
       ]
      },
@@ -9576,7 +9601,6 @@
     "notes": [
      {
       "t": "세기는 형용사로 조절 *slight · considerable · serious*",
-      "why": "*impact*의 바탕 뜻은 세게 부딪침. 부딪쳐서 생긴 변화라 영향이 됨",
       "ex": [
        {
         "en": "Noise has *a serious* negative impact on sleep.",
@@ -9597,6 +9621,10 @@
         "r": "NOT GIVEN"
        }
       ]
+     },
+     {
+      "t": "*impact*의 바탕 뜻은 세게 부딪침",
+      "why": "부딪치면 그 자리에 변화가 생김. 그렇게 생긴 변화라서 영향이 됨"
      }
     ]
    },
@@ -9827,14 +9855,17 @@
      "*strike*의 과거형은 *struck*",
      {
       "t": "양쪽 입장을 다룬 에세이의 결론에 좋음",
-      "why": "장부 끝에 줄을 긋고 양쪽 금액을 맞추던 일에서 온 말. 양쪽을 알맞게 맞추다가 됨",
-      "how": "*strike* 뒤에 사람이나 물건이 오면 치다",
       "ex": [
        {
         "en": "Governments should *strike a balance between* growth and the environment.",
         "ko": "결론 문장"
        }
       ]
+     },
+     {
+      "t": "여기서 *strike*는 치다가 아니라 맞추다",
+      "why": "장부 끝에 줄을 긋고 양쪽 금액을 맞추던 일에서 온 말. 두 가지를 알맞게 맞춘다는 말이라 균형을 잡다가 됨",
+      "how": "뒤에 *a balance*가 오면 맞추다, 사람이나 물건이 오면 치다"
      }
     ]
    },
@@ -10172,8 +10203,8 @@
     "notes": [
      "친구 편지 끝에 *Let's keep in touch*",
      {
-      "t": "touch 앞에 a나 the 없음",
-      "why": "*touch*는 닿다. 서로 닿아 있는 상태를 유지한다는 말이라 계속 연락하다가 됨",
+      "t": "여기서 *touch*는 만지다가 아니라 연락, 앞에 a나 the 없음",
+      "why": "*touch*는 닿다. 서로 닿아 있는 상태를 유지한다는 말이라 계속 연락하다가 됨. 물건이 아니라 상태를 말해서 a를 안 붙임",
       "how": "*keep*은 유지, *lose*는 잃음, *get*은 새로 닿게 됨"
      }
     ]
@@ -10201,8 +10232,8 @@
      },
      "notes": [
       {
-       "t": "과거형은 *lost touch*, *lose*와 *loose* 철자 구분",
-       "why": "*lose*는 잃다, *loose*는 느슨한이라는 뜻으로 서로 관계없는 말"
+       "t": "과거형은 *lost touch*, *lose*와 *loose*는 다른 단어",
+       "how": "o가 하나인 *lose*는 잃다, 두 개인 *loose*는 느슨한"
       }
      ]
     },
@@ -10270,6 +10301,7 @@
     "notes": [
      {
       "t": "사람뿐 아니라 시설에도 씀 *put pressure on hospitals*",
+      "why": "*pressure*는 *press*(누르다)에서 온 말이라 누르는 힘. 사람이나 시설을 힘들게 누른다는 말이라 압박이 됨",
       "root": [
        {
         "r": "press",
@@ -10698,6 +10730,7 @@
      "notes": [
       {
        "t": "to 뒤는 -ing나 명사 *accustomed to working at night*",
+       "why": "*accustomed*에는 *custom*(습관)이 들어 있음. 습관이 된 상태라 익숙한이 됨. *to*는 ~ 쪽을 가리키는 말이라 뒤에 명사 모양이 옴",
        "root": [
         {
          "r": "custom",
@@ -10887,13 +10920,16 @@
     "notes": [
      {
       "t": "채용 공고와 지원 편지에서는 장점으로 씀",
-      "why": "*under*는 아래. 누르는 힘 아래에 있다는 말이라 압박을 받는",
       "ex": [
        {
         "en": "I *work well under pressure*.",
         "ko": "압박이 있어도 일을 잘합니다"
        }
       ]
+     },
+     {
+      "t": "*under*는 압박을 받는 쪽이라는 뜻",
+      "why": "*under*는 아래. 누르는 힘(*pressure*) 아래에 있다는 말이라 압박을 받는이 됨"
      }
     ]
    },
@@ -11020,8 +11056,26 @@
     "notes": [
      {
       "t": "명사 앞에 쓰면 책임감 있는, 사고 문장에서는 원인이라는 뜻",
-      "why": "바탕 뜻은 그 일에 대해 답해야 하는. 맡은 일이면 책임자, 사고라면 그 일을 일으킨 원인이 됨",
+      "why": "*responsible*은 *respond*(답하다)와 뿌리가 같아 바탕 뜻은 그 일에 대해 답해야 하는. 맡은 일이면 책임지고 맡은, 사고라면 그 일을 일으킨 원인이 됨",
       "how": "주어가 폭풍처럼 사람이 아니면 원인",
+      "root": [
+       {
+        "r": "respond",
+        "m": "답하다",
+        "w": [
+         {
+          "en": "responsive",
+          "from": "바로바로 답하는",
+          "ko": "반응이 빠른"
+         },
+         {
+          "en": "correspond",
+          "from": "서로 답하다",
+          "ko": "편지를 주고받다"
+         }
+        ]
+       }
+      ],
       "ex": [
        {
         "en": "She is *a responsible employee*.",
@@ -11030,24 +11084,6 @@
        {
         "en": "The storm was *responsible for the damage*.",
         "ko": "폭풍이 피해의 원인"
-       }
-      ],
-      "root": [
-       {
-        "r": "spond",
-        "m": "답하다",
-        "w": [
-         {
-          "en": "respond",
-          "from": "답하다",
-          "ko": "응답하다"
-         },
-         {
-          "en": "correspond",
-          "from": "서로 답하다",
-          "ko": "편지를 주고받다"
-         }
-        ]
        }
       ]
      }
@@ -11280,7 +11316,7 @@
      },
      {
       "t": "*in*과 *with* 중 하나를 빼기 쉬움 *get in touch with me*",
-      "why": "*touch*는 닿다. 닿은 상태가 된다는 말이라 연락하다가 됨"
+      "why": "*touch*는 닿다. *get in touch*는 닿은 상태가(*in*) 된다는 말이라 연락하다가 되고, 누구와 닿는지는 *with*로 이어 줌"
      }
     ]
    },
