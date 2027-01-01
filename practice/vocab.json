@@ -2017,9 +2017,188 @@
    },
    "levels": {
     "under / in exceptional circumstances (예외적인 상황에서)": 0,
-    "due to unforeseen circumstances (예상치 못한 사정으로)": 1,
-    "under no circumstances (어떤 경우에도 ~않다)": 1,
+    "due to unforeseen circumstances (예상치 못한 사정으로)": 4,
+    "under no circumstances (어떤 경우에도 ~않다)": 4,
+    "circumstances beyond our control (어쩔 수 없는 사정)": 4
+   }
+  },
+  {
+   "id": "plus-unforeseen",
+   "group": "필수 연어",
+   "word": "due to unforeseen circumstances",
+   "ko": "예상치 못한 사정으로",
+   "example": "Due to unforeseen circumstances, the concert has been cancelled.",
+   "blank": "Due to unforeseen circumstances",
+   "exampleKo": "예상치 못한 사정으로",
+   "exampleTrans": "예상치 못한 사정으로 콘서트가 취소되었습니다.",
+   "exampleCtx": "Listening Section 2 · 행사 공지",
+   "accept": [
+    "Because of unforeseen circumstances"
+   ],
+   "examples": [
+    {
+     "en": "The library is closed today due to unforeseen circumstances.",
+     "blank": "due to unforeseen circumstances",
+     "ko": "예상치 못한 사정으로",
+     "trans": "도서관은 예상치 못한 사정으로 오늘 문을 닫습니다.",
+     "ctx": "Reading GT Section 1 · 공지문",
+     "accept": [
+      "because of unforeseen circumstances"
+     ]
+    },
+    {
+     "en": "The building work was delayed by unforeseen problems.",
+     "blank": "unforeseen problems",
+     "ko": "예상치 못한 문제",
+     "trans": "공사는 예상치 못한 문제 때문에 늦어졌다.",
+     "ctx": "Reading GT Section 2 · 직장 공지",
+     "accept": [
+      "unexpected problems"
+     ]
+    },
+    {
+     "en": "We apologise for any unforeseen delays.",
+     "blank": "unforeseen delays",
+     "ko": "예상치 못한 지연",
+     "trans": "예상치 못한 지연이 생기면 양해 부탁드립니다.",
+     "ctx": "Listening Section 2 · 안내 방송",
+     "accept": [
+      "unexpected delays"
+     ]
+    }
+   ],
+   "chunks": [
+    "due to unforeseen circumstances (예상치 못한 사정으로)",
+    "unforeseen + 명사 (예상치 못한 문제·지연)",
+    "circumstances beyond our control (어쩔 수 없는 사정)"
+   ],
+   "levels": {
+    "due to unforeseen circumstances (예상치 못한 사정으로)": 0,
+    "unforeseen + 명사 (예상치 못한 문제·지연)": 1,
     "circumstances beyond our control (어쩔 수 없는 사정)": 3
+   },
+   "chunkEx": {
+    "due to unforeseen circumstances (예상치 못한 사정으로)": {
+     "from": [
+      0,
+      1
+     ]
+    },
+    "unforeseen + 명사 (예상치 못한 문제·지연)": {
+     "from": [
+      2,
+      3
+     ]
+    },
+    "circumstances beyond our control (어쩔 수 없는 사정)": {
+     "from": [],
+     "add": {
+      "en": "The delay was caused by *circumstances beyond our control*.",
+      "trans": "그 지연은 저희도 어쩔 수 없는 사정으로 생겼습니다.",
+      "ctx": "Reading GT Section 1 · 사과 안내문"
+     }
+    }
+   },
+   "tips": {
+    "notes": [
+     {
+      "t": "*unforeseen*은 예상치 못한이라는 뜻",
+      "why": "*un*(아닌) + *fore*(미리) + *seen*(본). 합치면 미리 보지 못한이라 예상치 못한"
+     },
+     "*due to* 뒤에는 명사만 !due to it rained! *due to the rain*"
+    ]
+   },
+   "sourceId": "v006",
+   "tideOnly": true,
+   "added": "2027-01-01",
+   "para": {
+    "list": [
+     {
+      "en": "because of an unexpected problem",
+      "ko": "예상치 못한 문제 때문에"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plus-no-circumstances",
+   "group": "필수 연어",
+   "word": "under no circumstances",
+   "ko": "어떤 경우에도 ~해서는 안 된다",
+   "example": "Under no circumstances should the fire doors be locked.",
+   "blank": "Under no circumstances should",
+   "exampleKo": "어떤 경우에도 ~해서는 안 된다",
+   "exampleTrans": "어떤 경우에도 비상문을 잠가서는 안 됩니다.",
+   "exampleCtx": "Reading GT Section 2 · 안전 수칙",
+   "accept": [
+    "Under no circumstances must"
+   ],
+   "examples": [
+    {
+     "en": "Under no circumstances should you share your password.",
+     "blank": "Under no circumstances should you",
+     "ko": "어떤 경우에도 당신은 ~해서는 안 된다",
+     "trans": "어떤 경우에도 비밀번호를 알려 주면 안 됩니다.",
+     "ctx": "Reading GT Section 2 · 직장 보안 안내",
+     "accept": [
+      "Under no circumstances must you"
+     ]
+    },
+    {
+     "en": "Under no circumstances should children be left alone in the pool.",
+     "blank": "Under no circumstances should",
+     "ko": "어떤 경우에도 ~해서는 안 된다",
+     "trans": "어떤 경우에도 아이들을 수영장에 혼자 두면 안 됩니다.",
+     "ctx": "Reading GT Section 1 · 수영장 안내문",
+     "accept": [
+      "Under no circumstances must"
+     ]
+    }
+   ],
+   "chunks": [
+    "Under no circumstances should + 주어 + 동사원형 (어떤 경우에도 ~해서는 안 된다)"
+   ],
+   "levels": {
+    "Under no circumstances should + 주어 + 동사원형 (어떤 경우에도 ~해서는 안 된다)": 0
+   },
+   "chunkEx": {
+    "Under no circumstances should + 주어 + 동사원형 (어떤 경우에도 ~해서는 안 된다)": {
+     "from": [
+      0,
+      1,
+      2
+     ]
+    }
+   },
+   "tips": {
+    "notes": [
+     {
+      "t": "절대 안 된다는 뜻, 예외 없음",
+      "ex": [
+       {
+        "k": "지문",
+        "en": "*Under no circumstances* may guests smoke indoors."
+       },
+       {
+        "k": "문제",
+        "en": "Guests may smoke indoors *in special cases*.",
+        "r": "FALSE"
+       }
+      ]
+     },
+     "문장 맨 앞에 오면 주어와 조동사 순서가 바뀜 !Under no circumstances you should! *Under no circumstances should you*"
+    ]
+   },
+   "sourceId": "v006",
+   "tideOnly": true,
+   "added": "2027-01-01",
+   "para": {
+    "list": [
+     {
+      "en": "must never",
+      "ko": "절대 ~해서는 안 된다"
+     }
+    ]
    }
   },
   {
@@ -3078,10 +3257,6 @@
      {
       "en": "verify",
       "ko": "사실인지 확인하다"
-     },
-     {
-      "en": "show that",
-      "ko": "(결과가) ~임을 보여 주다"
      }
     ]
    },
@@ -3194,8 +3369,7 @@
     "Dear Sir/Madam"
    ],
    "chunks": [
-    "Dear Sir or Madam, → Yours faithfully,",
-    "Dear Mr / Ms + 성, → Yours sincerely,"
+    "Dear Sir or Madam, → Yours faithfully,"
    ],
    "examples": [
     {
@@ -3227,6 +3401,10 @@
    "exampleCtx": "GT 편지 · 격식 문의 편지 첫 문장",
    "tips": {
     "notes": [
+     {
+      "t": "이름을 모를 때만 씀, 이름을 알면 *Dear Mr Brown* 또는 *Dear Ms Brown*",
+      "how": "이름을 모르면 끝말은 *Yours faithfully*, 알면 *Yours sincerely*"
+     },
      "시험지에 *Dear ~*로 시작하라고 적혀 있으면 그대로 옮겨 씀",
      "주소는 쓸 필요 없음"
     ]
@@ -3240,19 +3418,10 @@
       3,
       4
      ]
-    },
-    "Dear Mr / Ms + 성, → Yours sincerely,": {
-     "from": [],
-     "add": {
-      "en": "*Dear Ms Brown*, Thank you for your reply. … *Yours sincerely*, Alex Kim",
-      "trans": "브라운 씨께, 답장 감사합니다. … 알렉스 김 올림",
-      "ctx": "GT 편지 · 이름을 아는 상대"
-     }
     }
    },
    "levels": {
-    "Dear Sir or Madam, → Yours faithfully,": 0,
-    "Dear Mr / Ms + 성, → Yours sincerely,": 1
+    "Dear Sir or Madam, → Yours faithfully,": 0
    }
   },
   {
@@ -3842,7 +4011,129 @@
    "levels": {
     "hear from + 사람 (~에게서 연락을 받다)": 0,
     "It was great to hear from you after such a long time.": 1,
-    "Sorry for not writing sooner. (늦게 답해서 미안)": 1
+    "Sorry for not writing sooner. (늦게 답해서 미안)": 4
+   }
+  },
+  {
+   "id": "plus-sorry-late",
+   "group": "편지 시작말",
+   "word": "Sorry for not writing sooner.",
+   "ko": "(친구에게) 더 일찍 편지 못 써서 미안해",
+   "example": "Hi Emma, Sorry for not writing sooner. I've been busy with my new job.",
+   "blank": "Sorry for not writing sooner",
+   "exampleKo": "더 일찍 편지 못 써서 미안해",
+   "exampleTrans": "안녕 엠마, 더 일찍 편지 못 써서 미안해. 새 일로 바빴어.",
+   "exampleCtx": "GT 편지 · 친구에게 쓰는 첫 문장",
+   "accept": [
+    "I'm sorry for not writing sooner",
+    "Sorry for not writing earlier",
+    "Sorry I haven't written sooner"
+   ],
+   "examples": [
+    {
+     "en": "Dear Jack, I'm sorry for not writing sooner. I hope you are well.",
+     "blank": "I'm sorry for not writing sooner",
+     "ko": "더 일찍 편지 못 써서 미안해 (주어까지)",
+     "trans": "잭에게, 더 일찍 편지 못 써서 미안해. 잘 지내고 있길 바라.",
+     "ctx": "GT 편지 · 친구에게 쓰는 첫 문장",
+     "accept": [
+      "I am sorry for not writing sooner",
+      "I'm sorry for not writing earlier",
+      "Sorry for not writing sooner"
+     ]
+    },
+    {
+     "en": "Sorry for not calling you last weekend.",
+     "blank": "Sorry for not calling you",
+     "ko": "너에게 전화 못 해서 미안해",
+     "trans": "지난 주말에 전화 못 해서 미안해.",
+     "ctx": "GT 편지 · 친구에게 사과",
+     "accept": [
+      "I'm sorry for not calling you"
+     ]
+    },
+    {
+     "en": "Sorry for not replying to your last email.",
+     "blank": "Sorry for not replying to",
+     "ko": "~에 답장 못 해서 미안해",
+     "trans": "지난번 이메일에 답장 못 해서 미안해.",
+     "ctx": "GT 편지 · 친구에게 사과",
+     "accept": [
+      "I'm sorry for not replying to"
+     ]
+    },
+    {
+     "en": "Sorry for missing your birthday party.",
+     "blank": "Sorry for missing",
+     "ko": "~에 못 가서(놓쳐서) 미안해",
+     "trans": "네 생일 파티에 못 가서 미안해.",
+     "ctx": "GT 편지 · 친구에게 사과",
+     "accept": [
+      "I'm sorry for missing"
+     ]
+    },
+    {
+     "en": "Sorry for being late this morning.",
+     "blank": "Sorry for being late",
+     "ko": "늦어서 미안해",
+     "trans": "오늘 아침에 늦어서 미안해.",
+     "ctx": "스피킹 Part 2 · 약속에 늦은 경험",
+     "accept": [
+      "I'm sorry for being late"
+     ]
+    }
+   ],
+   "chunks": [
+    "Sorry for not writing sooner. (더 일찍 편지 못 써서 미안해)",
+    "Sorry for not + -ing (~하지 못해서 미안해)",
+    "Sorry for + -ing (~해서 미안해)"
+   ],
+   "levels": {
+    "Sorry for not writing sooner. (더 일찍 편지 못 써서 미안해)": 0,
+    "Sorry for not + -ing (~하지 못해서 미안해)": 1,
+    "Sorry for + -ing (~해서 미안해)": 1
+   },
+   "chunkEx": {
+    "Sorry for not writing sooner. (더 일찍 편지 못 써서 미안해)": {
+     "from": [
+      0,
+      1
+     ]
+    },
+    "Sorry for not + -ing (~하지 못해서 미안해)": {
+     "from": [
+      2,
+      3
+     ],
+     "notes": [
+      "*not*은 -ing 바로 앞 !Sorry for don't calling! *Sorry for not calling*"
+     ]
+    },
+    "Sorry for + -ing (~해서 미안해)": {
+     "from": [
+      4,
+      5
+     ]
+    }
+   },
+   "tips": {
+    "notes": [
+     {
+      "t": "*for* 뒤는 -ing !Sorry for not write! *Sorry for not writing*"
+     },
+     "친구 편지에만 씀, 격식 편지에서는 *I apologise for the delay*"
+    ]
+   },
+   "sourceId": "v018",
+   "tideOnly": true,
+   "added": "2027-01-01",
+   "para": {
+    "list": [
+     {
+      "en": "Sorry I haven't written for so long",
+      "ko": "오랫동안 편지 못 해서 미안해"
+     }
+    ]
    }
   },
   {
@@ -4071,6 +4362,7 @@
    "chunkEx": {
     "do not hesitate to + 동사원형 (주저하지 말고 ~하세요)": {
      "from": [
+      0,
       1,
       2,
       3,
@@ -4103,7 +4395,134 @@
    },
    "levels": {
     "do not hesitate to + 동사원형 (주저하지 말고 ~하세요)": 0,
-    "If you need any further information, ... (앞에 자주 붙는 말)": 1
+    "If you need any further information, ... (앞에 자주 붙는 말)": 4
+   }
+  },
+  {
+   "id": "plus-further-info",
+   "group": "편지 끝말",
+   "word": "If you need any further information",
+   "ko": "추가 정보가 필요하시면",
+   "example": "If you need any further information, please call me on this number.",
+   "blank": "If you need any further information",
+   "exampleKo": "추가 정보가 필요하시면",
+   "exampleTrans": "추가 정보가 필요하시면 이 번호로 전화 주세요.",
+   "exampleCtx": "GT 편지 · 마무리 문장",
+   "accept": [
+    "If you need any more information",
+    "If you require any further information",
+    "If you need further information"
+   ],
+   "examples": [
+    {
+     "en": "If you need any further information, please ask at reception.",
+     "blank": "If you need any further information",
+     "ko": "추가 정보가 필요하시면",
+     "trans": "추가 정보가 필요하시면 접수처에 문의하세요.",
+     "ctx": "Reading GT Section 1 · 안내문",
+     "accept": [
+      "If you need any more information",
+      "If you require any further information",
+      "If you need further information"
+     ]
+    },
+    {
+     "en": "If you need any further help, please let me know.",
+     "blank": "If you need any further help",
+     "ko": "도움이 더 필요하시면",
+     "trans": "도움이 더 필요하시면 알려 주세요.",
+     "ctx": "GT 편지 · 마무리 문장",
+     "accept": [
+      "If you need any more help",
+      "If you need further help"
+     ]
+    },
+    {
+     "en": "If you need any further details, please email me.",
+     "blank": "If you need any further details",
+     "ko": "자세한 내용이 더 필요하시면",
+     "trans": "자세한 내용이 더 필요하시면 이메일 주세요.",
+     "ctx": "GT 편지 · 마무리 문장",
+     "accept": [
+      "If you need any more details",
+      "If you need further details"
+     ]
+    },
+    {
+     "en": "I would like further information about the evening classes.",
+     "blank": "further information about",
+     "ko": "~에 대한 추가 정보",
+     "trans": "저녁 수업에 대한 추가 정보를 원합니다.",
+     "ctx": "GT 편지 · 강좌 문의",
+     "accept": [
+      "more information about"
+     ]
+    },
+    {
+     "en": "For further information about the course, visit our website.",
+     "blank": "further information about",
+     "ko": "~에 대한 추가 정보",
+     "trans": "그 강좌에 대한 추가 정보는 저희 웹사이트를 방문해 주세요.",
+     "ctx": "Reading GT Section 1 · 강좌 안내문",
+     "accept": [
+      "more information about"
+     ]
+    }
+   ],
+   "chunks": [
+    "If you need any further information (추가 정보가 필요하시면)",
+    "If you need any further + 명사 (~이 더 필요하시면)",
+    "further information about + 명사 (~에 대한 추가 정보)"
+   ],
+   "levels": {
+    "If you need any further information (추가 정보가 필요하시면)": 0,
+    "If you need any further + 명사 (~이 더 필요하시면)": 1,
+    "further information about + 명사 (~에 대한 추가 정보)": 1
+   },
+   "chunkEx": {
+    "If you need any further information (추가 정보가 필요하시면)": {
+     "from": [
+      0,
+      1
+     ]
+    },
+    "If you need any further + 명사 (~이 더 필요하시면)": {
+     "from": [
+      2,
+      3
+     ]
+    },
+    "further information about + 명사 (~에 대한 추가 정보)": {
+     "from": [
+      4,
+      5
+     ]
+    }
+   },
+   "tips": {
+    "notes": [
+     "*information*은 셀 수 없음 !informations!",
+     {
+      "t": "*further*는 격식, 일상에서는 *more*",
+      "ex": [
+       {
+        "en": "Do you need *any more* information?",
+        "ko": "일상"
+       }
+      ]
+     }
+    ]
+   },
+   "sourceId": "v020",
+   "tideOnly": true,
+   "added": "2027-01-01",
+   "para": {
+    "list": [
+     {
+      "en": "If you would like to know more",
+      "ko": "더 알고 싶으시면"
+     }
+    ]
    }
   },
   {
@@ -4172,7 +4591,8 @@
      "from": [
       0,
       1,
-      2
+      2,
+      3
      ]
     },
     "at your earliest convenience (편하신 가장 빠른 때에)": {
@@ -4217,8 +4637,116 @@
    },
    "levels": {
     "look forward to + -ing / 명사": 0,
-    "at your earliest convenience (편하신 가장 빠른 때에)": 1,
+    "at your earliest convenience (편하신 가장 빠른 때에)": 4,
     "I look forward to your reply.": 3
+   }
+  },
+  {
+   "id": "plus-convenience",
+   "group": "편지 끝말",
+   "word": "at your earliest convenience",
+   "ko": "편하신 가장 빠른 때에 (되도록 빨리)",
+   "example": "Please contact me at your earliest convenience.",
+   "blank": "at your earliest convenience",
+   "exampleKo": "편하신 가장 빠른 때에",
+   "exampleTrans": "되도록 빨리 편하실 때 연락 주세요.",
+   "exampleCtx": "GT 편지 · 마무리 문장",
+   "examples": [
+    {
+     "en": "I would be grateful if you could reply at your earliest convenience.",
+     "blank": "at your earliest convenience",
+     "ko": "편하신 가장 빠른 때에",
+     "trans": "되도록 빨리 답장해 주시면 감사하겠습니다.",
+     "ctx": "GT 편지 · 정중한 요청"
+    },
+    {
+     "en": "Please return the signed form at your earliest convenience.",
+     "blank": "at your earliest convenience",
+     "ko": "편하신 가장 빠른 때에",
+     "trans": "서명한 양식을 되도록 빨리 보내 주세요.",
+     "ctx": "Reading GT Section 2 · 직장 이메일"
+    },
+    {
+     "en": "You can collect the keys at your convenience.",
+     "blank": "at your convenience",
+     "ko": "편하신 때에",
+     "trans": "편하신 때에 열쇠를 찾아가시면 됩니다.",
+     "ctx": "GT 편지 · 약속 정하기"
+    },
+    {
+     "en": "Would Friday morning be convenient for you?",
+     "blank": "convenient for you",
+     "ko": "당신에게 편한",
+     "trans": "금요일 오전이 괜찮으신가요?",
+     "ctx": "Listening Section 1 · 예약 전화"
+    },
+    {
+     "en": "Please let me know which day is convenient for you.",
+     "blank": "convenient for you",
+     "ko": "당신에게 편한",
+     "trans": "어느 날이 편하신지 알려 주세요.",
+     "ctx": "GT 편지 · 약속 정하기"
+    }
+   ],
+   "chunks": [
+    "at your earliest convenience (편하신 가장 빠른 때에)",
+    "at your convenience (편하신 때에)",
+    "be convenient for + 사람 (~에게 편하다, 시간이 괜찮다)"
+   ],
+   "levels": {
+    "at your earliest convenience (편하신 가장 빠른 때에)": 0,
+    "at your convenience (편하신 때에)": 1,
+    "be convenient for + 사람 (~에게 편하다, 시간이 괜찮다)": 1
+   },
+   "chunkEx": {
+    "at your earliest convenience (편하신 가장 빠른 때에)": {
+     "from": [
+      0,
+      1,
+      2
+     ]
+    },
+    "at your convenience (편하신 때에)": {
+     "from": [
+      3
+     ]
+    },
+    "be convenient for + 사람 (~에게 편하다, 시간이 괜찮다)": {
+     "from": [
+      4,
+      5
+     ]
+    }
+   },
+   "tips": {
+    "notes": [
+     {
+      "t": "격식 편지에만 어울림, 친구 편지에서는 *when you're free*",
+      "why": "*earliest*는 가장 이른, *convenience*는 편한 때\n편한 때 중 가장 이른 때라는 말이라 되도록 빨리의 공손한 표현",
+      "ex": [
+       {
+        "en": "Please reply *at your earliest convenience*.",
+        "ko": "격식"
+       },
+       {
+        "en": "Call me *when you're free*.",
+        "ko": "친구에게"
+       }
+      ]
+     },
+     "*earliest*가 있으면 되도록 빨리, 없으면 아무 때나 편할 때"
+    ]
+   },
+   "sourceId": "v021",
+   "tideOnly": true,
+   "added": "2027-01-01",
+   "para": {
+    "list": [
+     {
+      "en": "as soon as possible",
+      "ko": "가능한 한 빨리"
+     }
+    ]
    }
   },
   {
@@ -4377,6 +4905,7 @@
     "Dear + 이름, … Best wishes,": {
      "from": [
       0,
+      1,
       2
      ]
     },
@@ -4402,7 +4931,109 @@
    },
    "levels": {
     "Dear + 이름, … Best wishes,": 0,
-    "Say hello to + 사람 + for me. (~에게 안부 전해 줘)": 1
+    "Say hello to + 사람 + for me. (~에게 안부 전해 줘)": 4
+   }
+  },
+  {
+   "id": "plus-say-hello",
+   "group": "편지 끝말",
+   "word": "Say hello to + 사람 + for me.",
+   "ko": "(친구에게) ~에게 안부 전해 줘",
+   "example": "Say hello to your parents for me. I hope to see them soon.",
+   "blank": "Say hello to your parents for me",
+   "exampleKo": "부모님께 안부 전해 줘",
+   "exampleTrans": "부모님께 안부 전해 줘. 곧 뵙고 싶어.",
+   "exampleCtx": "GT 편지 · 친구에게 쓰는 끝부분",
+   "accept": [
+    "Please say hello to your parents for me",
+    "Say hi to your parents for me"
+   ],
+   "examples": [
+    {
+     "en": "Please say hello to your sister for me.",
+     "blank": "say hello to your sister for me",
+     "ko": "네 여동생에게 안부를 전하다",
+     "trans": "네 여동생에게 안부 전해 줘.",
+     "ctx": "GT 편지 · 친구에게 쓰는 끝부분",
+     "accept": [
+      "say hi to your sister for me"
+     ]
+    },
+    {
+     "en": "Say hello to everyone at work for me. Best wishes, Alex",
+     "blank": "Say hello to everyone at work for me",
+     "ko": "직장 사람들 모두에게 안부 전해 줘",
+     "trans": "직장 사람들 모두에게 안부 전해 줘. 잘 지내, 알렉스가",
+     "ctx": "GT 편지 · 예전 동료에게",
+     "accept": [
+      "Please say hello to everyone at work for me",
+      "Say hi to everyone at work for me"
+     ]
+    },
+    {
+     "en": "We went next door to say hello to our new neighbours.",
+     "blank": "say hello to",
+     "ko": "~에게 인사하다",
+     "trans": "새 이웃에게 인사하러 옆집에 갔어요.",
+     "ctx": "스피킹 Part 1 · 이웃",
+     "accept": [
+      "say hi to"
+     ]
+    },
+    {
+     "en": "She always says hello to everyone in the office.",
+     "blank": "says hello to",
+     "ko": "~에게 인사한다",
+     "trans": "그녀는 사무실의 모든 사람에게 늘 인사해요.",
+     "ctx": "스피킹 Part 2 · 친절한 사람",
+     "accept": [
+      "says hi to"
+     ]
+    }
+   ],
+   "chunks": [
+    "Say hello to + 사람 + for me. (~에게 안부 전해 줘)",
+    "say hello to + 사람 (~에게 인사하다)"
+   ],
+   "levels": {
+    "Say hello to + 사람 + for me. (~에게 안부 전해 줘)": 0,
+    "say hello to + 사람 (~에게 인사하다)": 1
+   },
+   "chunkEx": {
+    "Say hello to + 사람 + for me. (~에게 안부 전해 줘)": {
+     "from": [
+      0,
+      1,
+      2
+     ]
+    },
+    "say hello to + 사람 (~에게 인사하다)": {
+     "from": [
+      3,
+      4
+     ]
+    }
+   },
+   "tips": {
+    "notes": [
+     "*for me*가 있으면 나 대신 안부를 전해 달라는 말, 없으면 직접 인사하다",
+     "끝말 *Best wishes* 바로 앞에 씀"
+    ]
+   },
+   "sourceId": "v024",
+   "tideOnly": true,
+   "added": "2027-01-01",
+   "para": {
+    "list": [
+     {
+      "en": "Give my love to",
+      "ko": "~에게 안부 전해 줘 (가까운 사이)"
+     },
+     {
+      "en": "Give my regards to",
+      "ko": "~에게 안부 전해 주세요 (격식)"
+     }
+    ]
    }
   },
   {
@@ -6946,8 +7577,209 @@
    "levels": {
     "spend + 시간 + -ing": 0,
     "spend + 시간 + on + 명사": 1,
-    "save time (시간을 절약하다)": 1,
-    "waste time + -ing (시간을 낭비하다)": 1
+    "save time (시간을 절약하다)": 4,
+    "waste time + -ing (시간을 낭비하다)": 4
+   }
+  },
+  {
+   "id": "plus-save-time",
+   "group": "필수 연어",
+   "word": "save time",
+   "ko": "시간을 절약하다",
+   "example": "Online shopping helps busy people save time.",
+   "blank": "save time",
+   "exampleKo": "시간을 절약하다",
+   "exampleTrans": "온라인 쇼핑은 바쁜 사람들이 시간을 절약하게 해 준다.",
+   "exampleCtx": "Writing Task 2 · 온라인 쇼핑 에세이",
+   "examples": [
+    {
+     "en": "Working from home saves time and money.",
+     "blank": "saves time and money",
+     "ko": "시간과 돈을 절약해 준다",
+     "trans": "재택근무는 시간과 돈을 절약해 준다.",
+     "ctx": "Writing Task 2 · 재택근무 에세이"
+    },
+    {
+     "en": "You can save time by booking your tickets online.",
+     "blank": "save time by booking",
+     "ko": "예매해서 시간을 절약하다",
+     "trans": "온라인으로 표를 예매하면 시간을 절약할 수 있다.",
+     "ctx": "Reading GT Section 1 · 이용 안내문"
+    },
+    {
+     "en": "I save time by cooking several meals on Sundays.",
+     "blank": "save time by cooking",
+     "ko": "요리해서 시간을 절약하다",
+     "trans": "저는 일요일에 여러 끼를 요리해서 시간을 아껴요.",
+     "ctx": "스피킹 Part 1 · 요리·하루 일과"
+    },
+    {
+     "en": "This app saves me a lot of time.",
+     "blank": "saves me a lot of time",
+     "ko": "나의 시간을 많이 아껴 준다",
+     "trans": "이 앱은 제 시간을 많이 아껴 줘요.",
+     "ctx": "스피킹 Part 1 · 앱"
+    },
+    {
+     "en": "Clear instructions save staff time.",
+     "blank": "save staff time",
+     "ko": "직원들의 시간을 아껴 준다",
+     "trans": "분명한 안내는 직원들의 시간을 아껴 준다.",
+     "ctx": "Reading GT Section 2 · 직장 안내문"
+    }
+   ],
+   "chunks": [
+    "save time (시간을 절약하다)",
+    "save time by + -ing (~해서 시간을 절약하다)",
+    "save + 사람 + time (~의 시간을 아껴 주다)"
+   ],
+   "levels": {
+    "save time (시간을 절약하다)": 0,
+    "save time by + -ing (~해서 시간을 절약하다)": 1,
+    "save + 사람 + time (~의 시간을 아껴 주다)": 1
+   },
+   "chunkEx": {
+    "save time (시간을 절약하다)": {
+     "from": [
+      0,
+      1
+     ]
+    },
+    "save time by + -ing (~해서 시간을 절약하다)": {
+     "from": [
+      2,
+      3
+     ]
+    },
+    "save + 사람 + time (~의 시간을 아껴 주다)": {
+     "from": [
+      4,
+      5
+     ]
+    }
+   },
+   "tips": {
+    "notes": [
+     "*time* 앞에 *the*를 붙이지 않음 !save the time! *save time*",
+     "*by* 뒤는 -ing !save time by book! *save time by booking*"
+    ]
+   },
+   "sourceId": "v053",
+   "tideOnly": true,
+   "added": "2027-01-01",
+   "para": {
+    "list": [
+     {
+      "en": "spend less time",
+      "ko": "시간을 덜 쓰다"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plus-waste-time",
+   "group": "필수 연어",
+   "word": "waste time + -ing",
+   "ko": "~하느라 시간을 낭비하다",
+   "example": "Many commuters waste time sitting in traffic.",
+   "blank": "waste time sitting",
+   "exampleKo": "앉아서 시간을 낭비하다",
+   "exampleTrans": "많은 통근자가 막히는 길에 앉아 시간을 낭비한다.",
+   "exampleCtx": "Writing Task 2 · 교통 에세이",
+   "examples": [
+    {
+     "en": "We wasted a lot of time waiting for the bus.",
+     "blank": "wasted a lot of time waiting",
+     "ko": "기다리느라 많은 시간을 낭비했다",
+     "trans": "버스를 기다리느라 시간을 많이 낭비했어요.",
+     "ctx": "스피킹 Part 1 · 교통"
+    },
+    {
+     "en": "I wasted an hour looking for a parking space.",
+     "blank": "wasted an hour looking for",
+     "ko": "~을 찾느라 한 시간을 낭비했다",
+     "trans": "주차할 곳을 찾느라 한 시간을 낭비했어요.",
+     "ctx": "스피킹 Part 2 · 불편했던 경험"
+    },
+    {
+     "en": "Young people waste too much time on social media.",
+     "blank": "waste too much time on",
+     "ko": "~에 시간을 너무 많이 낭비하다",
+     "trans": "젊은 사람들은 소셜 미디어에 시간을 너무 많이 낭비한다.",
+     "ctx": "Writing Task 2 · 기술 에세이"
+    },
+    {
+     "en": "Don't waste time on questions you can't answer.",
+     "blank": "waste time on",
+     "ko": "~에 시간을 낭비하다",
+     "trans": "답할 수 없는 문제에 시간을 낭비하지 마세요.",
+     "ctx": "Listening Section 3 · 시험 준비 상담"
+    },
+    {
+     "en": "The meeting was a complete waste of time.",
+     "blank": "a complete waste of time",
+     "ko": "완전한 시간 낭비",
+     "trans": "그 회의는 완전히 시간 낭비였어요.",
+     "ctx": "스피킹 Part 1 · 일",
+     "accept": [
+      "a total waste of time"
+     ]
+    },
+    {
+     "en": "Some people think homework is a waste of time.",
+     "blank": "a waste of time",
+     "ko": "시간 낭비",
+     "trans": "어떤 사람들은 숙제가 시간 낭비라고 생각한다.",
+     "ctx": "Writing Task 2 · 교육 에세이"
+    }
+   ],
+   "chunks": [
+    "waste time + -ing (~하느라 시간을 낭비하다)",
+    "waste time on + 명사 (~에 시간을 낭비하다)",
+    "a waste of time (시간 낭비)"
+   ],
+   "levels": {
+    "waste time + -ing (~하느라 시간을 낭비하다)": 0,
+    "waste time on + 명사 (~에 시간을 낭비하다)": 1,
+    "a waste of time (시간 낭비)": 1
+   },
+   "chunkEx": {
+    "waste time + -ing (~하느라 시간을 낭비하다)": {
+     "from": [
+      0,
+      1,
+      2
+     ]
+    },
+    "waste time on + 명사 (~에 시간을 낭비하다)": {
+     "from": [
+      3,
+      4
+     ]
+    },
+    "a waste of time (시간 낭비)": {
+     "from": [
+      5,
+      6
+     ]
+    }
+   },
+   "tips": {
+    "notes": [
+     "뒤는 -ing !waste time to sit! *waste time sitting*",
+     "동사 뒤에 행동이 오면 -ing, 사물이 오면 *on*"
+    ]
+   },
+   "sourceId": "v053",
+   "tideOnly": true,
+   "added": "2027-01-01",
+   "para": {
+    "list": [
+     {
+      "en": "not use time well",
+      "ko": "시간을 잘 쓰지 못하다"
+     }
+    ]
    }
   },
   {
@@ -7398,9 +8230,9 @@
   {
    "id": "v061",
    "group": "문법 틀",
-   "word": "during + 명사 / while + 주어 + 동사",
+   "word": "during + 명사",
    "blank": "during my working hours",
-   "ko": "~ 동안에 (during 뒤는 명사, while 뒤는 문장)",
+   "ko": "~ 동안에 (뒤에 명사)",
    "example": "I sometimes exercise during my working hours.",
    "added": "2026-12-12",
    "cue": "'~ 동안에' · 뒤에 명사가 오는 쪽",
@@ -7454,10 +8286,6 @@
      {
       "en": "in the course of",
       "ko": "~하는 동안"
-     },
-     {
-      "en": "while -ing",
-      "ko": "~하면서, ~하는 동안"
      }
     ]
    },
@@ -7478,17 +8306,7 @@
        }
       ]
      },
-     {
-      "t": "while은 반면에라는 뜻도 있어 두 입장을 비교할 때 씀",
-      "why": "바탕 뜻은 두 일이 같은 시간에 벌어지다\n두 사실을 나란히 놓고 비교할 때도 써서 반면에",
-      "how": "두 내용이 서로 반대되면 반면에, 같은 시간의 일이면 동안",
-      "ex": [
-       {
-        "en": "*While* cars are fast, buses are cheaper.",
-        "ko": "차는 빠른 반면 버스는 더 싸다"
-       }
-      ]
-     }
+     "뒤에 문장이 오면 *while* !during I was working! *while I was working*"
     ]
    },
    "chunkEx": {
@@ -7505,10 +8323,7 @@
       3,
       4
      ],
-     "notes": [
-      1,
-      "while 뒤는 주어와 동사, during 뒤는 명사 !during I was working! *while I was working*"
-     ]
+     "notes": []
     },
     "during the day / during the week": {
      "from": [],
@@ -7530,8 +8345,113 @@
    },
    "levels": {
     "during + 명사 (the meeting, my break)": 0,
-    "while + 주어 + 동사 (while I was working)": 1,
+    "while + 주어 + 동사 (while I was working)": 4,
     "during the day / during the week": 1
+   }
+  },
+  {
+   "id": "plus-while",
+   "group": "문법 틀",
+   "word": "while + 주어 + 동사",
+   "ko": "~하는 동안 (뒤에 문장)",
+   "example": "I usually listen to podcasts while I'm driving.",
+   "blank": "while I'm driving",
+   "exampleKo": "내가 운전하는 동안",
+   "exampleTrans": "저는 보통 운전하는 동안 팟캐스트를 들어요.",
+   "exampleCtx": "스피킹 Part 1 · 이동 습관",
+   "accept": [
+    "while I am driving",
+    "while I drive"
+   ],
+   "examples": [
+    {
+     "en": "The power went out while we were having dinner.",
+     "blank": "while we were having dinner",
+     "ko": "우리가 저녁을 먹는 동안",
+     "trans": "저녁을 먹는 동안 전기가 나갔어요.",
+     "ctx": "스피킹 Part 2 · 예상 못 한 일",
+     "accept": [
+      "while we were eating dinner"
+     ]
+    },
+    {
+     "en": "The phone rang while I was cooking.",
+     "blank": "while I was cooking",
+     "ko": "내가 요리하는 동안",
+     "trans": "제가 요리하는 동안 전화가 울렸어요.",
+     "ctx": "스피킹 Part 2 · 경험 말하기"
+    },
+    {
+     "en": "Staff must wear gloves while working in the kitchen.",
+     "blank": "while working",
+     "ko": "일하면서, 일하는 동안",
+     "trans": "직원은 주방에서 일하는 동안 장갑을 껴야 한다.",
+     "ctx": "Reading GT Section 2 · 직장 위생 규정"
+    },
+    {
+     "en": "I like listening to music while studying.",
+     "blank": "while studying",
+     "ko": "공부하면서",
+     "trans": "저는 공부하면서 음악 듣는 것을 좋아해요.",
+     "ctx": "스피킹 Part 1 · 음악",
+     "accept": [
+      "while I'm studying",
+      "while I study"
+     ]
+    }
+   ],
+   "chunks": [
+    "while + 주어 + 동사 (~하는 동안)",
+    "while + -ing (~하면서, 주어가 같을 때)"
+   ],
+   "levels": {
+    "while + 주어 + 동사 (~하는 동안)": 0,
+    "while + -ing (~하면서, 주어가 같을 때)": 1
+   },
+   "chunkEx": {
+    "while + 주어 + 동사 (~하는 동안)": {
+     "from": [
+      0,
+      1,
+      2
+     ]
+    },
+    "while + -ing (~하면서, 주어가 같을 때)": {
+     "from": [
+      3,
+      4
+     ],
+     "notes": [
+      "두 행동의 주어가 같을 때만 -ing로 줄임"
+     ]
+    }
+   },
+   "tips": {
+    "notes": [
+     "*while* 뒤는 주어와 동사, *during* 뒤는 명사 !during I was working! *while I was working*",
+     {
+      "t": "while은 반면에라는 뜻도 있어 두 입장을 비교할 때 씀",
+      "why": "바탕 뜻은 두 일이 같은 시간에 벌어지다\n두 사실을 나란히 놓고 비교할 때도 써서 반면에",
+      "how": "두 내용이 서로 반대되면 반면에, 같은 시간의 일이면 동안",
+      "ex": [
+       {
+        "en": "*While* cars are fast, buses are cheaper.",
+        "ko": "차는 빠른 반면 버스는 더 싸다"
+       }
+      ]
+     }
+    ]
+   },
+   "sourceId": "v061",
+   "tideOnly": true,
+   "added": "2027-01-01",
+   "para": {
+    "list": [
+     {
+      "en": "at the same time as",
+      "ko": "~와 동시에"
+     }
+    ]
    }
   },
   {
@@ -7943,7 +8863,7 @@
    },
    "levels": {
     "Research shows / suggests that + 문장": 0,
-    "Studies have shown that + 문장": 1,
+    "Studies have shown that + 문장": 2,
     "According to (recent) research, ~": 1,
     "There is evidence that + 문장 (~라는 근거가 있다)": 2
    }
@@ -9276,8 +10196,8 @@
    "chunks": [
     "give + 사람 + a (full) refund (~에게 (전액) 환불해 주다)",
     "get / receive a refund (내가 환불을 받다)",
-    "by + 날짜 (~까지, 기한)",
-    "within + 기간 (~ 안에)",
+    "a refund by + 날짜 (~까지 환불)",
+    "refund ~ within + 기간 (~ 안에 환불하다)",
     "pay + 사람 + back (~에게 돈을 돌려주다)"
    ],
    "examples": [
@@ -9303,11 +10223,11 @@
      "ctx": "Listening Section 2 · 여행 안내 / 스피킹 Part 2 · 비행기가 취소된 경험"
     },
     {
-     "en": "Please reply within seven days.",
+     "en": "Please refund the full amount within seven days.",
      "blank": "within seven days",
      "ko": "7일 안에",
-     "trans": "7일 안에 답장해 주세요.",
-     "ctx": "GT 편지 · 기한을 정한 요구"
+     "trans": "7일 안에 전액을 환불해 주세요.",
+     "ctx": "GT 편지 · 기한을 정한 환불 요구"
     },
     {
      "en": "If you do not pay me back by then, I will take further action.",
@@ -9387,7 +10307,7 @@
       "철자 주의 !recieve! *receive*"
      ]
     },
-    "by + 날짜 (~까지, 기한)": {
+    "a refund by + 날짜 (~까지 환불)": {
      "from": [],
      "add": {
       "en": "Please send me a refund *by 15 March*.",
@@ -9405,7 +10325,7 @@
       0
      ]
     },
-    "within + 기간 (~ 안에)": {
+    "refund ~ within + 기간 (~ 안에 환불하다)": {
      "from": [
       4
      ],
@@ -9468,8 +10388,8 @@
    "levels": {
     "give + 사람 + a (full) refund (~에게 (전액) 환불해 주다)": 0,
     "get / receive a refund (내가 환불을 받다)": 1,
-    "by + 날짜 (~까지, 기한)": 1,
-    "within + 기간 (~ 안에)": 1,
+    "a refund by + 날짜 (~까지 환불)": 1,
+    "refund ~ within + 기간 (~ 안에 환불하다)": 1,
     "pay + 사람 + back (~에게 돈을 돌려주다)": 3
    }
   },
@@ -9774,7 +10694,7 @@
    "levels": {
     "have a negative impact on · ~에 부정적인 영향을 미치다": 0,
     "have a positive / significant impact on (긍정적인·큰 영향을 미치다)": 1,
-    "affect + 대상 (동사로 쓸 때는 on 없이)": 1,
+    "affect + 대상 (동사로 쓸 때는 on 없이)": 2,
     "have a positive / negative effect on (같은 뜻 · effect도 명사)": 2
    },
    "sourceId": "v062",
