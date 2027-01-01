@@ -3336,7 +3336,12 @@
      "add": {
       "en": "I *complained to the manager*, but nothing was done.",
       "trans": "매니저에게 항의했지만 아무 조치도 없었습니다.",
-      "ctx": "GT 편지 · 호텔 불만"
+      "ctx": "GT 편지 · 호텔 불만",
+      "quiz": {
+       "blank": "complained to the manager",
+       "ko": "매니저에게 항의했다",
+       "late": true
+      }
      }
     },
     "be dissatisfied with (~에 만족하지 못하다, 격식)": {
@@ -3465,7 +3470,17 @@
      "add": {
       "en": "I am writing to *enquire whether* the room is still available.",
       "trans": "그 방이 아직 비어 있는지 문의드리려고 편지를 씁니다.",
-      "ctx": "GT 편지 · 방 문의"
+      "ctx": "GT 편지 · 방 문의",
+      "quiz": {
+       "blank": "enquire whether",
+       "ko": "~인지 문의하다",
+       "accept": [
+        "enquire if",
+        "inquire whether",
+        "inquire if"
+       ],
+       "late": true
+      }
      }
     },
     "make an enquiry about + 명사": {
@@ -3576,7 +3591,12 @@
      "add": {
       "en": "We have received your *request for* a new parking permit.",
       "trans": "새 주차 허가증 요청을 받았습니다.",
-      "ctx": "Reading GT Section 1 · 답장 이메일"
+      "ctx": "Reading GT Section 1 · 답장 이메일",
+      "quiz": {
+       "blank": "request for",
+       "ko": "~에 대한 요청 (명사)",
+       "late": true
+      }
      }
     },
     "request that + 주어 + 동사원형": {
@@ -3805,7 +3825,17 @@
      "add": {
       "en": "*Sorry for not writing sooner.* I've been busy with work.",
       "trans": "더 일찍 편지 못 해서 미안해. 일하느라 바빴어.",
-      "ctx": "GT 편지 · 친구에게"
+      "ctx": "GT 편지 · 친구에게",
+      "quiz": {
+       "blank": "Sorry for not writing sooner",
+       "ko": "더 일찍 편지 못 해서 미안해",
+       "accept": [
+        "I'm sorry for not writing sooner",
+        "Sorry for not writing earlier",
+        "Sorry I haven't written sooner"
+       ],
+       "late": true
+      }
      }
     }
    },
@@ -3919,7 +3949,15 @@
      "add": {
       "en": "I *would be grateful for* your help with this matter.",
       "trans": "이 문제를 도와주시면 감사하겠습니다.",
-      "ctx": "GT 편지 · 정중한 요청"
+      "ctx": "GT 편지 · 정중한 요청",
+      "quiz": {
+       "blank": "would be grateful for",
+       "ko": "~에 감사하겠다 (정중한 부탁)",
+       "accept": [
+        "would appreciate"
+       ],
+       "late": true
+      }
      }
     },
     "I would appreciate it if you could + 동사원형": {
@@ -4046,7 +4084,17 @@
      "add": {
       "en": "*If you need any further information*, please call me on this number.",
       "trans": "정보가 더 필요하시면 이 번호로 전화 주세요.",
-      "ctx": "GT 편지 · 마무리 문장"
+      "ctx": "GT 편지 · 마무리 문장",
+      "quiz": {
+       "blank": "If you need any further information",
+       "ko": "추가 정보가 필요하시면",
+       "accept": [
+        "If you need any more information",
+        "If you require any further information",
+        "If you need further information"
+       ],
+       "late": true
+      }
      },
      "notes": [
       "*information*은 셀 수 없음 !informations!"
@@ -4134,7 +4182,12 @@
      "add": {
       "en": "Please contact me *at your earliest convenience*.",
       "trans": "가능한 한 빨리 편하실 때 연락 주세요.",
-      "ctx": "GT 편지 · 마무리 문장"
+      "ctx": "GT 편지 · 마무리 문장",
+      "quiz": {
+       "blank": "at your earliest convenience",
+       "ko": "편하신 가장 빠른 때에",
+       "late": true
+      }
      },
      "notes": [
       {
@@ -4334,7 +4387,16 @@
      "add": {
       "en": "*Say hello to your parents for me.* I hope to see them soon.",
       "trans": "부모님께 안부 전해 줘. 곧 뵙고 싶어.",
-      "ctx": "GT 편지 · 친구에게"
+      "ctx": "GT 편지 · 친구에게",
+      "quiz": {
+       "blank": "Say hello to your parents for me",
+       "ko": "부모님께 안부 전해 줘",
+       "accept": [
+        "Please say hello to your parents for me",
+        "Say hi to your parents for me"
+       ],
+       "late": true
+      }
      }
     }
    },
@@ -6111,7 +6173,15 @@
      "add": {
       "en": "I *moved into the flat* three months ago.",
       "trans": "저는 석 달 전에 이 집에 들어왔습니다.",
-      "ctx": "GT 편지 · 집주인에게"
+      "ctx": "GT 편지 · 집주인에게",
+      "quiz": {
+       "blank": "moved into the flat",
+       "ko": "그 집으로 이사 들어왔다",
+       "accept": [
+        "moved into this flat"
+       ],
+       "late": true
+      }
      }
     }
    },
@@ -6585,7 +6655,12 @@
      "add": {
       "en": "My sister *helped me with* my university application.",
       "trans": "언니가 제 대학 지원을 도와줬어요.",
-      "ctx": "스피킹 Part 2 · 도움받은 경험"
+      "ctx": "스피킹 Part 2 · 도움받은 경험",
+      "quiz": {
+       "blank": "helped me with",
+       "ko": "내가 ~하는 것을 도와주었다",
+       "late": true
+      }
      }
     },
     "assist A with (A가 ~하는 것을 돕다, 격식)": {
@@ -6710,7 +6785,12 @@
      "add": {
       "en": "*The more people* work from home, *the less* traffic there is.",
       "trans": "재택근무하는 사람이 많을수록 교통량이 줄어든다.",
-      "ctx": "Writing Task 2 · 재택근무 에세이"
+      "ctx": "Writing Task 2 · 재택근무 에세이",
+      "quiz": {
+       "blank": "The more people",
+       "ko": "더 많은 사람이 ~할수록",
+       "late": true
+      }
      }
     },
     "the 형용사-er + 주어 + get (더 ~해지다)": {
@@ -6718,7 +6798,15 @@
      "add": {
       "en": "*The colder it gets*, the more I stay at home.",
       "trans": "추워질수록 저는 집에 더 있게 돼요.",
-      "ctx": "스피킹 Part 1 · 날씨"
+      "ctx": "스피킹 Part 1 · 날씨",
+      "quiz": {
+       "blank": "The colder it gets",
+       "ko": "날씨가 추워질수록",
+       "accept": [
+        "The colder it is"
+       ],
+       "late": true
+      }
      }
     }
    },
@@ -6815,7 +6903,12 @@
      "add": {
       "en": "People *spend too much time on* social media.",
       "trans": "사람들은 소셜 미디어에 시간을 너무 많이 쓴다.",
-      "ctx": "Writing Task 2 · 기술 에세이"
+      "ctx": "Writing Task 2 · 기술 에세이",
+      "quiz": {
+       "blank": "spend too much time on",
+       "ko": "~에 시간을 너무 많이 쓰다",
+       "late": true
+      }
      }
     },
     "save time (시간을 절약하다)": {
@@ -7422,7 +7515,16 @@
      "add": {
       "en": "The gym is quiet *during the day*.",
       "trans": "그 헬스장은 낮에는 한산해요.",
-      "ctx": "스피킹 Part 1 · 운동"
+      "ctx": "스피킹 Part 1 · 운동",
+      "quiz": {
+       "blank": "during the day",
+       "ko": "낮 동안에",
+       "accept": [
+        "in the daytime",
+        "during the daytime"
+       ],
+       "late": true
+      }
      }
     }
    },
@@ -9608,7 +9710,12 @@
      "add": {
       "en": "Public buildings should be *accessible to* wheelchair users.",
       "trans": "공공건물은 휠체어 사용자가 이용하기 쉬워야 한다.",
-      "ctx": "Writing Task 2 · 도시 에세이"
+      "ctx": "Writing Task 2 · 도시 에세이",
+      "quiz": {
+       "blank": "accessible to",
+       "ko": "~가 이용하기 쉬운",
+       "late": true
+      }
      }
     },
     "be equally available to (~가 똑같이 이용할 수 있다)": {
@@ -10541,7 +10648,15 @@
      "add": {
       "en": "Customers *are entitled to a refund* if the item is faulty.",
       "trans": "물건에 결함이 있으면 고객은 환불받을 자격이 있다.",
-      "ctx": "Reading GT Section 1 · 환불 규정"
+      "ctx": "Reading GT Section 1 · 환불 규정",
+      "quiz": {
+       "blank": "are entitled to a refund",
+       "ko": "환불받을 자격이 있다",
+       "accept": [
+        "are entitled to refunds"
+       ],
+       "late": true
+      }
      },
      "notes": [
       {
@@ -10678,7 +10793,12 @@
      "add": {
       "en": "There is a *lack of awareness* about food waste.",
       "trans": "음식물 쓰레기에 대한 인식이 부족하다.",
-      "ctx": "Writing Task 2 · 환경 에세이"
+      "ctx": "Writing Task 2 · 환경 에세이",
+      "quiz": {
+       "blank": "lack of awareness",
+       "ko": "인식 부족",
+       "late": true
+      }
      }
     },
     "make people more aware of (사람들이 ~을 더 잘 알게 하다)": {
@@ -10960,7 +11080,17 @@
      "add": {
       "en": "I *have been learning* English *for* three years.",
       "trans": "저는 3년째 영어를 배우고 있어요.",
-      "ctx": "스피킹 Part 1 · 공부"
+      "ctx": "스피킹 Part 1 · 공부",
+      "quiz": {
+       "blank": "have been learning English for",
+       "ko": "영어를 ~ 동안 계속 배워 왔다",
+       "accept": [
+        "have been studying English for",
+        "have learned English for",
+        "have studied English for"
+       ],
+       "late": true
+      }
      }
     },
     "have worked here since + 시작 시점 (같은 뜻, 상태 강조)": {
@@ -10968,7 +11098,15 @@
      "add": {
       "en": "I *have worked here since* March.",
       "trans": "저는 3월부터 여기서 일해 왔어요.",
-      "ctx": "스피킹 Part 1 · 일"
+      "ctx": "스피킹 Part 1 · 일",
+      "quiz": {
+       "blank": "have worked here since",
+       "ko": "~부터 여기서 일해 왔다",
+       "accept": [
+        "have been working here since"
+       ],
+       "late": true
+      }
      }
     }
    }

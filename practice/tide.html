@@ -1938,13 +1938,21 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     if (modeOf(c) === 'say') return c.drills || [];
     const base = [{ en: c.example, blank: c.blank, ko: c.exampleKo }, ...(legacyOrder && c.id === 'v034' ? [c.examples[1], c.examples[0], ...c.examples.slice(2)] : c.examples || [])];
     if (!c.quizAdds?.length || c.kind === 'retry') return base;
-    const m = Math.min(base.length, mixOf(c.id)), out = base.slice(0, m), rest = base.slice(m), adds = [...c.quizAdds];
-    while (rest.length || adds.length) { if (adds.length) out.push(adds.shift()); if (rest.length) out.push(rest.shift()); }
-    return out;
+    const m = Math.min(base.length, mixOf(c.id)), out = base.slice(0, m), rest = base.slice(m), adds = c.quizAdds.filter((e) => !e.late);
+    const weave = (out, rest, adds) => { while (rest.length || adds.length) { if (adds.length) out.push(adds.shift()); if (rest.length) out.push(rest.shift()); } return out; };
+    weave(out, rest, adds);
+    // late: 2027-01-01에 더한 문제. 이미 풀던 카드는 지금까지 지나온 자리(mix2) 바로 뒤부터 섞어서, 푼 순서가 밀리지 않고 다음 차례부터 나옴
+    const late = c.quizAdds.filter((e) => e.late); if (!late.length) return out;
+    const p = Math.min(out.length, pos1(c, mix2Of(c.id)));
+    return weave(out.slice(0, p), out.slice(p), late);
   };
+  const mix2Of = (id) => srs[id]?.mix2 ?? (srs[id] ? Math.max(1, exSeen[id] || 0) : 1);
+  const pos1 = (c, seen) => c.quizAdds.some((e) => !e.late) ? seen - Math.max(0, mixOf(c.id) - 1 - (c.examples || []).length) : seen;
   // 지금까지 지나온 예문 수. 새 문제가 들어오기 전에 이미 한 바퀴 넘게 돈 카드는 그만큼 빼서 새 문제부터 이어지게 함
-  const exPos = (c) => { const seen = exSeen[c.id] || 0; return c.quizAdds?.length && modeOf(c) === 'write' ? seen - Math.max(0, mixOf(c.id) - 1 - (c.examples || []).length) : seen; };
-  const setMix = () => { let on = false; for (const w of data.words) if (w.quizAdds?.length && srs[w.id] && srs[w.id].mix === undefined) { srs[w.id].mix = Math.max(1, exSeen[w.id] || 0); on = true; } return on; };
+  const exPos = (c) => { const seen = exSeen[c.id] || 0; if (!c.quizAdds?.length || modeOf(c) !== 'write') return seen;
+    const late = c.quizAdds.filter((e) => e.late).length, p = pos1(c, seen); if (!late) return p;
+    return p - Math.max(0, pos1(c, mix2Of(c.id)) - (1 + (c.examples || []).length + c.quizAdds.length - late)); };
+  const setMix = () => { let on = false; for (const w of data.words) if (w.quizAdds?.length && srs[w.id]) for (const [k, t] of [['mix', false], ['mix2', true]]) if (srs[w.id][k] === undefined && w.quizAdds.some((e) => !!e.late === t)) { srs[w.id][k] = Math.max(1, exSeen[w.id] || 0); on = true; } return on; };
   if (!groups().includes(group)) group = '전체';
   const replayPrevious=c=>{
     if(!srs[c.id]?.repeatLegacy)return false;
@@ -2191,8 +2199,8 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     if (!rows.length || rows.some((n) => c.levels[n] === 0)) return null;
     const sents = (n) => { const x = c.chunkEx[n]; return [...x.from, ...(x.add ? [x.add.en.replaceAll('*', '')] : [])]; };
     const known = (n) => list.some((y, i) => (i < pos || !!srs[retryKey(c.id, y.blank || c.blank)]) && rowsOf(c, y.en, y.blank || c.blank).includes(n));   // 앞서 이 표현의 문제를 이미 풀었는지
-    const name = rows.find((n) => !known(n)); if (!name) return null;
-    const en = sents(name).find((t) => t !== e.en) || e.en, add = c.chunkEx[name].add, item = list.find((y) => y.en === en);
+    const name = e.late ? (srs[retryKey(c.id, e.blank)] ? null : rows[0]) : rows.find((n) => !known(n)); if (!name) return null;
+    const en = (!e.late && sents(name).find((t) => t !== e.en)) || e.en, add = c.chunkEx[name].add, item = list.find((y) => y.en === en);
     const html = add && add.en.replaceAll('*', '') === en ? esc(add.en).replace(/\*([^*]+)\*/g, '<b>$1</b>') : exampleHtml({ word: c.word, example: en, blank: item?.blank || c.blank }, false);
     return { key: c.id + '|' + name, name, en, html };
   };
@@ -3095,7 +3103,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
       const vc=view(cur), pid=cur.parent||cur.id;
       if(srs[pid]&&BAD.includes(verdict(vc,typed)))srs[pid].miss=[...(srs[pid].miss||[]),{at:now,a:typed.trim(),k:answerOf(vc),en:vc.example}].slice(-6);
     }
-    if(cur.quizAdds?.length&&cur.kind==='word'&&srs[cur.id])srs[cur.id].mix??=Math.max(1,exSeen[cur.id]||0);
+    if(cur.quizAdds?.length&&cur.kind==='word'&&srs[cur.id])for(const [k,t] of [['mix',false],['mix2',true]])if(cur.quizAdds.some(e=>!!e.late===t))srs[cur.id][k]??=Math.max(1,exSeen[cur.id]||0);
     if(repeat&&srs[cur.id])delete srs[cur.id].repeatLegacy;
     if(srs[cur.id]?.boost)delete srs[cur.id].boost;   // 점검에서 올린 카드는 한 번 채점하면 원래 순서로
     if(askLog&&srs[cur.id])srs[cur.id].hints=[...prevHints,askLog].slice(-10);   // 질문 카드: 최근 10번의 힌트 단계 기록
