@@ -11585,37 +11585,11 @@
         "en": "We *adopted* a new system.",
         "ko": "도입했다"
        }
-      ],
-      "root": [
-       {
-        "r": "apt",
-        "m": "알맞은",
-        "w": [
-         {
-          "en": "aptitude",
-          "by": "apt(알맞은) + itude(~한 성질)",
-          "from": "알맞은 성질",
-          "ko": "적성"
-         }
-        ]
-       },
-       {
-        "r": "opt",
-        "m": "고르다",
-        "w": [
-         {
-          "en": "option",
-          "by": "opt(고르다) + ion(~하는 것)",
-          "from": "고를 수 있는 것",
-          "ko": "선택지"
-         }
-        ]
-       }
       ]
      },
      {
       "t": "to 없이 쓰면 조정하다라는 뜻 *adjust the settings*",
-      "why": "바탕 뜻은 맞추다\n기계를 맞추면 조정하다, 나를 새 상황에 맞추면 적응하다",
+      "why": "바탕 뜻은 맞추다. 기계를 맞추면 조정하다, 나를 새 상황에 맞추면 적응하다",
       "ex": [
        {
         "en": "*Adjust the settings* on your phone.",
