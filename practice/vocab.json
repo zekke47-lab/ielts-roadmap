@@ -5132,7 +5132,7 @@
    "added": "2026-12-11",
    "chunks": [
     "faulty + 기계·부품 (faulty wiring / goods / part)",
-    "turn out to be faulty (고장 난 것으로 드러나다)",
+    "be faulty (불량이다, 고장 나 있다)",
     "return / replace faulty goods",
     "not work properly (제대로 작동하지 않다)"
    ],
@@ -5152,10 +5152,10 @@
      "ctx": "Listening Section 2 · 안전 안내 / Reading · 화재 원인 설명 지문"
     },
     {
-     "en": "The heater turned out to be faulty.",
-     "blank": "faulty",
-     "ko": "고장 난",
-     "trans": "그 난방기는 결국 고장 난 것으로 드러났다.",
+     "en": "The heater was faulty when it arrived.",
+     "blank": "was faulty",
+     "ko": "불량이었다",
+     "trans": "그 난방기는 도착했을 때부터 불량이었습니다.",
      "ctx": "GT 편지 · 구매 후 문제 설명"
     },
     {
@@ -5215,30 +5215,19 @@
       5
      ]
     },
-    "turn out to be faulty (고장 난 것으로 드러나다)": {
+    "be faulty (불량이다, 고장 나 있다)": {
      "from": [
       3
      ],
      "add": {
-      "en": "The new phone *turned out to be faulty*.",
-      "trans": "새 휴대폰이 알고 보니 고장 난 것이었습니다.",
+      "en": "The new phone *is faulty* and will not turn on.",
+      "trans": "새 휴대폰이 불량이라 켜지지 않습니다.",
       "ctx": "GT 편지 · 제품 불만",
       "quiz": {
-       "blank": "turned out to be faulty",
-       "ko": "알고 보니 고장 난 것이었다"
+       "blank": "is faulty",
+       "ko": "불량이다"
       }
-     },
-     "notes": [
-      {
-       "t": "*turn out*은 돌아서 나가다가 아니라 알고 보니 ~이다",
-       "ex": [
-        {
-         "en": "The cheap phone *turned out to be* faulty.",
-         "ko": "알고 보니 불량이었다"
-        }
-       ]
-      }
-     ]
+     }
     },
     "return / replace faulty goods": {
      "from": [
@@ -5276,7 +5265,7 @@
    },
    "levels": {
     "faulty + 기계·부품 (faulty wiring / goods / part)": 0,
-    "turn out to be faulty (고장 난 것으로 드러나다)": 1,
+    "be faulty (불량이다, 고장 나 있다)": 1,
     "return / replace faulty goods": 1,
     "not work properly (제대로 작동하지 않다)": 2
    }
@@ -9021,7 +9010,7 @@
    "levels": {
     "at / from reception (접수처에서 / 접수처에서 받아 가다)": 0,
     "the reception desk / reception area (안내 데스크 / 로비 대기 공간)": 1,
-    "poor reception (휴대폰·TV 수신 상태가 나쁨)": 1
+    "poor reception (휴대폰·TV 수신 상태가 나쁨)": 4
    }
   },
   {
@@ -9033,7 +9022,7 @@
    "example": "If the repairs are not done by Friday, I will make a formal complaint to the relevant authorities.",
    "exampleKo": "정식으로 항의하다",
    "cue": "정식으로 항의하겠다고 밝히기 (동사는 make)",
-   "syn": "take this matter further",
+   "syn": "lodge a complaint",
    "added": "2026-12-17",
    "chunks": [
     "make a formal complaint to + 기관 (~에 정식으로 신고·항의하다)",
@@ -9166,7 +9155,7 @@
    "levels": {
     "make a formal complaint to + 기관 (~에 정식으로 신고·항의하다)": 0,
     "make a complaint about + 문제 (~에 대해 항의하다)": 1,
-    "take this matter further (이 일을 더 크게 문제 삼다)": 1
+    "take this matter further (이 일을 더 크게 문제 삼다)": 4
    }
   },
   {
@@ -9299,9 +9288,9 @@
     "by + 날짜 (~까지, 기한)": {
      "from": [],
      "add": {
-      "en": "Please reply *by 15 March*.",
-      "trans": "3월 15일까지 답장해 주세요.",
-      "ctx": "GT 편지 · 기한 요청",
+      "en": "Please send me a refund *by 15 March*.",
+      "trans": "3월 15일까지 환불금을 보내 주세요.",
+      "ctx": "GT 편지 · 환불 기한 요청",
       "quiz": {
        "blank": "by 15 March",
        "ko": "3월 15일까지",

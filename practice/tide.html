@@ -772,7 +772,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
 .card .xps .t{display:flex;align-items:baseline;gap:12px}
 .card .xps .t small{font-weight:400;color:var(--muted)}
 .xp{break-inside:avoid;padding:11px 0;border-top:1px solid var(--line)}
-.xp-head{min-width:0;display:grid;grid-template-columns:34px minmax(0,1fr);align-items:baseline;align-content:start}
+.xp-head{min-width:0;display:grid;grid-template-columns:46px minmax(0,1fr);align-items:baseline;align-content:start}
 .xp-head>:not(.rank){grid-column:2}
 .xp-head>.xp-more{justify-self:start}
 .xp-read-head{margin-top:5px;padding-top:7px;border-top:1px dashed var(--line);color:var(--muted);font-size:12.5px;font-weight:600}
@@ -780,7 +780,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
 .xp-read{opacity:.72}
 .xp-word{color:var(--ink);font-family:var(--serif);font-size:17px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}
 .xp-ko{color:var(--muted);font-size:13px;line-height:1.45}
-.xp-head .rank{grid-row:1;font-size:11.5px;margin:0}
+.xp-head .rank{grid-row:1;white-space:nowrap;font-size:11.5px;margin:0}
 .xp-exs{display:grid;gap:10px;min-width:0;align-content:start}
 .xp-en{color:#d5ebe3;font-family:var(--serif);font-size:17px;line-height:1.45}
 .xp-en b{color:var(--accent);font-weight:650}
@@ -1098,9 +1098,9 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
 <dialog id="peek" aria-label="자세히 보기"><div class="peek-in"><div id="peekBody" tabindex="-1" autofocus></div><button type="button" id="peekClose">닫기 (M · Esc)</button></div></dialog>
 <dialog id="rankPanel" aria-labelledby="rankTitle"><div class="tray">
 <div class="tools"><strong id="rankTitle">연어와 문장 틀</strong><button id="rankClose">닫기</button></div>
-<div class="explain">필수는 기존 독립 카드를 활용하고, 부족한 표현은 ‘쓰기 → 필수 연어’에서 따로 복습합니다. 권장은 관련 카드에서 연습하고, 놓친 표현은 ‘다시’로 집중 복습합니다. 읽기는 문제로 나오지 않습니다. 정답 화면에서 뜻만 알아보고 넘어가도 됩니다.</div>
+<div class="explain">활용은 기본 표현으로 만드는 자주 쓰는 조합입니다. 같은 뜻은 단어는 달라도 같은 내용을 말하는 표현입니다. 둘 다 문제로 나오고, 놓친 표현은 ‘다시’로 집중 복습합니다. 읽기는 문제로 나오지 않습니다. 정답 화면에서 뜻만 알아보고 넘어가도 됩니다.</div>
 <div class="explain">여러 주제에서의 활용도, GT 편지와 말하기에서의 쓰임, 자주 틀리는 구조를 고려했습니다. 실제 시험 출제 횟수를 나타내는 등급은 아닙니다. <a href="https://www.pearsonpte.com/teachers/academic-collocation/" target="_blank" rel="noopener">Pearson 학술 연어</a> · <a href="https://ielts.org/cdn/Guides/ielts-writing-band-descriptors.pdf" target="_blank" rel="noopener">IELTS 쓰기 기준</a> · <a href="https://dictionary.cambridge.org/" target="_blank" rel="noopener">Cambridge 사전</a></div>
-<div class="tools"><input type="search" placeholder="영어·한국어 검색" id="rankQuery" aria-label="표현 검색"><select id="rankSelect" aria-label="등급 선택"><option value="">전체</option><option value="0">기본</option><option value="1">필수</option><option value="2">권장</option><option value="3">읽기 (넘어가도 됨)</option><option value="new">추가 학습</option></select><span id="rankCount"></span></div>
+<div class="tools"><input type="search" placeholder="영어·한국어 검색" id="rankQuery" aria-label="표현 검색"><select id="rankSelect" aria-label="등급 선택"><option value="">전체</option><option value="0">기본</option><option value="1">활용</option><option value="2">같은 뜻</option><option value="3">읽기 (넘어가도 됨)</option><option value="new">추가 학습</option></select><span id="rankCount"></span></div>
 <div id="rankRows"></div>
 </div></dialog><dialog id="inbox" aria-labelledby="boxTitle">
   <div class="tray">
@@ -1212,7 +1212,9 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
   data.words = data.words.filter((w) => !w.mergedInto);
   for (const q of data.questions || []) q.targets = [...new Set(q.targets.map((id) => merged[id] || id))];
   const ratings={"v001":"22","v002":"2223","v003":"2222","v004":"322","v005":"222","v006":"2222","v007":"2222","v008":"222","v009":"222","v010":"222","v011":"12","v012":"2222","v013":"11","v014":"133","v015":"133","v016":"133","v017":"233","v018":"223","v019":"113","v020":"23","v021":"133","v022":"1","v023":"1","v024":"23","v025":"223","v026":"222","v027":"2222","v028":"222","v029":"2222","v030":"223","v031":"322","v032":"222","v033":"2222","v034":"222","v035":"222","v036":"2223","v037":"2","v038":"2","v039":"2","v040":"2","v041":"2","v042":"133","v043":"222","v044":"223","v045":"233","v046":"133","v047":"233","v048":"133","v049":"113","v050":"132","v051":"123","v052":"133","v053":"2322","v054":"222","v055":"222","v056":"222","v057":"111","v058":"133","v059":"233","v060":"233","v061":"223","v062":"222","v063":"233","v064":"233","v065":"222","v066":"222","v067":"223","v068":"223","v069":"131","v070":"223","v078":"123"};
-  const rankText=['기본','필수','권장','읽기'];
+  const rankText=['기본','활용','같은 뜻','읽기'];   // 카드 안 표현의 종류 (2027-01-01 이름 변경: 필수 → 활용, 권장 → 같은 뜻)
+  const tierText=['기본','필수','권장','읽기'];      // 카드 자체의 중요도 (문제 맨 위 표시)
+  const tierMark=n=>'<span class="rank rank'+n+'">'+tierText[n]+'</span> ';
   const rankMark=n=>'<span class="rank rank'+n+'">'+rankText[n]+'</span> ';
   for(const w of data.words){
     if(!ratings[w.id]||!w.chunks)continue;
@@ -2163,7 +2165,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     // 같은 뜻을 여러 줄(뜻·언제 쓰나요·예문 아래 뜻)로 되풀이하지 않고, 팁은 정답 화면과 같은 '학습 팁' 상자에 모음.
     // 리스닝 신호 카드는 표현 하나가 카드 하나(2026-12-21 분리). 신호 종류는 맨 위 줄에, 신호의 역할은 학습 팁 첫 줄에 둠
     const tips = answerTips(c, c.signalRole ? [c.signalRole] : []);
-    const h = `<div class="tag">${rankMark(tier(c))}${esc(c.group)}${c.signal ? ' · ' + esc(c.signal) : ''} · 새 카드 미리 보기 ${pv.k + 1}/${pv.ids.length}</div>`
+    const h = `<div class="tag">${tierMark(tier(c))}${esc(c.group)}${c.signal ? ' · ' + esc(c.signal) : ''} · 새 카드 미리 보기 ${pv.k + 1}/${pv.ids.length}</div>`
       + `<div class="w" style="font-size:30px">${esc(c.word)}</div>`
       + `<div class="ko" style="font-size:19px;margin-top:6px">${esc(c.ko)}</div>`
       + `<hr><div class="small">예문</div><div class="ex">${exampleHtml({ word: c.word, example: e.en, blank: e.blank || c.blank }, false)}</div>` + koBox(e.en)
@@ -2284,7 +2286,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     { const x = xpOn(); if (x) { showXp(x); return; } }
     const c = view(cur), r = rec(c.id), list = exList(cur);
     const state = c.kind==='retry' ? '집중 복습 · '+r.stage+'/3' : isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
-    let h = `<div class="tag">${c.kind==="fix"?"":rankMark(tier(c))}${esc(c.group)}${c.signal ? ' · ' + esc(c.signal) : ''} · ${state}${list.length > 1 ? ` · 예문 ${list.slice(0, exIdx(cur) + 1).filter((e) => !e.read).length}/${list.filter((e) => !e.read).length}${exSeen[cur.id] ? ` · 누적 ${exSeen[cur.id]}회 채점` : ""}` : ''}</div>`;
+    let h = `<div class="tag">${c.kind==="fix"?"":tierMark(tier(c))}${esc(c.group)}${c.signal ? ' · ' + esc(c.signal) : ''} · ${state}${list.length > 1 ? ` · 예문 ${list.slice(0, exIdx(cur) + 1).filter((e) => !e.read).length}/${list.filter((e) => !e.read).length}${exSeen[cur.id] ? ` · 누적 ${exSeen[cur.id]}회 채점` : ""}` : ''}</div>`;
     let extra = '';
     // 기본 표현은 정답 첫 화면 학습 팁 위에 (2026-12-24, renderCard가 오른쪽 칸으로 옮김)
     if (open && c.kind !== 'fix' && producing(c)) h += '<div class="baseword"><span class="baseword-label">기본 표현</span><div class="baseword-text">'+esc(c.word)+'</div></div>';
@@ -2774,7 +2776,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     if (introOn()) { showIntro(); return; }
     const c = view(cur), r = rec(c.id), list = exList(cur), dr = c.drill;
     const state = isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
-    let h = `<div class="tag">${ownMark(c)}${c.kind==="fix"?"":rankMark(tier(c))}${speakingBadge(c.cue)} · ${state}${list.length > 1 ? ` · 문장 ${exIdx(cur) + 1}/${list.length}` : ''}${runOn(cur) && run.idxs.length > 1 ? ` · 이번 묶음 ${run.k + 1}/${run.idxs.length}` : ''}</div>`;
+    let h = `<div class="tag">${ownMark(c)}${c.kind==="fix"?"":tierMark(tier(c))}${speakingBadge(c.cue)} · ${state}${list.length > 1 ? ` · 문장 ${exIdx(cur) + 1}/${list.length}` : ''}${runOn(cur) && run.idxs.length > 1 ? ` · 이번 묶음 ${run.k + 1}/${run.idxs.length}` : ''}</div>`;
     let extra = '';
     h += `<div class="ko">${esc(dr.ko)}</div>`;
     if (!open) {
@@ -2870,7 +2872,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
   const showAsk = () => {
     const c = cur, r = rec(c.id);
     const state = isNew(c) ? '새 카드' : inLearning(c) ? '오늘 다시' : `복습 · ${r.ivl}일 간격`;
-    let h = `<div class="tag">${ownMark(c)}${week ? `7일 점검 ${week.total - week.ids.length + 1}/${week.total} · ` : ''}${c.kind==="fix"?"":rankMark(tier(c))}${examBadge("speaking",c.part)} · 질문 · ${state}${lastHint(c.id) ? ` · 지난번: ${hintText(lastHint(c.id))}` : ''}</div>`, extra = '';
+    let h = `<div class="tag">${ownMark(c)}${week ? `7일 점검 ${week.total - week.ids.length + 1}/${week.total} · ` : ''}${c.kind==="fix"?"":tierMark(tier(c))}${examBadge("speaking",c.part)} · 질문 · ${state}${lastHint(c.id) ? ` · 지난번: ${hintText(lastHint(c.id))}` : ''}</div>`, extra = '';
     const targets = c.targets.map(byId).filter(Boolean);
     const hintBox = () => (qHint >= 1 ? `<div class="box qhint"><div class="t">힌트 1 · 질문의 신호와 뜻</div><div class="answer-item">${esc(c.signal)}</div>${targets.map((w) => `<div class="answer-item">▸ ${esc(w.ko)}</div>`).join('')}</div>` : '')
       + (qHint >= 2 ? `<div class="box qhint"><div class="t">힌트 2 · 청크</div>${targets.map((w) => `<div class="answer-item">▸ <b>${esc(w.word)}</b></div>`).join('')}</div>` : '');
