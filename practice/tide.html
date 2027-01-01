@@ -672,11 +672,6 @@ input:focus,textarea:focus{outline-color:var(--accent);border-color:var(--accent
 .answer-tips .tip-ex span{min-width:0}
 .answer-tips .tip-r{font-style:normal;font-size:12px;font-weight:700;color:#f0c48a}
 .pv-card .answer-tips{width:min(100%,760px);margin-inline:auto;padding:9px 13px;text-align:left}
-.xp-para{display:flex;gap:4px 14px;align-items:baseline;padding:11px 0 2px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-.xp-para>span{flex:none;font-size:12px}
-.xp-para b{color:#d5ebe3;font-weight:600}
-.xp-para small{font-size:12.5px}
-.xp-para i{margin:0 9px;font-style:normal;opacity:.5}
 .answer-tips .tip-notes>div{display:grid;grid-template-columns:20px 18px minmax(0,1fr);padding:1px 0}
 .answer-tips .tip-notes i{font-style:normal}
 .answer-tips .tip-notes p{margin:0}
@@ -891,7 +886,6 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
  .is-deck .xps.tight .xp-exs{gap:5px}
  .is-deck .xps.tight .xp-meta{margin-top:1px}
  .is-deck .xps.tight .xp-side{font-size:14px;line-height:1.4;padding-block:1px}
- .is-deck .xps.tight .xp-para{padding-top:6px}
  .is-deck .xps.tighter .xp{padding:3px 0}
  .is-deck .xps.tighter .xp-en,.is-deck .xps.tighter .xp-word{font-size:14px;line-height:1.3}
  .is-deck .xps.tighter .xp-head:has(.xp-ko){column-gap:0}
@@ -1014,7 +1008,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
       <label class="limit" id="perRow" style="display:none">카드 한 번에 문장 <select id="sayPer"><option value="1">1</option><option value="3">3</option><option value="5">5</option></select> 개</label>
       <details class="sub">
         <summary>사용 방법</summary>
-        <div id="subText">여러 예문 중 놓친 표현은 다시(1)를 누르면 따로 복습합니다. 당일 재도전(남은 카드 맨 뒤) → 다음 날 → 3일 뒤(쉬움은 7일 뒤) 순서입니다. 당일 재도전에서 쉬움을 누르면 다음 날을 건너뛰고 3일 뒤 한 번만 확인합니다. 어려움을 누르면 다음 날, 마지막 확인에서는 3일 뒤 한 번 더 확인합니다. 핵심 청크와 문법 틀에서 대체 정답을 쓰면 정답으로 인정하고 목표 표현만 내일 다시 냅니다. 미등록 답은 뜻과 문법을 직접 판단하세요. 오늘의 새 카드는 문제를 풀기 전에 '새 카드 미리 보기'로 청크·뜻·예문을 먼저 모두 보여 주고, 문제는 오늘 남은 카드 맨 뒤에 냅니다(Enter 다음, ← 이전, L 예문 듣기).</div>
+        <div id="subText">여러 예문 중 놓친 표현은 다시(1)를 누르면 따로 복습합니다. 당일 재도전(남은 카드 맨 뒤) → 다음 날 → 3일 뒤(쉬움은 7일 뒤) 순서입니다. 당일 재도전에서 쉬움을 누르면 다음 날을 건너뛰고 3일 뒤 한 번만 확인합니다. 어려움을 누르면 다음 날, 마지막 확인에서는 3일 뒤 한 번 더 확인합니다. 대체 정답을 쓰면 정답으로 인정합니다. 목표 표현이 떠오르지 않았다면 어려움(2)을 누르세요. 미등록 답은 뜻과 문법을 직접 판단하세요. 오늘의 새 카드는 문제를 풀기 전에 '새 카드 미리 보기'로 청크·뜻·예문을 먼저 모두 보여 주고, 문제는 오늘 남은 카드 맨 뒤에 냅니다(Enter 다음, ← 이전, L 예문 듣기).</div>
       </details>
     </div>
     <div class="bar">
@@ -1286,7 +1280,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
       return `${readHead}<div class="xp${lv===3?' xp-read':''}"><div class="xp-head">${rankMark(lv)}<div class="xp-word">${esc(en)}</div>${ko?`<div class="xp-ko">${esc(ko)}</div>`:''}`
         +(left.length?`<button type="button" class="xp-more">앞서 본 예문 ${left.length}개 더</button><template><div class="box xps"><div class="t">${esc(en)} · 앞서 본 예문</div>${left.map(line).join('')}</div></template>`:'')
         +`</div><div class="xp-exs">${show.map(line).join('')||`<div class="xp-soon">${lv===0?'이 표현은 바로 다음 문제로 나옵니다. 풀고 나면 예문이 보입니다.':'다음에 이 카드가 나오면 이 표현을 먼저 배운 뒤 풉니다.'}</div>`}</div></div>`;
-    }).join('')+(c.para?.list?.length?`<div class="xp-para"><span>바꿔 쓰는 말</span><div>${c.para.list.map(x=>`<b title="${esc(x.ko)}">${esc(x.en)}</b> <small>${esc(x.ko)}</small>`).join('<i>/</i>')}</div></div>`:'')+'</div>';
+    }).join('')+'</div>';
   };
   // 지난번에 틀린 곳 (2026-12-24): 이 카드에서 전에 틀린 내 답 하나만 정답 첫 화면 왼쪽 아래에 보여 줌. 틀린 적이 없으면 나오지 않음
   const BAD=['partial','unknown','agreement','typo','miss','wrong'];
@@ -1660,7 +1654,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     const initial=w.accept||[];
     const expand=(en,b,a)=>{
       const opts=equivalents[w.id]||{}, added=(opts[en]||opts[norm(b)]||'').split(';');
-      return [...new Set([...(a||[]),...added,...times(b)].filter(v=>v&&norm(v)!==norm(b)))];
+      const seen=new Set([norm(b)]); return [...(a||[]),...added,...times(b)].filter(v=>v&&!seen.has(norm(v))&&seen.add(norm(v)));
     };
     w.accept=expand(w.example,w.blank,w.accept);
     for(const e of w.examples||[]){
@@ -2322,13 +2316,11 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     if (open && c.kind !== 'fix') {
       if (typing && producing(c)) h += lastWrong(c);
       extra += answerTips(tipsFor(c), c.signalRole ? [c.signalRole] : []);
-      if (c.syn && !c.para) h += `<div class="syn">같은 뜻(알아보기용): ${esc(c.syn)}</div>`;
       // 집중 복습 카드는 원래 카드의 예문 목록과 본 횟수를 씀
       const src = c.kind === 'retry' && data.words.find((w) => w.id === c.parent) || c, all = src === c ? list : exList(src);
       extra += showExpressions({ ...c, word: src.word, chunks: src.chunks, chunkEx: src.chunkEx }, all, src === c ? exIdx(cur) : all.findIndex((e) => e.en === c.example), Math.min(all.length, exPos(src)));
     }
     if (open && c.kind === 'fix') {
-      if (c.syn) extra += `<div class="syn">같은 뜻(알아보기용): ${esc(c.syn)}</div>`;
       extra += answerTips(c);
     }
     renderCard(h, open ? extra : null);
