@@ -966,6 +966,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
 @media (prefers-reduced-motion:reduce){
  body{transition:none}
 }
+.grade .focusTag{font-weight:700}@media (min-width:741px){.grade small>span{white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -1833,7 +1834,8 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     return { ...r, reps: r.reps + 1, ivl, ease: Math.max(1.3, ease), due: addDays(ivl), last: today };
   };
   const label = (c, g) => {
-    if (g === 1) return '남은 카드 맨 뒤에';
+    // 다시를 누르면 집중 복습(그 표현만 따로)이 시작된다는 것과 나올 날을 단추에 적음 (2027-01-02 사용자 요청). 조건은 grade()와 같음
+    if (g === 1) return c.kind === 'retry' || (mode === 'write' && producing(c) && c.kind === 'word' && exList(c).length > 1) ? '<b class="focusTag">집중 복습</b> <span>오늘 → 내일 → 3일 뒤</span>' : '남은 카드 맨 뒤에';
     if(c.kind==='retry'){const p=retryPlan(c,g);return !p.stage?'집중 복습 완료':p.ivl===1?'내일':p.ivl+'일 뒤';}
     const r = rec(c.id);
     if (r && r.failDay === today) return '내일';
