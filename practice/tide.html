@@ -1191,11 +1191,12 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
   for(const w of original){
     const en=[w.example,...(w.examples||[]).map(e=>e.en)], x=Object.values(w.chunkEx||{});
     for(const e of x)e.from=e.from.map(i=>en[i]);
+    // levels 4: 뜻이 달라 이 카드에서 뺀 표현. 화면에도 문제로도 안 나오고, 예문 번호가 밀리지 않게 자리만 남김 (2027-01-01)
     // 읽기만(levels 3) 표현의 문장에는 read를 달아 문제로 내지 않고 건너뜀. 목록에서 빼면 예문 번호(exSeen)가 밀리므로 자리는 그대로 둠 (2026-12-31)
     const lv=e=>w.levels?.[Object.keys(w.chunkEx).find(k=>w.chunkEx[k]===e)];
-    const only=new Set(x.filter(e=>lv(e)===3).flatMap(e=>e.from)); for(const e of x)if(lv(e)!==3)e.from.forEach(t=>only.delete(t));
+    const only=new Set(x.filter(e=>lv(e)>=3).flatMap(e=>e.from)); for(const e of x)if(!(lv(e)>=3))e.from.forEach(t=>only.delete(t));
     for(const e of w.examples||[])if(only.has(e.en))e.read=true;
-    w.quizAdds=x.filter(e=>e.add?.quiz).map(e=>({en:e.add.en.replaceAll('*',''),...e.add.quiz,...(lv(e)===3?{read:true}:{})}));
+    w.quizAdds=x.filter(e=>e.add?.quiz).map(e=>({en:e.add.en.replaceAll('*',''),...e.add.quiz,...(lv(e)>=3?{read:true}:{})}));
   }
   const demo = original.find(w=>w.id==='v034');
   if (demo) {
@@ -1250,7 +1251,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
   $('peekClose').onclick=()=>$('peek').close();
   $('peek').addEventListener('click',(e)=>{ if(e.target===$('peek')){$('peek').close();return;} const b=e.target.closest?.('.exampleListen'); if(b){listenExample(b);b.blur();} });
   const showLinks=c=>{
-    const lines=[...(c.chunks||[]).map(t=>[c.levels?.[t]??tier(c),t]),...(c.moreLinks||[]).map(t=>[1,t])];
+    const lines=[...(c.chunks||[]).filter(t=>c.levels?.[t]!==4).map(t=>[c.levels?.[t]??tier(c),t]),...(c.moreLinks||[]).map(t=>[1,t])];
     if(!lines.length)return '';
     return '<div class="box chunks related-chunks"><div class="t">함께 쓰는 표현 · 학습 우선순위</div>'+lines.sort((a,b)=>a[0]-b[0]).map(([n,t])=>'<div class="answer-item">'+rankMark(n)+esc(t)+'</div>').join('')+'</div>';
   };
@@ -1259,14 +1260,14 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
   // 예문은 vocab.json chunkEx에서 고름
   const splitKo=(t)=>{ const m=t.match(/^(.+?)\s*\((?=[~가-힣]|to는|about |A가)(.+)\)$/)||t.match(/^(.+?) · (.+)$/); return m?[m[1],m[2]]:[t,'']; };
   const showExpressions=(c,list,now,seenN)=>{
-    const own=[...(c.chunks||[]).map(t=>[c.levels?.[t]??tier(c),t]),...(c.moreLinks||[]).map(t=>[1,t])].sort((a,b)=>a[0]-b[0]);
+    const own=[...(c.chunks||[]).filter(t=>c.levels?.[t]!==4).map(t=>[c.levels?.[t]??tier(c),t]),...(c.moreLinks||[]).map(t=>[1,t])].sort((a,b)=>a[0]-b[0]);
     const lines=own.length?own:[[tier(c),c.word+' · '+(data.words.find(w=>w.id===(c.parent||c.id))?.ko||c.ko)]];
     const n=list.length, used=new Set(), at=new Map(list.map((e,i)=>[e.en,i]));
     const seen=i=>i<seenN&&i!==now, next=(i=>{for(let j=0;j<n&&list[i]?.read;j++)i=(i+1)%n;return i;})(now>=0?(now+1)%Math.max(1,n):seenN%Math.max(1,n)), soon=i=>i===next&&!seen(i)&&i!==now;
     const quizEx=i=>({en:list[i].en,fresh:!list[i].read&&!seen(i)&&i!==now,html:exampleHtml({word:c.word,example:list[i].en,blank:list[i].blank},false)});
     const line=e=>`<div class="xp-ex"><div class="xp-en">${e.html}</div><div class="xp-meta">${koBox(e.en)}${listenButton(e.en)}${e.fresh?'<span class="xp-fresh" title="나중에 빈칸 문제로 나옵니다">아직 안 푼 문장</span>':''}</div><div class="xp-side"></div></div>`;
     const ofRow=x=>[...x.from,...(x.add?.quiz?[x.add.en.replaceAll('*','')]:[])].map(en=>at.get(en)).filter(i=>i!==undefined);
-    const mapped=new Set(own.flatMap(([,t])=>c.chunkEx?.[t]?ofRow(c.chunkEx[t]):[]));
+    const mapped=new Set([...own.map(([,t])=>t),...(c.chunks||[])].flatMap(t=>c.chunkEx?.[t]?ofRow(c.chunkEx[t]):[]));
     const room=lines.length===1?4:lines.length===2?2:1;
     return `<div class="box xps"><div class="t">함께 쓰는 표현 <small>K · 한글 뜻 모두 보기 / 접기</small></div>`+lines.map(([lv,t],row)=>{
       const readHead=lv===3&&lines[row-1]?.[0]!==3?'<div class="xp-read-head">읽고 넘어가도 되는 표현 <small>문제로 나오지 않으니 뜻만 알아보면 됩니다</small></div>':'';
@@ -2153,7 +2154,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     pv.k = Math.min(pv.k, ids.length - 1); return true;
   };
   const pvCard = () => pv && allCards().find((x) => x.id === pv.ids[pv.k]);
-  const pvEx = (c) => { const l = exList(c), q = exIdx(c), i = l.findIndex((_, k) => k !== q); return l[i >= 0 ? i : q]; };   // 이번 문제와 다른 예문
+  const pvEx = (c) => { const l = exList(c), q = exIdx(c), ok = (e, k) => k !== q && !e.read, base = (e) => rowsOf(c, e.en, e.blank || c.blank).some((n) => c.levels?.[n] === 0); return l.find((e, k) => ok(e, k) && base(e)) || l.find(ok) || l[q]; };   // 이번 문제와 다른 예문. 기본 표현이 든 문장을 먼저 고르고, 읽기만·감춘 표현의 문장은 쓰지 않음 (2027-01-01)
   const pvDone = () => { if (pvSeen.date !== today) pvSeen = { date: today, ids: [] }; remember({ pvSeen: { ...pvSeen }, pv }); pvSeen.ids = [...new Set([...pvSeen.ids, ...pv.ids])]; save('pvSeen', pvSeen); pv = null; show(); };
   const pvGo = (d) => { if (!pv) return; if (d > 0 && pv.k >= pv.ids.length - 1) { pvDone(); return; } if (d > 0) remember({ step: 1, pv: { ...pv } }); else if (trail.at(-1)?.step) trail.pop(); pv.k = Math.max(0, pv.k + d); show(); };
   const showPreview = () => {
@@ -3376,7 +3377,7 @@ button:disabled{background:transparent;color:#5f7d74;border-color:#19302b}
     if ((a.last || '') !== (b.last || '')) return (a.last || '') > (b.last || '');
     return (a.due || '') > (b.due || '');
   };
-  const catalog=data.words.flatMap(w=>(w.chunks||[]).map(t=>({t,id:w.id,word:w.word,l:w.levels?.[t]??tier(w),add:w.group==='필수 연어'})));
+  const catalog=data.words.flatMap(w=>(w.chunks||[]).filter(t=>w.levels?.[t]!==4).map(t=>({t,id:w.id,word:w.word,l:w.levels?.[t]??tier(w),add:w.group==='필수 연어'})));
   const listRanks=()=>{
     const q=norm($('rankQuery').value),filter=$('rankSelect').value;
     const result=catalog.filter(x=>(!filter||(filter==='new'?x.add:Number(filter)===x.l))&&norm(x.t+' '+x.word+' '+x.id).includes(q));

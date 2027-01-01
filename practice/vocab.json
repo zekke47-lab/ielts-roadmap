@@ -93,7 +93,7 @@
    ],
    "levels": {
     "play a key role in · ~에 핵심적인 역할을 하다": 0,
-    "be crucial to (~에 매우 중요하다)": 2
+    "be crucial to (~에 매우 중요하다)": 4
    },
    "chunkEx": {
     "play a key role in · ~에 핵심적인 역할을 하다": {
@@ -121,6 +121,122 @@
       }
      }
     }
+   }
+  },
+  {
+   "id": "plus-crucial",
+   "group": "필수 연어",
+   "word": "be crucial to",
+   "ko": "~에 매우 중요하다",
+   "example": "Good sleep is crucial to children's health.",
+   "blank": "is crucial to",
+   "exampleKo": "~에 매우 중요하다",
+   "exampleTrans": "충분한 잠은 아이들 건강에 매우 중요하다.",
+   "exampleCtx": "Writing Task 2 · 건강 에세이",
+   "accept": [
+    "is vital to",
+    "is essential to"
+   ],
+   "examples": [
+    {
+     "en": "Clean water is crucial to public health.",
+     "blank": "is crucial to",
+     "ko": "~에 매우 중요하다",
+     "trans": "깨끗한 물은 공중 보건에 매우 중요하다.",
+     "ctx": "Writing Task 2 · 환경·보건 에세이",
+     "accept": [
+      "is vital to",
+      "is essential to"
+     ]
+    },
+    {
+     "en": "Good communication is crucial to the success of a team.",
+     "blank": "is crucial to",
+     "ko": "~에 매우 중요하다",
+     "trans": "원활한 소통은 팀의 성공에 매우 중요하다.",
+     "ctx": "Writing Task 2 · 직장 에세이",
+     "accept": [
+      "is vital to",
+      "is essential to"
+     ]
+    },
+    {
+     "en": "It is crucial to teach children about money early.",
+     "blank": "It is crucial to",
+     "ko": "~하는 것이 매우 중요하다",
+     "trans": "아이들에게 돈에 대해 일찍 가르치는 것이 매우 중요하다.",
+     "ctx": "Writing Task 2 · 교육 에세이",
+     "accept": [
+      "It is vital to",
+      "It is essential to"
+     ]
+    },
+    {
+     "en": "It is crucial to check the safety rules before you start work.",
+     "blank": "It is crucial to",
+     "ko": "~하는 것이 매우 중요하다",
+     "trans": "일을 시작하기 전에 안전 규칙을 확인하는 것이 매우 중요하다.",
+     "ctx": "Reading GT Section 2 · 직장 안전 안내문",
+     "accept": [
+      "It is vital to",
+      "It is essential to"
+     ]
+    }
+   ],
+   "chunks": [
+    "be crucial to · ~에 매우 중요하다",
+    "It is crucial to + 동사원형 (~하는 것이 매우 중요하다)"
+   ],
+   "levels": {
+    "be crucial to · ~에 매우 중요하다": 0,
+    "It is crucial to + 동사원형 (~하는 것이 매우 중요하다)": 1
+   },
+   "chunkEx": {
+    "be crucial to · ~에 매우 중요하다": {
+     "from": [
+      0,
+      1,
+      2
+     ]
+    },
+    "It is crucial to + 동사원형 (~하는 것이 매우 중요하다)": {
+     "from": [
+      3,
+      4
+     ],
+     "notes": [
+      "여기서 *to* 뒤는 동사원형 *It is crucial to start early*"
+     ]
+    }
+   },
+   "tips": {
+    "notes": [
+     {
+      "t": "주어가 사물이면 *to* 뒤는 명사나 -ing !is crucial to improve health! *is crucial to improving health*",
+      "ex": [
+       {
+        "en": "Exercise *is crucial to staying* healthy.",
+        "ko": "to 뒤에 -ing"
+       }
+      ]
+     },
+     "*crucial*에 매우 중요하다는 뜻이 이미 있어 *very*를 붙이지 않음 !very crucial!"
+    ]
+   },
+   "sourceId": "focus01",
+   "tideOnly": true,
+   "added": "2027-01-01",
+   "para": {
+    "list": [
+     {
+      "en": "be vital to",
+      "ko": "~에 매우 중요하다"
+     },
+     {
+      "en": "be essential to",
+      "ko": "~에 꼭 필요하다"
+     }
+    ]
    }
   },
   {
@@ -580,7 +696,92 @@
     "preserve + 명사 (~을 보존하다)": 0,
     "be preserved for future generations (후손을 위해 보존되다)": 1,
     "well preserved (잘 보존된)": 1,
-    "protect A from B (A를 B에서 보호하다)": 2
+    "protect A from B (A를 B에서 보호하다)": 4
+   }
+  },
+  {
+   "id": "plus-protect",
+   "group": "필수 연어",
+   "word": "protect A from B",
+   "ko": "A를 B에서 보호하다",
+   "example": "We must protect old buildings from damage.",
+   "blank": "protect old buildings from",
+   "exampleKo": "오래된 건물을 ~에서 보호하다",
+   "exampleTrans": "오래된 건물이 손상되지 않게 보호해야 한다.",
+   "exampleCtx": "Writing Task 2 · 문화유산 에세이",
+   "examples": [
+    {
+     "en": "Parents should protect their children from harmful content online.",
+     "blank": "protect their children from",
+     "ko": "아이들을 ~에서 보호하다",
+     "trans": "부모는 온라인의 해로운 내용에서 아이들을 보호해야 한다.",
+     "ctx": "Writing Task 2 · 아이·인터넷 에세이"
+    },
+    {
+     "en": "Please wear gloves to protect your hands from chemicals.",
+     "blank": "protect your hands from",
+     "ko": "손을 ~에서 보호하다",
+     "trans": "화학 물질에서 손을 보호하도록 장갑을 끼세요.",
+     "ctx": "Reading GT Section 2 · 직장 안전 안내문"
+    },
+    {
+     "en": "Workers must be protected from loud noise.",
+     "blank": "be protected from",
+     "ko": "~에서 보호받다",
+     "trans": "근로자들은 큰 소음에서 보호받아야 한다.",
+     "ctx": "Reading GT Section 2 · 직장 안전 규정"
+    }
+   ],
+   "chunks": [
+    "protect A from B · A를 B에서 보호하다",
+    "be protected from + 명사 (~에서 보호받다)"
+   ],
+   "levels": {
+    "protect A from B · A를 B에서 보호하다": 0,
+    "be protected from + 명사 (~에서 보호받다)": 1
+   },
+   "chunkEx": {
+    "protect A from B · A를 B에서 보호하다": {
+     "from": [
+      0,
+      1,
+      2
+     ]
+    },
+    "be protected from + 명사 (~에서 보호받다)": {
+     "from": [
+      3
+     ]
+    }
+   },
+   "tips": {
+    "notes": [
+     {
+      "t": "*from* 뒤에는 막을 행동이 아니라 위험한 것이 옴",
+      "how": "위험한 것이 오면 *protect A from*, 막을 행동(-ing)이 오면 *prevent A from*",
+      "ex": [
+       {
+        "en": "Sun cream *protects* skin *from the sun*.",
+        "ko": "위험한 것: 햇볕"
+       },
+       {
+        "en": "The gate *prevents* children *from leaving*.",
+        "ko": "막을 행동: 나가는 것"
+       }
+      ]
+     }
+    ]
+   },
+   "sourceId": "v002",
+   "tideOnly": true,
+   "added": "2027-01-01",
+   "para": {
+    "list": [
+     {
+      "en": "keep A safe from B",
+      "ko": "A를 B에서 안전하게 지키다"
+     }
+    ]
    }
   },
   {
@@ -2186,7 +2387,7 @@
    ],
    "levels": {
     "reimburse someone for · 누군가에게 ~에 쓴 비용을 돌려주다": 0,
-    "claim back + 돈 (쓴 돈을 돌려받다, 받는 쪽이 주어)": 3
+    "claim back + 돈 (쓴 돈을 돌려받다, 받는 쪽이 주어)": 4
    },
    "chunkEx": {
     "reimburse someone for · 누군가에게 ~에 쓴 비용을 돌려주다": {
@@ -3105,14 +3306,6 @@
    ],
    "exampleTrans": "제 아파트의 고장 난 난방기에 대해 불만을 말씀드리려고 편지를 씁니다.",
    "exampleCtx": "GT 편지 · 집주인에게 불만",
-   "para": {
-    "list": [
-     {
-      "en": "be unhappy with",
-      "ko": "~이 불만이다"
-     }
-    ]
-   },
    "tips": {
     "notes": [
      {
@@ -3171,7 +3364,7 @@
    "levels": {
     "complain about + 명사": 0,
     "complain to + 사람 (~에게 항의하다)": 1,
-    "be dissatisfied with (~에 만족하지 못하다, 격식)": 2
+    "be dissatisfied with (~에 만족하지 못하다, 격식)": 4
    }
   },
   {
@@ -4372,10 +4565,6 @@
       "ko": "약간 젖은"
      },
      {
-      "en": "moist",
-      "ko": "촉촉한, 습기 있는"
-     },
-     {
       "en": "not dry",
       "ko": "마르지 않은"
      }
@@ -4631,14 +4820,6 @@
    "exampleKo": "물이 새는 수도꼭지",
    "exampleTrans": "부엌 수도꼭지에서 물이 똑똑 떨어져서 잠을 못 자요.",
    "exampleCtx": "GT 편지 · 집주인에게 수리 요청",
-   "para": {
-    "list": [
-     {
-      "en": "water escaping from",
-      "ko": "~에서 물이 새는"
-     }
-    ]
-   },
    "tips": {
     "notes": [
      {
@@ -4700,7 +4881,115 @@
    "levels": {
     "a dripping tap (물이 떨어지는 수도꼭지)": 0,
     "drip from / through + 장소": 1,
-    "a leaking pipe (새는 배관)": 1
+    "a leaking pipe (새는 배관)": 4
+   }
+  },
+  {
+   "id": "plus-leak",
+   "group": "단어",
+   "word": "leaking",
+   "ko": "(물·가스가) 새는",
+   "example": "There is a leaking pipe under the sink.",
+   "blank": "leaking pipe",
+   "exampleKo": "새는 배관",
+   "exampleTrans": "싱크대 밑에 물이 새는 배관이 있어요.",
+   "exampleCtx": "GT 편지 · 집주인에게 수리 요청",
+   "accept": [
+    "leaky pipe"
+   ],
+   "examples": [
+    {
+     "en": "The landlord has not repaired the leaking roof.",
+     "blank": "leaking roof",
+     "ko": "새는 지붕",
+     "trans": "집주인이 물이 새는 지붕을 고치지 않았습니다.",
+     "ctx": "GT 편지 · 집 수리 불만",
+     "accept": [
+      "leaky roof"
+     ]
+    },
+    {
+     "en": "The washing machine is leaking again.",
+     "blank": "is leaking",
+     "ko": "(물이) 새고 있다",
+     "trans": "세탁기에서 또 물이 새고 있어요.",
+     "ctx": "Listening Section 1 · 수리 신청 전화"
+    },
+    {
+     "en": "The ceiling has been leaking since Monday.",
+     "blank": "has been leaking",
+     "ko": "(물이) 계속 새고 있다",
+     "trans": "월요일부터 천장에서 계속 물이 새고 있습니다.",
+     "ctx": "GT 편지 · 긴급 수리 요청"
+    },
+    {
+     "en": "Please report any leak to the office immediately.",
+     "blank": "leak",
+     "ko": "새는 곳",
+     "trans": "새는 곳이 있으면 즉시 사무실에 알려 주세요.",
+     "ctx": "Reading GT Section 1 · 건물 안내문"
+    }
+   ],
+   "chunks": [
+    "a leaking pipe / roof (새는 배관 / 지붕)",
+    "be leaking (새고 있다)",
+    "a leak (새는 곳, 명사)"
+   ],
+   "levels": {
+    "a leaking pipe / roof (새는 배관 / 지붕)": 0,
+    "be leaking (새고 있다)": 1,
+    "a leak (새는 곳, 명사)": 1
+   },
+   "chunkEx": {
+    "a leaking pipe / roof (새는 배관 / 지붕)": {
+     "from": [
+      0,
+      1
+     ]
+    },
+    "be leaking (새고 있다)": {
+     "from": [
+      2,
+      3
+     ]
+    },
+    "a leak (새는 곳, 명사)": {
+     "from": [
+      4
+     ],
+     "notes": [
+      "명사라 *a*를 붙임 !there is leak! *there is a leak*"
+     ]
+    }
+   },
+   "tips": {
+    "notes": [
+     {
+      "t": "*leak*은 많이 새도 쓰고 *drip*은 한 방울씩 떨어지는 느낌",
+      "why": "*leak*은 틈으로 샌다는 사실을 말함. 양은 상관없음\n*drip*은 방울로 떨어지는 모습을 말함",
+      "ex": [
+       {
+        "en": "The pipe is *leaking* badly.",
+        "ko": "물이 많이 샘"
+       },
+       {
+        "en": "The tap is *dripping*.",
+        "ko": "한 방울씩 떨어짐"
+       }
+      ]
+     }
+    ]
+   },
+   "sourceId": "v028",
+   "tideOnly": true,
+   "added": "2027-01-01",
+   "para": {
+    "list": [
+     {
+      "en": "water is escaping from",
+      "ko": "~에서 물이 새고 있다"
+     }
+    ]
    }
   },
   {
@@ -9153,6 +9442,10 @@
      {
       "en": "be let down by",
       "ko": "~에 실망하다"
+     },
+     {
+      "en": "be dissatisfied with",
+      "ko": "~에 만족하지 못하다 (격식)"
      }
     ]
    },
@@ -10715,7 +11008,7 @@
    ],
    "levels": {
     "under pressure · 압박을 받고 있다": 0,
-    "feel stressed (스트레스를 받다)": 3
+    "feel stressed (스트레스를 받다)": 4
    },
    "sourceId": "v054",
    "partner": "plus-pressure",
@@ -11281,7 +11574,7 @@
     "notes": [
      {
       "t": "*adapt*와 *adopt*는 철자가 한 글자 차이라 주의",
-      "why": "*adapt*는 *ad*(~에) + *apt*(알맞은). 합치면 ~에 알맞게 만들다. 나를 환경에 알맞게 만드는 것이라 적응하다\n*adopt*는 *ad*(~ 쪽으로) + *opt*(고르다). 합치면 골라서 내 쪽으로 들이다. 방법이나 제도를 골라 들이는 것이라 도입하다",
+      "why": "*adapt*는 *ad*(~에) + *apt*(알맞은). 나를 환경에 알맞게 만드는 것이라 적응하다\n*adopt*는 *ad*(~ 쪽으로) + *opt*(고르다). 방법을 골라 내 쪽으로 들이는 것이라 도입하다",
       "how": "*adapt* 뒤에는 *to*, *adopt* 뒤에는 바로 명사",
       "ex": [
        {
